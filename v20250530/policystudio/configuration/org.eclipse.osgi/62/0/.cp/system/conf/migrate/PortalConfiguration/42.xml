@@ -1,0 +1,57 @@
+<!--
+    Fix cardinality issues with API Manager PortalConfiguration and yaml store
+    See https://jira.axway.com/browse/RDAPI-21904
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+      	 <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+  Trace.always("Migrating PortalConfiguration from version 41 to version 42");
+  if( type.getFieldType("filterCircuit") != null ) {
+    Trace.always("Removing 'filterCircuit' (^FilterCircuit field)");
+    UpgradeUtils.updateField(es, type, "filterCircuit", "^FilterCircuit", "?", null);
+  }
+}
+
+function migrate(es, passphrase, e, destStore) {
+  if( e.getType().getFieldType("filterCircuit") != null ) {
+    Trace.always("About to remove field filterCircuit");
+    e.removeField("filterCircuit");
+    Trace.always("Field filterCircuit removed so updating entity");
+    es.updateEntity(e);
+    Trace.always("Entity updated");
+  }
+}
+
+function postEntityMigration(es, type) {
+  if( type.getFieldType("filterCircuit") != null ) {
+    UpgradeUtils.removeField(es, type, "filterCircuit");
+  }
+  if( type.getFieldType("quotaCachingDatabase") != null ) {
+    Trace.always("Update quotaCachingDatabase cardinality");
+    UpgradeUtils.updateField(es, type, "quotaCachingDatabase", "^DbConnection", "?", null);
+  }
+  if( type.getFieldType("promotionCircuit") != null ) {
+    Trace.always("Update promotionCircuit cardinality");
+    UpgradeUtils.updateField(es, type, "promotionCircuit", "^FilterCircuit", "?", null);
+  }
+  if( type.getFieldType("dbConn") != null ) {
+    Trace.always("Update dbConn cardinality");
+    UpgradeUtils.updateField(es, type, "dbConn", "^DbConnection", "?", null);
+  }
+}
+  ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

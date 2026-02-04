@@ -1,0 +1,7 @@
+<ui>
+    <panel columns="2">
+        <NameAttribute />
+        <TextAttribute field="expression" label="EVAL_EXPR_LABEL" required="true" />
+        <TextAttribute field="type" label="EVAL_TYPE_LABEL" required="true" default="java.lang.String"/>
+    </panel>
+</ui>

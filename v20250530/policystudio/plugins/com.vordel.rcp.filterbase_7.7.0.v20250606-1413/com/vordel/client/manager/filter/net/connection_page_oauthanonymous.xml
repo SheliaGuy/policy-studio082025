@@ -1,0 +1,20 @@
+<ui>
+	<tabFolder >
+    
+    <tab label="SSL_TAB">
+    	<panel margin="0,0,0,0" columns="1">
+	      	<include resource="connection_to_url_trusted_certs.xml" />
+    	</panel>
+    </tab>
+    
+    
+    <tab label="CONNECTION_HANDLING_TAB">
+    	<scrollpanel>    
+    		<panel columns="1">
+      			<include resource="connection_page_behavior.xml" />			 
+			</panel>
+    	</scrollpanel> 
+    </tab>
+   
+  </tabFolder>
+</ui>

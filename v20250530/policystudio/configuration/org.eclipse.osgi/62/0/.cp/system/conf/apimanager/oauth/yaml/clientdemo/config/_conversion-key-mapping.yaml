@@ -1,0 +1,502 @@
+---
+"-1007984194647145377": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(CircuitDelegateFilter)Call 'Check/Create Session Cookie'
+"-1014448168141783482": /System/(CategoryGroup)Filter Categories/(Category)attribute
+"-1215065772439996598": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(Reflector)Reflect Message
+"-1227091222538774458": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeregions,*
+"-127309276240013581": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(VerifyIDTokenFilter)Verify ID Token
+"-1282284674211172891": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)ClientRefreshTokens
+"-1320336411831530837": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/resource,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-1326807385541681007": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/refresh,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-134444547135200038": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login
+"-1357758946418139760": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)refreshToken
+"-1363097283617566497": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/local/user_info,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-1457279338338218684": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(SaveOAuthTokenFilter)Save the OAuth Token
+"-148664651486524205": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)SalesForce/(OAuthAppProfile)salesforce jwt app
+"-1556298842655955245": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/resource,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-1559316324626589178": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances_nocreds,*
+"-162118052597817443": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token
+"-1628473925326962954": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status
+"-1675904969628576558": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-1743744591462191440": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email_verified,
+"-174435605197224218": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(ConnectToURLFilter)Get info from APIGateways UserInfo Service
+"-1775670498468870367": /External Connections/(AuthProfilesGroup)Auth Profiles/(SAMLGroup)SAML
+"-1795890049145207700": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(CircuitDelegateFilter)Call 'Is Logged In'
+"-1804641895324404368": /External Connections/(AuthProfilesGroup)Auth Profiles/(BasicAuthGroup)HTTP Basic/(BasicProfile)Get Application Image
+"-1811803935015707894": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalApiKeyStore
+"-182322206696738992": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize/(CircuitDelegateFilter)Call 'Check/Create Session Cookie'
+"-1876953171644136590": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(SSLInterface)OAuth Client Port
+"-2008123330538270325": /Policies/(CircuitContainer)API Keys
+"-2027636852876209173": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/authorise,*
+"-2054527326873455332": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(RetrieveTokenFromStorageFilter)Retrieve OAuth Client Access Token From Token Storage
+"-2117310801980448145": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)authRequest
+"-2187298284119329171": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)deletedOn
+"-2307792357452499063": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens
+"-2331838372595099603": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)corsOrigins
+"-2362933061181094212": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource
+"-2363879240273429126": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(RefreshTokenFilter)Refresh OAuth Client Access Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"-2392497653532288809": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Check/Create Session Cookie/(TrueFilter)True Filter
+"-2398517482516637436": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-2420208860717105761": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(DeleteOAuthTokenFilter)Delete an OAuth Client Access Token
+"-2490377291529799643": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(RedirectFilter)Redirect to login
+"-249199382278199513": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token/(ConnectionFilter)Connection Details
+"-2509195146851486539": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(ClientAccessTokenStoreGroup)Client Access Token Stores
+"-252302871123932150": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(CircuitDelegateFilter)Call 'Is Logged In'
+"-254143301074657396": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-2569334259639414904": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(AddHTTPHeaderFilter)Pragma Header
+"-2592731547166460916": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Credentials App/(ScopeList)https://localhost:8090/auth/user.photos
+"-2659379408839849850": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/callback,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-2671434631645489811": /System/(PolicyCategoryGroup)Policy Categories/(PolicyCategory)miscellaneous
+"-2741266372530345221": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-2761135053940055092": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-2884064511422566540": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(SetAttributeFilter)Set authenticated subject id
+"-2921888574478376137": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh
+"-2922234122126484307": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)enabled
+"-292395113474447704": /Policies/(CircuitContainer)OAuth Client
+"-2935598436541185133": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(AddHTTPHeaderFilter)Cache Control Header
+"-295434766599311221": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeRegions/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"-2974979480821849744": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes
+"-3008293989139492015": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/status,*
+"-3026499112491453628": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(TrueFilter)True Filter
+"-3027306304562201963": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token/(ConnectionFilter)Connection Details
+"-3062990021380043055": /System/(CategoryGroup)Filter Categories/(Category)authentication
+"-306583240701449970": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListGroups
+"-3070385177169425197": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-317050474653481348": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-3241423023010444811": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)corsOrigins
+"-3319635677860746434": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-3385899965159851330": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeyGroup)API Keys/(ApiKeyProviderProfile)Amazon AWS V2 Signing
+"-3413341059216414358": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(StaticContent)/login/,*
+"-3422109300027846819": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)email_verified,true
+"-3429814147865264079": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/logout,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-3446657770393115441": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(ConnectToURLFilter)Get Info from Google UserInfo Service/(SaveToFileFilter)Persistence Details
+"-3504213764491503803": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances_nocreds,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-3575535534040978550": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)email
+"-3666835749905359220": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(ConnectToURLFilter)Get info from APIGateways UserInfo Service/(SaveToFileFilter)Persistence Details
+"-3703650363019866334": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeyGroup)API Keys/(ApiKeyProviderProfile)Amazon AWS V4 Signing/(ApiKeyProfile)QA Amazon Account V4
+"-3716102893614241301": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)tags
+"-3719727362570213785": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(StaticContent)/signup/,*
+"-3765936913849403842": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)enabled
+"-3765981927213136756": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token
+"-3840210068359148159": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/status,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-3841159699705249750": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-391763874250618600": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)uriprefix
+"-3944939501897593750": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Authzcode App
+"-3964657728299317831": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeySignerGroup)API Key Signers/(ApiKeySigner)Amazon Access Key Signing V4
+"-4042155986300846949": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/status,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-4047550668984991993": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(EndSessionFilter)End Session
+"-4050120654286956592": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"-4140017476961908957": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)idToken
+"-4152658453698285401": /System/(ESConfiguration)Entity Store Configuration
+"-4212519263615981524": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(RedirectFilter)Redirect to Login Page
+"-4290368108029353086": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(ChangeMessageFilter)Build JSON Response
+"-4309093725060907941": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App/(ProtocolDelegateFilter)Call Internal Service/(TransferAttribute)authentication.subject.id
+"-4318160442693751154": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(DeleteOAuthTokenFilter)Delete an OAuth Access Token
+"-4407807431775875824": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(IsCachedAttributeFilter)Get User Info from local User store
+"-4469940502341330787": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/login,*
+"-4488615507726206274": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)hd,apigateway.sample
+"-4493141631713784356": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(RedirectFilter)Redirect to login
+"-4525548248897094781": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances,*
+"-4571181484117864887": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize/(SetAttributeFilter)Set openID Scopes for Login
+"-4577091117295886978": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeySignerGroup)API Key Signers/(ApiKeySigner)No Signing
+"-4592176280075826477": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(RedirectFilter)Redirect to login
+"-4598281659280611354": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)createdBy
+"-4658556836893974201": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info/(CheckSessionFilter)Check Session
+"-4682677893634586871": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info/(RemoveHTTPHeaderFilter)Remove Cookie Header
+"-4715910322821475322": /Server Settings/(SystemSettings)Default System Settings
+"-4745301558668029703": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT
+"-4754814175458695077": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)created
+"-4816300105113182426": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/refresh,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-486214723656249236": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(CircuitDelegateFilter)Call 'Is logged in
+"-4955425517829806212": /Environment Configuration/(Certificates)Certificate Store
+"-4982450199698289227": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers - wrong signer
+"-4995555792036781205": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(RedirectFilter)Redirect to login
+"-5005645132513607448": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise
+"-5011182602172986362": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers_wrongsigner,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-504191832383892831": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalOAuthStore
+"-5049431676336873169": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/refresh,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-5064071238603579732": /External Connections/(AuthnRepositoryGroup)Authentication Repositories/(AuthnRepositoryLocalGroup)Local Repositories
+"-5074422493084572175": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/login,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-5130633995952514578": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(ConnectToURLFilter)Get Info from Google UserInfo Service
+"-5161660841229994785": /Environment Configuration/(UserStore)Default User Store/(User)regadmin
+"-5172080414913047132": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group
+"-5184125602787837228": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(CircuitDelegateFilter)Call 'Is Logged In'
+"-5226482805875057256": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/local/user_info,*
+"-5288340387276178983": /Libraries/(CacheManager)Cache Manager/(Cache)Invalid Login Attempts
+"-5296498228778720730": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/calendar,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-5306507320867618735": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/local/user_info,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-5327618763734019637": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers_wrongsigner,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-5351563247024193318": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(RedirectFilter)Redirect to Login Page
+"-5370288821022457775": /Libraries/(CacheManager)Cache Manager/(Cache)OAuth Client Access Token Cache
+"-5385728711791512862": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google/(OAuthAppProfile)Google App/(ScopeList)profile
+"-5406450118245379844": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)createdBy
+"-542081852289882180": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth
+"-5492211839772266006": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(JavaScriptFilter)Check available tokens
+"-5636361329571808517": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)oauth2RefreshToken
+"-5656223673775625277": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/login,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-5668776320126226323": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(RemoveHTTPHeaderFilter)Remove Cookie Header
+"-5675985969379030083": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(RedirectFilter)Redirect to Client app
+"-5697133866422522714": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeregions,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-5721494574449302128": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Confidential App/(ScopeList)resource.WRITE
+"-5804719465949240887": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations
+"-5824133305414072462": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-588951927370964497": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/calendar,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-5930421082813671385": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(StaticFile)/favicon.ico,GET
+"-5947696242623289045": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(ConnectToURLFilter)Connect to Resource
+"-5984335081998586925": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)id
+"-6005632179269482719": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)redirectUrls
+"-6078378947161956608": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)userName
+"-6189148421850155556": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)userAuthentication
+"-6199747284977038343": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)family_name,Admin
+"-6237375756504729988": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource
+"-6290655631881615968": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway
+"-6342730339673336613": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)picture,
+"-6346781421701285150": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/resource,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-6388983820082083523": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/logout,*
+"-6452383455216756264": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)id
+"-6515660169254160065": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)authentication
+"-6520943640896600505": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens
+"-6522818134188188714": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(RetrieveTokenFromStorageFilter)Retrieve OAuth Client Access Token From Token Storage
+"-6633956021550901139": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/resource,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-6741356425924401189": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(RedirectFilter)Redirect to Login Page
+"-6769490224727852058": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(CheckSessionFilter)Check Session
+"-6775357126978353820": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listgroups,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-6829617282442290475": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/callback,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-6851163959276907121": /Environment Configuration/(KPSRoot)Key Property Stores
+"-6860032261675236087": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)RefreshTokens
+"-6887858279364332004": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(RedirectFilter)Redirect to Client app homepage
+"-6938507398189015808": /System/(CategoryGroup)Filter Categories/(Category)miscellaneous
+"-6994729872896426270": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)picture,/xlib/images/regadmin.png
+"-7027235517937872473": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email,
+"-7039659801046102846": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)internalClientId
+"-7046412194151016616": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize/(CircuitDelegateFilter)Call 'Check/Create Session Cookie'
+"-7101641990546042296": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)hd,apigateway.sample
+"-7137380513328178476": /External Connections/(AuthnRepositoryGroup)Authentication Repositories
+"-7153744725942138864": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore
+"-729081392360410461": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App/(IsCachedAttributeFilter)Get User Info from Store
+"-734311028128559758": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)clientId
+"-7345523829617072053": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(AddHTTPHeaderFilter)Expires Header
+"-7368682737886185054": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)oauth2AccessToken
+"-7409528409817136026": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(RedirectFilter)Redirect to Client app home page
+"-7443365541225080602": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances - no creds/(ConnectToURLFilter)Connect to URL
+"-7456708158948061525": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/status,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-7462566979393886281": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google/(OAuthAppProfile)Google App/(ScopeList)email
+"-7470741150976979343": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)name
+"-7471992515488884856": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys
+"-7523664091928626962": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers_wrongsigner,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-7526921479188149811": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token/(ConnectionFilter)Connection Details
+"-7558057452500865891": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)applicationId
+"-7588641944516446043": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(AddHTTPHeaderFilter)Expires Header
+"-7641873862183933925": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(RetrieveTokenFromStorageFilter)Get Client Access Token using authentication.subject.id
+"-7670666650078639903": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listgroups,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-7723785930728353077": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers/(ConnectToURLFilter)Connect to URL
+"-7744970297369364155": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances_nocreds,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-7755248077926328997": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize/(SetAttributeFilter)Set Application Scopes For Accessing Resource
+"-7762733703582957916": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(FalseFilter)False Filter
+"-7770923439364432950": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)AccessTokens
+"-7773047940592190630": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)authzCode
+"-7773332454127435888": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(CreateSessionFilter)Create new authenticated session
+"-7792203065556669956": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server
+"-7792836830074958450": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-779299847278139921": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalExternalClientStore
+"-781356421442484497": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store
+"-7862558838559587636": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)family_name,User
+"-7893094770744892225": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)applicationID
+"-7893905130013702160": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/callback,*
+"-7952031900339166518": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/authorise,*
+"-7960461971898266836": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)description
+"-7969453214100532889": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info
+"-7996099921372127411": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers_wrongsigner,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-8017626010190142073": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(ChangeMessageFilter)Success Message
+"-8158739152566026688": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)email,sampleuser@apigateway.sample
+"-8159342703321829023": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)ClientAccessTokens
+"-819211275816705476": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(RefreshTokenFilter)Refresh OAuth Client Access Token/(ConnectionFilter)Connection Details
+"-8192457214167333323": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"-8199982215146436765": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)applicationId
+"-8250486460868283913": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/logout,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-8256646730685942725": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(Reflector)Reflect Message
+"-8333073880082520003": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)clientId
+"-8353513014959775046": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"-8437495666255392745": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeRegions
+"-845263130123936503": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google
+"-8455954395029118635": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(ClientAccessTokenStoreGroup)Client Access Token Stores/(ClientAccessTokenPersist)OAuth Client Access Token Store
+"-8465440428341238696": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize
+"-8490469521661215756": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status
+"-8492971935711734737": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize/(CircuitDelegateFilter)Call 'Is Logged In'
+"-8544403078392877087": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)applicationId
+"-8565466759028619041": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)createdOn
+"-8588569555158272197": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances/(ConnectToURLFilter)Connect to URL
+"-8681659451806915961": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)id
+"-8695759304596035242": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)created
+"-8711682161428285133": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/status,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-8744648468198785702": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token/(ConnectionFilter)Connection Details
+"-8751863596078514103": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)given_name,Sample
+"-8754892141430334303": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/local/user_info,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-8798863064277910996": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(RedirectFilter)HTTP Redirect
+"-8877279659085363762": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(RedirectFilter)Redirect to Logout Page
+"-888457323629952507": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes/(KPSTypeProperty)auth
+"-8980890411695261292": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)email_verified,true
+"-9068387774779238947": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(VerifyIDTokenFilter)Verify ID Token
+"-9077777678811608320": /Libraries/(CacheManager)Cache Manager/(Cache)OAuth Client State Cache
+"-9160187956475921704": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)role,admin
+"0": /
+"1034500647481792721": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/refresh,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"1071161772271415963": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSDataSourceGroup)DataSources/(KPSCassandraDataSource)Cassandra Storage
+"1093590533988014457": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeyGroup)API Keys/(ApiKeyProviderProfile)Amazon AWS V2 Signing/(ApiKeyProfile)QA Amazon Account V2
+"118109217493884112": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(CreateSessionFilter)Create new authenticated session
+"1196890705497038576": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(ChangeMessageFilter)Build JSON response
+"121318002758011727": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"1237625880977077039": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App/(ProtocolDelegateFilter)Call Internal Service
+"1243144723548355070": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(EndSessionFilter)End Anonymous Session
+"1262819603113371240": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"1292329240586356025": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)enabled
+"134279535106243769": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)quotaId
+"1398376851391101680": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)enabled
+"1401592419942800977": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(IsCachedAttributeFilter)Get User Info from local User store
+"143966198829468392": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(RemoveHTTPHeaderFilter)Remove HTTP Header
+"1460414178100785389": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)given_name,Reg
+"1465385236153702279": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)expiresIn
+"1530646452765323881": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)given_name,
+"1594002891531386632": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)id
+"1624787051274916503": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(RemoveHTTPHeaderFilter)Remove Cookie Header-2
+"1627993179076309960": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"1630896099282807917": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)id
+"1665525808251619205": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes/(KPSTypeProperty)code
+"1667702270368001562": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize
+"1669281147564386103": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)gender,male
+"1677631795668939387": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize/(RedirectToAuthzServerFilter)Redirect to Authorization Server
+"1745435454488016409": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(CircuitDelegateFilter)Call 'Is Logged In'
+"1747669701899153286": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"1760184197130600906": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(ChangeMessageFilter)Build JSON response
+"1792684020809298857": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(CircuitDelegateFilter)Call 'Is logged in'
+"1824414758236486696": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)locale,en
+"1858582979362942788": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"1863990713239114512": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/resource,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"1872168443920631568": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)params
+"1894420911106933064": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalOAuthResourcesStore
+"1916502110820788377": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalApplicationStore
+"1971548448526705535": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/status,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"1990622684567677555": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(RetrieveTokenFromStorageFilter)Retrieve OAuth Client Access Token From Token Storage
+"2076312943093716080": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser
+"2109302337785549950": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens
+"2140558586328656770": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google/(OAuthAppProfile)Google App/(ScopeList)https://www.googleapis.com/auth/calendar
+"2142413948935629860": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(CacheAttributeFilter)Update local User store
+"2163803247068809657": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Authzcode App/(ScopeList)resource.WRITE
+"216776377374702946": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"2229265802634158719": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listgroups,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"2256113567646064849": /Environment Configuration/(Certificates)Certificate Store/(Certificate)CN=Change this for production
+"2275625838884438757": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(ConnectToURLFilter)Get Google JSON Key Set for Verification/(SaveToFileFilter)Persistence Details
+"2310784067596183048": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)clientId
+"2310993083143557119": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(CircuitDelegateFilter)Call 'Is Logged In'
+"2337679424840632344": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/calendar,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"2381508054332353397": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In
+"2432290264240139237": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)family_name,
+"2441293843391715407": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(AddHTTPHeaderFilter)Cache Control Header
+"2443381766291150440": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)id
+"2502280231055380902": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)refreshToken
+"2529726990478662322": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/status,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"2536818432685883156": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/refresh,*
+"2590089896682102924": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Is Logged In/(IsCachedAttributeFilter)If auth sub id in session represents user
+"2631479163052341141": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/local/user_info,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"2673819025845700447": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(GetOAuthClientTokenFilter)Get an OAuth2 Client Access Token
+"2691175221048196928": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)applicationId
+"2712079102961011881": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)organizationId
+"2720545956839809514": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeregions,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"2752224316763074618": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)gender,female
+"2764349279046397890": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)id
+"2779044988649261624": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(Reflector)Reflect Message
+"2781916162475048703": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(StaticContent)/xlib/,*
+"286952033325221549": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"2888263645982072982": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(ConnectToURLFilter)Connect to Resource/(SaveToFileFilter)Persistence Details
+"2896032545737958997": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(GetOAuthClientTokenFilter)Get an OAuth2 Client Access Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"2968799341346019741": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/status,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"2995114134675957857": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"3024101532610481149": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize/(CircuitDelegateFilter)Call 'Is Logged In'
+"3072481799417596131": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token/(ConnectionFilter)Connection Details/(SaveToFileFilter)Persistence Details
+"3099991994129682426": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)createdOn
+"3105983201065843579": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/resource,*
+"3120465077375004853": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)apiKeyEncrypted
+"3148524768647301137": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App/(RedirectFilter)Redirect to Login Page
+"3185365396500831335": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers/(HttpBasicFilter)HTTP Basic
+"3221344433071040955": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"3284888813707404944": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)applicationId
+"3326824816173518433": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info/(RedirectFilter)HTTP Redirect
+"3361658131132885133": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/callback,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"3361968933230773958": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/resource,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"338176107091273565": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce
+"3382305373490139611": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce authorise/(GetOAuthClientTokenFilter)Get an OAuth2 Client Access Token/(ConnectionFilter)Connection Details
+"3408869757711567436": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize/(SetAttributeFilter)Set openID Scope for Login
+"3423621730580738822": /Environment Configuration/(UserStore)Default User Store
+"3439379575558149097": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)authentication
+"3443914122059101995": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"3522828000247744314": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/status,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"3550133428330249480": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info/(Reflector)Reflect Message
+"3835169461636532292": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSDataSourceGroup)Data Sources/(KPSCassandraDataSource)Cassandra Storage
+"3856043929243687767": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/login,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"3932581359459703512": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Check/Create Session Cookie/(CreateSessionFilter)Create Session
+"393553106352866763": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(Reflector)Reflect Message
+"3977457655822303775": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(Reflector)Reflect Message
+"4001896262548507809": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo
+"4028745880118259767": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/logout,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"4057240655721297067": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)createdOn
+"4158262463432616467": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)AuthZCodes
+"417550015148618896": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(ConnectToURLFilter)Connect to Calendar Resource/(SaveToFileFilter)Persistence Details
+"419236675815775929": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google
+"4213249743639432906": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)id
+"4241685732854647858": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/callback,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"4282840634235394086": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances_nocreds,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"4352213741525745424": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)phone
+"4364269387953937175": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Get Local User Info/(IsCachedAttributeFilter)Check User Store
+"4402500693195734645": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers/(XMLToJSONFilter)XML To JSON
+"440338396196463375": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(StaticFile)/images/,*
+"44143391883263343": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/resource,*
+"442484581783407713": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App/(CircuitDelegateFilter)Call 'Check/Create Session Cookie'
+"4526151059792816537": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback/(SetAttributeFilter)Set authenticated subject id
+"4543612641098748487": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Resource/(RedirectFilter)Redirect to Login Page
+"4550835699957564891": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Check/Create Session Cookie
+"4625249992136916736": /System/(CategoryGroup)Filter Categories
+"4639217264960136067": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(ConnectToURLFilter)Connect to Calendar Resource
+"4667473863355538410": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)createdBy
+"4675088146909494818": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens
+"4716511975224043750": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/status,*
+"4768207706373870476": /External Connections/(AuthProfilesGroup)Auth Profiles/(BasicAuthGroup)HTTP Basic
+"481146540443596067": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Credentials App/(ScopeList)https://localhost:8090/auth/userinfo.email
+"481207539575180388": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Protect Client App
+"486084433251455237": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/status,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"4885930029437460048": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/callback,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"4900092473717274277": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(JavaScriptFilter)Check available tokens
+"5011278987680964047": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth
+"5066927441694019301": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management
+"5071433988543759411": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)authRequest
+"5076532871313564793": /External Connections/(AuthProfilesGroup)Auth Profiles/(KerberosGroup)Kerberos
+"5165565644658790424": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Credentials App/(ScopeList)resource.READ
+"5168226530664942605": /Libraries/(CacheManager)Cache Manager
+"5170529553716872492": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status
+"5226230622586619159": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeyGroup)API Keys/(ApiKeyProviderProfile)Amazon AWS V4 Signing
+"525433485683087548": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers - wrong signer/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"5258442152602411622": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*/(StaticContent)/client,*
+"5285558622543272067": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)enabled
+"5302557434533730114": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google/(OAuthAppProfile)Google App/(ScopeList)openid
+"5313351260494153024": /External Connections/(AuthnRepositoryGroup)Authentication Repositories/(AuthnRepositoryLocalGroup)Local Repositories/(AuthnRepositoryLocal)Local User Store
+"5322103931073911672": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers
+"5331428677303668330": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)role,resourceowner
+"5340469565053111908": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(CacheAttributeFilter)Store User in demo User store (cache)
+"534394381690844925": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/,*
+"5397607525556033569": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances
+"5400361056161195696": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeregions,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"5422908866975160529": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)SalesForce
+"5444818019200080436": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Check/Create Session Cookie/(CheckSessionFilter)Check Session
+"5570765436016318989": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/authorise,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"5717369942153267125": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/resource,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"5782926747901696211": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/logout,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"5847526387163242791": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers,*
+"5862927185772298821": /Libraries/(OAuth2StoresGroup)OAuth2 Stores
+"5889222115111155581": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(FormAuthnFilter)Login via HTML Form
+"5890100691156605275": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)gender,
+"5894192491135499470": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"5895862870166523802": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(ConnectToURLFilter)Get Google JSON Key Set for Verification
+"5923104482399005520": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(RedirectFilter)Redirect to Login Page
+"5923578928577423118": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)userName
+"5984895841339226869": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)refreshToken
+"5994749780677936639": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/status,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"6030789003094863694": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Authzcode App/(ScopeList)openid
+"6065592165098199810": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)accessToken
+"61204721874984409": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway
+"620976039247576067": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)email,regadmin@apigateway.sample
+"624348989405739152": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(ConnectToURLFilter)Connect to URL
+"6244231578274013361": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"6286801447468399478": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(Reflector)Reflect Message
+"6295183004167805653": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(RetrieveTokenFromStorageFilter)Retrieve Client Access Token using authentication.subject.id
+"6300024688827869180": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeyGroup)API Keys
+"6366555994641848087": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(SaveOAuthTokenFilter)Save the OAuth Token
+"6427571329099906498": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/status,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"6429634498982832391": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)scopes
+"6436158377634595982": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/status,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"6440486361812222528": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)tokenType
+"6455151314667939910": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback
+"6516393444891680695": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeregions,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"6529341662407024478": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)subject
+"6618753718742525389": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications
+"6632166689058394735": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)picture,/xlib/images/sampleuser.png
+"6727847808864348342": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/login,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"6736215449984662903": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)clientId
+"673919281163526544": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeySignerGroup)API Key Signers
+"6826037408216803126": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)createdBy
+"6841652891002475236": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)id
+"6876867243009479423": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(ChangeMessageFilter)Set Message
+"6894898788921134318": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)cert
+"6925534320321141473": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"6943315072859106752": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(Reflector)Reflect Message
+"6956637077176151077": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)accessToken
+"6977751777800237192": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"7081110256710750739": /External Connections/(AuthProfilesGroup)Auth Profiles/(ApiKeySignerGroup)API Key Signers/(ApiKeySigner)Amazon Access Key Signing V2
+"7081336981812982118": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout
+"7104117800951695939": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeRegions/(ConnectToURLFilter)Connect to URL
+"7119643479424921929": /Libraries/(CacheManager)Cache Manager/(Cache)HTTP Sessions
+"7124639441604707501": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)createdOn
+"7143827051534559662": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(AddHTTPHeaderFilter)Pragma Header
+"7169203661575359823": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/calendar,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"720002170183689944": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)Google/(OAuthAppProfile)Google App
+"7246970621839663969": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)tokenId
+"7254254317166668560": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)applicationId
+"7323668246339728270": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances/(XMLToJSONFilter)XML To JSON
+"7324663498197374456": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types
+"7348086602313211851": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token
+"7360625450185587984": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)type
+"7371602609386669683": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/callback,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"7381415196431836781": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/calendar,*
+"738765150972047377": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Status/(CircuitDelegateFilter)Call 'Is Logged In'
+"7421663827790420341": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listusers_wrongsigner,*
+"7425515913491558430": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)image
+"7433818227630907924": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Client Credentials App
+"7656715840188969929": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(CacheAttributeFilter)Update local User store
+"7698566622233376259": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listgroups,*
+"7728916020171716770": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(RefreshTokenFilter)Refresh OAuth Client Access Token
+"7756845304011079931": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSDataSourceGroup)DataSources
+"7759744798246338265": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(RedirectFilter)Redirect to login
+"7779572122524662626": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(CircuitDelegateFilter)Call 'Is Logged In'
+"7779814440400045729": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)secret
+"7823265748615271370": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/callback,*
+"7843071447801677106": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource
+"7893620202211731346": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)secret
+"7991038703317555611": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)expiresIn
+"8006000014513301282": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Access Calendar Resource/(RetrieveTokenFromStorageFilter)Get Client Access Token From Storage using authentication.subject.id
+"8025104142131784178": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)locale,en
+"8126011492980324964": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2
+"8177049296943932996": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group
+"8206566863440360954": /Environment Configuration/(NetService)Service
+"825977178837515806": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize Callback
+"826716027063780830": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(RedirectFilter)Redirect to Login Page
+"8293387409070448652": /External Connections/(AuthProfilesGroup)Auth Profiles
+"8300243718829827982": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)created
+"8316340902148753670": /System/(PolicyCategoryGroup)Policy Categories
+"8330358620604005785": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce JWT/(CircuitDelegateFilter)Call 'Is Logged In'
+"8339315783439629741": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/salesforce/resource,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"8357976330876697191": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSDataSourceGroup)Data Sources
+"8397542711621652054": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances - no creds/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"8407368417070062087": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/authorise,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"8414981126880321258": /Server Settings/(SystemSettings)Default System Settings/(EhcacheConfiguration)Ehcache Configuration
+"8419564624198994440": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)SalesForce/(OAuthAppProfile)salesforce jwt app/(AdditionalClaims)prn
+"8484185531763714701": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Logout/(RemoveHTTPHeaderFilter)Remove Cookie Header
+"8492097188469829490": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize Callback/(GetOAuthClientTokenFilter)Exchange Authorization Code for Token and ID Token
+"8524792844187030518": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Salesforce/(FilterCircuit)Salesforce status/(JavaScriptFilter)Check available tokens
+"8565709901317292652": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Authorize/(SetAttributeFilter)Set Application Scopes for Accessing Resource
+"8633262239415686515": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/describeinstances_nocreds,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"8666970049965520657": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)clientId
+"8675849457936379705": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListGroups/(ConnectToURLFilter)Connect to URL
+"8695259710042166429": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Status/(RetrieveTokenFromStorageFilter)Retrieve OAuth Client Access Token From Token Storage using authentication.subject.id
+"8718861636318224092": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)hd,
+"8721491850481343733": /External Connections/(AuthProfilesGroup)Auth Profiles/(OAuthGroup)OAuth2/(OAuthProviderProfile)API Gateway/(OAuthAppProfile)Sample Confidential App
+"8836878264128296900": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/authorise,*
+"8842078244248244353": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/listgroups,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"884407521233102499": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores
+"8882173200155788480": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V2 - DescribeInstances - no creds
+"8910074188170821607": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/google/status,*
+"8973577041376011847": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)corsOrigins
+"8990754954155624816": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Session Management/(FilterCircuit)Login/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)locale,
+"8994561170128948709": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)Google/(FilterCircuit)Google Authorize/(RedirectToAuthzServerFilter)Redirect to Authorization Server
+"8999992800976705083": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListGroups/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"9001351762361795446": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/callback,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"9040204354300812943": /Policies/(CircuitContainer)API Keys/(FilterCircuit)Amazon V4 - ListUsers - wrong signer/(ConnectToURLFilter)Connect to URL
+"9174981719267159000": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)Authorizations
+"99049628994441286": /Environment Configuration/(NetService)Service/(HTTP)OAuth2 Client API Keys Demo/(XMLFirewall)/client/apigateway/callback,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"990796365049389284": /Policies/(CircuitContainer)OAuth Client/(CircuitContainer)API Gateway/(FilterCircuit)API Gateway Refresh/(ChangeMessageFilter)Fail Message

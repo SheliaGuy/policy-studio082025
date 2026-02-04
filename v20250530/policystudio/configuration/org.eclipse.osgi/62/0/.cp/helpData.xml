@@ -1,0 +1,9 @@
+<extensions>
+        <tocOrder>
+                <toc id="/com.vordel.rcp.policystudio.gateway.help/toc.xml"/>
+                <toc id="/com.vordel.rcp.policystudio.filter.help/toc.xml"/>
+                <toc id="/com.vordel.rcp.policystudio.admin.help/toc.xml"/>
+                <toc id="/com.vordel.rcp.policystudio.oauth.help/toc.xml"/>
+                <toc id="/com.vordel.rcp.policystudio.mgmt.help/toc.xml"/>
+        </tocOrder>
+</extensions>

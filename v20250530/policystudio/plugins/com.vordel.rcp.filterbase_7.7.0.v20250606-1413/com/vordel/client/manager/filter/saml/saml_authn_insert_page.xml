@@ -1,0 +1,83 @@
+<ui>
+  <panel>
+    <NameAttribute />
+    <tabFolder>
+      <tab label="SAML_ASSERTION_DETAILS_TAB">
+        <scrollpanel>
+	        <panel>
+	          <group label="SAML_ASSERTION_DETAILS" fill="false">
+	            <panel columns="2" margin="0">
+	              <CertDNameAttribute label="ISSUER_DNAME_LABEL" field="issuerName" required="true" />
+	              <LifeTimeAttribute label="SAML_EXPIRE_IN" field="lifeTime" required="true" />
+	              <SpinAttribute label="SAML_DRIFT_TIME_LABEL" field="driftTime" required="true" />
+	              <SamlAttribute label="SAML_VERSION_REQUIRED_LABEL" field="samlVersion" required="true" />
+	            </panel>
+	          </group>
+          </panel>
+        </scrollpanel>
+      </tab>
+      
+      <tab label="SAML_ASSERTION_LOCATION_TAB">
+        <scrollpanel>
+          <group label="SAML_ASSERTION_LOCATION" fill="false">
+            <panel>
+              <RadioGroupAttribute field="inserterType">
+                <choice value="1" label="INSERT_NODES_TO_ROOT_OR_HEADER_FIELD" />
+                <choice value="2" label="INSERT_NODES_TO_ACTOR_LABEL" />
+                <panel fill="false" columns="2" indent="15">
+                  <ActorAttribute label="SAML_ACTOR_LABEL" field="actor"/>
+                </panel>
+                <choice value="3" label="INSERT_NODES_TO_XPATH_LOCATION_LABEL" />
+                <panel fill="false" columns="2" indent="15">
+                  <XPathAttribute field="xpath" xpathGroup="XPathTokenInsertionLocationGroup" label="XPATH_EXPRESSION" span="1" />
+                  <RadioGroupAttribute field="xpathType">
+                    <choice value="append" label="INSERT_NODES_TO_XPATH_LOCATION_APPEND" />
+                    <choice value="before" label="INSERT_NODES_TO_XPATH_LOCATION_BEFORE" />
+                    <choice value="replace" label="INSERT_NODES_TO_XPATH_LOCATION_REPLACE" />
+                  </RadioGroupAttribute>
+                </panel>
+                <choice value="4" label="INSERT_NODES_TO_MSG_ATTR" />
+                <panel fill="false" columns="2" indent="15">
+                  <MsgAttrAttribute label="MESSAGE_ATTRIBUTE" field="messageAttribute" />
+                </panel>
+              </RadioGroupAttribute>
+            </panel>
+          </group>
+        </scrollpanel>
+      </tab>
+      
+      <tab label="SAML_ASSERTION_CONFIRMATION_METHOD_TAB">
+        <scrollpanel>
+          <panel>
+	          <group label="SAML_ASSERTION_CONFIRMATION_METHOD_LABEL">
+	            <SamlSubjectConfirmationAttribute label="SAML_SUBJECT_CONF_METHOD_LABEL" required="true" />
+	          </group>
+	          <group label="SUBJECT_CONFIRMATION_HOLDER_OF_KEY_KEY_GROUP">
+              <SigningKeyAttribute subjectConfirmationNote="SUBJECT_CONFIRMATION_ASYMMETRIC_NOTE_LABEL" required="false"/>
+	          </group>
+          </panel>
+        </scrollpanel>
+      </tab>
+      
+      <tab label="SAML_ASSERTION_ADVANCED_TAB">
+        <scrollpanel>
+	        <panel>
+	          <WsSecurityPolicyLayoutAttribute field="layoutType" required="false" />
+	          <group label="ASSERT_ADVANCED_OPTIONS_LABEL" fill="false">
+	            <panel>
+	              <ButtonAttribute label="ASSERT_INCLUDE_USER_ATTRIBUTES" field="addAttributeStatement" required="true" />
+	              <ButtonAttribute label="ASSERT_INDENT_LABEL" field="readableFormat" required="true" />
+	            </panel>
+	          </group>
+	          <group label="SAMLASSERT_REFERENCE_BORDER" fill="false">
+	            <RadioGroupAttribute field="securityTokenType">
+	              <choice value="0" label="NO_SAMLASSERT_LABEL" />
+	              <choice value="1" label="SAMLASSERT_IN_TOKEN_LABEL" />
+	            </RadioGroupAttribute>
+	          </group>
+	        </panel>
+	      </scrollpanel>
+      </tab>
+    </tabFolder>
+  </panel>
+</ui>

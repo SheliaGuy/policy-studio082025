@@ -1,0 +1,69 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.faulthandlers.GenericFaultValidator"/>
+	<panel columns="1">
+        <tabFolder>     
+		<tab label="GENERIC_ERROR_GENERAL_PAGE">
+		
+		<panel columns="2" fill="false">
+		  <NameAttribute />
+		</panel>
+		  
+		<panel columns="2" fill="false">
+            <label label="HTTP Response Code status:"/>
+            <TextAttribute  field="httpResponseStatus" required="true"/>
+        </panel>
+		
+		<group columns="2" span="2" fill="false" label="GENERIC_ERROR_CONTENTS_LABEL">
+        
+            <label label="GENERIC_ERROR_WARNING_LABEL" span="2"/>
+        
+            <ButtonAttribute label="GENERIC_ERROR_SHOW_DETAILED_REASON" field="showDetailedReason" required="false" span="1" /> 
+            <TextAttribute  field="faultString" required="true" span="1"/> 
+        
+            <ButtonAttribute label="GENERIC_ERROR_SHOW_CIRCUIT_PATH" field="showPath" required="false" span="2"/>
+            <ButtonAttribute label="GENERIC_ERROR_SHOW_EXCEPTION_STACK" field="showStack" required="false" span="2"/>
+            <ButtonAttribute label="GENERIC_ERROR_SHOW_ATTRIBUTE_LABEL" field="showAttributes" required="false" span="2"/>
+        </group>
+        
+        <panel>
+            <ButtonAttribute field="styleResponse" label="STYLE_FAULT" span="2" />
+                <group label="SELECT_STYLESHEET" columns="3" fill="false">
+                    <ReferenceSelector field="userStylesheet" selectableTypes="Stylesheet" searches="Stylesheet,StylesheetGroup" title="STYLESHEET_REF_SELECTOR" required="false" span="3"/>
+                   
+                </group>
+                <binding driver="STYLE_FAULT" driven="SELECT_STYLESHEET" class="com.vordel.client.ui.declarative.Enabler" />                      
+        </panel>
+        </tab>
+        <tab label="GENERIC_ERROR_ADVANCED_PAGE">
+        
+        <panel columns="1" margin="0,0,0,0">
+                <ButtonAttribute field="applyResponseRules" label="RESPONSE_RULES" span="2" trackChanges="true"/>
+                <group label="SELECT_RESPONSE_HANDLING" columns="1" fill="false">
+                
+                <panel indent="5" columns="1">
+                <RadioGroupAttribute field="responseHandling">
+                    <choice value="Policy" label="DELEGATE_TO_POLICY"/>
+                    <panel indent="10" columns="2">
+                        <ReferenceSelector field="filterCircuit"
+                          selectableTypes="FilterCircuit"
+                          searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+                          label="POLICY_SELECTION_DIALOG_TITLE"
+                          title="CHOOSE_FAILURE_POLICY"/>
+                    </panel>
+                    <choice value="ResponseContent" label="SET_RESPONSE_CONTENT"/>
+                    <group indent = "10" label="RESPONSE_CONTENT" columns="1" fill="false">
+                    
+                    <panel indent="10" columns="1">
+                           <TextAttribute multiline="true" heightHint="140" field="fault_body" label="GENERIC_ERROR_BODY_LABEL" required="false" columns="1"/>
+                           <TextAttribute multiline="true" heightHint="140" field="fault_headers" label="GENERIC_ERROR_HEADERS_LABEL" required="false" columns="1"/>
+                    </panel>
+                    </group>
+                </RadioGroupAttribute>
+                </panel>
+                </group>
+                <binding driver="RESPONSE_RULES" driven="SELECT_RESPONSE_HANDLING" class="com.vordel.client.manager.filter.faulthandlers.GenericErrorBindingEnabler" />
+         </panel>
+         </tab>
+         </tabFolder>
+    </panel>
+</ui>

@@ -1,0 +1,138 @@
+#!/bin/ksh
+#
+# $Header$
+#
+# $Log$
+# Revision 1.1  2009-05-12 09:37:30  asy
+# refactoring: use ACTISEDI structure for TSIM resources
+#
+# Revision 1.21  2007-09-12 15:33:54  asy
+# added dependency common-api
+#
+# Revision 1.20  2007/06/07 09:15:08  asy
+# "defensive" quoting of classpath
+#
+# Revision 1.19  2007/05/02 15:56:08  str
+# axway rebranding #1
+#
+# Revision 1.18  2007/01/26 10:31:03  asy
+# added checks of environment variables
+#
+# Revision 1.17  2006/11/24 11:28:53  asy
+# fixed mishandling of file names with blanks in parameter list
+#
+# Revision 1.16  2006/08/04 16:20:00  asy
+# added "" to variables holding file paths (otherwise spaces in directory names could cause problems)
+#
+# Revision 1.15.2.1  2006/08/04 13:11:55  asy
+# added "" to variables holding file paths (otherwise spaces in directory names could cause problems)
+#
+# Revision 1.15  2006/07/10 10:08:47  asy
+# removed all version numbers from jar names
+#
+# Revision 1.14  2006/06/26 14:55:58  asy
+# updated version of dependencies
+#
+# Revision 1.13  2006/06/20 08:09:17  asy
+# updated dependency versions
+#
+# Revision 1.12  2006/06/12 10:08:04  asy
+# new version numbers for dependencies + removed check for output file because this is not necessary since return code check was implemented in version TFX1004 (Engdat test environment still used old version TFX1002)
+#
+# Revision 1.11  2006/06/08 13:19:00  sm
+# Abfrage nach dem Outputfile eingebaut.
+#
+# Revision 1.10  2006/05/30 13:40:37  asy
+# updated version numbers
+#
+# Revision 1.9  2006/05/17 14:53:27  asy
+# added JSlave jars to the classpath
+#
+# Revision 1.8  2006/05/16 11:46:49  asy
+# replaced tfx version 1.0.0.6-SNAPSHOT by 1.0.0.6
+#
+# Revision 1.7  2006/05/10 10:19:39  asy
+# updated version and dependencies
+#
+# Revision 1.6  2006/05/10 09:09:41  asy
+# fixed header
+#
+# Revision 1.12  2006/03/20 14:05:03  asy
+# updated Jar names Maven-style
+#
+# Revision 1.11  2006/03/13 17:47:42  asy
+# added exit code
+#
+# Revision 1.10  2006/02/22 17:21:58  asy
+# added missing log4j.jar references
+#
+# Revision 1.9  2006/02/13 09:29:37  asy
+# renamed System property "actisedi.dir" to "ACTISEDI"
+#
+# Revision 1.8  2006/01/06 10:39:38  asy
+# changed version no to 1.0
+#
+# Revision 1.7  2005/12/14 10:06:38  asy
+# switched version to 0.8
+#
+# Revision 1.6  2005/11/15 16:15:04  asy
+# renamed tfx jar
+#
+# Revision 1.5  2005/11/14 14:08:28  asy
+# added ACTISEDI to Java system properties
+#
+# Revision 1.4  2005/11/10 13:04:41  asy
+# support for Linux
+#
+# Revision 1.3  2005/11/08 15:03:42  asy
+# merged in branch
+#
+# Revision 1.1.2.2  2005/11/03 13:43:33  asy
+# use JAVA_HOME now
+#
+# Revision 1.1.2.1  2005/11/01 15:36:10  okx
+# NEW: CVS Header and Log
+#
+
+# check environment variables
+if [ -z "$ACTISEDI" -o ! -d "$ACTISEDI" ]; then
+	echo "ERROR: environment variable ACTISEDI not set correctly"
+	exit 1
+fi
+
+if [ -z "$JAVA_HOME" -o ! -d "$JAVA_HOME" ]; then
+	echo "ERROR: environment variable JAVA_HOME not set correctly"
+	exit 1
+fi
+
+# Example how to get an value out of a parameter file
+MACHINEID=`grep -i '^[ 	]*MACHINEID[ 	]*=' "$ACTISEDI"/param/sh.par | sed -e 's/.*= *//'`
+
+# choose classpath separator according to OS
+case "$MACHINEID" in
+	NT) SEP=\;  ;;
+	*)  SEP=:  ;;
+esac
+
+# install used libs into the CLASSPATH 
+CLASSPATH="$ACTISEDI/lib/xmleng/tfx/tfx.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/tfx/antlr.jar"
+
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/libutil.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/common-license.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/common-api.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/jeif.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/logprot.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/commons-logging.jar"
+CLASSPATH="$CLASSPATH$SEP$ACTISEDI/lib/xmleng/common/log4j.jar"
+
+#echo $CLASSPATH
+
+# start program
+"$JAVA_HOME"/bin/java -Xms64M -Xmx512M -cp "$CLASSPATH" -DACTISEDI="$ACTISEDI" de.axway.jtransform.access.main.TransformerMain "$@"
+
+RC=$?
+if [ "$RC" != "0" ]; then
+#    echo "ERROR: RC=$RC"
+    exit $RC
+fi

@@ -1,0 +1,16 @@
+eclipse.preferences.version=1
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/description=
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/enabled=true
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/isSystem=true
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/name=C\:\\Axway\\v20250530\\policystudio\\.eclipseextension
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/provider=
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/type=org.eclipse.equinox.p2.extensionlocation.metadataRepository
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/uri=file\:/C\:/Axway/v20250530/policystudio/.eclipseextension
+repositories/file\:_C\:_Axway_v20250530_policystudio_.eclipseextension/version=1
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/description=
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/isSystem=true
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/name=dropins
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/provider=
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/type=org.eclipse.equinox.internal.p2.metadata.repository.LocalMetadataRepository
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/uri=file\:/C\:/Axway/v20250530/policystudio/configuration/org.eclipse.osgi/182/data/listener_1925729951/
+repositories/file\:_C\:_Axway_v20250530_policystudio_configuration_org.eclipse.osgi_182_data_listener_1925729951/version=1

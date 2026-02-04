@@ -1,0 +1,50 @@
+
+<project default="default">
+  <target name="default">
+
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+        <entityStoreData>
+            <entityType name="NegotiableSSLInterface" extends="InetInterface" abstract="true">
+                <constant name="_version" type="integer" value="3"/>
+                <constant name="class" type="string" value="com.vordel.dwe.NegotiableSSLInterface"/>
+                <componentType name="SSLIdentity" />
+                <field name="serverCert" type="^Certificate" cardinality="1"/>
+                <field name="caCert" type="^Certificate" cardinality="*"/>
+                <field name="clientAuth" type="string" default="none"/>
+                <field name="ciphers" type="string" default="DEFAULT"/>
+                <field name="depth" type="integer" default="1"/>
+                <field name="sessionCacheSize" type="integer" default="32"/>
+                <field name="dhParams" type="string" default=""/>
+                <field name="ssloptions" type="string" cardinality="*"/>
+                <field name="resolveSubjectCNtoNetAddr" type="boolean" default="true"/>
+                <field name="singleUseEDHKey" type="boolean" cardinality="*"/>
+            </entityType>
+        </entityStoreData>
+        ]]>
+      </esImport>
+      
+      <migrateEntities>
+        <targetEntity type="NegotiableSSLInterface">
+          <script>
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.trace);
+                importPackage(Packages.com.vordel.es.xes);
+                function migrate(es, passphrase, e) {
+                    var singleUseEDHKey = e.getBooleanValue("singleUseEDHKey");
+                    if (singleUseEDHKey != null) {
+                        if (singleUseEDHKey) {
+                            e.setStringField("ssloptions", "dhonce");
+                        }
+                    }
+                    e.removeField("singleUseEDHKey");
+                    es.updateEntity(e);
+                }
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

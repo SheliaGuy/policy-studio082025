@@ -1,0 +1,13 @@
+<panel columns="2">
+  <NameAttribute/>
+  
+  <group label="PROXY_SETTINGS_LABEL" columns="2" span="2" margin="0,0,0,7">
+    <TextAttribute field="host" label="PROXY_HOST_LABEL" required="true"/>
+    <TextAttribute field="port" label="PROXY_PORT_LABEL" required="true"/>
+    <TextAttribute field="username" label="PROXY_USERNAME_LABEL"/>
+    <PasswordAttribute field="password" label="PROXY_PASSWORD_LABEL"/>
+    <ComboAttribute field="scheme" label="PROXY_SCHEME_LABEL" required="true" readOnly="true"
+			contentSource="com.vordel.client.manager.filter.proxy.SchemeNameHelper.schemeNames" />  
+  </group>
+
+</panel>

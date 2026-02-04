@@ -1,0 +1,41 @@
+<panel margin="0,0,0,5" columns="1" span="2">
+    <ButtonAttribute field="enabled" label="OPENTRAFFIC_ENABLE_LABEL" trackChanges="true" required="true"/>
+    <panel margin="0" columns="1" label="OPENTRAFFIC_SETTINGS">
+        <group label="OPENTRAFFIC_SETTINGS_GROUP" columns="2" margin="0,0,0,0" fill="false">
+            <panel margin="0,0,0,5" span="2" columns="2">
+                <ComboAttribute field="eventLogMethod" label="EVENTLOG_METHOD_LABEL"
+                                contentSource="com.vordel.client.gui.policystudio.editor.settings.OpenTrafficSettingsPage.openTrafficEventLogMethods"
+                                includeBlank="false" readOnly="true" required="true" stretch="true" trackChanges="true"/>
+                <panel label="FILE_EVENTLOG_SETTINGS" margin="0,5,0,0" columns="2" span="2">
+                    <TextAttribute   margin="0" field="openTrafficLogDir" label="OPENTRAFFIC_LOG_DIRECTORY" trackChanges="true" clearValueWhenDisabled="false"/>
+                    <NumberAttribute margin="0" field="dirSizeMb" label="OPENTRAFFIC_LOG_SIZE" trackChanges="true" clearValueWhenDisabled="false"/>
+                    <NumberAttribute margin="0" field="dirSizePollFrequencySecs" label="OPENTRAFFIC_LOG_SIZE_POLL_FREQ" trackChanges="true" clearValueWhenDisabled="false"/>
+                </panel>
+            </panel>
+        </group>
+        <group label="PAYLOAD_STORAGE_GROUP" columns="2" margin="0,0,0,0" fill="false">
+            <panel margin="0,0,0,5" span="2" columns="2">
+                <ComboAttribute field="payloadStorageMethod" label="PAYLOAD_STORAGE_LABEL"
+                                contentSource="com.vordel.client.gui.policystudio.editor.settings.OpenTrafficSettingsPage.payloadStorageMethods"
+                                includeBlank="false" readOnly="true" required="true" stretch="true" trackChanges="true"/>
+                <panel label="FILESYSTEM_STORAGE_SETTINGS" margin="0,5,0,0" columns="2" span="2">
+                    <TextAttribute  margin="0" field="fileSystemStoragePath" label="FILESYSTEM_DIRECTORY" trackChanges="true" clearValueWhenDisabled="false"/>
+                </panel>
+            </panel>
+        </group>
+    </panel>
+    <comboBinding driver="PAYLOAD_STORAGE_LABEL,PAYLOAD_STORAGE_GROUP,OPENTRAFFIC_SETTINGS"
+                  driven="FILESYSTEM_STORAGE_SETTINGS"
+                  class="com.vordel.client.ui.declarative.ComboVisibilityEnabler"
+                  valueSelected="FILESYSTEM" enableDriven="true"/>
+    <comboBinding driver="EVENTLOG_METHOD_LABEL,OPENTRAFFIC_ENABLE_LABEL"
+                  driven="OPENTRAFFIC_LOG_DIRECTORY,OPENTRAFFIC_LOG_SIZE,OPENTRAFFIC_LOG_SIZE_POLL_FREQ"
+                  class="com.vordel.client.ui.declarative.ComboAttributeRequiredEnabler"
+                  valueSelected="FILE" enableDriven="true"/>
+    <comboBinding driver="PAYLOAD_STORAGE_LABEL,OPENTRAFFIC_ENABLE_LABEL"
+                  driven="FILESYSTEM_DIRECTORY"
+                  class="com.vordel.client.ui.declarative.ComboAttributeRequiredEnabler"
+                  valueSelected="FILESYSTEM" enableDriven="true"/>
+    <binding driver="OPENTRAFFIC_ENABLE_LABEL" driven="OPENTRAFFIC_SETTINGS" class="com.vordel.client.ui.declarative.Enabler"/>
+    <binding driver="OPENTRAFFIC_ENABLE_LABEL" driven="EVENTLOG_METHOD_LABEL" class="com.vordel.client.ui.declarative.AttributeRefreshBound"/>
+</panel>

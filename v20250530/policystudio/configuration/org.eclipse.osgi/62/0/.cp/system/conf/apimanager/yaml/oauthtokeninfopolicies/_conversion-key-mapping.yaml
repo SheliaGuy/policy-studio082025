@@ -1,0 +1,30 @@
+---
+"-1360773696032401364": /Policies/(CircuitContainer)Sample Policies
+"-2471918260777634393": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(ConnectToURLFilter)Call Token Service/(SaveToFileFilter)Persistence Details
+"-3387150013335421012": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CreateRESTRequestFilter)Create REST Request/(Property)client_secret
+"-3502986961835544163": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract token information/(JSONPath)$.client_id
+"-3731761021483518077": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(TrueFilter)Successfully retrieved token information
+"-5333493327726774155": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(SetAttributeFilter)Set oauth.token.client_id
+"-5515883229279744915": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(FalseFilter)Cannot retrieve token information
+"-5951549325405480558": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CreateRESTRequestFilter)Create REST Request/(Property)token
+"-6627973172833837185": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract token information/(JSONPath)$.scope
+"-7332999391013703998": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CompareAttributeFilter)Token Service returned OK
+"0": /
+"1275679118303813465": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(GenericFaultFilter)API Manager Handler
+"1301744493438979380": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract token information/(JSONPath)$.expires_in
+"1406071754721662631": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(SetAttributeFilter)Set oauth.token.valid
+"140621934522486036": /Environment Configuration/(Certificates)Certificate Store
+"1487201947481430030": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CreateRESTRequestFilter)Create REST Request
+"2083614134650387428": /System/(ESConfiguration)Entity Store Configuration
+"2151861794552137603": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CompareAttributeFilter)Token Service returned OK/(AttributeCompare)200,IS,${http.response.status}
+"2893187592636524258": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract error information
+"3937768975253802007": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CreateRESTRequestFilter)Create REST Request/(Property)client_id
+"4342399032543906456": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(StringReplaceFilter)Set oauth.token.scopes
+"4876357351293580432": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract error information/(JSONPath)$.error
+"5442972715627224279": /Environment Configuration/(Certificates)Certificate Store/(Certificate)CN=StartCom Class 2 Primary Intermediate Server CA,OU=Secure Digital Certificate Signing,O=StartCom Ltd.,C=IL
+"5917087546237210803": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info
+"6111510375207948918": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(ConnectToURLFilter)Call Token Service
+"6806564357910461144": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract token information
+"7614734873767722624": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(CreateRESTRequestFilter)Create REST Request/(Property)grant_type
+"7789680541143482607": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate
+"91624499823926265": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management OAuth Token Info/(FilterCircuit)PingFederate/(JSONPathFilter)Extract error information/(JSONPath)$.error_description

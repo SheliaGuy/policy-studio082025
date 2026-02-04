@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SyslogLogger" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="syslogServer" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

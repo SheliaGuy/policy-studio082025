@@ -1,0 +1,44 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="Cookie">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating Cookie from version 2 to version 3");
+       Trace.always("Adding 'cookieSameSite' (string field)");
+       UpgradeUtils.addFieldType(es, type, "cookieSameSite", "string", "1", "Strict");
+   }
+
+   function migrate(es, passphrase, e, destStore) {
+
+       var cookiePath = e.getStringValue("cookiePath");
+
+       if (cookiePath != null && cookiePath != "") {
+           var cookiepathconvpair = cookiePath.split(";");
+
+           if (cookiepathconvpair.length > 1) {
+               e.setStringField("cookiePath", cookiepathconvpair[0]);
+               Trace.always("Reverting cookiePath (string field) to " + cookiepathconvpair[0]);
+               var samesiteconvpair = cookiepathconvpair[1].split("=");
+               if (samesiteconvpair.length > 1) {
+                   e.setStringField("cookieSameSite", samesiteconvpair[1]);
+                   Trace.always("Setting cookieSameSite (string field) to " + samesiteconvpair[1]);
+               }
+           } 
+       }
+       es.updateEntity(e);
+       Trace.always("Cookie entity updated");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

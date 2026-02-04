@@ -1,0 +1,41 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  
+        <esImport productcondition="VordelNodeManager,OracleNodeManager,VordelGateway,OracleGateway">
+          <![CDATA[
+<entityStoreData>
+    <entityType name="WebService" extends="Entity">
+        <constant name="_version" type="integer" value="4"/>
+        <!--
+         The user-selected operations from the backend service to proxy on 
+        -->
+        <componentType name="OperationList" cardinality="1"/>
+        <!--  The name of the service  -->
+        <field name="name" type="string" isKey="true"/>
+        <!--
+         The resource set identifier, indicating the version of the WSDLs/schemas to use with this service 
+        -->
+        <field name="resourceSetID" type="string" cardinality="1"/>
+        <!--
+         Arbitrary version number for display from the swagger feed 
+        -->
+        <field name="version" type="string" default="1.0"/>
+        <!--  Recipient WS-Policy attachment points  -->
+        <field name="endpointPolicyID" type="string" cardinality="1"/>
+        <field name="inputPolicyID" type="string" cardinality="1"/>
+        <field name="outputPolicyID" type="string" cardinality="1"/>
+    </entityType>
+</entityStoreData>
+         ]]>
+      </esImport> 
+
+      <migrateEntities>
+        <targetEntity type="WebServicePlugin" migrator="com.vordel.upgrade.es.MigrateWebServicePluginToXMLFirewall"/>
+      </migrateEntities>
+
+      <cut shk="/[NetService]**/[HTTP]**/[WebServicePlugin]**"/> 
+      <removeEntityType entitytypes="WebServicePlugin"/>
+
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+        <importTypedoc typefile="${basedir}/resources/RemoteHostIntermediate.xml"/>
+          <migrateEntities>
+            <targetEntity type="RemoteHost" migrator="com.vordel.upgrade.es.fivezero.RemoteHostMigrator"/>
+          </migrateEntities>
+        <convert stylesheet="${basedir}/resources/RemoveFields.xsl"/>
+        <!-- import final RemoteHost type? -->
+    </upgradeEntityStore>
+  </target>
+</project>

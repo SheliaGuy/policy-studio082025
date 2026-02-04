@@ -1,0 +1,21 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="MetricGroupType" extends="Entity" abstract="false">
+        <constant name="_version" type="integer" value="3"/>
+        <componentType name="MetricGroupType" cardinality="*"/>
+        <field name="name" type="string" isKey="true"/> 
+        <field name="maxNumMetricGroups" type="integer" cardinality="?"/> 
+        <field name="enabled" type="boolean" cardinality="1" default="true"/>
+        <field name="metric" type="@MetricType" cardinality="+"/>
+        <field name="description" type="string" cardinality="?" />
+    </entityType>
+</entityStoreData> 
+         ]]>
+      </esImport> 
+    </upgradeEntityStore>
+  </target>
+</project>

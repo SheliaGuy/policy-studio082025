@@ -1,0 +1,42 @@
+<ui>
+  <panel columns="2">
+    <ButtonAttribute field="enabled" label="WS_ENABLE" required="true" span="2"/>
+    <TextAttribute field="uriprefix" label="WEBSERVICE_PLUGIN_NAME_LABEL" required="true" displayName="WEBSERVICE_PLUGIN_NAME_DISPLAY_NAME" widthHint="200"/>
+    <ReferenceSelector label="LABEL_WEB_SERVICE" field="webService" displayName="WEBSERVICE_PLUGIN_WEB_SERVICE_DISPLAY_NAME" title="SELECT_A_WEB_SERVICE" selectableTypes="WebService" searches="WebServiceRepository,WebServiceGroup" required="true"/>    
+    <panel margin="0" label="TAB" fill="true" span="2">
+      <tabFolder span="2">     
+        <tab label="FIREWALL_DIALOG_POLICY_PAGE">
+          <panel>
+            <label label="WSPLUGIN_WHEN"/>
+            <RadioGroupAttribute field="resolverMode" columns="2">
+              <choice value="fromWSDL" label="WEBSERVICE_URI_USE_WSDL" span="2"/>
+              <choice value="specifiedURL" label="WEBSERVICE_URI_SPECIFY"/>
+               <panel margin="0" columns="2" fill="false">
+              <TextAttribute field="specifiedURL" label="ANON_TXT_SPC_URL" fill="false" widthHint="300"/>
+              </panel>
+            </RadioGroupAttribute>
+            <label label="FD_LABEL_CALL_POLICIES"/>
+            <include resource="policyChain.xml"/>
+          </panel>
+          <panel fill="true"/>
+        </tab>
+        <tab label="FIREWALL_DIALOG_AUDIT_PAGE">
+          <panel>
+            <include resource="audit_tab.xml" />
+          </panel>
+        </tab>
+        <tab label="HTTPMETHOD_TAB">
+          <panel>
+            <include resource="http_method_tab.xml" />
+          </panel>
+        </tab>
+        <tab label="CORS_TAB">
+          <panel>
+            <include resource="cors_tab.xml" />
+          </panel>
+        </tab>
+      </tabFolder>
+    </panel>
+  </panel>
+  <binding driver="WS_ENABLE" driven="TAB" class="com.vordel.client.ui.declarative.Enabler"/>                              
+</ui>

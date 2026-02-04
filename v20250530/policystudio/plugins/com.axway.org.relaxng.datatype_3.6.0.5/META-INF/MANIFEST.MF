@@ -1,0 +1,24 @@
+Manifest-Version: 1.0
+Export-Package: org.relaxng.datatype,org.relaxng.datatype.helpers
+Bundle-ClassPath: relaxngDatatype.jar
+Build-Jdk: 1.7.0_75
+Built-By: cijenka
+Bundle-Version: 3.6.0.5
+Eclipse-BundleShape: dir
+Bundle-Name: Datatype Plug-in
+Created-By: Apache Maven
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: com.axway.org.relaxng.datatype
+Archiver-Version: Plexus Archiver
+
+Name: relaxngDatatype.jar
+SHA-256-Digest: KiVj78kR9DElAhQiBXD6yOw/Q8PsHkcyjO54Bi+Bshg=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/com.axway.
+ org.relaxng.datatype/pom.properties
+SHA-256-Digest: VkgCA0rFo5Q7K+Clj0/Qi6bG+JrTMsZVInD9SG4hD0g=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/com.axway.
+ org.relaxng.datatype/pom.xml
+SHA-256-Digest: XaG8S2nEFnQHNo1H3Rf+Uyj0NRY1JhQz4FWLB0zKW80=
+

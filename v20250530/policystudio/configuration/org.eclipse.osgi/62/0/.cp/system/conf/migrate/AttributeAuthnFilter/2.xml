@@ -1,0 +1,20 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore>
+             <esImport>
+        <![CDATA[
+        <entityStoreData>
+          <cutBranchIfPresent>
+            <key type='Internationalization'>
+              <id field='name' value='Internationalization Default'/>
+              <key type='InternationalizationFilter'>
+                <id field='type' value='RepositoryAuthnFilter'/>
+              </key>
+            </key>
+		  </cutBranchIfPresent>
+        </entityStoreData>
+        ]]>
+      </esImport>
+       </upgradeEntityStore>    
+    </target>
+</project>

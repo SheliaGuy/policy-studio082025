@@ -1,0 +1,18 @@
+
+# ========================= partners for TFX test =========================================
+
+PARTNER=TFX_PARTNER1
+  ADDRESS=
+  DEPARTMENT=
+  CONTACT_PERSON=
+  TELEPHONE=
+  FAX=
+
+PARTNER=TFX_PARTNER2
+  ADDRESS=
+  DEPARTMENT=
+  CONTACT_PERSON=
+  TELEPHONE=
+  FAX=
+
+# ========================= End: partners for TFX test ====================================

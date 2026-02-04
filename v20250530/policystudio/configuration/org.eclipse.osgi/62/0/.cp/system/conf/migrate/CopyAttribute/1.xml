@@ -1,0 +1,29 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="CopyAttribute">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Update CopyAttribute to version 1.");
+    UpgradeUtils.addFieldType(es, type, "toClone", "boolean", "1", "false");
+}
+
+function migrate(es, passphrase, e, destStore) {
+}
+
+function postEntityMigration(es, type) {
+}
+
+  ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

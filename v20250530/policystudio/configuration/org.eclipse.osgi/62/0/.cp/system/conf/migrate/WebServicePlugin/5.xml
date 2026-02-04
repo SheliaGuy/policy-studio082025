@@ -1,0 +1,19 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+  <entityType name="WebServicePlugin" extends="XMLFirewall">
+    <constant name="_version" type="integer" value="5"/>
+    <constant name="class" type="string" value="com.vordel.dwe.http.WebServicePlugin"/>
+    <field name="resolverMode" type="string" default="fromWSDL"/> <!-- 'fromWSDL' or 'specifiedURL' (which means use the uriprefix from URIHandler) -->
+    <field name="specifiedURL" type="string"/>
+    <field cardinality="1" name="webService" type="^WebService" isKey="true"/>
+  </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+    </upgradeEntityStore>
+  </target>
+</project>

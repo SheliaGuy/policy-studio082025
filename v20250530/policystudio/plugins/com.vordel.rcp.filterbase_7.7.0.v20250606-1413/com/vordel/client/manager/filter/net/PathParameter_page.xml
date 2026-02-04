@@ -1,0 +1,20 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.net.PathParameterValidator" />
+  
+  <panel columns="2">
+    <NameAttribute />
+    <TextAttribute field="uriTemplate" label="PATH_PARAMETER_URI_TEMPLATE_LABEL" required="true" />
+    
+    <group label="PATH_PARAMETER_PATH_PARAMS_LABEL" span="2" fill="false">
+      <TablePage type="OutputPropertyDefinition"
+               dialogClass="com.vordel.client.manager.filter.net.PathParameterAttributeDialog"
+               columnProperties="name,type,selector" 
+               sortColumns="name,type,selector"
+               columnResources="PATH_PARAM_COLUMN_NAME,PATH_PARAM_COLUMN_TYPE,PATH_PARAM_COLUMN_MESSAGE_ATTR" 
+               columnWidths="200,200,200"
+               deleteText="PATH_PARAM_DELETE_CONFIRMATION"
+               dialog.setFlavor="path_parameter_attribute_dialog.xml"
+               />
+    </group>
+  </panel>
+</ui>

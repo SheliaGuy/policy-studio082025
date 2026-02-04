@@ -1,0 +1,48 @@
+1.  Create and start a NodeManager and API Server instance
+
+2.  Change Directory to $apiserver/samples/scripts and run the following command:
+
+    For Windows:
+      -  run.bat ..\..\system\conf\apiportal\setup-apiportal.py
+
+    For Linux:
+      - ./run.sh ../../system/conf/apiportal/setup-apiportal.py
+
+    Any of the following switches are optional:
+
+    Options:
+      --portalRoot=PORTALROOT
+                            The ldap root dn for the API Manager (default
+                            'ou=APIPortal')
+      --orgDn=ORGDN         The ldap dn for API Manager organizations (default
+                            'ou=organizations')
+      --communityName=COMMUNITYNAME
+                            The name of the 'Community' organization (default
+                            'Community')
+      --adminName=ADMINNAME
+                            The name of the Administrator level user (default
+                            'apiadmin')
+      --adminEmail=ADMINEMAIL
+                            The email address of the Administrator level user
+                            (default 'apiadmin@localhost')
+      --adminPass=PASSWORD
+                            The password of the Administrator level user
+
+      -g GROUP              The group name
+      -n SERVICE            The service name
+      --portalport=PORTALPORT
+                            Port which API Manager listens for requests on
+
+
+    So, for example, to setup the apiportal with a apiadmin email address of apiadmin@axway.com
+    you would specify:
+      - ./run.sh ../../system/conf/apiportal/setup-apiportal.py --adminEmail="apiadmin@axway.com" --adminPass=changeme
+
+
+
+3.  Restart the API Server Instance
+
+
+Connect to http://localhost:8075
+    user: apiadmin@localhost
+    pass: changeme

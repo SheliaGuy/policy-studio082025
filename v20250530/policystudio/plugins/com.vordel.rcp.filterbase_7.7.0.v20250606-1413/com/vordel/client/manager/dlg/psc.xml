@@ -1,0 +1,4 @@
+<panel columns="2">
+  <TextAttribute field="name" label="REFERENCE_LABEL" required="true"/>
+  <ReferenceSelector field="value" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="CIRCUIT_REF" title="CHOOSE_CIRCUIT" required="true"/>
+</panel>

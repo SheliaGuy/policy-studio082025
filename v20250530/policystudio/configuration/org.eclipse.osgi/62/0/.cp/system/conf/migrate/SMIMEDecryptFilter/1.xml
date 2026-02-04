@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SMIMEDecryptFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="recipient" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,60 @@
+<panel>
+  <group label="REST_PARAM_DETAILS_TITLE" columns="2" margin="0,0,0,7">
+  
+    <TextAttribute field="attribute" label="FACET_RESTRICTION_ATTR_LABEL" required="true" environmentalize="false" />
+    <TextAttribute field="desc" label="FACET_RESTRICTION_DESC_LABEL" required="true" 
+                   multiline="true" wrap="true" heightHint="30" />
+
+    <ComboAttribute field="type" label="FACET_RESTRICTION_TYPE_LABEL" required="true"
+                    contentSource="com.vordel.circuit.contentfiltering.ValidateRESTFilter.xsdTypes" 
+                    includeBlank="false" />
+    <ButtonAttribute field="required" label="FACET_RESTRICTION_REQUIRED_LABEL" span="2"/>
+  </group>
+  
+  <tabFolder span="2">
+    <tab label="REST_RESTRICTION_DETAILS_TAB_TITLE">
+	  <panel>
+		<group label="REST_RESTRICTION_LENGTH_TITLE" columns="2" margin="0,0,0,7">
+		  <TextAttribute field="minLength" label="FACET_RESTRICTION_MIN_LENGTH_LABEL" required="false" />
+          <TextAttribute field="maxLength" label="FACET_RESTRICTION_MAX_LENGTH_LABEL" required="false"  />
+        </group>
+        <group label="REST_RESTRICTION_VALUES_TITLE" columns="2" margin="0,0,0,7">
+		  <TextAttribute field="pattern" label="FACET_RESTRICTION_PATTERN_LABEL" required="false" />
+          <FieldTable field="enumeration" label="FACET_RESTRICTION_ENUM_LABEL" columnWidth="400"/>
+        </group>
+      </panel>
+	</tab>
+		
+	<tab label="REST_RESTRICTION_DETAILS_ADVANCED_TAB_TITLE">
+	  <panel>
+ 	    <group label="REST_RESTRICTION_ADV_LENGTH_TITLE" columns="2">
+ 	      <!-- Lower Bound -->
+ 	      <RadioGroupAttribute field="minExclusiveSwitch" columns="2">
+			<choice value="1" label="FACET_RESTRICTION_MIN_EXC_LABEL" />
+			<choice value="0" label="FACET_RESTRICTION_MIN_INC_LABEL" />
+		  </RadioGroupAttribute>
+		  <panel columns="2" span="2">
+		    <TextAttribute field="minValue" label="FACET_RESTRICTION_MIN_VALUE_LABEL" required="false" />
+		  </panel>
+		  <!-- Upper Bound -->
+ 	      <RadioGroupAttribute field="maxExclusiveSwitch" columns="2">
+			<choice value="1" label="FACET_RESTRICTION_MAX_EXC_LABEL" />
+			<choice value="0" label="FACET_RESTRICTION_MAX_INC_LABEL" />
+		  </RadioGroupAttribute>
+		  <panel columns="2" span="2">
+		    <TextAttribute field="maxValue" label="FACET_RESTRICTION_MAX_VALUE_LABEL" required="false" />
+		  </panel>
+        </group>
+        <group label="REST_RESTRICTION_ADV_DIGITS_TITLE" columns="2" margin="0,0,0,7">
+          <TextAttribute field="totalDigits" label="FACET_RESTRICTION_TOT_DIG_LABEL" required="false"  /> 
+          <TextAttribute field="fractionDigits" label="FACET_RESTRICTION_FRAC_DIG_LABEL" required="false"  />
+        </group>
+        <group label="REST_RESTRICTION_ADV_WHITESPACE_TITLE" columns="2" margin="0,0,0,7">
+          <ComboAttribute field="whitespace" label="FACET_RESTRICTION_WS_LABEL" required="false"
+                          contentSource="com.vordel.circuit.contentfiltering.ValidateRESTFilter.whitespaceValues" 
+                          includeBlank="false" />
+        </group>
+	  </panel>
+	</tab>
+  </tabFolder>  
+</panel>

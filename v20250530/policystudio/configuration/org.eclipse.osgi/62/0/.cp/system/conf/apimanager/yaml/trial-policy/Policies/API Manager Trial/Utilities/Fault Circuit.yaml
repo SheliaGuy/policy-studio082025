@@ -1,0 +1,34 @@
+---
+type: FilterCircuit
+fields:
+  start: ./SetAttribute - stage.error
+  name: Fault Circuit
+  description: ""
+children:
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create Trial. Invalid request schema
+    name: SetAttribute - stage.error
+  routing:
+    success: ../Reflect Message
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: Reflector
+  fields:
+    httpResponseStatus: 400
+    name: Reflect Message
+  routing:
+    success: ../False Filter
+  logging:
+    fatal: 'Error occurred while echoing the message. Error: ${circuit.exception}'
+    failure: Failed to echo back the message
+    success: Successfully echoed back the message
+- type: FalseFilter
+  fields:
+    name: False Filter
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""

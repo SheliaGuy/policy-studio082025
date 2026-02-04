@@ -1,0 +1,5 @@
+<panel columns="2" margin="0,0,0,7">
+    <TextAttribute field="name" label="PATH_PARAM_COLUMN_NAME" required="true" environmentalize="false"/>
+    <TextAttribute field="type" label="PATH_PARAM_COLUMN_TYPE" required="true"/>
+    <TextAttribute field="selector" label="PATH_PARAM_COLUMN_MESSAGE_ATTR" required="true"/>
+</panel>

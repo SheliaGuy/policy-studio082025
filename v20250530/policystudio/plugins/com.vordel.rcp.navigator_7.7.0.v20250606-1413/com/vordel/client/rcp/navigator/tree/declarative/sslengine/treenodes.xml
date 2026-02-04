@@ -1,0 +1,57 @@
+<treeNodes>
+
+<treeNode>
+    <type name="Engine"/>
+	<childTypes>
+		<type name="EngineConversation"/>	
+	</childTypes>
+	<actions>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.sslengine.AddEngineConversationAction"/>
+        <action id="delete" class="com.vordel.client.manager.actions.generic.DeleteEntityAction"/>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.sslengine.EditEngineAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="EngineConversation"/>
+	<childTypes>
+		<type name="RegexChallengeResponse"/>	
+	</childTypes>
+	<actions>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.sslengine.AddRegexChallengeResponseAction"/>
+        <action id="delete" class="com.vordel.client.manager.actions.generic.DeleteEntityAction"/>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.sslengine.EditEngineConversationAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+	<type name="RegexChallengeResponse"/>
+	<childTypes>
+	     <type name="EngineConversation"/>
+	</childTypes>
+	<actions>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.sslengine.AddEngineConversationAction"/>
+        <action id="delete" class="com.vordel.client.manager.actions.generic.DeleteEntityAction"/>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.sslengine.EditRegexChallengeResponseAction"/>
+    </actions>
+</treeNode>
+
+
+<!--  seed nodes -->
+<seedNode>
+	<forEntity>
+		<rootKey/>
+	</forEntity>
+	<type name="Engine"/>
+</seedNode>
+
+</treeNodes>

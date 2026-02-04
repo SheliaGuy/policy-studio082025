@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+	  <migrateEntities>
+	    <targetEntity type="SystemSettings"  migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="verifyServerHostname" value="0"/>
+        </targetEntity>
+	  </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

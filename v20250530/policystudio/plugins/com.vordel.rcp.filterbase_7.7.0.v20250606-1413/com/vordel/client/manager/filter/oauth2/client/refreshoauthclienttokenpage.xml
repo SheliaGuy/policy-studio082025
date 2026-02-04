@@ -1,0 +1,26 @@
+<ui>
+    <validator class="com.vordel.client.manager.filter.oauth2.client.ProfileAndKeyValidator" />
+	<scrollpanel>
+		<panel>
+			<panel columns="2" fill="false">
+				<NameAttribute />
+				<TextAttribute field="tokenKey" label="OAUTH_TOKEN_ID"/>
+
+			</panel>
+
+			<group label="CHOOSE_PROFILE">
+				<panel margin="0,0,0,7" horizontalSpacing="12">
+					<ReferenceSelector field="profile"
+						selectableTypes="OAuthAppProfile" required="false" title="CHOOSE_PROFILE_TITLE"
+						searches="AuthProfilesGroup, NamedAuthnProfile,OAuthGroup, OAuthProviderProfile" />
+				</panel>
+			</group>
+
+			<group label="CONNECTION_DETAILS">
+				<page class="com.vordel.client.manager.filter.net.ConnectionPage"
+					resource="connection_page_oauthanonymous.xml" setTableHeight="95"
+					entity="[ConnectionFilter]name=Connection Details" />
+			</group>
+		</panel>
+	</scrollpanel>
+</ui>

@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SunAccessManagerFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+        Trace.always("@UPGRADE(@LABEL(Sun Access Manager filters are retired.)@TYPE(SUN_ACCESS_MANAGER_FILTER),@SEVERITY(CRITICAL),@DESC(Sun Access Manager filters are retired and must be removed from the policy, Oracle Access Manager can be used instead.)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+    }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

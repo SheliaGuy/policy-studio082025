@@ -1,0 +1,6 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+    <TextAttribute field="httpResponseStatus" label="HTTP_STATUS_CODE_LABEL" required="true" />
+	</panel>
+</ui>

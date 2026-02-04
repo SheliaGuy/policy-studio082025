@@ -1,0 +1,7 @@
+<panel columns="2" margin="0,0,0,7">
+    <ComboAttribute field="name" label="ICAP_HEADER_NAME_COLUMN"
+                    contentSource="com.vordel.client.manager.filter.icap.ICAPHeaders.names"
+                    includeBlank="false" readOnly="false" required="true" stretch="true"
+                    trackChanges="false" environmentalize="false"/>
+    <TextAttribute field="value" label="ICAP_HEADER_VALUE_COLUMN" required="true"/>
+</panel>

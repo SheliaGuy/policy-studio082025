@@ -1,0 +1,21 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="ExtractCertAttributesFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Selectorize the 'certAttribute' field 
+  MakeSelectorised.makeSelectorised(es, e, "certAttribute");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

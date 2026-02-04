@@ -1,0 +1,55 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+	<entityType name="TransportModule" extends="LoadableModule" abstract="true">
+	    <constant name="_version" type="integer" value="2"/>
+	    <constant name="descriptorClass" type="string" value="com.vordel.client.circuit.model.UndefinedTransportDescriptor"/>
+	    <field name="isMonitoring" type="boolean" cardinality="1" default="true"/>
+
+	    <field name="opsSettingsUsage" type="string" cardinality="1" default="SYSTEM"/>
+	    <field name="recordInboundTxns" type="boolean" cardinality="1" default="true"/>
+	    <field name="recordOutboundTxns" type="boolean" cardinality="1" default="true"/>
+	    <field name="recordCircuitPath" type="boolean" cardinality="1" default="true"/>
+	    <field name="recordTrace" type="boolean" cardinality="1" default="true"/>
+	</entityType>         	
+    <entityType name="DirectoryScanner" extends="TransportModule">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.dirscan.DirectoryScanner"/>
+        <constant name="descriptorClass" type="string" value="com.vordel.client.manager.filter.dirscan.DirScannerTransportDescriptor"/>
+        <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+        <field name="name" type="string" isKey="true" />
+        <field name="inDir" type="string" />
+        <field name="outDir" type="string"/>
+        <field name="completeDir" type="string"/>
+        <field name="workDir" type="string"/>
+        <field name="inPattern" type="string"/>
+        <field name="outPrefix" type="string"/>
+        <field name="outSuffix" type="string"/>
+        <field name="pollRateMs" type="integer" default="60000" isKey="false"/>
+    </entityType>
+</entityStoreData>
+
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="DirectoryScanner">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var inDir = e.getStringValue("inDir");
+    Trace.debug("Updating DirectoryScanner inDir=" + inDir);  
+    e.setStringField("name", inDir);
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

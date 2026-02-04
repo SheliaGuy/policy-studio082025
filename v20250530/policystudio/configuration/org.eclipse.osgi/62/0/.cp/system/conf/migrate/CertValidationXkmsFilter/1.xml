@@ -1,0 +1,11 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore>
+		  <migrateEntities>
+		      <targetEntity type="CertValidationXkmsFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+                  <property name="field.1" value="xkmsCheck"/>
+              </targetEntity>    
+		  </migrateEntities>
+       </upgradeEntityStore>    
+    </target>
+</project>

@@ -1,0 +1,45 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="FormAuthnFilter">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating FormAuthnFilter from version 4 to version 5");
+       Trace.always("Adding 'sameSite' (string field)");
+       UpgradeUtils.addFieldType(es, type, "sameSite", "string", "1", "Strict");
+   }
+
+   function migrate(es, passphrase, e, destStore) {
+
+       var uriprefix = e.getStringValue("uriprefix");
+
+       if (uriprefix != null && uriprefix != "") {
+           var uriprefixconvpair = uriprefix.split(";");
+
+           if (uriprefixconvpair.length > 1) {
+               e.setStringField("uriprefix", uriprefixconvpair[0]);
+               Trace.always("Reverting uriprefix (string field) to " + uriprefixconvpair[0]);
+               var samesiteconvpair = uriprefixconvpair[1].split("=");
+               if (samesiteconvpair.length > 1) {
+                   e.setStringField("sameSite", samesiteconvpair[1]);
+                   Trace.always("Setting sameSite (string field) to " + samesiteconvpair[1]);
+               }
+           } 
+       }
+       es.updateEntity(e);
+       Trace.always("FormAuthnFilter entity updated");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>
+

@@ -1,0 +1,11 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore>
+		  <migrateEntities>
+		      <targetEntity type="User" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+                  <property name="field.1" value="certificate"/>
+              </targetEntity>    
+		  </migrateEntities>
+       </upgradeEntityStore>    
+    </target>
+</project>

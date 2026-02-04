@@ -1,0 +1,42 @@
+<ui>
+<validator class="com.vordel.client.manager.filter.oauth2.provider.ScopeGenerationValidator" />
+	<panel columns="2">
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<panel columns="2" span="2" fill="false">
+			<tabFolder span="2">
+				<tab label="OAUTH_APPLICATION_VALIDATION">
+					<panel>
+						<panel columns="2" fill="false">
+							<TextAttribute field="requiredAudience" label="JWT_AUDIENCE_LABEL"
+								required="true" />
+							<TextAttribute field="clockSkewInSeconds" label="JWT_CLAIM_CLOCK_SKEW_SECS"
+								required="true" />
+						</panel>
+					</panel>
+
+				</tab>
+
+				<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+					<scrollpanel>
+						<panel>
+							<include resource="accesstokengenerationtemplate.xml" />
+							<include resource="refreshtokentemplate.xml" />
+							<include resource="accesstokenresponsetemplate.xml" />
+							<include resource="scopestemplate.xml" />
+						</panel>
+					</scrollpanel>
+				</tab>
+
+				<tab label="OAUTH_MONITORING_SETTINGS">
+					<panel>
+						<include resource="oauthmonitoringtemplate.xml" />
+					</panel>
+				</tab>
+			</tabFolder>
+		</panel>
+
+	</panel>
+</ui>

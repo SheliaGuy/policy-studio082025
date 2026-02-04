@@ -1,0 +1,338 @@
+---
+"-1166709663660155323": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)X-Frame-Options
+"-1189729055094461350": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)X-Frame-Options
+"-127347467555148387": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)X-XSS-Protection
+"-1306183101139024701": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/app-login,GET
+"-1309773636886716334": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)X-XSS-Protection
+"-1452493354079753949": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)X-Frame-Options
+"-1456393351975613847": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET
+"-1711871387854372464": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Pragma
+"-1737094249456742492": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET
+"-1750955101979726913": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Cache-Control
+"-1752106842374804360": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET
+"-1759419418410978412": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Expires
+"-179022185544051439": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Expires
+"-1902628769594142231": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET
+"-1915361952596582428": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)X-Frame-Options
+"-1967538859955155864": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)X-XSS-Protection
+"-2047544980452098051": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Content-Security-Policy
+"-2140236660349543925": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(SSLInterface)OAuth 2.0 Interface
+"-2192225990927204660": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(LoadFileFilter)Load API Manager Login Page
+"-228090209238589716": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)X-XSS-Protection
+"-2306726354797138962": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET
+"-2408140634748101195": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/app-login,GET/(Property)X-Frame-Options
+"-2427317408794379047": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Expires
+"-2469229852459873939": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Pragma
+"-2476384397689464895": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Content-Security-Policy
+"-2654790843148776226": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Is this Root (Valid Session)?
+"-2718686948225309411": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Content-Security-Policy
+"-27724833349179209": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Expires
+"-2899045200805745043": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)X-XSS-Protection
+"-290539749854503965": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(CircuitDelegateFilter)Add Secure Headers
+"-2906040270081070398": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Pragma
+"-2915741651823360707": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Pragma
+"-3007994155550944703": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)X-Frame-Options
+"-3012732073288920915": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/app-login,GET/(Property)X-XSS-Protection
+"-3082165206677937414": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)X-Frame-Options
+"-31042133689064861": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(RedirectFilter)HTTP Redirect
+"-3108608265965755848": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Expires
+"-3141171805555562388": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Pragma
+"-3235542911692851196": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Pragma
+"-3268418355803593937": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Content-Security-Policy
+"-3330530410054009145": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Cache-Control
+"-3401253565414596527": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET
+"-353597961378713593": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Content-Security-Policy
+"-3580944255323067011": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Cache-Control
+"-3630030714382821024": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Expires
+"-3715294248336740420": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-3756392960660121836": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET
+"-3785717273895024348": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Content-Security-Policy
+"-3846100379387013117": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Is This Root or Home?/(AttributeCompare)${http.request.path},IS,/
+"-3903025308962618226": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Cache-Control
+"-3945867925644796593": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET
+"-3955588942880660876": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Expires
+"-3994505302787939922": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Cache-Control
+"-4000117511476021192": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)X-Frame-Options
+"-4024332815349971107": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Query String Exists?/(AttributeCompare)${http.raw.querystring},MATCHES,.*
+"-4070701799732279523": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Expires
+"-4142342246638567800": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Expires
+"-4158921059597498532": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add Pragma
+"-416440829386943729": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Cache-Control
+"-4176530093870999407": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Is This Root or Home?/(AttributeCompare)${http.request.path},IS,/home
+"-4236298779703861050": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/logout,GET
+"-4369458552398140645": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Content-Security-Policy
+"-4370859850065462456": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)X-Frame-Options
+"-4402970491990875387": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)X-Frame-Options
+"-445373321482350097": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)X-XSS-Protection
+"-4464766961281513297": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)X-Frame-Options
+"-4502307441505010611": /System/(CategoryGroup)Filter Categories/(Category)miscellaneous
+"-4517943254570685207": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)X-Frame-Options
+"-4539741254969913818": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Expires
+"-4596227869727388548": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Pragma
+"-4636856020232897327": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Cache-Control
+"-4648235889116024575": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy
+"-4675371497195515890": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Cache-Control
+"-4772211340432056454": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)X-Frame-Options
+"-4813874281256123458": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(LoadFileFilter)Load API Manager Login Page
+"-4834475335119106586": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)X-Frame-Options
+"-4859741006453904229": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)X-Frame-Options
+"-4869001337324880807": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)X-Frame-Options
+"-4904252192287460819": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Content-Security-Policy
+"-490668907697449247": /System/(CategoryGroup)Filter Categories
+"-4935165096362293233": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)X-XSS-Protection
+"-4965568209886941113": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services
+"-4981063114570685408": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Content-Security-Policy
+"-5007848406688629346": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)X-Frame-Options
+"-5059474801591013881": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Content-Security-Policy
+"-5088124879588835930": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET
+"-5101951721967181943": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)X-Frame-Options
+"-5149370603335778785": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Content-Security-Policy
+"-5198527008319793540": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Content-Security-Policy
+"-5225503366569598582": /Policies/(CircuitContainer)API Manager Policies
+"-5258216572297101365": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Cache-Control
+"-5312765329701626917": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Expires
+"-5324538451662821015": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)X-XSS-Protection
+"-5354610345175920246": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add X-Content-Type-Options
+"-5466802652477672051": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)RateLimitFilter.rateLimitSize
+"-5549008858899764149": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add Content-Security-Policy
+"-5602608924960549351": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add Expires
+"-5624765193349634409": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Expires
+"-5708728453006463093": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)X-XSS-Protection
+"-5724149439903964111": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Expires
+"-575091291338281175": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Cache-Control
+"-5788013565264355473": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.packages
+"-5816393018190295683": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Pragma
+"-5847589557046360331": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Cache-Control
+"-5898576488582475621": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Content-Security-Policy
+"-595544022173250706": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)X-XSS-Protection
+"-5969062607161882602": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)X-XSS-Protection
+"-5979018463932323095": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(ProtocolDelegateFilter)Call internal service
+"-6001037452581458332": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)X-Frame-Options
+"-6023661157447774488": /System/(PolicyCategoryGroup)Policy Categories
+"-6032756413239903228": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)X-Frame-Options
+"-6049878740899303245": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Content-Security-Policy
+"-606022410760848610": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)X-XSS-Protection
+"-6099043076518016571": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)X-Frame-Options
+"-6149019716615982038": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET
+"-6249024978103622081": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Content-Security-Policy
+"-6277826149992284947": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Pragma
+"-6288498624415821649": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Pragma
+"-6301600211970963107": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)X-Frame-Options
+"-6306176003214819911": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Pragma
+"-6320771546361625425": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)X-XSS-Protection
+"-6413011881961162442": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Cache-Control
+"-644356544212362890": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET
+"-6590692997817050055": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Pragma
+"-6618454711481857339": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-6676719546594136274": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Content-Security-Policy
+"-6677050487669670288": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)X-XSS-Protection
+"-6716053931496222719": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET
+"-6751723876574598538": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Expires
+"-6765545335427544161": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Cache-Control
+"-677833457784213429": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Content-Security-Policy
+"-6791944873728149975": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Expires
+"-6797025028477083603": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Content-Security-Policy
+"-6897443793344887326": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Content-Security-Policy
+"-6988283898818276540": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)X-XSS-Protection
+"-7062749049962261047": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Cache-Control
+"-7076009582657612893": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Content-Security-Policy
+"-7220891278310723385": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Expires
+"-7234543504513384619": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Pragma
+"-7252824830202659101": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)X-Frame-Options
+"-7311433453108822328": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET
+"-7394665292013461566": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*
+"-7494347199493711168": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET
+"-7506219060960616544": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)RateLimitFilter.rateLimitOffset
+"-7534525207045560895": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Expires
+"-7605445232758746622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Expires
+"-7652668934919429481": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)X-Frame-Options
+"-7664580200223865761": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Expires
+"-7668355074061980637": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Pragma
+"-7782105050599199689": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)X-Frame-Options
+"-7833388661901553940": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)X-Frame-Options
+"-784134947108443511": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Content-Security-Policy
+"-7921660050558126182": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add X-Frame-Options
+"-7964147346765734579": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*
+"-7973362414979748862": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Cache-Control
+"-8013904895425985899": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Cache-Control
+"-8019548958653715978": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET
+"-8283919330604580086": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Pragma
+"-8292461565552861191": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)X-Frame-Options
+"-8346945067013226165": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)X-XSS-Protection
+"-8465904259400943034": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Expires
+"-8496542818451402024": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)X-Frame-Options
+"-849897169354876650": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Pragma
+"-8515005707458880241": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.classnames
+"-8522000434452302279": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Cache-Control
+"-8542066732803779674": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(CompareAttributeFilter)Query String Exists?/(AttributeCompare)${http.raw.querystring},MATCHES,.*
+"-8561450205772717202": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Cache-Control
+"-8579433461479839450": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)X-XSS-Protection
+"-8589868676698114535": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Expires
+"-859780317574004895": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)X-XSS-Protection
+"-8624342232083755035": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Expires
+"-8775057935308396926": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Cache-Control
+"-8888248036534733156": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"-890096734294096841": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Pragma
+"-8926198524198246595": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Content-Security-Policy
+"-8951136806374174738": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Pragma
+"-9070880105226377965": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)X-XSS-Protection
+"-9154570965091295546": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Expires
+"-923493915927239666": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*
+"0": /
+"1032067063464649000": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Content-Security-Policy
+"1125232882582573651": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Pragma
+"114028422410049089": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Content-Security-Policy
+"1166358344796364746": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Expires
+"1224705583062369052": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)X-XSS-Protection
+"139472704864511255": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Expires
+"143463063329333969": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Content-Security-Policy
+"1483222274178827343": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Expires
+"1538951888889354084": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(RedirectFilter)API Manager Home Page
+"1599138756314615934": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CircuitDelegateFilter)Add Secure Headers
+"1608778322158005006": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET
+"1728158845646346213": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)X-XSS-Protection
+"1760589524750729148": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET
+"1790324601021890339": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/app-login,GET/(Property)Content-Security-Policy
+"1839662319877055585": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)X-Frame-Options
+"187913169930918858": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(Reflector)Return 400 Bad Request
+"1881498700796738935": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Cache-Control
+"1989544203389780786": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET
+"2013608104167431741": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET
+"2281466546124744917": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET
+"2300945530130324646": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Expires
+"2487871683093643331": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET
+"2522596884707257853": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Pragma
+"2709464952146781927": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Query String Exists?
+"2715116780718346612": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Cache-Control
+"2728006956397006425": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Pragma
+"2864866859520496208": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add Cache-Control
+"2874360732925275481": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)X-Frame-Options
+"2881212189953998259": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)X-Frame-Options
+"3004052346127003834": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Cache-Control
+"3005700754596898520": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2
+"3199953772990802228": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Content-Security-Policy
+"3249620310163494507": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)X-XSS-Protection
+"3265676095593722403": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Content-Security-Policy
+"3375996022302157825": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(SetAttributeFilter)Disable Monitoring
+"3430706452004654087": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)X-Frame-Options
+"3520158617702667918": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Pragma
+"3586424288284983413": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.classnames
+"3712085041462318086": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Cache-Control
+"3717860972951884931": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET
+"3810841495976022494": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)X-XSS-Protection
+"3833929369562353550": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Content-Security-Policy
+"3878293882427222076": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(SetAttributeFilter)Disable Monitoring
+"3901058988362980782": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Pragma
+"3927941462288279052": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Is this Root (Valid Session)?/(AttributeCompare)${http.request.path},IS,/
+"3941293680284753557": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Cache-Control
+"3965579352815303430": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)X-XSS-Protection
+"4012802162766798749": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy
+"4134399742066086887": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"4221514884471671852": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Pragma
+"4266966292942108172": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)X-XSS-Protection
+"4384794549152566983": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(Reflector)Send Login Page
+"4393071902088912673": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Expires
+"4396038969420525694": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Cache-Control
+"4414032130628491489": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Pragma
+"4447495137722032682": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Pragma
+"4462675508758259661": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Content-Security-Policy
+"4545709174042148614": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET
+"4589153819504927800": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)X-XSS-Protection
+"4590416801796817075": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET
+"4629034102179190829": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET
+"4640839024692190134": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Expires
+"4693123374775322201": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*
+"476066795538099770": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Pragma
+"4761670529599533735": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Cache-Control
+"4991919543535770137": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Cache-Control
+"4995383149175054195": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Content-Security-Policy
+"499874878387629202": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Pragma
+"5063664722601774114": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Expires
+"5110748281689664400": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"5205480211742235898": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Cache-Control
+"5226110612993032936": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"5245915417342203454": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Cache-Control
+"5321913722456104307": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)X-Frame-Options
+"5383499656942725627": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)X-XSS-Protection
+"5404472001516231706": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Cache-Control
+"5432432667359720247": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Cache-Control
+"5586366161180564602": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Cache-Control
+"5613355909417004709": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)RateLimitFilter.rateLimitSize
+"564348502237684352": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)X-Frame-Options
+"5661910618929096508": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"5683649386002729772": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET
+"5846254175216147924": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Content-Security-Policy
+"594118516794343508": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Cache-Control
+"6105378192803932622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)X-XSS-Protection
+"6148463912601921586": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3
+"6154496659467100320": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Content-Security-Policy
+"6269742822786998692": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Expires
+"630484651063732855": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Pragma
+"6331156461186565747": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Pragma
+"6377584933773105469": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Cache-Control
+"6386679686129315139": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"6587341940424121242": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Expires
+"663614320579945906": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)X-Frame-Options
+"6646480686434084333": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Expires
+"6647779256943693187": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CheckSessionFilter)Check Session
+"6759862679042412927": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)X-XSS-Protection
+"6766798252456277025": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers/(AddHTTPHeaderFilter)Add X-XSS-Protection
+"6774564992214137880": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Content-Security-Policy
+"6810927582140751985": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Static Content Protection Policy/(CompareAttributeFilter)Query String Exists?
+"690665659209823685": /Environment Configuration/(NetService)Service
+"6930033601312796027": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Expires
+"696469061990762283": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Expires
+"6967859915416742234": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET
+"6968059103589046806": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Expires
+"7012769046902365924": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET
+"7017089702398935301": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET
+"7021370368349829478": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)RateLimitFilter.rateLimitOffset
+"7084200919516457151": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Cache-Control
+"7099737167820774679": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)X-XSS-Protection
+"7155791284808710423": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)X-Frame-Options
+"7167087542011409603": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Cache-Control
+"7176035069740946593": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET
+"7211385975413755713": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"724405846051117397": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Expires
+"7260434534692727880": /System/(PolicyCategoryGroup)Policy Categories/(PolicyCategory)miscellaneous
+"7286205910361365363": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)X-XSS-Protection
+"7304291560496333120": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Pragma
+"7328303558983248446": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Content-Security-Policy
+"7446008254657136098": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)Secure Headers
+"7462549301355285575": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET
+"7495805766736586185": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.classnames
+"7531027385175055632": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)RateLimitFilter.rateLimitSize
+"7601968609717245837": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Pragma
+"7638109522288854514": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Cache-Control
+"764422005015763898": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)X-Frame-Options
+"7741187900515145300": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.packages
+"7748046344286112977": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Pragma
+"7805105894883728068": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Content-Security-Policy
+"785372271043287898": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/login-failed,GET
+"7918798445029754330": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Cache-Control
+"7944037676041703688": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Pragma
+"807508061526809316": /System/(CategoryGroup)Filter Categories/(Category)authentication
+"8081907722381221247": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"8178668853047608321": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET
+"8200539546761647453": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Content-Security-Policy
+"8235723081132329435": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Content-Security-Policy
+"8312627680794287787": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET
+"8315265463062445195": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Pragma
+"8321028862797470779": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)X-XSS-Protection
+"8339106758473690937": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(CompareAttributeFilter)Is This Root or Home?
+"8471365027175308828": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Pragma
+"8595443342731582975": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)X-XSS-Protection
+"8654844573149384283": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)X-XSS-Protection
+"8666551306713748302": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4
+"8705624125882658968": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Pragma
+"8757003610613858796": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET
+"8780662092995195049": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Expires
+"8804207601627016610": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.packages
+"8877857618431535285": /Policies/(CircuitContainer)API Manager Policies/(FilterCircuit)API Manager Protection Policy/(Reflector)Send Login Page
+"8936453369926449946": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET
+"9071221987455238947": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)RateLimitFilter.rateLimitOffset
+"9080975227581862814": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)X-Frame-Options
+"9173855013219327898": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET
+"9176504578300803278": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Content-Security-Policy
+"9177846152704890921": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)X-Frame-Options
+"9186693110534179400": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Pragma

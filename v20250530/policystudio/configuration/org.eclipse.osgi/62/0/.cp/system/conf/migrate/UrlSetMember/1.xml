@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="UrlSetMember" migrator="com.vordel.upgrade.es.EmptyFieldMigrator">
+          <property name="proxyPort" value="0"/>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

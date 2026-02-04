@@ -1,0 +1,47 @@
+<project default="default">
+  <!-- Renaming 'KeySpace' and 'KeySpaceReplicationFactor' fields to ''keySpace'' and 'keySpaceReplicationFactor' -->
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+	<entityType name="CassandraSettings" extends="RootChild">
+        <constant name="_version" type="integer" value="2"/>
+		<componentType  name="CassandraServer" cardinality="*"/>
+        <field name="name" type="string" isKey="true"/>
+        <field name="keySpace" type="string" cardinality="?" default="x${DOMAINID}_${GROUPID}"/>
+        <field name="keySpaceReplicationFactor" type="integer" cardinality="?" default="1"/>
+        <field name="KeySpace" type="string" cardinality="?" default="x${DOMAINID}_${GROUPID}"/>
+        <field name="KeySpaceReplicationFactor" type="integer" cardinality="?" default="1"/>
+	</entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="CassandraSettings">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.debug("Migrating CassandraSettings entities to version 2");
+}
+
+function migrate(es, passphrase, e) {
+    e.setStringField("keySpace", e.getStringValue("KeySpace"));
+    e.setStringField("keySpaceReplicationFactor", e.getStringValue("KeySpaceReplicationFactor"));
+    e.removeField("KeySpace");
+    e.removeField("KeySpaceReplicationFactor");
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

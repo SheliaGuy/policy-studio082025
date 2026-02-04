@@ -1,0 +1,59 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="PacketSniffer" extends="Interface">
+        <constant name="_version" type="integer" value="1"/>
+        <field name="name" type="string" isKey="true" />
+        <!-- Network interface device to monitor. -->        
+        <!-- The default 'any' is only valid on Linux. -->
+        <field name="device" type="string" default="any"/>
+
+        <!-- PCap program to compile and filter network traffic. -->
+        <field name="program" type="string" default="tcp and not port 8090" />
+
+        <!-- Promiscuous mode enables detection of all network traffic. -->
+        <field name="promiscuous" type="boolean" default="false"/>
+
+        <!-- Timeout to wait for each packet in dispatch. -->
+        <!-- In milliseconds. Zero means wait indefinitely. -->
+        <field name="timeout" type="integer" default="5000"/> 
+
+        <!-- Maximum count of packets for each dispatch call. -->
+        <field name="packetCount" type="integer" default="100"/>
+
+        <!-- Maximum time to wait for activity on an IP fragmented
+             packet before it's considered defunct. -->
+        <!-- In milliseconds. Zero means wait indefinitely. -->
+        <field name="fragmentTimeout" type="integer" default="10000"/>
+
+        <!-- Maximum time to wait for activity on a TCP session 
+             before it's considered defunct. -->
+        <!-- In milliseconds. Zero means wait indefinitely. -->
+        <field name="sessionTimeout" type="integer" default="3600000"/>
+    </entityType>	
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="PacketSniffer">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {
+    var device = e.getStringValue("device");
+    var program = e.getStringValue("program");    
+    Trace.debug("Updating PacketSniffer device=" + device);  
+    e.setStringField("name", device + ":" + program);
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

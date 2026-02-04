@@ -1,0 +1,11 @@
+<ui>
+	<panel columns="2" fill="false">
+		<NameAttribute />
+		<TextAttribute field="ssoTokenAttrName"
+			label="ORACLE_ACCESS_MANAGER_AUTHZ_SSO_TOKEN_LABEL" required="true" />
+		
+		<include resource="obresource_panel.xml" />
+    <TextAttribute field="installDir" label="ORACLE_ACCESS_MANAGER_INSTALL_DIRECTORY_LABEL" required="true" />  
+    <CompatibilityModeAttribute field="compatibilityMode" label="OAM_COMPATIBILITY_MODE_LABEL" required="true" />    
+	</panel>
+</ui>

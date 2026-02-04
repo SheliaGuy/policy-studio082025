@@ -1,0 +1,52 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="CacheManager">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Mirating CacheManager from version 1 to version 2");
+    newType = UpgradeUtils.updateField(es, type, "peerProviderClass", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "peerProviderPropertySeparator", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "peerProviderProperties", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "peerListenerClass", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "peerListenerPropertySeparator", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "peerListenerProperties", "string", "?", "");
+    newType = UpgradeUtils.updateField(es, newType, "notifyCacheReplicators", "boolean", "?", "");
+}
+
+function migrate(es, passphrase, e) {
+                Trace.always("Removing Ehcache-related fields");
+                e.removeField("peerProviderClass");
+                e.removeField("peerProviderPropertySeparator");
+                e.removeField("peerProviderProperties");
+                e.removeField("peerListenerClass");
+                e.removeField("peerListenerPropertySeparator");
+                e.removeField("peerListenerProperties");
+                e.removeField("notifyCacheReplicators");
+                es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+        newType = UpgradeUtils.removeField(es, type, "peerProviderClass");
+        newType = UpgradeUtils.removeField(es, newType, "peerProviderPropertySeparator");
+        newType = UpgradeUtils.removeField(es, newType, "peerProviderProperties");
+        newType = UpgradeUtils.removeField(es, newType, "peerListenerClass");
+        newType = UpgradeUtils.removeField(es, newType, "peerListenerPropertySeparator");
+        newType = UpgradeUtils.removeField(es, newType, "peerListenerProperties");
+        newType = UpgradeUtils.removeField(es, newType, "notifyCacheReplicators");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

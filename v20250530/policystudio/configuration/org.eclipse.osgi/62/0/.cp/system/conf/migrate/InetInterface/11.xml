@@ -1,0 +1,43 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>    
+      <migrateEntities>
+        <targetEntity type="InetInterface">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating InetInterface from version 10 to version 11");
+    if ( type.getFieldType("enableWaf") != null ) {
+        Trace.always("Removing 'Enable Threat Protection' (boolean field)");
+        UpgradeUtils.updateField(es, type, "enableWaf", "boolean", "?", null);
+    }
+}
+
+function migrate(es, passphrase, e, destStore) {        
+    if ( e.getType().getFieldType("enableWaf") != null ) {
+        Trace.always("Migrating InetInterface \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+        e.removeField("enableWaf");
+        es.updateEntity(e);
+
+        Trace.always("InetInterface '" + e.getStringValue("name") + "' updated.");
+    }
+}
+
+function postEntityMigration(es, type) {
+    if ( type.getFieldType("enableWaf") != null ) {
+        UpgradeUtils.removeField(es, type, "enableWaf");
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

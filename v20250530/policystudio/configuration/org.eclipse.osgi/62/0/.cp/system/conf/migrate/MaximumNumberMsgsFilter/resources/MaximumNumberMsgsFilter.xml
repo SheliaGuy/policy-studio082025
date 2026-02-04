@@ -1,0 +1,22 @@
+<!-- 
+     A more relaxed version of the MaximumNumberMsgsFilter to allow us
+     transition to the next version without invalidating cardinality constraints
+ -->
+<entityStoreData>
+<entityType name="MaximumNumberMsgsFilter" extends="Filter">
+  <constant name="class" type="string" value="com.vordel.circuit.throttling.MaximumNumberMsgsFilter"/>
+  <field name="cacheToUse" type="@Cache" cardinality="1"/>
+  <field name="numberMessages" type="string" cardinality="1" default="1" />
+  <field name="timePeriod" type="string" cardinality="1" default="1" />    
+  <field name="timePeriodUnit" type="string" cardinality="1" default="second" />                     
+  <field name="timePeriodStartHour" type="integer" cardinality="1" default="0" />                     
+  <field name="timePeriodStartDay" type="integer" cardinality="1" default="1" />                     
+  <field name="trackPerKey" type="boolean" cardinality="1" default="1" />
+  <field name="key" type="string" cardinality="?" default="${http.request.clientaddr}"/>
+  
+  <!-- deprecated -->             
+  <field name="timePeriodMillis" type="integer" cardinality="*" default="1000" />           
+  <field name="trackPerClient" type="boolean" cardinality="*" default="1" />
+  <field name="trackAttribute" type="string" cardinality="*" default="http.request.clientaddr"/>
+</entityType>
+</entityStoreData>

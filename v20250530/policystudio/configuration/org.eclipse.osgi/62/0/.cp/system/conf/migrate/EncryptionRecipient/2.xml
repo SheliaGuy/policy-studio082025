@@ -1,0 +1,17 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <importTypedoc typefile="${basedir}/resources/EncryptionRecipient-Temp-To-2.xml"/>
+    	
+        <!-- Copy some fields to the related SetEncryptionPropertiesFilters
+             before we delete them -->
+        <migrateEntities>
+  	      <targetEntity
+  	            type="EncryptionRecipient"
+  	            migrator="com.vordel.upgrade.es.fivezero.EncryptionRecipientMigrator"/>
+  	   </migrateEntities>    	
+    	
+      <convert stylesheet="${basedir}/resources/EncryptionRecipient-Update-To-2.xsl"/>
+    </upgradeEntityStore> 
+  </target>
+</project>

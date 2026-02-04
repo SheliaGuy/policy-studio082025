@@ -1,0 +1,27 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false" span="2">
+			<NameAttribute />
+			
+			<ButtonAttribute field="removeCookie" label="END_SESSION_REMOVE_COOKIE"
+				required="true" span="2" />
+
+			<group columns="2" fill="false" span="2"
+				label="HTTP_SESSION_SESSION_GROUP">
+				<panel indent="15" label="HTTP_SESSION_SESSION_GROUP" columns="2">
+               		<TextAttribute field="cookie" label="HTTP_SESSION_COOKIE" required="true" />              
+					<TextAttribute field="domain" label="HTTP_SESSION_DOMAIN"
+						required="false" />
+					<TextAttribute field="uriprefix" label="HTTP_SESSION_URI_PREFIX"
+						required="true" />
+					<ComboAttribute field="sameSite" label="HTTP_SESSION_SAME_SITE" readOnly="true" includeBlank="false"
+                               contentSource="com.vordel.client.manager.filter.util.CookieHelper.SAME_SITE_VALUES" required="false"/>
+				</panel>
+			</group>
+
+			<binding driver="END_SESSION_REMOVE_COOKIE" driven="HTTP_SESSION_SESSION_GROUP"
+				class="com.vordel.client.ui.declarative.Enabler" />
+
+		</panel>
+	</panel>
+</ui>

@@ -1,0 +1,200 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+        <!-- Include new type info for old es data that does not have this information -->
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="LoadableModule" name="KPSRoot">
+        <constant name="_version" type="integer" value="0"/>
+        <constant name="class" type="string" value="com.vordel.kps.impl.KPS"/>
+        
+        <!-- 
+            The load order is less than the load order of the following clients that use this service:
+                OAuth2StoresGroup
+            and greater than the load order of the following services, which KPS uses:
+                DbConnectionGroup
+                Certificates
+        -->
+        <constant name="loadorder" type="integer" value="300"/>
+        
+        <componentType cardinality="*" name="KPSPackage"/>
+        
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSProperty">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="value" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSPackage">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSTypeGroup"/>
+        <componentType cardinality="*" name="KPSStoreGroup"/> 
+        <componentType cardinality="*" name="KPSDataSourceGroup"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+        <field cardinality="1" name="alias" type="string"/>
+        <field cardinality="1" default="-1" name="dataSource" type="@KPSDataSource"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSTypeGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSType"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSType">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSTypeProperty"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSTypeProperty">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="type" type="string"/>
+        <field cardinality="1" name="key" type="string"/>
+        <field cardinality="1" name="value" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSDataSourceGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSDataSource"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSDataSource">
+        <constant name="_version" type="integer" value="0"/>
+        <!-- Generic properties, for development -->
+        <componentType cardinality="*" name="KPSProperty"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+        <field cardinality="1" name="impl" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSDataSource" name="KPSCassandraDataSource">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" default="ONE" name="readConsistencyLevel" type="string"/>
+        <field cardinality="1" default="ANY" name="writeConsistencyLevel" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSDataSource" name="KPSDatabaseDataSource">
+        <constant name="_version" type="integer" value="2"/>
+        <field cardinality="1" default="-1" name="dbConnecton" type="^DbConnection"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSDataSource" name="KPSFileDataSource">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" name="directory" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSStoreGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSStore"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSStore">
+        <constant name="_version" type="integer" value="1"/>
+    
+        <!-- JSON based properties - for store/object processor/etc development -->
+        <componentType cardinality="*" name="KPSProperty"/>
+
+        <!-- General properties -->
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+
+        <!-- Store impl, type and data source references -->
+        <field cardinality="1" name="impl" type="string"/>
+        <field cardinality="1" default="-1" name="type" type="@KPSType"/>
+        <field cardinality="1" default="-1" name="dataSource" type="@KPSDataSource"/>
+    
+        <!-- Store aliases -->
+        <field cardinality="*" name="aliases" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSStore" name="KPSReadWriteStore">
+        <constant name="_version" type="integer" value="0"/>
+
+        <!-- Store keys and indexes -->
+        <field cardinality="1" name="key" type="string"/>
+        <field cardinality="*" name="readKey" type="string"/>
+        <field cardinality="*" name="indexes" type="string"/>
+
+        <!-- Properties to auto generate, encrypt, etc -->
+        <field cardinality="*" name="autoGenerated" type="string"/>
+        <field cardinality="*" name="encrypted" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSStore" name="KPSDatabaseReadStore">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" name="getQuery" type="string"/>
+    </entityType>
+    
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSStore" name="KPSCertStore">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" name="getQuery" type="string"/>
+        <!-- either "alias" or "dname" -->
+        <field cardinality="1" name="key" type="string"/>
+    </entityType>
+
+</entityStoreData>
+ ]]>
+</esImport>
+
+      <!-- Do the upgrade from KDS* to KPS* in Java - so we get compile time validation (for a lot of code) -->
+      <migrateEntities>
+        <targetEntity type="KDSStore">
+          <script>
+            <![CDATA[
+
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.kps.impl);
+
+function preEntityMigration(es, type) {
+    Trace.debug("KPS 7.2: preEntityMigration");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.debug("KPS 7.2: migrate");
+}
+
+function postEntityMigration(es, type) {
+    Trace.debug("KPS 7.2: postEntityMigration");
+    m = MigrateTo72(es);
+    m.migrate();
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+
+      <cut shk="/[KDSRoot]**"/>
+      <removeEntityType productcondition="VordelNodeManager,OracleNodeManager,VordelGateway,OracleGateway" entitytypes="KDSProperty,KDSStore,KDSType,KDSAlias,KDSRoot"/>	
+
+      <!-- Delete KPS types from node manager. KPS runs in API Server only. -->
+      <convert productcondition="VordelNodeManager,OracleNodeManager">
+        <![CDATA[
+        <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0" xmlns:es="http://www.vordel.com/2005/06/24/entityStore">
+          <xsl:template match="comment()|processing-instruction()"><xsl:copy /></xsl:template>
+          <xsl:template match="@*|node()"><xsl:copy><xsl:apply-templates select="@*|node()"/></xsl:copy></xsl:template>
+
+          <xsl:template match="/es:entityStoreData/es:entityType[starts-with(@name, 'KPS')]"/>
+          <xsl:template match="/es:entityStoreData/es:entity[starts-with(@type, 'KPS')]"/>
+        </xsl:stylesheet>
+        ]]>          
+      </convert>
+
+    </upgradeEntityStore>
+  </target>
+</project>

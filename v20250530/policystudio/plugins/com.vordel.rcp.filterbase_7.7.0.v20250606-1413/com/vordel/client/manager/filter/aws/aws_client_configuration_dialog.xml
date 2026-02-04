@@ -1,0 +1,39 @@
+<panel columns="2">
+	<NameAttribute />
+
+	<group label="AWS_CLIENT_CONNECTION_SETTINGS" span="2" columns="2">
+		<NumberAttribute field="maxConnections"
+			label="AWS_CLIENT_MAX_CONNECTIONS_LABEL" />
+		<NumberAttribute field="socketTimeout"
+			label="AWS_CLIENT_SOCKET_TIME_OUT_LABEL" />
+		<NumberAttribute field="connectionTimeout"
+			label="AWS_CLIENT_CONNECTION_TIME_OUT_LABEL" />
+		<NumberAttribute field="maxErrorRetry" label="AWS_CLIENT_MAX_RETRY_LABEL" />
+		<TextAttribute field="userAgent" label="AWS_CLIENT_USER_AGENT_LABEL" />
+
+	</group>
+	<label label="PROTOCOL_LABEL"/>
+	<RadioGroupAttribute field="protocol" required="true" columns="3" span="2">
+		<choice value="HTTPS" label="HTTPS_PROTOCOL" />
+		<choice value="HTTP" label="HTTP_PROTOCOL" />
+	</RadioGroupAttribute>
+	<group label="AWS_CLIENT_PROXY_LABEL" span="2" columns="2">
+		<TextAttribute field="proxyHost" label="AWS_CLIENT_PROXY_HOST_LABEL" />
+		<NumberAttribute field="proxyPort" label="AWS_CLIENT_PROXY_PORT_LABEL" />
+		<TextAttribute field="proxyUsername" label="AWS_CLIENT_PROXY_USER_NAME_LABEL" />
+		<PasswordAttribute field="proxyPassword"
+			label="AWS_CLIENT_PROXY_PASSWORD_LABEL" />
+		<group label="AWS_CLIENT_NTLM_LABEL" span="2" columns="2">
+			<TextAttribute field="proxyDomain" label="AWS_CLIENT_PROXY_DOMAIN_LABEL" />
+			<TextAttribute field="proxyWorkstation"
+				label="AWS_CLIENT_PROXY_WORKSTATION_LABEL" />
+		</group>
+	</group>
+	<group label="AWS_CLIENT_ADVANCED_LABEL" span="2" columns="2">
+		<NumberAttribute field="socketSendBufferSizeHint"
+			label="AWS_CLIENT_SOCKET_SEND_BUFFER_SIZE_HINT_LABEL" />
+		<NumberAttribute field="socketReceiveBufferSizeHint"
+			label="AWS_CLIENT_SOCKET_RECEIVE_BUFFER_SIZE_HINT_LABEL" />
+	</group>
+
+</panel>

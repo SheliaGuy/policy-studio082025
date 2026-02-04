@@ -1,0 +1,21 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.net.ConnectToURLPageValidator" />
+  <scrollpanel>
+    <panel margin="0,0,0,0">
+      <panel columns="2" fill="true" margin="0,0,0,7">
+        <NameAttribute />
+        <TextAttribute field="url" label="ROUTE_TO_URL_URL_LABEL" required="true" />
+      </panel>
+      <tabFolder >
+          <tab label="REQUEST_SETTINGS_TAB">
+			       		<panel columns="1" margin="0,0,0,7">
+		    			<TextAttribute field="method" label="ROUTE_TO_URL_METHOD_LABEL" required="true" />
+		        		<TextAttribute multiline="true" heightHint="50" field="body" label="ROUTE_TO_URL_BODY_LABEL" required="true" columns="1"/>
+		        		<TextAttribute multiline="true" heightHint="50" field="protoHeaders" label="ROUTE_TO_URL_PROTOHEADERS_LABEL" required="true" columns="1"/>
+						</panel>
+          </tab>
+          <include resource="connection_page_anonymous_with_request.xml" />
+    </tabFolder>
+    </panel>
+  </scrollpanel>  
+</ui>

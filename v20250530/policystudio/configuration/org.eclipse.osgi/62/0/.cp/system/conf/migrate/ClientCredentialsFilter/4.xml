@@ -1,0 +1,33 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="ClientCredentialsFilter">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating ClientCredentialsFilter from version 3 to version 4");
+       Trace.always("Removing 'validateScopes' (boolean field)");
+       UpgradeUtils.updateField(es, type, "validateScopes", "boolean", "?", "true");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       Trace.info("About to remove field validateScopes");
+       e.removeField("validateScopes");
+       es.updateEntity(e);
+       Trace.info("Entity updated");
+   }
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "validateScopes");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

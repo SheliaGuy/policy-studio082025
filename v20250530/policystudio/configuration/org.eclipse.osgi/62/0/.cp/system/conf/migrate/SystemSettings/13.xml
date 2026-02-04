@@ -1,0 +1,74 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+            <entityStoreData>
+            <entityType name="NativeModule" extends="LoadableModule" abstract="true">
+                    <constant name="_version" type="integer" value="0"/>
+                    <constant name="class" type="string" value="com.vordel.dwe.NativeModule"/>
+            </entityType>
+            <entityType name="EhcacheConfiguration" extends="Entity">
+                <constant name="_version" type="integer" value="0"/>
+                <field name="name" type="string" cardinality="1" isKey="true"/>
+                <!-- peer provider -->
+                <field name="peerProviderClass" type="string" cardinality="1" default="net.sf.ehcache.distribution.RMICacheManagerPeerProviderFactory"/>
+                <field name="peerProviderPropertySeparator" type="string" cardinality="1" default=","/>
+                <field name="peerProviderProperties" type="string" cardinality="1" default="peerDiscovery=automatic,multicastGroupAddress=230.0.0.1,multicastGroupPort=4446, timeToLive=1"/>
+                <!-- peer listener -->
+                <field name="peerListenerClass" type="string" cardinality="1" default="net.sf.ehcache.distribution.RMICacheManagerPeerListenerFactory"/>
+                <field name="peerListenerPropertySeparator" type="string" cardinality="1" default=","/>
+                <field name="peerListenerProperties" type="string" cardinality="1" default="hostName=127.0.0.1,port=40001,socketTimeoutMillis=120000"/>
+                <!-- NotifyCacheReplicators when refreshed -->
+                <field name="notifyCacheReplicators" type="boolean" cardinality="1" default="1"/>
+            </entityType>
+            </entityStoreData>
+       ]]>
+       </esImport>
+      <migrateEntities>
+        <targetEntity type="SystemSettings">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Mirating SystemSettings from version 12 to version 13");
+    var newType = UpgradeUtils.addComponentType(es, type, "EhcacheConfiguration", "1");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Adding EhcacheConfiguration component to SystemSettings");
+    var ehcacheCfg = EntityStoreDelegate.createDefaultedEntity(es, "EhcacheConfiguration");
+    ehcacheCfg.setStringField("name", "Ehcache Configuration");
+
+    var listCacheManager = new ShorthandKeyFinder(es).getEntities("/[CacheManager]name=Cache Manager");
+    if (!listCacheManager.isEmpty()) {
+        Trace.always("Populating EhcacheConfiguration with data from cache manager");
+        var cacheMgr = listCacheManager.get(0);
+        ehcacheCfg.setStringField("peerProviderClass", cacheMgr.getStringValue("peerProviderClass"));
+        ehcacheCfg.setStringField("peerProviderPropertySeparator", cacheMgr.getStringValue("peerProviderPropertySeparator"));
+        ehcacheCfg.setStringField("peerProviderProperties", cacheMgr.getStringValue("peerProviderProperties"));
+        ehcacheCfg.setStringField("peerListenerClass", cacheMgr.getStringValue("peerListenerClass"));
+        ehcacheCfg.setStringField("peerListenerPropertySeparator", cacheMgr.getStringValue("peerListenerPropertySeparator"));
+        ehcacheCfg.setStringField("peerListenerProperties", cacheMgr.getStringValue("peerListenerProperties"));
+        ehcacheCfg.setBooleanField("notifyCacheReplicators", cacheMgr.getBooleanValue("notifyCacheReplicators"));
+    } else {
+        Trace.always("The upgraded configuration does not contain Ehcache replication settings. Will use default values");
+    }
+    es.addEntity(e.getPK(), ehcacheCfg);
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

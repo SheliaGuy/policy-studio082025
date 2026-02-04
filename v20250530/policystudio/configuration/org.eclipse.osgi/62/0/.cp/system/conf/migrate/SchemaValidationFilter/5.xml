@@ -1,0 +1,70 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+  <entityType name="SchemaValidationFilter" extends="Filter">
+    <constant name="_version" type="integer" value="5"/>
+    <constant name="class" type="string" value="com.vordel.circuit.schema.SchemaValidationFilter"/>
+    <field name="useWSSchema" type="boolean" cardinality="1" default="false" />
+    <field name="schemaKey" type="string" cardinality="*"/>
+    <field name="useRRSchema" type="boolean" cardinality="1" default="false" />
+    <field name="validationNodes" type="^XPath" cardinality="1">
+      <defaultRef>
+        <key type="XPathGroup">
+          <id field="name" value="XPath Definitions"/>
+          <key type="XPathSchemaValidationGroup">
+            <id field="name" value="Schema Validation Nodes Xpath"/>
+            <key type="XPath">
+              <id field="name" value="All Elements inside SOAP Body (SOAP 1.1 or SOAP 1.2)"/>
+            </key>
+          </key>
+        </key>
+      </defaultRef>
+    </field>
+    <field name="removeXSI" type="boolean" cardinality="1" default="0"/>
+    <field name="inlineMTOMAttachments" type="boolean" cardinality="1" default="0"/>
+    <!-- Override the category to give it a different default -->
+    <field name="category" type="@Category" cardinality="1">
+      <defaultRef>
+        <key type="CategoryGroup">
+          <id field="name" value="Filter Categories"/>
+          <key type="Category">
+            <id field="name" value="content-filtering"/>
+          </key>
+        </key>
+      </defaultRef>
+    </field>
+  </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="SchemaValidationFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating SchemaValidationFilter entities from version 4 to version 5");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating JSchemaValidationFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    e.setBooleanField("useRRSchema", ! e.getBooleanValue("useWSSchema"));
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

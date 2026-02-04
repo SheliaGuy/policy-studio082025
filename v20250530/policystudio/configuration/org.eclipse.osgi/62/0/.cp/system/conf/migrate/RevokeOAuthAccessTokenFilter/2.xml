@@ -1,0 +1,68 @@
+
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="RevokeOAuthAccessTokenFilter">
+           <script>
+            <![CDATA[
+  importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+  importPackage(Packages.com.vordel.es);
+  importPackage(Packages.com.vordel.es.xes);
+
+  function preEntityMigration(es, type) {
+      Trace.always("Migrating RevokeOAuthAccessTokenFilter from version 1 to version 2");
+      Trace.always("Removing the client_id and client_secret variable name option to be in accordance with OAuth RFC 6749");
+      // Downgrade the cardinality so we can remove the fields
+      var updatedType = type;
+      if (type.getFieldType("clientSecretHeaderName") != null) {
+          updatedType = UpgradeUtils.updateField(es, type, "clientSecretHeaderName", "string", "?", null);
+      }
+      if (type.getFieldType("clientIdHeaderName") != null) {
+          UpgradeUtils.updateField(es, updatedType, "clientIdHeaderName", "string", "?", null);
+      }
+  }
+
+function migrate(es, passphrase, e, destStore) {
+    var clientIdH = "clientIdHeaderName";
+    var clientSecretH = "clientSecretHeaderName";
+    var filterName = "Revoke Access Token Filter";
+    Trace.always("Migrating Resolver \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + filterName + "))\'");
+    var logWarning = false;
+    if (e.getType().getFieldType(clientIdH) != null) {
+        if (e.getStringValue(clientIdH) != "client_id") {
+          Trace.always("Non Standard client_id header/variable name in use, log warning");
+          logWarning = true;
+       }
+        Trace.always("Remove clientIdHeaderName for " + filterName);
+        e.removeField(clientIdH);
+    }
+    if (e.getType().getFieldType(clientSecretH) != null) {
+        if (e.getStringValue(clientSecretH) != "client_secret") {
+          Trace.always("Non Standard client_secret header/variable name in use, log warning");
+          logWarning = true;
+        }
+        Trace.always("Remove clientSecretHeaderName for " + filterName);
+        e.removeField(clientSecretH);
+    }
+    if (logWarning) {
+        Trace.always("@UPGRADE(@TYPE(OAUTH_GRANT_TYPE),@SEVERITY(CRITICAL),@DESC("+filterName+" has non standard query/header names for client credentials these have been removed, credentials must conform to OAuth Specification values of client_id and client_secret)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+    }
+    es.updateEntity(e);
+    Trace.always("Resolver '" + filterName + "' updated.");
+}
+
+  function postEntityMigration(es, type) {
+      Trace.always("Post Migration on " + type);
+      var fieldsForRemoval = ["clientIdHeaderName", "clientSecretHeaderName"];
+      UpgradeUtils.removeFields(es, type, fieldsForRemoval);
+  }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

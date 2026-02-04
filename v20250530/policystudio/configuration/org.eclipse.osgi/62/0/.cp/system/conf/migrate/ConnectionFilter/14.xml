@@ -1,0 +1,269 @@
+<project default="default">
+<target name="default">
+<upgradeEntityStore>
+<esImport>
+<![CDATA[
+<entityStoreData>
+  <entityType name="ConnectionFilter" extends="Filter">
+    <constant name="_version" type="integer" value="13"/>
+    <constant name="class" type="string" value="com.vordel.circuit.net.ConnectionFilter"/>
+    <componentType name="SaveToFileFilter" cardinality="1"/>
+    <field name="caCerts" type="^Certificate" cardinality="*"/>
+    <field name="sslUsers" type="^Certificate" cardinality="*"/>
+    <field name="sendProxyMode" type="boolean" cardinality="?" default="0"/>
+    <field name="httpAuthUser" type="string" cardinality="?"/>
+    <field name="httpAuthPass" type="encrypted" cardinality="?"/>
+    <field name="httpAuthType" type="string" cardinality="?" default="none"/>
+    <!--  enum: "basic"|"digest"  -->
+    <field name="forwardClientHostHeader" type="boolean" cardinality="?" default="0"/>
+    <field name="ciphers" type="string" default="DEFAULT"/>
+    <!--  See OpenSSL "ciphers" manpage  -->
+    <field name="gssInitiator" type="^GSSInitiator" cardinality="?"/>
+    <field name="servicePrincipal" type="^GSSPrincipal" cardinality="?"/>
+    <field name="transparentProxy" type="boolean" cardinality="1" default="false"/>
+    <field name="sendReceivedContentHeaders" type="boolean" cardinality="1" default="false"/>
+    <field name="handleRedirects" type="boolean" cardinality="1" default="true"/>
+    <field name="performRetries" type="boolean" cardinality="1" default="false"/>
+    <field name="retryHTTPRanges" type="@HTTPStatusClass" cardinality="*"/>
+    <field name="retryCount" type="string" cardinality="1" default="5"/>
+    <field name="retryLatency" type="string" cardinality="1" default="500"/>
+    <field name="slaBreachAsFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="saveTransactionOnFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="runPolicyOnConnectionFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="connectionFailurePolicy" type="@FilterCircuit" cardinality="?"/>
+    <field name="proxyServer" type="^ProxyServer" cardinality="?"/>
+    <field name="stickyness" type="integer" cardinality="?" default="0"/>
+    <field name="stickyCookieName" type="string" cardinality="?" default="unnamed"/>
+    <field name="stickyCookieExpiry" type="long" cardinality="?" default="600000"/>
+    <field name="stickyCookiePath" type="string" cardinality="?" default=""/>
+    <field name="stickyCookieDomain" type="string" cardinality="?" default=""/>
+    <!-- new fields to be added to the ConnectionFilter -->
+    <field name="useRootCerts" type="boolean" cardinality="1" default="0"/>
+    <field name="profile" type="^NamedAuthnProfile" cardinality="?"/>
+    <!-- Updating the cardinality of the below fields as these will be removed
+     In total the following fields will be removed
+     ["servicePrincipal","gssInitiator","pushTokenWithoutPrompt", "negotiatePassOnServiceOK", "sendBodyAfterEstablishContext", "httpAuthType", "httpAuthUser", "httpAuthPass"] -->
+
+    <field name="sendBodyAfterEstablishContext" type="boolean" cardinality="?" default="0"/>
+    <field name="pushTokenWithoutPrompt" type="boolean" cardinality="?" default="1"/>
+    <field name="negotiatePassOnServiceOK" type="boolean" cardinality="?" default="0"/>
+  </entityType>
+
+  <entityType name="NamedGroup" extends="Entity" abstract="true">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="name" type="string" isKey="true"/>
+  </entityType>
+
+  <entityType name="NamedTopLevelGroup" extends="RootChild" abstract="true">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="name" type="string" isKey="true"/>
+  </entityType>
+
+  <entityType name="AuthProfilesGroup" extends="NamedTopLevelGroup">
+    <constant name="_version" type="integer" value="0"/>
+    <componentType name="OAuthGroup" cardinality="*"/>
+    <componentType name="SAMLGroup" cardinality="*"/>
+    <componentType name="ApiKeyGroup" cardinality="*"/>
+    <componentType name="BasicAuthGroup" cardinality="*"/>
+    <componentType name="KerberosGroup" cardinality="*"/>
+    <componentType name="ApiKeySignerGroup" cardinality="*"/>
+  </entityType>
+
+  <entity type="AuthProfilesGroup">
+    <fval name="name">
+    <value>Auth Profiles</value>
+    </fval>
+  </entity>
+
+  <entityType name="KerberosGroup" extends="NamedGroup">
+    <constant name="_version" type="integer" value="0"/>
+    <componentType name="KerberosProfile" cardinality="*"/>
+  </entityType>
+
+  <entity type="KerberosGroup">
+    <key type="AuthProfilesGroup">
+    <id field="name" value="Auth Profiles"/>
+    </key>
+    <fval name="name">
+    <value>Kerberos</value> </fval>
+  </entity>
+
+  <entityType name="BasicAuthGroup" extends="NamedGroup">
+    <constant name="_version" type="integer" value="0"/>
+    <componentType name="BasicProfile" cardinality="*"/>
+  </entityType>
+
+  <entity type="BasicAuthGroup">
+    <key type="AuthProfilesGroup">
+    <id field="name" value="Auth Profiles"/>
+    </key>
+    <fval name="name">
+    <value>HTTP Basic</value> </fval>
+  </entity>
+
+  <entityType name="NamedAuthnProfile" extends="Entity" abstract="true">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="name" type="string" cardinality="1" isKey="true" />
+  </entityType>
+
+  <entityType name="KerberosProfile" extends="NamedAuthnProfile">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="gssInitiator" type="^GSSInitiator" cardinality="1"/>
+    <field name="servicePrincipal" type="^GSSPrincipal" cardinality="1"/>
+    <field name="pushTokenWithoutPrompt" type="boolean" cardinality="1" default="1"/>
+    <field name="negotiatePassOnServiceOK" type="boolean" cardinality="1" default="0"/>
+    <field name="sendBodyAfterEstablishContext" type="boolean" cardinality="1" default="0"/>
+  </entityType>
+
+  <entityType name="BasicProfile" extends="NamedAuthnProfile">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="httpAuthType" type="string" cardinality="1" default="basic"/>
+    <field name="httpAuthUser" type="string" cardinality="1"/>
+    <field name="httpAuthPass" type="encrypted" cardinality="1"/>
+    <field name="httpSendCredsWithoutPrompt" type="boolean" cardinality="1" default="1"/>
+  </entityType>
+	
+  <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="SaveToFileFilter">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.circuit.file.SaveToFileFilter"/>
+        <field cardinality="1" default="${id}.out" name="fileName" type="string"/>
+        <field cardinality="1" default="${environment.VINSTDIR}/message-archive" name="directory" type="string"/>
+        <field cardinality="1" default="1000" name="maxFileSize" type="integer"/>
+        <field cardinality="1" default="500" name="maxNumberFiles" type="integer"/>
+        <field cardinality="1" default="0" name="includeHeaders" type="boolean"/>
+        <field cardinality="1" default="0" name="includeRequestLine" type="boolean"/>
+    </entityType>
+</entityStoreData>
+]]>
+</esImport> 
+<migrateEntities>
+<targetEntity type="ConnectionFilter">
+<script>
+<![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.util);
+
+var fieldsForRemoval = ["servicePrincipal","gssInitiator","pushTokenWithoutPrompt", "negotiatePassOnServiceOK", "sendBodyAfterEstablishContext", "httpAuthType", "httpAuthUser", "httpAuthPass"];
+
+function migrate(es, passphrase, e, destStore) {         
+  Trace.always("Migrating Connection Filter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+  shk = new ShorthandKeyFinder(es);
+  var newEntityPKs = [];
+  //new field
+  Trace.debug("Setting boolean field useRootCerts to false");
+  e.setBooleanField("useRootCerts", false);
+
+  try{
+	  var saveToFileFilter = new Entity(es.getTypeForName("SaveToFileFilter"));
+	  saveToFileFilter.setStringField("name", "Persistence Details");
+	  es.addEntity(e.getPK(), saveToFileFilter);
+  }catch (ex) {
+	   //do nothing - D-63727
+  }
+	
+  //Firstly we need to check the current connection filter entity and find out what 
+  //authn mechanism was used before (if any). Options here are basic/digest/kerberos/none
+  //check kerberos first as this can automatically remove the need to check basic settings
+  var initiatorRef = e.getReferenceValue("gssInitiator");
+  if (initiatorRef == null || EntityStore.ES_NULL_PK.equals(initiatorRef)) {
+    //ok so this ConnectionFilter was not setup to use Kerberos
+    var authType = e.getStringValue("httpAuthType")
+    //string equals check on "none"
+    if (authType == "none") {
+      Trace.always("No authentication settings found");
+    } else if (authType == "basic" || authType == "digest") {
+      var httpAuthUser = e.getStringValue("httpAuthUser");
+      var httpAuthPass = e.getEncryptedValue("httpAuthPass");
+
+    Trace.debug("Found basic profile from old settings");
+    //set up basic authn profile
+    //create a new entity for the basic profile
+    Trace.debug("Creating a BasicProfile entity");
+    type = es.getTypeForName("BasicProfile");
+    entity = new Entity(type);
+    entity.setStringField("name", e.getStringValue("name") +"-" + getUUID());
+    entity.setStringField("httpAuthType", authType);
+    entity.setStringField("httpAuthUser", httpAuthUser);
+    entity.setEncryptedValue("httpAuthPass", httpAuthPass);
+    entity.setBooleanField("httpSendCredsWithoutPrompt", true);
+    basicEntity = shk.getEntity("/[AuthProfilesGroup]name=Auth Profiles/[BasicAuthGroup]name=HTTP Basic");
+    entityPK = es.addEntity(basicEntity.getPK(), entity);
+    newEntityPKs.push(entityPK);
+    ppk = PortableESPK.toPortableKey(es, entityPK);
+    e.setReferenceField("profile", ppk);
+    }
+  } else {
+    //This ConnectionFilter is using Kerberos. Setup a Kerberos Authentication Profile.
+    var servicePrincipalRef = e.getReferenceValue("servicePrincipal");
+    var pushTokenWithoutPrompt = e.getBooleanValue("pushTokenWithoutPrompt");
+    var negotiatePassOnServiceOK = e.getBooleanValue("negotiatePassOnServiceOK");
+    var sendBodyAfterEstablishContext = e.getBooleanValue("sendBodyAfterEstablishContext");
+    
+    type = es.getTypeForName("KerberosProfile");
+    Trace.debug("Creating a KerberosProfile entity");
+    entity = new Entity(type);
+    entity.setStringField("name", e.getStringValue("name") +"-" + getUUID());
+    entity.setBooleanField("pushTokenWithoutPrompt", pushTokenWithoutPrompt);
+    entity.setBooleanField("negotiatePassOnServiceOK", negotiatePassOnServiceOK);
+    entity.setBooleanField("sendBodyAfterEstablishContext", sendBodyAfterEstablishContext);
+    entity.setReferenceField("gssInitiator", initiatorRef);
+    entity.setReferenceField("servicePrincipal", servicePrincipalRef);
+    kerbEntity = shk.getEntity("/[AuthProfilesGroup]name=Auth Profiles/[KerberosGroup]name=Kerberos");
+    entityPK = es.addEntity(kerbEntity.getPK(), entity);
+    newEntityPKs.push(entityPK);
+    ppk = PortableESPK.toPortableKey(es, entityPK);
+    e.setReferenceField("profile", ppk);
+}
+  //update entity
+  removeFields(e);
+  es.updateEntity(e);
+  //handle metaRefs
+  metaRefs = shk.getEntity("/[MetaRef]");
+  if (metaRefs != null) {
+      Trace.info("Detected Policy upgrade - Including newly generated resources in the output file");
+      vals = metaRefs.getField("refs").getValueList();
+
+      for (var i=0; i <newEntityPKs.length; i++) {
+          var val = new Value(newEntityPKs[i]);
+          vals.add(val);
+      }
+
+      array = java.lang.reflect.Array.newInstance(com.vordel.es.Value, vals.size());
+      for (var i =0; i < vals.size(); i++) {
+        array[i] = vals.get(i);
+      }
+      metaRefs.setField("refs", array);
+      es.updateEntity(metaRefs);
+  }
+  TraceEntity.trace(e, Trace.TRACE_ALWAYS);
+}
+
+
+function removeFields(e) {
+  for (var i=0; i<fieldsForRemoval.length; i++)
+  { 
+      e.removeField(fieldsForRemoval[i]);
+  }
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeFields(es, type, fieldsForRemoval);
+}
+
+function getUUID() {
+return UUID.randomUUID().toString();
+}
+
+]]>
+</script>
+</targetEntity>
+</migrateEntities>
+</upgradeEntityStore>
+</target>
+</project>
+

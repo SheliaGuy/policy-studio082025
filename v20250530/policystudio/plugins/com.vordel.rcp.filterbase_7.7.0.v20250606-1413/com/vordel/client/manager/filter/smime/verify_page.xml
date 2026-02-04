@@ -1,0 +1,24 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+		<group label="VERIFY_CERTIFICATES_GROUP_LABEL" columns="2" span="2">
+			<RadioGroupAttribute field="certLocation"
+				columns="1">
+				<choice value="userSelected"
+					label="VERIFY_CA_CERTIFICATE_LIST_LABEL" />
+				<panel indent="10">
+					<CertTreeAttribute field="recipients" required="false"
+						tableHeight="300" />
+				</panel>
+				<choice value="fromMessage"
+					label="VERIFY_CA_ATTRIBUTE_LABEL" />
+				<panel indent="10" columns="2">
+					<TextAttribute field="certAttribute"
+						label="VERIFY_ATTRIBUTE_CONTAINING_CERTIFICATE_AUTHORITY" />
+				</panel>
+			</RadioGroupAttribute>
+		</group>
+
+		<ButtonAttribute field="debride" label="VERIFY_REMOVE_SIGNING_ENV_LABEL" span="2" />
+	</panel>
+</ui>

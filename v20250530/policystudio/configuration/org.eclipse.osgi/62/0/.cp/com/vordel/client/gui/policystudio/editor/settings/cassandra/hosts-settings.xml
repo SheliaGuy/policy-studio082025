@@ -1,0 +1,8 @@
+<ui>
+	<TablePage id="REQ_ATTRS_TABLE" type="CassandraServer"
+		dialogClass="com.vordel.client.gui.policystudio.editor.settings.cassandra.CassandraServerDialog"
+		columnProperties="name,host,port" sortColumns="name,host,port"
+		columnResources="CASSANDRA_SERVER_NAME_COLUMN,CASSANDRA_SERVER_HOST_COLUMN,CASSANDRA_SERVER_PORT_COLUMN"
+		columnWidths="200,200,200" deleteText="CASSANDRA_DELETE_SELECTED_SERVER_CONFIRM"
+		dialog.setFlavor="dlg-cassandra-server.xml" trackChanges="true" />
+</ui>

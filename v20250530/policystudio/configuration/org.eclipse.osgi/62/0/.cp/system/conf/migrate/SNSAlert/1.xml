@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SNSAlert" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="clientConfiguration" />
+          <property name="field.2" value="awsCredential" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

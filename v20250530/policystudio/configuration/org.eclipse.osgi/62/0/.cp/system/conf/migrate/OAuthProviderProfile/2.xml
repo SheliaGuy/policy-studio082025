@@ -1,0 +1,46 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="OAuthProviderProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.client.manager.actions.services);
+
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating OAuth Provider Profile from version 1 to version 2");
+    Trace.always("Removing component type  'GetOAuthClientTokenFilter'");
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating OAuth Provider Profile \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    pruneType(es, e, "GetOAuthClientTokenFilter");
+    es.updateEntity(e);
+    Trace.always("OAuth Provider Profile '" + e.getStringValue("name") + "' updated.");
+}
+
+function pruneType(es, e, componentType) {
+    try {
+        Trace.always("Here now");
+        var pks = es.listChildren(e.getPK(), es.getTypeForName(componentType))
+        var iter = pks.iterator();
+        while (iter.hasNext()) {
+            new BranchPruner(es).prune(iter.next());
+        }
+    } catch (err) {
+          Trace.always("GOT EXCEPTION:" +err.printStackTrace());
+    }  
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,88 @@
+<project default="default">
+  <!-- Change the default port from Hector (thrift) to Datastax (native) as required -->
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="CassandraServer">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+  Trace.debug("Changing default port to match Datastax default (native transport, 9042)");
+}
+
+function migrate(es, passphrase, e) {
+  var ppk = PortableESPK.toPortableKey(es, e.getPK());
+  Trace.always("Upgrading Cassandra configuration for connection: "+ppk.toShorthandString());
+
+  // Check the user-defined value in the configuration, the default value used
+  // if no environmentalized overlay is applied (e.g. the .pol value)
+  var port = e.getStringValue("port");
+  if (port.contains("${")) {
+    // Value is environmentalized by an external file (e.g. env.properties)
+    // Don't change port, but warn user of transport change
+    Trace.always("Ignoring environmentalized setting "+port+" for Cassandra port. "+
+      "Please ensure that you change your environmental configuration to point to "+
+      "Cassandra's default native port 9042. The Thrift protocol is no longer supported.");
+  } else if (port.equals("9042")) {
+     // The port is already pointing to the default native port, but is it really using
+     // the native protocol?
+     warnAlreadySet("");
+  } else {
+     // Change to 9042 and warn user
+     warnChangingValue("", port);
+     e.setStringField("port", "9042");
+     es.updateEntity(e);
+  }
+
+  // Check for environmentalized values that may need to change
+  //  Note: we should be able to use 'findReferringEntities()' here, but the InMemoryStore
+  //  doesn't track soft references...
+  var shk = "/[EnvironmentalizedEntities]/[EnvironmentalizedEntity]"; 
+  var envEntities = ShorthandKeyFinder(es).getEntities(shk);
+  Trace.debug("Found :"+envEntities+"  "+envEntities.size());
+  for (i = 0; i < envEntities.size(); i++) {
+    var referrer = envEntities.get(i);
+    var refVal = referrer.getReferenceValue("entityPk");
+    if (refVal.equals(ppk)) {
+      Trace.debug("Found :"+PortableESPK.toPortableKey(es, referrer.getPK()).toShorthandString());
+      var env = ShorthandKeyFinder(es).getEntity(referrer.getPK(),
+        "[EnvironmentalizedField]entityFieldName=port");
+      if (env !== null) {
+        var port = env.getIntegerValue("value");
+        if (port == 9042) {
+          warnAlreadySet("environmentalized value of the ");
+        } else {
+          warnChangingValue("environmentalized value of the ", port);
+          env.setIntegerField("value", 9042);
+          es.updateEntity(env);
+        }
+      }
+    }
+  }
+}
+
+function warnAlreadySet(context) {
+  Trace.always("The "+context+
+    "Cassandra connection port is already pointing to 9042, but is this port "+
+    "serving the native protocol? Please ensure that Cassandra isn't serving the Thrift "+
+    "protocol on 9042.");
+}
+
+function warnChangingValue(context, port) {
+  Trace.always("Changing the "+context+"Cassandra connection port from "+port+" to 9042. "+
+    "Please ensure that the Cassandra native transport is available at this location. "+
+    "The Thrift protocol is no longer supported.");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

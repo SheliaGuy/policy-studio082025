@@ -1,0 +1,21 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="RestoreContentBodyFromAttributeFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Selectorize the 'attributeToUse' field 
+  MakeSelectorised.makeSelectorised(es, e, "attributeToUse");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

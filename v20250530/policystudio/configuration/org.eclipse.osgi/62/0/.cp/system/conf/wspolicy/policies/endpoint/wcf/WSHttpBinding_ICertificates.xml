@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsp:Policy 
+  xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"
+  xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"  
+  xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+  wsu:Id="WSHttpBinding_ICertificates">
+  <wsp:ExactlyOne>
+    <wsp:All>
+      <sp:SymmetricBinding
+        xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+        <wsp:Policy>
+          <sp:ProtectionToken>
+            <wsp:Policy>
+              <sp:X509Token
+                sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/Never">
+                <wsp:Policy>
+                  <sp:RequireDerivedKeys />
+                  <sp:RequireThumbprintReference />
+                  <sp:WssX509V3Token10 />
+                </wsp:Policy>
+              </sp:X509Token>
+            </wsp:Policy>
+          </sp:ProtectionToken>
+          <sp:AlgorithmSuite>
+            <wsp:Policy>
+              <sp:Basic256 />
+            </wsp:Policy>
+          </sp:AlgorithmSuite>
+          <sp:Layout>
+            <wsp:Policy>
+              <sp:Strict />
+            </wsp:Policy>
+          </sp:Layout>
+          <sp:IncludeTimestamp />
+          <sp:EncryptSignature />
+          <sp:OnlySignEntireHeadersAndBody />
+        </wsp:Policy>
+      </sp:SymmetricBinding>
+      <sp:EndorsingSupportingTokens
+        xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+        <wsp:Policy>
+          <sp:X509Token
+            sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+            <wsp:Policy>
+              <sp:RequireThumbprintReference />
+              <sp:WssX509V3Token10 />
+            </wsp:Policy>
+          </sp:X509Token>
+        </wsp:Policy>
+      </sp:EndorsingSupportingTokens>
+      <sp:Wss11
+        xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+        <wsp:Policy>
+          <sp:MustSupportRefKeyIdentifier />
+          <sp:MustSupportRefIssuerSerial />
+          <sp:MustSupportRefThumbprint />
+          <sp:MustSupportRefEncryptedKey />
+          <sp:RequireSignatureConfirmation />
+        </wsp:Policy>
+      </sp:Wss11>
+      <sp:Trust10
+        xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+        <wsp:Policy>
+          <sp:MustSupportIssuedTokens />
+          <sp:RequireClientEntropy />
+          <sp:RequireServerEntropy />
+        </wsp:Policy>
+      </sp:Trust10>
+      <wsaw:UsingAddressing />
+    </wsp:All>
+  </wsp:ExactlyOne>
+</wsp:Policy>

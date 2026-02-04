@@ -1,0 +1,21 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false" span="2">
+            <NameAttribute />
+
+        <group columns="2" fill="false" span="2" label="HTTP_SESSION_SESSION_GROUP">
+            <panel indent="15" label="HTTP_SESSION_SESSION_GROUP" columns="2">
+               <TextAttribute field="sessionExpiry" label="HTTP_SESSION_SESSION_EXPIRY" required="true" />
+               <TextAttribute field="cookie" label="HTTP_SESSION_COOKIE" required="true" />              
+               <TextAttribute field="domain" label="HTTP_SESSION_DOMAIN" required="false" />
+               <TextAttribute field="uriprefix" label="HTTP_SESSION_URI_PREFIX" required="true" />
+               <ButtonAttribute field="onlySendOverSSL" label="HTTP_SESSION_SEND_OVER_SSL" required="true" span="2" />
+               <ButtonAttribute field="httpOnly" label="HTTP_SESSION_HTTP_ONLY" required="true" span="2" />
+               <ComboAttribute field="sameSite" label="HTTP_SESSION_SAME_SITE" readOnly="true" includeBlank="false"
+                               contentSource="com.vordel.client.manager.filter.util.CookieHelper.SAME_SITE_VALUES" required="false"/>
+            </panel>
+        </group>
+            
+        </panel>
+	</panel>
+</ui>

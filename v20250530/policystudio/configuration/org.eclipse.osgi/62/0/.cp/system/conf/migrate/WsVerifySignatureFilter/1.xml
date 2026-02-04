@@ -1,0 +1,15 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <!-- Before we delete substitute with a IntegrityVerifySignatureFilter.
+         -->
+		  <migrateEntities>
+		      <targetEntity
+		            type="WsVerifySignatureFilter"
+		            migrator="com.vordel.upgrade.es.fivezero.ReplaceWithIntegrityVerifySignatureFilterMigrator"/>
+		  </migrateEntities>  
+    	
+  
+    </upgradeEntityStore> 
+  </target>
+</project>

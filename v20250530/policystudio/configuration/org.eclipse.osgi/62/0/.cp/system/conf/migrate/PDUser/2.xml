@@ -1,0 +1,82 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>      
+        <![CDATA[
+<entityStoreData>
+
+<entityType name="PDUserRoleGroup" extends="RootChild">
+   <constant name="_version" type="integer" value="0"/>
+   <componentType name="PDUserRole" cardinality="*"/>
+   <field name="name" type="string" isKey="true"/>
+</entityType>
+<entityType name="PDUserRole" extends="Entity">
+   <constant name="_version" type="integer" value="2"/>
+   <field name="name" type="string" isKey="true"/>
+</entityType>
+<entityType name="PDUser" extends="ConnectionCredentials">
+   <constant name="_version" type="integer" value="2"/>
+   <field name="permissions" type="integer" default="0"/>
+   <field name="role" type="@PDUserRole" cardinality="*"/>
+</entityType>
+
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PDUserRoleGroup">
+    <fval name="name"><value>User Roles</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PDUserRole">
+    <key type='PDUserRoleGroup'>
+        <id field='name' value='User Roles'/>
+    </key>
+    <fval name="name"><value>Administrators</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PDUserRole">
+    <key type='PDUserRoleGroup'>
+        <id field='name' value='User Roles'/>
+    </key>
+    <fval name="name"><value>Operators</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PDUserRole">
+    <key type='PDUserRoleGroup'>
+        <id field='name' value='User Roles'/>
+    </key>
+    <fval name="name"><value>Deployers</value></fval>
+</entity>
+</entityStoreData>
+        ]]> 
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="PDUser">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.util);
+              
+function migrate(es, passphrase, e) {
+    Trace.info("Adding Role to PDUser '"+e.getStringValue("username")+"'...");
+    var shk = new ShorthandKeyFinder(es);
+                     
+    var roleAdmin = shk.getEntity("/[PDUserRoleGroup]name=User Roles/[PDUserRole]name=Administrators").getPK(); 
+    var roleDeployer = shk.getEntity("/[PDUserRoleGroup]name=User Roles/[PDUserRole]name=Deployers").getPK();
+    var roleOperator = shk.getEntity("/[PDUserRoleGroup]name=User Roles/[PDUserRole]name=Operators").getPK();
+    
+    var perm = e.getIntegerValue("permissions");
+    if (perm == 1) {
+        e.setReferenceField("role", roleAdmin);
+    } else {    
+        var vals = java.lang.reflect.Array.newInstance(com.vordel.es.Value, 2);
+        vals[0] = new Value(roleOperator);
+        vals[1] = new Value(roleDeployer);
+        var field = e.getType().createField("role", vals);
+        e.setField(field);
+    }
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>      
+    </upgradeEntityStore>
+  </target>
+</project>

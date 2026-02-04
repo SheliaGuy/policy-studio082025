@@ -1,0 +1,29 @@
+<project default="default">
+    <!--
+      Check all javascript engines and if it uses rhyno show a warning
+     -->
+    <target name="default">
+       <upgradeEntityStore>
+         <migrateEntities>
+           <targetEntity type="JavaScriptFilter">
+             <script>
+               <![CDATA[
+                 importPackage(Packages.com.vordel.trace);
+                 importPackage(Packages.com.vordel.es);
+                 importPackage(Packages.com.vordel.es.xes);
+                 
+                 function migrate(es, passphrase, e) {
+                     var engine = e.getStringValue("engineName");
+                     var name = e.getStringValue("name");
+                     if(engine == "js"){
+                        Trace.always("@UPGRADE(@LABEL(Fastest scripting language is not being used)@TYPE(JSENGINE_CHECK),@SEVERITY(WARNING),@DESC(Recommendation is to set Language option to JavaScript for filter '" + name + "'. Script must be edited to conform with Nashorn syntax)@ESPK(" + 
+                        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                     }
+                 }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+    </target>
+</project>

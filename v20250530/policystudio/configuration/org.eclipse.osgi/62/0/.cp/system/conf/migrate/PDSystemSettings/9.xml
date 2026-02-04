@@ -1,0 +1,95 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[    
+<entityStoreData>
+    <entity type="SystemSettings">
+    	<fval name="name">
+            <value>Default System Settings</value>
+        </fval>
+    </entity>
+</entityStoreData>    
+        ]]>
+      </esImport>   
+       
+      <migrateEntities>
+        <targetEntity type="PDSystemSettings">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+    shkf = new ShorthandKeyFinder(es);
+    newSystemSettings = shkf.getEntity("/[SystemSettings]name=Default System Settings");
+    
+    rootPk = es.getRootPK();
+    pdSystemSettingsPks = es.listChildren(rootPk, es.getTypeForName("PDSystemSettings"));
+    if (pdSystemSettingsPks.size() == 0) {
+        Trace.info("Cannot find any PDSystemSettings entities");
+        return;
+    }
+    pdSystemSettings = es.getEntity(pdSystemSettingsPks.iterator().next());
+
+    Trace.debug("newSystemSettings=" + newSystemSettings.toString());
+    Trace.debug("pdSystemSettings=" + pdSystemSettings.toString());
+    
+    newFields = newSystemSettings.getInstanceFields();
+    oldFields = pdSystemSettings.getInstanceFields();
+    for (i = 0; i < newFields.length; i++) {
+        newField = newFields[i];
+        name = newField.getName();   
+        if (name.equals("name")) {     
+            continue;
+        }
+        oldField = null;
+        for (j = 0; j < oldFields.length; j++) {
+            of = oldFields[j];
+            if (of.getName().equals(name)) {
+               oldField = of;
+               break;
+            }
+        }
+        if (oldField != null) {
+            Trace.debug("Copy oldField=" + oldField + " to newField=" + newField);
+            newField.setValues(oldField.getValues());
+            newSystemSettings.setField(newField);
+        }
+    }
+    es.updateEntity(newSystemSettings);
+    Trace.debug("updated newSystemSettings=" + newSystemSettings.toString());
+          	
+    // If we're upgrading in the context of a policy upgrade (rather than full store), point the original 
+    // export of the PDSystemSettings to instead export the SystemSettings
+    refs = es.findReferringEntities(pdSystemSettings.getPK());
+    if (refs.size() > 0) {
+        ref = es.getEntity(refs.iterator().next());
+        if (ref.getType().getName().equals("MetaRef")) {
+            Trace.debug("Detected Policy upgrade - rewiring export nodes in meta to use SystemSettings");
+            oldpk = pdSystemSettings.getPK();
+            newpk = newSystemSettings.getPK();
+            vals = ref.getField("refs").getValues();
+          	for (i=0; i<vals.length; i++) {
+          		if (oldpk.equals(vals[i].getRef()))
+          	        vals[i] = new Value(newpk);
+          	}
+          	ref.setField("refs", vals);
+          	es.updateEntity(ref);
+        }
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+      
+      <cut shk="/[NetService]**/[PDSystemSettings]**"/>
+      <cut shk="/[PDSystemSettings]**"/>
+      <removeEntityType entitytypes="PDSystemSettings"/>
+     
+    </upgradeEntityStore>
+  </target>
+</project>

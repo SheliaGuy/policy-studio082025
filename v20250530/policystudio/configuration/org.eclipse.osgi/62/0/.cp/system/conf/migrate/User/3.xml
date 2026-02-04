@@ -1,0 +1,38 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+            <entityType name="IdentityAttribute" extends="Entity">
+              <constant name="_version" type="integer" value="0"/>
+
+              <field name="name" type="string" isKey="true"/>
+              <field name="value" type="string" isKey="true"/>
+              <field name="type" type="string" cardinality="1" default="String"/>
+            </entityType>
+          </entityStoreData>
+        ]]>
+      </esImport>
+
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+	          <entityType name="Identity" extends="Entity">
+	              <constant name="_version" type="integer" value="0"/>
+
+		          <componentType name="IdentityAttribute" cardinality="*"/>
+
+              <field name="name" type="string" isKey="true" cardinality="1"/>
+	          </entityType>
+          </entityStoreData>
+        ]]>
+      </esImport>
+
+      <!-- Remove privilege field ReportingTemplate, ReportingOptions and ReportParameter components -->
+      <convert stylesheet="${basedir}/resources/User-UpgradeToVersion-3.xsl"/>
+
+    </upgradeEntityStore> 
+  </target>
+</project>

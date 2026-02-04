@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="ASCII"?>
+<application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:advanced="http://www.eclipse.org/ui/2010/UIModel/application/ui/advanced" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_Ljq-EYf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.legacy.ide.application" contributorURI="platform:/plugin/org.eclipse.ui.workbench" selectedElement="_Ljq-Eof-EfCOHddW-UyFKQ" bindingContexts="_Ljq-GIf-EfCOHddW-UyFKQ">
+  <tags>activeSchemeId:org.eclipse.ui.defaultAcceleratorConfiguration</tags>
+  <tags>ModelMigrationProcessor.001</tags>
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_Ljq-Eof-EfCOHddW-UyFKQ" elementId="IDEWindow" contributorURI="platform:/plugin/org.eclipse.ui.workbench" selectedElement="_LtBHUYf-EfCOHddW-UyFKQ" x="208" y="208" width="1000" height="650">
+    <persistedState key="coolBarVisible" value="true"/>
+    <persistedState key="perspectiveBarVisible" value="true"/>
+    <persistedState key="isRestored" value="true"/>
+    <persistedState key="show_in_time" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;show_in_time/>"/>
+    <persistedState key="workingSets" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;workingSets/>"/>
+    <persistedState key="aggregateWorkingSetId"/>
+    <tags>topLevel</tags>
+    <children xsi:type="basic:PartSashContainer" xmi:id="_LtBHUYf-EfCOHddW-UyFKQ" selectedElement="_LtBuYIf-EfCOHddW-UyFKQ" horizontal="true">
+      <children xsi:type="advanced:PerspectiveStack" xmi:id="_LtBuYIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.perspectivestack" containerData="7500" selectedElement="_LxL1oof-EfCOHddW-UyFKQ">
+        <children xsi:type="advanced:Perspective" xmi:id="_LxL1oof-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.perspective.defaultperspective" selectedElement="_LxPgAIf-EfCOHddW-UyFKQ" label="Default Perspective" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/home.png">
+          <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.ui.externaltools.ExternalToolMenuDelegateToolbar,persp.hideToolbarSC:com.vordel.rcp.policystudio.command.compareStore,persp.hideToolbarSC:com.vordel.rcp.policystudio.command.importConfigurationFragment,persp.hideToolbarSC:com.vordel.rcp.policystudio.command.saveDeploymentArchive,persp.hideToolbarSC:com.vordel.client.gui.policystudio.actions.DeployAction,persp.hideToolbarSC:org.eclipse.ui.help.helpContents,"/>
+          <tags>persp.viewSC:org.eclipse.ui.console.ConsoleView</tags>
+          <tags>persp.actionSet:org.eclipse.search.searchActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.annotationNavigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.navigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.convertLineDelimitersTo</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.keyBindings</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.openFiles</tags>
+          <children xsi:type="basic:PartSashContainer" xmi:id="_LxPgAIf-EfCOHddW-UyFKQ" selectedElement="_LxPgAYf-EfCOHddW-UyFKQ" horizontal="true">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_LxPgAYf-EfCOHddW-UyFKQ" containerData="7000" selectedElement="_LxPgAof-EfCOHddW-UyFKQ">
+              <children xsi:type="advanced:Placeholder" xmi:id="_LxPgAof-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.HomeView" containerData="7500" ref="_LxL1oIf-EfCOHddW-UyFKQ" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:Other</tags>
+                <tags>Standalone</tags>
+              </children>
+              <children xsi:type="basic:PartStack" xmi:id="_LxPgA4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.console.ConsoleViewMStack" toBeRendered="false" containerData="2500">
+                <children xsi:type="advanced:Placeholder" xmi:id="_LxPgBIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.console.ConsoleView" toBeRendered="false" ref="_LxL1oYf-EfCOHddW-UyFKQ" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+              </children>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_LxPgBYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editorss" toBeRendered="false" containerData="3000" ref="_LxKngIf-EfCOHddW-UyFKQ"/>
+          </children>
+        </children>
+      </children>
+      <children xsi:type="basic:PartStack" xmi:id="_LtBuYYf-EfCOHddW-UyFKQ" elementId="stickyFolderRight" toBeRendered="false" containerData="2500">
+        <children xsi:type="advanced:Placeholder" xmi:id="_LtBuYof-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.HelpView" toBeRendered="false" ref="_LtAgQIf-EfCOHddW-UyFKQ" closeable="true">
+          <tags>View</tags>
+          <tags>categoryTag:Help</tags>
+        </children>
+        <children xsi:type="advanced:Placeholder" xmi:id="_LtBuY4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.internal.introview" toBeRendered="false" ref="_LtBHUIf-EfCOHddW-UyFKQ" closeable="true">
+          <tags>View</tags>
+          <tags>categoryTag:General</tags>
+        </children>
+      </children>
+    </children>
+    <sharedElements xsi:type="basic:Part" xmi:id="_LtAgQIf-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.HelpView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Help" iconURI="platform:/plugin/org.eclipse.help.ui/icons/view16/help_view.gif" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewClass" value="org.eclipse.help.ui.internal.views.HelpView"/>
+      <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.help.ui"/>
+      <tags>View</tags>
+      <tags>categoryTag:Help</tags>
+    </sharedElements>
+    <sharedElements xsi:type="basic:Part" xmi:id="_LtBHUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.internal.introview" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Welcome" iconURI="platform:/plugin/org.eclipse.ui/icons/full/eview16/defaultview_misc.png" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.ViewIntroAdapterPart"/>
+      <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui"/>
+      <tags>View</tags>
+      <tags>categoryTag:General</tags>
+    </sharedElements>
+    <sharedElements xsi:type="advanced:Area" xmi:id="_LxKngIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editorss">
+      <children xsi:type="basic:PartStack" xmi:id="_LxKngYf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.primaryDataStack">
+        <tags>org.eclipse.e4.primaryDataStack</tags>
+        <tags>EditorStack</tags>
+      </children>
+    </sharedElements>
+    <sharedElements xsi:type="basic:Part" xmi:id="_LxL1oIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.HomeView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="HOME_VIEW" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/home.png" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.HomeView"/>
+      <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view/>"/>
+      <tags>View</tags>
+      <tags>categoryTag:Other</tags>
+      <tags>activeOnClose</tags>
+      <menus xmi:id="_LxbtQIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.HomeView">
+        <tags>ViewMenu</tags>
+        <tags>menuContribution:menu</tags>
+      </menus>
+      <toolbar xmi:id="_LxbtQYf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.HomeView"/>
+    </sharedElements>
+    <sharedElements xsi:type="basic:Part" xmi:id="_LxL1oYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.console.ConsoleView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Console" iconURI="platform:/plugin/org.eclipse.ui.console/icons/full/cview16/console_view.png" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.console.ConsoleView"/>
+      <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.console"/>
+      <tags>View</tags>
+      <tags>categoryTag:General</tags>
+    </sharedElements>
+    <trimBars xmi:id="_Ljq-E4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.main.toolbar" contributorURI="platform:/plugin/org.eclipse.ui.workbench">
+      <children xsi:type="menu:ToolBar" xmi:id="_LvOt0If-EfCOHddW-UyFKQ" elementId="additions" toBeRendered="false">
+        <tags>toolbarSeparator</tags>
+        <children xsi:type="menu:ToolBarSeparator" xmi:id="_LvOt0Yf-EfCOHddW-UyFKQ" elementId="additions" toBeRendered="false"/>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_LvPU4If-EfCOHddW-UyFKQ" elementId="PerspectiveSpacer" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.renderers.swt/org.eclipse.e4.ui.workbench.renderers.swt.LayoutModifierToolControl">
+        <tags>stretch</tags>
+        <tags>SHOW_RESTORE_MENU</tags>
+      </children>
+    </trimBars>
+    <trimBars xmi:id="_Ljq-FIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.trim.status" contributorURI="platform:/plugin/org.eclipse.ui.workbench" side="Bottom">
+      <children xsi:type="menu:ToolControl" xmi:id="_LvU0cIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.StatusLine" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.StandardTrim">
+        <tags>stretch</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_LvnIUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.HeapStatus" toBeRendered="false" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.StandardTrim">
+        <tags>Draggable</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_LwLJAIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ProgressBar" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.StandardTrim">
+        <tags>Draggable</tags>
+      </children>
+    </trimBars>
+    <trimBars xmi:id="_Ljq-FYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.trim.vertical1" contributorURI="platform:/plugin/org.eclipse.ui.workbench" side="Left"/>
+    <trimBars xmi:id="_Ljq-Fof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.trim.vertical2" contributorURI="platform:/plugin/org.eclipse.ui.workbench" side="Right"/>
+  </children>
+  <bindingTables xmi:id="_Ljq-F4f-EfCOHddW-UyFKQ" contributorURI="platform:/plugin/org.eclipse.ui.workbench" bindingContext="_Ljq-GIf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkTQPIf-EfCOHddW-UyFKQ" keySequence="CTRL+A" command="_LkBjgof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQPYf-EfCOHddW-UyFKQ" keySequence="CTRL+C" command="_Lj_uRof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQPof-EfCOHddW-UyFKQ" keySequence="ALT+F11" command="_LkA8l4f-EfCOHddW-UyFKQ">
+      <tags>platform:win32</tags>
+    </bindings>
+    <bindings xmi:id="_LkT3T4f-EfCOHddW-UyFKQ" keySequence="CTRL+1" command="_LkCKm4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3VYf-EfCOHddW-UyFKQ" keySequence="SHIFT+INSERT" command="_LkAVgIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeUof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+L" command="_LkA8iIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeXYf-EfCOHddW-UyFKQ" keySequence="CTRL+X" command="_LkAVfof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeXof-EfCOHddW-UyFKQ" keySequence="CTRL+Y" command="_LkCKeYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeYYf-EfCOHddW-UyFKQ" keySequence="CTRL+Z" command="_LkAVc4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVscYf-EfCOHddW-UyFKQ" keySequence="ALT+PAGE_UP" command="_LkCKiof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVscof-EfCOHddW-UyFKQ" keySequence="CTRL+V" command="_LkAVgIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsc4f-EfCOHddW-UyFKQ" keySequence="ALT+PAGE_DOWN" command="_LkBjlIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsfIf-EfCOHddW-UyFKQ" keySequence="SHIFT+DEL" command="_LkAVfof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsf4f-EfCOHddW-UyFKQ" keySequence="CTRL+INSERT" command="_Lj_uRof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTgof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+SPACE" command="_Lj_uTIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTi4f-EfCOHddW-UyFKQ" keySequence="CTRL+PAGE_UP" command="_LkA8a4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTjIf-EfCOHddW-UyFKQ" keySequence="CTRL+PAGE_DOWN" command="_Lj_HIYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTjof-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+F3" command="_LkA8Uof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhpof-EfCOHddW-UyFKQ" keySequence="CTRL+SPACE" command="_LkAVUIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYItIf-EfCOHddW-UyFKQ" keySequence="CTRL+F10" command="_LkA8Zof-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkO-wIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.textEditorScope" bindingContext="_LkEmsIf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkSpIIf-EfCOHddW-UyFKQ" keySequence="END" command="_LkA8bof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkSpIYf-EfCOHddW-UyFKQ" keySequence="INSERT" command="_LkA8WIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkSpJIf-EfCOHddW-UyFKQ" keySequence="CTRL+J" command="_LkA8bYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkSpJYf-EfCOHddW-UyFKQ" keySequence="CTRL+K" command="_LkBjiYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQMIf-EfCOHddW-UyFKQ" keySequence="F2" command="_Lj_uMIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQMYf-EfCOHddW-UyFKQ" keySequence="CTRL+L" command="_LkAVaYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3QIf-EfCOHddW-UyFKQ" keySequence="CTRL+D" command="_LkA8fYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3RYf-EfCOHddW-UyFKQ" keySequence="HOME" command="_LkBjYYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Rof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+X" command="_Lj_uVof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3R4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+Y" command="_LkA8iYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Sof-EfCOHddW-UyFKQ" keySequence="CTRL+=" command="_LkA8kof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3TIf-EfCOHddW-UyFKQ" keySequence="ALT+/" command="_LkBjZ4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Tof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+Q" command="_LkCKg4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3UIf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+A" command="_LkAVbIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3U4f-EfCOHddW-UyFKQ" keySequence="SHIFT+END" command="_LkA8mof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Vof-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Y" command="_Lj_uMof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeUIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+J" command="_LkBjsof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeUYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+K" command="_LkBjcYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeU4f-EfCOHddW-UyFKQ" keySequence="SHIFT+CR" command="_LkBjYIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeXIf-EfCOHddW-UyFKQ" keySequence="SHIFT+HOME" command="_LkA8d4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeYof-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+J" command="_LkCKk4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFZof-EfCOHddW-UyFKQ" keySequence="ALT+ARROW_UP" command="_LkCKiYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFaYf-EfCOHddW-UyFKQ" keySequence="ALT+ARROW_DOWN" command="_LkBjn4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsd4f-EfCOHddW-UyFKQ" keySequence="CTRL+DEL" command="_LkAVa4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVseIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+DEL" command="_LkAVWIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsfYf-EfCOHddW-UyFKQ" keySequence="CTRL+END" command="_LkBjpof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsfof-EfCOHddW-UyFKQ" keySequence="CTRL+BS" command="_Lj_uPof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsgYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+NUMPAD_MULTIPLY" command="_LkCKkYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTgIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+NUMPAD_DIVIDE" command="_LkA8XYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWThIf-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_UP" command="_LkBjd4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWThof-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_DOWN" command="_LkCKnof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTiIf-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_LEFT" command="_Lj_uP4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTiof-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_RIGHT" command="_LkCKe4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTjYf-EfCOHddW-UyFKQ" keySequence="CTRL+HOME" command="_LkAVf4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6l4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+INSERT" command="_LkBjmYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6mof-EfCOHddW-UyFKQ" keySequence="CTRL+NUMPAD_MULTIPLY" command="_LkCKf4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6nYf-EfCOHddW-UyFKQ" keySequence="CTRL+NUMPAD_ADD" command="_LkBjjIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6n4f-EfCOHddW-UyFKQ" keySequence="CTRL++" command="_LkA8kof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6oYf-EfCOHddW-UyFKQ" keySequence="CTRL+NUMPAD_SUBTRACT" command="_LkAVmYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhoYf-EfCOHddW-UyFKQ" keySequence="CTRL+-" command="_LkA8iof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhoof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+CR" command="_LkA8UIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhpYf-EfCOHddW-UyFKQ" keySequence="CTRL+NUMPAD_DIVIDE" command="_LkBje4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhrIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+ARROW_LEFT" command="_LkBjZIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhrYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+ARROW_RIGHT" command="_LkBjpIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYIsYf-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+ARROW_UP" command="_LkBjqof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYIsof-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+ARROW_DOWN" command="_LkBjlof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYItYf-EfCOHddW-UyFKQ" keySequence="CTRL+F10" command="_LkAVlIf-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkSpIof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structuredTextEditorScope" bindingContext="_LkEms4f-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkSpI4f-EfCOHddW-UyFKQ" keySequence="CTRL+I" command="_LkAVk4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQMof-EfCOHddW-UyFKQ" keySequence="F3" command="_LkAVZ4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQOIf-EfCOHddW-UyFKQ" keySequence="CTRL+O" command="_LkAVh4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3SIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+\" command="_LkBjb4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3TYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+P" command="_LkAVbYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeVof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+A" command="_LkCKn4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeWIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+C" command="_LkA8lIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeWof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+F" command="_LkCKeof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeZof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+>" command="_LkAVbof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTgYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+/" command="_LkAVU4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6kYf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+ARROW_UP" command="_LkBjl4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6kof-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+ARROW_DOWN" command="_LkCKdof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6k4f-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+ARROW_LEFT" command="_LkA8V4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6lIf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+ARROW_RIGHT" command="_LkA8eIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhqof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+ARROW_UP" command="_LkBjsIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhq4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+ARROW_DOWN" command="_LkBjsYf-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkSpJof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.window" bindingContext="_LjrlIIf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkSpJ4f-EfCOHddW-UyFKQ" keySequence="F2" command="_LkAVhYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQN4f-EfCOHddW-UyFKQ" keySequence="F5" command="_LkA8b4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQOof-EfCOHddW-UyFKQ" keySequence="F6" command="_LkA8WYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQO4f-EfCOHddW-UyFKQ" keySequence="ALT+F7" command="_LkAVgYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3QYf-EfCOHddW-UyFKQ" keySequence="CTRL+E" command="_LkAVZof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Qof-EfCOHddW-UyFKQ" keySequence="CTRL+F" command="_LkA8kYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3SYf-EfCOHddW-UyFKQ" keySequence="ALT+-" command="_LkAVVYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3S4f-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+N" command="_LkAVeYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3UYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+S" command="_LkA8gof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3Uof-EfCOHddW-UyFKQ" keySequence="CTRL+3" command="_Lj_HIof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkT3VIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+I" command="_LkAVWYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeVIf-EfCOHddW-UyFKQ" keySequence="SHIFT+F5" command="_LkBjoIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeVYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+A" command="_Lj_uSof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeV4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+B" command="_LkBjcof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeWYf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+E" command="_LkBjkof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeW4f-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+W" command="_LkBjqYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeZIf-EfCOHddW-UyFKQ" keySequence="ALT+CR" command="_Lj_uQIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFYIf-EfCOHddW-UyFKQ" keySequence="CTRL+_" command="_Lj_uU4f-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkVFYYf-EfCOHddW-UyFKQ" elementId="Splitter.isHorizontal" name="Splitter.isHorizontal" value="true"/>
+    </bindings>
+    <bindings xmi:id="_LkVFY4f-EfCOHddW-UyFKQ" keySequence="CTRL+P" command="_LkAVkof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFZYf-EfCOHddW-UyFKQ" keySequence="CTRL+Q" command="_LkA8X4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFaIf-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+B" command="_LkBjh4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFaof-EfCOHddW-UyFKQ" keySequence="CTRL+S" command="_LkA8jIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFa4f-EfCOHddW-UyFKQ" keySequence="ALT+ARROW_LEFT" command="_LkA8aof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVscIf-EfCOHddW-UyFKQ" keySequence="ALT+ARROW_RIGHT" command="_LkA8UYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsdYf-EfCOHddW-UyFKQ" keySequence="CTRL+{" command="_Lj_uU4f-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkVsdof-EfCOHddW-UyFKQ" elementId="Splitter.isHorizontal" name="Splitter.isHorizontal" value="false"/>
+    </bindings>
+    <bindings xmi:id="_LkVseYf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q L" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkVseof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.pde.runtime.LogView"/>
+    </bindings>
+    <bindings xmi:id="_LkVse4f-EfCOHddW-UyFKQ" keySequence="DEL" command="_LkBjaIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsgIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+NUMPAD_MULTIPLY" command="_LkA8f4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVshYf-EfCOHddW-UyFKQ" keySequence="CTRL+F6" command="_LkA8m4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVshof-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+NUMPAD_DIVIDE" command="_LkAVQIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTg4f-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_UP" command="_LkAVdYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWThYf-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_DOWN" command="_LkA8Yof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTh4f-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_LEFT" command="_LkBjaYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTiYf-EfCOHddW-UyFKQ" keySequence="CTRL+ARROW_RIGHT" command="_LkAVgof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkWTj4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+F7" command="_LkBjeIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6kIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+F8" command="_Lj_uUYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6lYf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q X" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkW6lof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.ui.views.ProblemView"/>
+    </bindings>
+    <bindings xmi:id="_LkW6mIf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q Z" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkW6mYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.team.ui.GenericHistoryView"/>
+    </bindings>
+    <bindings xmi:id="_LkW6m4f-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q Y" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkW6nIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.team.sync.views.SynchronizeView"/>
+    </bindings>
+    <bindings xmi:id="_LkW6nof-EfCOHddW-UyFKQ" keySequence="CTRL++" command="_LkA8Xof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkW6oIf-EfCOHddW-UyFKQ" keySequence="CTRL+," command="_LkAVg4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhoIf-EfCOHddW-UyFKQ" keySequence="CTRL+-" command="_LkA8j4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXho4f-EfCOHddW-UyFKQ" keySequence="CTRL+." command="_LkBjrIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhpIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+F6" command="_LkA8kIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhp4f-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+F7" command="_LkBjqIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkXhqIf-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q O" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkXhqYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.ui.views.ContentOutline"/>
+    </bindings>
+    <bindings xmi:id="_LkXhrof-EfCOHddW-UyFKQ" keySequence="ALT+SHIFT+Q S" command="_LkBjfof-EfCOHddW-UyFKQ">
+      <parameters xmi:id="_LkXhr4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.search.ui.views.SearchView"/>
+    </bindings>
+    <bindings xmi:id="_LkXhsIf-EfCOHddW-UyFKQ" keySequence="CTRL+F7" command="_Lj_uR4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYIsIf-EfCOHddW-UyFKQ" keySequence="CTRL+F8" command="_LkCKnYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkYIs4f-EfCOHddW-UyFKQ" keySequence="CTRL+F9" command="_LkBjmIf-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkTQM4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.memoryview" bindingContext="_LkEmvYf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkTQNIf-EfCOHddW-UyFKQ" keySequence="CTRL+N" command="_LkA8mIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeY4f-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+M" command="_LkBjeof-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkUeZYf-EfCOHddW-UyFKQ" keySequence="ALT+CTRL+N" command="_LkBjkYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFbIf-EfCOHddW-UyFKQ" keySequence="CTRL+T" command="_Lj_uNYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsdIf-EfCOHddW-UyFKQ" keySequence="CTRL+W" command="_LkA8ZIf-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkTQNYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.debugging" bindingContext="_LkEmwIf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkTQNof-EfCOHddW-UyFKQ" keySequence="F5" command="_LkA8VIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkTQOYf-EfCOHddW-UyFKQ" keySequence="F6" command="_LkBjbIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFYof-EfCOHddW-UyFKQ" keySequence="F7" command="_LkBjs4f-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFZIf-EfCOHddW-UyFKQ" keySequence="F8" command="_LkAVmIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVFZ4f-EfCOHddW-UyFKQ" keySequence="CTRL+R" command="_Lj_uUIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsgof-EfCOHddW-UyFKQ" keySequence="CTRL+F2" command="_LkAVWof-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkT3Q4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.memory.abstractasynctablerendering" bindingContext="_LkEmwYf-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkT3RIf-EfCOHddW-UyFKQ" keySequence="CTRL+G" command="_LkAVRIf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVsg4f-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+," command="_LkA8YYf-EfCOHddW-UyFKQ"/>
+    <bindings xmi:id="_LkVshIf-EfCOHddW-UyFKQ" keySequence="CTRL+SHIFT+." command="_LkAVQ4f-EfCOHddW-UyFKQ"/>
+  </bindingTables>
+  <bindingTables xmi:id="_LkUeX4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.console" bindingContext="_LkEmsof-EfCOHddW-UyFKQ">
+    <bindings xmi:id="_LkUeYIf-EfCOHddW-UyFKQ" keySequence="CTRL+Z" command="_LkBjp4f-EfCOHddW-UyFKQ">
+      <tags>platform:win32</tags>
+    </bindings>
+  </bindingTables>
+  <bindingTables xmi:id="_LufuAYf-EfCOHddW-UyFKQ" bindingContext="_LufuAIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LugVEYf-EfCOHddW-UyFKQ" bindingContext="_LugVEIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LugVE4f-EfCOHddW-UyFKQ" bindingContext="_LugVEof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LugVFYf-EfCOHddW-UyFKQ" bindingContext="_LugVFIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LugVF4f-EfCOHddW-UyFKQ" bindingContext="_LugVFof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LugVGYf-EfCOHddW-UyFKQ" bindingContext="_LugVGIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8IYf-EfCOHddW-UyFKQ" bindingContext="_Lug8IIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8I4f-EfCOHddW-UyFKQ" bindingContext="_Lug8Iof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8JYf-EfCOHddW-UyFKQ" bindingContext="_Lug8JIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8J4f-EfCOHddW-UyFKQ" bindingContext="_Lug8Jof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8KYf-EfCOHddW-UyFKQ" bindingContext="_Lug8KIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_Lug8K4f-EfCOHddW-UyFKQ" bindingContext="_Lug8Kof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LuhjMYf-EfCOHddW-UyFKQ" bindingContext="_LuhjMIf-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LuhjM4f-EfCOHddW-UyFKQ" bindingContext="_LuhjMof-EfCOHddW-UyFKQ"/>
+  <bindingTables xmi:id="_LuhjNYf-EfCOHddW-UyFKQ" bindingContext="_LuhjNIf-EfCOHddW-UyFKQ"/>
+  <rootContext xmi:id="_Ljq-GIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.dialogAndWindow" contributorURI="platform:/plugin/org.eclipse.ui.workbench" name="In Dialogs and Windows" description="Either a dialog or a window is open">
+    <children xmi:id="_LjrlIIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.window" contributorURI="platform:/plugin/org.eclipse.ui.workbench" name="In Windows" description="A window is open">
+      <children xmi:id="_LjrlIYf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.contexts.views" contributorURI="platform:/plugin/org.eclipse.ui.workbench" name="%bindingcontext.name.bindingView"/>
+      <children xmi:id="_LkD_oIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.BreakpointView" name="In Breakpoints View" description="The breakpoints view context"/>
+      <children xmi:id="_LkEmsIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.textEditorScope" name="Editing Text" description="Editing Text Context">
+        <children xmi:id="_LkEms4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structuredTextEditorScope" name="Editing in Structured Text Editors" description="Editing in Structured Text Editors">
+          <children xmi:id="_LkEmtIf-EfCOHddW-UyFKQ" elementId="org.eclipse.core.runtime.xml" name="Editing XML Source" description="Editing XML Source"/>
+          <children xmi:id="_LkEmtYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.occurrences" name="XML Source Occurrences" description="XML Source Occurrences"/>
+          <children xmi:id="_LkEmtof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.grammar" name="XML Source Grammar" description="XML Source Grammar"/>
+          <children xmi:id="_LkEmt4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.navigation" name="XML Source Navigation" description="XML Source Navigation"/>
+          <children xmi:id="_LkEmuIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.comments" name="XML Source Comments" description="XML Source Comments"/>
+          <children xmi:id="_LkEmu4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.expand" name="XML Source Expand/Collapse" description="XML Source Expand/Collapse"/>
+          <children xmi:id="_LkEmvof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.cleanup" name="XML Source Cleanup" description="XML Source Cleanup"/>
+          <children xmi:id="_LkEmv4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.comments" name="Source Comments in Structured Text Editors" description="Source Comments in Structured Text Editors"/>
+          <children xmi:id="_LkEmwof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.selection" name="XML Source Selection" description="XML Source Selection"/>
+          <children xmi:id="_LkEmw4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.dependencies" name="XML Source Dependencies" description="XML Source Dependencies"/>
+        </children>
+      </children>
+      <children xmi:id="_LkEmsof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.console" name="In I/O Console" description="In I/O console"/>
+      <children xmi:id="_LkEmuYf-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.compareEditorScope" name="Comparing in an Editor" description="Comparing in an Editor"/>
+      <children xmi:id="_LkEmvIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.console.ConsoleView" name="In Console View" description="In Console View"/>
+      <children xmi:id="_LkEmvYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.memoryview" name="In Memory View" description="In memory view"/>
+      <children xmi:id="_LkEmwIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.debugging" name="Debugging" description="Debugging programs">
+        <children xmi:id="_LkEmwYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.memory.abstractasynctablerendering" name="In Table Memory Rendering" description="In Table Memory Rendering"/>
+      </children>
+    </children>
+    <children xmi:id="_LjrlIof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.dialog" contributorURI="platform:/plugin/org.eclipse.ui.workbench" name="In Dialogs" description="A dialog is open"/>
+  </rootContext>
+  <rootContext xmi:id="_LkEmsYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.actionSet" name="Action Set" description="Parent context for action sets"/>
+  <rootContext xmi:id="_LkEmuof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.contexts.workbenchMenu" name="Workbench Menu" description="When no Workbench windows are active"/>
+  <rootContext xmi:id="_LufuAIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.breakpointActionSet" name="Auto::org.eclipse.debug.ui.breakpointActionSet"/>
+  <rootContext xmi:id="_LugVEIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.debugActionSet" name="Auto::org.eclipse.debug.ui.debugActionSet"/>
+  <rootContext xmi:id="_LugVEof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.launchActionSet" name="Auto::org.eclipse.debug.ui.launchActionSet"/>
+  <rootContext xmi:id="_LugVFIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.profileActionSet" name="Auto::org.eclipse.debug.ui.profileActionSet"/>
+  <rootContext xmi:id="_LugVFof-EfCOHddW-UyFKQ" elementId="org.eclipse.search.searchActionSet" name="Auto::org.eclipse.search.searchActionSet"/>
+  <rootContext xmi:id="_LugVGIf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.actionSet" name="Auto::org.eclipse.team.ui.actionSet"/>
+  <rootContext xmi:id="_Lug8IIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.actionSet.annotationNavigation" name="Auto::org.eclipse.ui.edit.text.actionSet.annotationNavigation"/>
+  <rootContext xmi:id="_Lug8Iof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.actionSet.navigation" name="Auto::org.eclipse.ui.edit.text.actionSet.navigation"/>
+  <rootContext xmi:id="_Lug8JIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.actionSet.convertLineDelimitersTo" name="Auto::org.eclipse.ui.edit.text.actionSet.convertLineDelimitersTo"/>
+  <rootContext xmi:id="_Lug8Jof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.NavigateActionSet" name="Auto::org.eclipse.ui.NavigateActionSet"/>
+  <rootContext xmi:id="_Lug8KIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.actionSet.keyBindings" name="Auto::org.eclipse.ui.actionSet.keyBindings"/>
+  <rootContext xmi:id="_Lug8Kof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.WorkingSetModificationActionSet" name="Auto::org.eclipse.ui.WorkingSetModificationActionSet"/>
+  <rootContext xmi:id="_LuhjMIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.WorkingSetActionSet" name="Auto::org.eclipse.ui.WorkingSetActionSet"/>
+  <rootContext xmi:id="_LuhjMof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.actionSet.openFiles" name="Auto::org.eclipse.ui.actionSet.openFiles"/>
+  <rootContext xmi:id="_LuhjNIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.actionSet.presentation" name="Auto::org.eclipse.ui.edit.text.actionSet.presentation"/>
+  <descriptors xmi:id="_LmJqUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.compatibility.editor" allowMultiple="true" category="org.eclipse.e4.primaryDataStack" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor">
+    <tags>Editor</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmMtoIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.HomeView" label="HOME_VIEW" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/home.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.HomeView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmQYAIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.ErrorLogView" label="Deployment Error Log" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/error_log.gif" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.ErrorLogView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmQ_EIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.ReferencesView" label="Show All References" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/find.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.ReferencesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmQ_EYf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.BrokenReferencesView" label="Broken References View" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/application.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.BrokenReferencesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmRmIIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.ConfigurationView" label="Navigator" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/policy.png" tooltip="" allowMultiple="true" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.ConfigurationView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmRmIYf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.cs.view.CSNavigatorView" label="Configuration Navigator" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/offline_projects.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.cs.view.CSNavigatorView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmSNMIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.SecurityConstraintsView" label="Check Security Constraints" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/application.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.SecurityConstraintsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmSNMYf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.WorkspaceNavigatorView" label="Workspace" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/application.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.WorkspaceNavigatorView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmS0QIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.view.UpgradeResolutionView" label="Upgrade Log Analysis" iconURI="platform:/plugin/com.vordel.rcp.policystudio/icons/application.png" tooltip="" category="Other" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="com.vordel.client.gui.policystudio.view.UpgradeResolutionView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="com.vordel.rcp.policystudio"/>
+    <tags>View</tags>
+    <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmS0QYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.DebugView" label="Debug" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/debug_view.png" tooltip="" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.launch.LaunchView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmTbUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.BreakpointView" label="Breakpoints" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/breakpoint_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.breakpoints.BreakpointsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmUCYIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.VariableView" label="Variables" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/variable_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.variables.VariablesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmUCYYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.ExpressionView" label="Expressions" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/watchlist_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.expression.ExpressionView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmUCYof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.RegisterView" label="Registers" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/register_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.registers.RegistersView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmUpcIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.ModuleView" label="Modules" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/module_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.modules.ModulesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmVQgIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.MemoryView" label="Memory" iconURI="platform:/plugin/org.eclipse.debug.ui/icons/full/eview16/memory_view.png" tooltip="" allowMultiple="true" category="Debug" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.debug.internal.ui.views.memory.MemoryView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.debug.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Debug</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmVQgYf-EfCOHddW-UyFKQ" elementId="org.eclipse.gef.ui.palette_view" label="Palette" iconURI="platform:/plugin/org.eclipse.gef/icons/palette_view.gif" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.gef.ui.views.palette.PaletteView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.gef"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmV3kIf-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.HelpView" label="Help" iconURI="platform:/plugin/org.eclipse.help.ui/icons/view16/help_view.gif" tooltip="" category="Help" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.help.ui.internal.views.HelpView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.help.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Help</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmV3kYf-EfCOHddW-UyFKQ" elementId="org.eclipse.search.SearchResultView" label="Classic Search" iconURI="platform:/plugin/org.eclipse.search/icons/full/eview16/searchres.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.search.internal.ui.SearchResultView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.search"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmWeoIf-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.views.SearchView" label="Search" iconURI="platform:/plugin/org.eclipse.search/icons/full/eview16/searchres.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.search2.internal.ui.SearchView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.search"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmWeoYf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.sync.views.SynchronizeView" label="Synchronize" iconURI="platform:/plugin/org.eclipse.team.ui/icons/full/eview16/synch_synch.png" tooltip="" allowMultiple="true" category="Team" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.team.internal.ui.synchronize.SynchronizeView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.team.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Team</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmXFsIf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.GenericHistoryView" label="History" iconURI="platform:/plugin/org.eclipse.team.ui/icons/full/eview16/history_view.png" tooltip="" allowMultiple="true" category="Team" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.team.internal.ui.history.GenericHistoryView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.team.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Team</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmXFsYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.internal.introview" label="Welcome" iconURI="platform:/plugin/org.eclipse.ui/icons/full/eview16/defaultview_misc.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.ViewIntroAdapterPart"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmXswIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.console.ConsoleView" label="Console" iconURI="platform:/plugin/org.eclipse.ui.console/icons/full/cview16/console_view.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.console.ConsoleView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.console"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmXswYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.ProgressView" label="Progress" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/pview.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.progress.ProgressView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmYT0If-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.ResourceNavigator" label="Navigator" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/filenav_nav.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.views.navigator.ResourceNavigator"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmYT0Yf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.BookmarkView" label="Bookmarks" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/bkmrk_nav.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.markers.BookmarksView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmY64If-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.TaskList" label="Tasks" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/tasks_tsk.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.markers.TasksView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmY64Yf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.ProblemView" label="Problems" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/problems_view.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.markers.ProblemsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmZh8If-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.AllMarkersView" label="Markers" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/problems_view.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.markers.AllMarkersView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmZh8Yf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigator.ProjectExplorer" label="Project Explorer" iconURI="platform:/plugin/org.eclipse.ui.navigator.resources/icons/full/eview16/resource_persp.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.navigator.resources.ProjectExplorer"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.navigator.resources"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmZh8of-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.PropertySheet" label="Properties" iconURI="platform:/plugin/org.eclipse.ui.views/icons/full/eview16/prop_ps.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.views.properties.PropertySheet"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.views"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmaJAIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.ContentOutline" label="Outline" iconURI="platform:/plugin/org.eclipse.ui.views/icons/full/eview16/outline_co.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.views.contentoutline.ContentOutline"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.views"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmaJAYf-EfCOHddW-UyFKQ" elementId="org.eclipse.pde.runtime.LogView" label="Error Log" iconURI="platform:/plugin/org.eclipse.ui.views.log/icons/eview16/error_log.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.log.LogView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.views.log"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmawEIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.minimap.MinimapView" label="Minimap" iconURI="platform:/plugin/org.eclipse.ui.workbench.texteditor/icons/full/eview16/minimap.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.minimap.MinimapView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.workbench.texteditor"/>
+    <tags>View</tags>
+    <tags>categoryTag:General</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmbXIIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.views.annotations.XMLAnnotationsView" label="Documentation" iconURI="platform:/plugin/org.eclipse.wst.xml.ui/icons/full/obj16/comment_obj.gif" tooltip="" category="XML" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wst.xml.ui.internal.views.annotations.XMLAnnotationsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wst.xml.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:XML</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmbXIYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.contentmodel.view" label="Content Model" iconURI="platform:/plugin/org.eclipse.wst.xml.ui/icons/full/view16/hierarchy.gif" tooltip="" category="XML" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wst.xml.ui.internal.views.contentmodel.ContentModelView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wst.xml.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:XML</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmbXIof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.views.XPathView" label="XPath" iconURI="platform:/plugin/org.eclipse.wst.xml.xpath.ui/icons/full/xpath.gif" tooltip="" category="XML" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wst.xml.xpath.ui.internal.views.XPathView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wst.xml.xpath.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:XML</tags>
+  </descriptors>
+  <descriptors xmi:id="_LmclQIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xsl.ui.view.outline" label="Stylesheet Model" iconURI="platform:/plugin/org.eclipse.wst.xsl.ui/icons/full/hierarchy.gif" tooltip="" category="XML" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wst.xsl.ui.internal.views.stylesheet.StylesheetModelView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wst.xsl.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:XML</tags>
+  </descriptors>
+  <commands xmi:id="_Lj_HIIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.pinEditor" commandName="Pin Editor" description="Pin the current editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_HIYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.nextTab" commandName="Next Tab" description="Switch to the next tab" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_HIof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.quickAccess" commandName="Quick Access" description="Quickly access UI elements" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uMIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.showInformation" commandName="Show Tooltip Description" description="Displays information for the current caret location in a focused hover" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uMYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.pageUp" commandName="Select Page Up" description="Select to the top of the page" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uMof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleWordWrap" commandName="Toggle Word Wrap" description="Toggle word wrap in the current text editor" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uM4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.pageUp" commandName="Page Up" description="Go up one page" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uNIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.columnPrevious" commandName="Previous Column" description="Go to the previous column" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uNYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.toggleMemoryMonitorsPane" commandName="Toggle Memory Monitors Pane" description="Toggle visibility of the Memory Monitors Pane" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uNof-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.openFileSearchPage" commandName="File Search" description="Open the Search dialog's file search page" category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uN4f-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.selectNextChange" commandName="Select Next Change" description="Select Next Change" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uOIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.copyBuildIdCommand" commandName="Copy Build Id Information To Clipboard" description="Copies the build identification information to the clipboard." category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uOYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.textEnd" commandName="Select Text End" description="Select to the end of the text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uOof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.views.XPathView.processor.xpathprocessor" commandName="XPath Processor" category="_Lj-gHIf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_Lj_uO4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.commands.radioStateParameter" name="State" optional="false"/>
+  </commands>
+  <commands xmi:id="_Lj_uPIf-EfCOHddW-UyFKQ" elementId="com.vordel.rcp.policystudio.command.saveDeploymentArchive" commandName="Deployment Package" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uPYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ltk.ui.refactoring.commands.renameResource" commandName="Rename Resource" description="Rename the selected resource and notify LTK participants." category="_Lj-gGYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uPof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.deletePreviousWord" commandName="Delete Previous Word" description="Delete the previous word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uP4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.wordPrevious" commandName="Previous Word" description="Go to the previous word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uQIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.properties" commandName="Properties" description="Display the properties of the selected item" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uQYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.preferences" commandName="Preferences" description="Open the preferences dialog" category="_Lj-gH4f-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_Lj_uQof-EfCOHddW-UyFKQ" elementId="preferencePageId" name="Preference Page"/>
+  </commands>
+  <commands xmi:id="_Lj_uQ4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.showRulerAnnotationInformation" commandName="Show Ruler Annotation Tooltip" description="Displays annotation information for the caret line in a focused hover" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uRIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.delimiter.unix" commandName="Convert Line Delimiters to Unix (LF, \n, 0A, &#xb6;)" description="Converts the line delimiters to Unix (LF, \n, 0A, &#xb6;)" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uRYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.activeContextInfo" commandName="Show activeContext Info" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uRof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.copy" commandName="Copy" description="Copy the selection to the clipboard" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uR4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.nextView" commandName="Next View" description="Switch to the next view" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uSIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.textStart" commandName="Select Text Start" description="Select to the beginning of the text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uSYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.cleanup.document" commandName="Cleanup Document..." description="Cleanup document" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uSof-EfCOHddW-UyFKQ" elementId="de.axway.mapping.ui.append" commandName="Append" description="%action.append.name" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uS4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.revertToSaved" commandName="Revert to Saved" description="Revert to the last saved state" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uTIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.contentAssist.contextInformation" commandName="Context Information" description="Show Context Information" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uTYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.properties.NewPropertySheetCommand" commandName="Properties" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uTof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.saveAs" commandName="Save As" description="Save the current contents to another location" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uT4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.addToWorkingSet" commandName="Add to Working Set" description="Adds the selected object to a working set." category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.RunToLine" commandName="Run to Line" description="Resume and break when execution reaches the current line" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uUYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.previousPerspective" commandName="Previous Perspective" description="Switch to the previous perspective" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uUof-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.TeamSynchronizingPerspective" commandName="Team Synchronizing" description="Open the Team Synchronizing Perspective" category="_Lj-gGIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uU4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.splitEditor" commandName="Toggle Split Editor" description="Split or join the currently active editor." category="_Lj-gH4f-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_Lj_uVIf-EfCOHddW-UyFKQ" elementId="Splitter.isHorizontal" name="Orientation" optional="false"/>
+  </commands>
+  <commands xmi:id="_Lj_uVYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.showChangeRulerInformation" commandName="Show Quick Diff Ruler Tooltip" description="Displays quick diff or revision information for the caret line in a focused hover" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_Lj_uVof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.upperCase" commandName="To Upper Case" description="Changes the selection to upper case" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVQIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.collapseAll" commandName="Collapse All" description="Collapse the current tree" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVQYf-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.copyAllRightToLeft" commandName="Copy All from Right to Left" description="Copy All Changes from Right to Left" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVQof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.goInto" commandName="Go Into" description="Navigate into the selected item" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVQ4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.command.nextpage" commandName="Next Page of Memory" description="Load next page of memory" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVRIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.command.gotoaddress" commandName="Go to Address" description="Go to Address" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVRYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.OpenRunConfigurations" commandName="Run..." description="Open run launch configuration dialog" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVRof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.maximizePart" commandName="Maximize Active View or Editor" description="Toggles maximize/restore state of active view or editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVR4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.lockToolBar" commandName="Toggle Lock Toolbars" description="Toggle the Lock on the Toolbars" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVSIf-EfCOHddW-UyFKQ" elementId="org.eclipse.gef.ui.palette_view" commandName="Palette" category="_Lj-gEYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVSYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.windowEnd" commandName="Select Window End" description="Select to the end of the window" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVSof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.views.XPathView.prefixes" commandName="&amp;Edit Namespace Prefixes" category="_Lj-gHIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVS4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.newEditor" commandName="Clone Editor" description="Open another editor on the active editor's input" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVTIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.minimizePart" commandName="Minimize Active View or Editor" description="Minimizes the active view or editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVTYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.Disconnect" commandName="Disconnect" description="Disconnect" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVTof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.format" commandName="Format" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVT4f-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.openSearchDialog" commandName="Open Search Dialog" description="Open the Search dialog" category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVUIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.contentAssist.proposals" commandName="Content Assist" description="Content Assist" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVUYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.up" commandName="Up" description="Navigate up one level" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVUof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.activateEditor" commandName="Activate Editor" description="Activate the editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVU4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.add.block.comment" commandName="Add Block Comment" description="Add Block Comment" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVVIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ToggleLineBreakpoint" commandName="Toggle Line Breakpoint" description="Creates or removes a line breakpoint" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVVYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.showSystemMenu" commandName="Show System Menu" description="Show the system menu" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVVof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.removeFromWorkingSet" commandName="Remove From Working Set" description="Removes the selected object from a working set." category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVV4f-EfCOHddW-UyFKQ" elementId="sed.tabletree.expandAll" commandName="Expand All" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVWIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.delete.line.to.end" commandName="Delete to End of Line" description="Delete to the end of a line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVWYf-EfCOHddW-UyFKQ" elementId="de.axway.mapping.ui.insert" commandName="Insert" description="%action.insert.name" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVWof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.Terminate" commandName="Terminate" description="Terminate" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVW4f-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.ignoreMissingPlaceholders" commandName="Do not warn of missing documentation" description="Sets the help preferences to no longer report a warning about the current set of missing documents." category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVXIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.savePerspective" commandName="Save Perspective As" description="Save the current perspective" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVXYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.deleteCompleted" commandName="Delete Completed Tasks" description="Delete the tasks marked as completed" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVXof-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.compareWithOther" commandName="Compare With Other Resource" description="Compare resources, clipboard contents or editors" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVX4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.move" commandName="Move..." description="Move the selected item" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVYIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.revisions.author.toggle" commandName="Toggle Revision Author Display" description="Toggles the display of the revision author" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVYYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.windowEnd" commandName="Window End" description="Go to the end of the window" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVYof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.perspectives.showPerspective" commandName="Show Perspective" description="Show a particular perspective" category="_Lj-gGIf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkAVY4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.perspectives.showPerspective.perspectiveId" name="Parameter"/>
+    <parameters xmi:id="_LkAVZIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.perspectives.showPerspective.newWindow" name="In New Window"/>
+  </commands>
+  <commands xmi:id="_LkAVZYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.linkWithEditor" commandName="Toggle Link with Editor" description="Toggles linking of a view's selection with the active editor's selection" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVZof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.openEditorDropDown" commandName="Quick Switch Editor" description="Open the editor drop down list" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVZ4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.open.file.from.source" commandName="Open Selection" description="Open an editor on the selected link" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVaIf-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.ignoreWhiteSpace" commandName="Ignore White Space" description="Ignore white space where applicable" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVaYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.line" commandName="Go to Line" description="Go to a specified line of text" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVaof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.quickdiff.revert" commandName="Revert Lines" description="Revert the current selection, block or deleted lines" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVa4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.deleteNextWord" commandName="Delete Next Word" description="Delete the next word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVbIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleBlockSelectionMode" commandName="Toggle Block Selection" description="Toggle block / column selection in the current text editor" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVbYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.goto.matching.bracket" commandName="Matching Character" description="Go to Matching Character" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVbof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.gotoMatchingTag" commandName="Matching Tag" description="Go to Matching Tag" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVb4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.disable.grammar.constraints" commandName="Turn off Grammar Constraints" description="Turn off grammar Constraints" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVcIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.goToResource" commandName="Go to" description="Go to a particular resource in the active view" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVcYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.resetPerspective" commandName="Reset Perspective" description="Reset the current perspective to its default state" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVcof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.lineUp" commandName="Select Line Up" description="Extend the selection to the previous line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVc4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.undo" commandName="Undo" description="Undo the last operation" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVdIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.buildLast" commandName="Repeat Working Set Build" description="Repeat the last working set build" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVdYf-EfCOHddW-UyFKQ" elementId="com.axway.commons.move.up" commandName="Move Up" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVdof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.buildProject" commandName="Build Project" description="Build the selected project" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVd4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.cut.line.to.end" commandName="Cut to End of Line" description="Cut to the end of a line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVeIf-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.copyLeftToRight" commandName="Copy from Left to Right" description="Copy Current Change from Left to Right" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVeYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.newQuickMenu" commandName="New menu" description="Open the New menu" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVeof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.openProject" commandName="Open Project" description="Open a project" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVe4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.actions.WatchCommand" commandName="Watch" description="Create a watch expression from the current selection and add it to the Expressions view" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVfIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.openWorkspace" commandName="Switch Workspace" description="Open the workspace selection dialog" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVfYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.closeAll" commandName="Close All" description="Close all editors" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVfof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.cut" commandName="Cut" description="Cut the selection to the clipboard" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVf4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.textStart" commandName="Text Start" description="Go to the beginning of the text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVgIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.paste" commandName="Paste" description="Paste from the clipboard" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVgYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.part.nextPage" commandName="Next Page" description="Switch to the next page" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVgof-EfCOHddW-UyFKQ" elementId="com.axway.commons.move.right" commandName="Move Right" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVg4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.previous" commandName="Previous" description="Navigate to the previous item" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVhIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.properties" commandName="Properties" description="Display the properties of the selected item's project " category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVhYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.rename" commandName="Rename" description="Rename the selected item" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVhof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.clear.mark" commandName="Clear Mark" description="Clear the mark" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVh4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.quick_outline" commandName="Quick Outline" description="Show the quick outline for the editor input" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAViIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.reload.dependencies" commandName="Reload Dependencies" description="Reload Dependencies" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAViYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.generate.xml" commandName="&amp;XML File..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAViof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.buildAll" commandName="Build All" description="Build all projects" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVi4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.columnPrevious" commandName="Select Previous Column" description="Select the previous column" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVjIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleShowSelectedElementOnly" commandName="Show Selected Element Only" description="Show Selected Element Only" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVjYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.cut.line.to.beginning" commandName="Cut to Beginning of Line" description="Cut to the beginning of a line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVjof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.export" commandName="Export" description="Export" category="_Lj-gHYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkAVj4f-EfCOHddW-UyFKQ" elementId="exportWizardId" name="Export Wizard"/>
+  </commands>
+  <commands xmi:id="_LkAVkIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.revisions.rendering.cycle" commandName="Cycle Revision Coloring Mode" description="Cycles through the available coloring modes for revisions" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVkYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ltk.ui.refactoring.commands.deleteResources" commandName="Delete Resources" description="Delete the selected resources and notify LTK participants." category="_Lj-gGYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVkof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.print" commandName="Print" description="Print" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVk4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.format.active.elements" commandName="Format Active Elements" description="Format active elements" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVlIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.showRulerContextMenu" commandName="Show Ruler Context Menu" description="Show the context menu for the ruler" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVlYf-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.closeTray" commandName="Close User Assistance Tray" description="Close the user assistance tray containing context help information and cheat sheets." category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVlof-EfCOHddW-UyFKQ" elementId="org.eclipse.ltk.ui.refactoring.commands.moveResources" commandName="Move Resources" description="Move the selected resources and notify LTK participants." category="_Lj-gGYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVl4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.copyConfigCommand" commandName="Copy Configuration Data To Clipboard" description="Copies the configuration data (system properties, installed bundles, etc) to the clipboard." category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVmIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.Resume" commandName="Resume" description="Resume" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkAVmYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.collapse" commandName="Collapse" description="Collapses the folded region at the current selection" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8UIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.smartEnterInverse" commandName="Insert Line Above Current Line" description="Adds a new line above the current line" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8UYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.forwardHistory" commandName="Forward History" description="Move forward in the editor navigation history" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Uof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.spy" commandName="Show Contributing Plug-in" description="Shows contribution information for the currently selected element" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8U4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.helpSearch" commandName="Help Search" description="Open the help search" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8VIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.StepInto" commandName="Step Into" description="Step into" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8VYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.restartWorkbench" commandName="Restart" description="Restart the workbench" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Vof-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.importer.openDirectory" commandName="Open Projects from File System..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8V4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structure.select.previous" commandName="Select Previous Element" description="Expand selection to include previous sibling" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8WIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleOverwrite" commandName="Toggle Overwrite" description="Toggle overwrite mode" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8WYf-EfCOHddW-UyFKQ" elementId="com.vordel.client.gui.policystudio.actions.DeployAction" commandName="Deploy" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Wof-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.performTextSearchProject" commandName="Find Text in Project" description="Searches the files in the project for specific text." category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8W4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.lineDown" commandName="Line Down" description="Go down one line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8XIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.rebuildAll" commandName="Rebuild All" description="Rebuild all projects" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8XYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.collapse_all" commandName="Collapse All" description="Collapses all folded regions" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Xof-EfCOHddW-UyFKQ" elementId="org.eclipse.gef.zoom_in" commandName="Zoom In" description="Zoom In" category="_Lj-gG4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8X4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.gotoLastEditPosition" commandName="Last Edit Location" description="Last edit location" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8YIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.open.hyperlink" commandName="Open Hyperlink" description="Opens the hyperlink at the caret location or opens a chooser if more than one hyperlink is available" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8YYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.command.prevpage" commandName="Previous Page of Memory" description="Load previous page of memory" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Yof-EfCOHddW-UyFKQ" elementId="com.axway.commons.move.down" commandName="Move Down" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Y4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ToggleWatchpoint" commandName="Toggle Watchpoint" description="Creates or removes a watchpoint" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8ZIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.closeRendering" commandName="Close Rendering" description="Close the selected rendering." category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8ZYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.openLocalFile" commandName="Open File..." description="Open a file" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Zof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.showViewMenu" commandName="Show View Menu" description="Show the view menu" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8Z4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.configureFilters" commandName="Filters..." description="Configure the filters to apply to the markers view" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8aIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ProfileLast" commandName="Profile" description="Launch in profile mode" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8aYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.shiftRight" commandName="Shift Right" description="Shift a block of text to the right" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8aof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.backwardHistory" commandName="Backward History" description="Move backward in the editor navigation history" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8a4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.previousTab" commandName="Previous Tab" description="Switch to the previous tab" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8bIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.removeTrailingWhitespace" commandName="Remove Trailing Whitespace" description="Removes the trailing whitespace of each line" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8bYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.findIncremental" commandName="Incremental Find" description="Incremental find" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8bof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.lineEnd" commandName="Line End" description="Go to the end of the line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8b4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.refresh" commandName="Refresh" description="Refresh the selected items" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8cIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.swap.mark" commandName="Swap Mark" description="Swap the mark with the cursor position" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8cYf-EfCOHddW-UyFKQ" elementId="de.axway.mapping.ui.createConversion" commandName="Create" description="%action.createConversion.name" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8cof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.referencedFileErrors" commandName="Show Details..." description="Show Details..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8c4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.RunLast" commandName="Run" description="Launch in run mode" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8dIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.closeAllPerspectives" commandName="Close All Perspectives" description="Close all open perspectives" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8dYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.deletePrevious" commandName="Delete Previous" description="Delete the previous character" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8dof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.shiftLeft" commandName="Shift Left" description="Shift a block of text to the left" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8d4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.lineStart" commandName="Select Line Start" description="Select to the beginning of the line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8eIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structure.select.next" commandName="Select Next Element" description="Expand selection to include next sibling" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8eYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.lineNumberToggle" commandName="Show Line Numbers" description="Toggle display of line numbers" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8eof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.columnNext" commandName="Select Next Column" description="Select the next column" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8e4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.TerminateAndRelaunch" commandName="Terminate and Relaunch" description="Terminate and Relaunch" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8fIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.Restart" commandName="Restart" description="Restart a process or debug target without terminating and re-launching" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8fYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.delete.line" commandName="Delete Line" description="Delete a line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8fof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.DebugPerspective" commandName="Debug" description="Open the debug perspective" category="_Lj-gGIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8f4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.expandAll" commandName="Expand All" description="Expand the current tree" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8gIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.showInSystemExplorer" commandName="Show In (System Explorer)" description="Show in system's explorer (file manager)" category="_Lj-gGof-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkA8gYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.showInSystemExplorer.path" name="Resource System Path Parameter"/>
+  </commands>
+  <commands xmi:id="_LkA8gof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.saveAll" commandName="Save All" description="Save all current contents" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8g4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.lineDown" commandName="Select Line Down" description="Extend the selection to the next line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8hIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.RemoveAllBreakpoints" commandName="Remove All Breakpoints" description="Removes all breakpoints" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8hYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigator.resources.nested.changeProjectPresentation" commandName="P&amp;rojects Presentation" category="_Lj-gIIf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkA8hof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigator.resources.nested.enabled" name="&amp;Hierarchical"/>
+    <parameters xmi:id="_LkA8h4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.commands.radioStateParameter" name="Nested Project view - Radio State" optional="false"/>
+  </commands>
+  <commands xmi:id="_LkA8iIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.showKeyAssist" commandName="Show Key Assist" description="Show the key assist dialog" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8iYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.lowerCase" commandName="To Lower Case" description="Changes the selection to lower case" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8iof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.zoomOut" commandName="Zoom Out" description="Zoom out text, decrease default font size for text editors" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8i4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.closeOthers" commandName="Close Others" description="Close all editors except the one that is active" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8jIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.save" commandName="Save" description="Save the current contents" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8jYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.quickdiff.revertLine" commandName="Revert Line" description="Revert the current line" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8jof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.OpenDebugConfigurations" commandName="Debug..." description="Open debug launch configuration dialog" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8j4f-EfCOHddW-UyFKQ" elementId="org.eclipse.gef.zoom_out" commandName="Zoom Out" description="Zoom Out" category="_Lj-gG4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8kIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.previousEditor" commandName="Previous Editor" description="Switch to the previous editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8kYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.findReplace" commandName="Find and Replace" description="Find and replace text" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8kof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.zoomIn" commandName="Zoom In" description="Zoom in text, increase default font size for text editors" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8k4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.OpenMarkersView" commandName="Open Another" description="Open another view" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8lIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.toggle.comment" commandName="Toggle Comment" description="Toggle Comment" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8lYf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.applyPatch" commandName="Apply Patch..." description="Apply a patch to one or more workspace projects." category="_Lj-gEIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8lof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.tipsAndTricksAction" commandName="Tips and Tricks" description="Open the tips and tricks help page" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8l4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.fullscreenmode" commandName="Toggle Full Screen" description="Toggles the window between full screen and normal" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8mIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.newRendering" commandName="New Rendering" description="Add a new rendering." category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8mYf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.synchronizeAll" commandName="Synchronize..." description="Synchronize resources in the workspace with another location" category="_Lj-gEIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8mof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.lineEnd" commandName="Select Line End" description="Select to the end of the line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8m4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.nextEditor" commandName="Next Editor" description="Switch to the next editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkA8nIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.closeUnrelatedProjects" commandName="Close Unrelated Projects" description="Close unrelated projects" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjYIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.smartEnter" commandName="Insert Line Below Current Line" description="Adds a new line below the current line" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjYYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.lineStart" commandName="Line Start" description="Go to the start of the line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjYof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.markers.copyMarkerResourceQualifiedName" commandName="Copy Resource Qualified Name To Clipboard" description="Copies markers resource qualified name to the clipboard" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjY4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.cmnd.contentmodel.sych" commandName="Synch" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjZIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.wordPrevious" commandName="Select Previous Word" description="Select the previous word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjZYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.Suspend" commandName="Suspend" description="Suspend" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjZof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.helpContents" commandName="Help Contents" description="Open the help contents" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjZ4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.hippieCompletion" commandName="Word Completion" description="Context insensitive completion" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjaIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.delete" commandName="Delete" description="Delete the selection" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjaYf-EfCOHddW-UyFKQ" elementId="com.axway.commons.move.left" commandName="Move Left" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjaof-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.synchronizeLast" commandName="Repeat last synchronization" description="Repeat the last synchronization" category="_Lj-gEIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBja4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.delete.line.to.beginning" commandName="Delete to Beginning of Line" description="Delete to the beginning of a line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjbIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.StepOver" commandName="Step Over" description="Step over" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjbYf-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.performTextSearchWorkspace" commandName="Find Text in Workspace" description="Searches the files in the workspace for specific text." category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjbof-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.selectPreviousChange" commandName="Select Previous Change" description="Select Previous Change" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjb4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.remove.block.comment" commandName="Remove Block Comment" description="Remove Block Comment" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjcIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.configureColumns" commandName="Configure Columns..." description="Configure the columns in the markers view" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjcYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.findPrevious" commandName="Find Previous" description="Find previous item" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjcof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ToggleBreakpoint" commandName="Toggle Breakpoint" description="Creates or removes a breakpoint" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjc4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.exit" commandName="Exit" description="Exit the application" category="_Lj-gHYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkBjdIf-EfCOHddW-UyFKQ" elementId="mayPrompt" name="may prompt"/>
+  </commands>
+  <commands xmi:id="_LkBjdYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.addBookmark" commandName="Add Bookmark" description="Add a bookmark" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjdof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.DebugLast" commandName="Debug" description="Launch in debug mode" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjd4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.scroll.lineUp" commandName="Scroll Line Up" description="Scroll up one line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjeIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.previousView" commandName="Previous View" description="Switch to the previous view" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjeYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.set.mark" commandName="Set Mark" description="Set the mark" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjeof-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.addMemoryMonitor" commandName="Add Memory Block" description="Add memory block" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBje4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.toggle" commandName="Toggle Folding" description="Toggles folding in the current editor" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjfIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleShowWhitespaceCharacters" commandName="Show Whitespace Characters" description="Shows whitespace characters in current text editor" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjfYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.revert" commandName="Revert" description="Revert to the last saved state" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjfof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView" commandName="Show View" description="Shows a particular view" category="_Lj-gEYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkBjf4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.viewId" name="View"/>
+    <parameters xmi:id="_LkBjgIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.secondaryId" name="Secondary Id"/>
+    <parameters xmi:id="_LkBjgYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.views.showView.makeFast" name="As FastView"/>
+  </commands>
+  <commands xmi:id="_LkBjgof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.selectAll" commandName="Select All" description="Select all" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjg4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.markers.copyDescription" commandName="Copy Description To Clipboard" description="Copies markers description field to the clipboard" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjhIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.DropToFrame" commandName="Drop to Frame" description="Drop to Frame" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjhYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.showResourceByPath" commandName="Show Resource in Navigator" description="Show a resource in the Navigator given its path" category="_Lj-gGof-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkBjhof-EfCOHddW-UyFKQ" elementId="resourcePath" name="Resource Path" typeId="org.eclipse.ui.ide.resourcePath" optional="false"/>
+  </commands>
+  <commands xmi:id="_LkBjh4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.SkipAllBreakpoints" commandName="Skip All Breakpoints" description="Sets whether or not any breakpoint should suspend execution" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjiIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.delimiter.windows" commandName="Convert Line Delimiters to Windows (CRLF, \r\n, 0D0A, &#xa4;&#xb6;)" description="Converts the line delimiters to Windows (CRLF, \r\n, 0D0A, &#xa4;&#xb6;)" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjiYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.findNext" commandName="Find Next" description="Find next item" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjiof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.hidetrimbars" commandName="Toggle visibility of the window toolbars" description="Toggle the visibility of the toolbars of the current window" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBji4f-EfCOHddW-UyFKQ" elementId="com.vordel.rcp.policystudio.command.importConfigurationFragment" commandName="Import Configuration Fragment" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjjIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.expand" commandName="Expand" description="Expands the folded region at the current selection" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjjYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.rebuildProject" commandName="Rebuild Project" description="Rebuild the selected projects" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjjof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.buildAutomatically" commandName="Build Automatically" description="Toggle the workspace build automatically function" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjj4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.import" commandName="Import" description="Import" category="_Lj-gHYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkBjkIf-EfCOHddW-UyFKQ" elementId="importWizardId" name="Import Wizard"/>
+  </commands>
+  <commands xmi:id="_LkBjkYf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.nextMemoryBlock" commandName="Next Memory Monitor" description="Show renderings from next memory monitor." category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjkof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.switchToEditor" commandName="Switch to Editor" description="Switch to an editor" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjk4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.dynamicHelp" commandName="Show Contextual Help" description="Open the contextual help" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjlIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.nextSubTab" commandName="Next Sub-Tab" description="Switch to the next sub-tab" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjlYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.addTask" commandName="Add Task..." description="Add a task" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjlof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.copyLineDown" commandName="Copy Lines" description="Duplicates the selected lines and moves the selection to the copy" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjl4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structure.select.enclosing" commandName="Select Enclosing Element" description="Expand selection to include enclosing element" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjmIf-EfCOHddW-UyFKQ" elementId="com.vordel.client.rcp.common.actions.ToggleConsoleAction" commandName="Toggle Console" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjmYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.toggleInsertMode" commandName="Toggle Insert Mode" description="Toggle insert mode" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjmof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.togglestatusbar" commandName="Toggle Statusbar" description="Toggle the visibility of the bottom status bar" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjm4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.closePart" commandName="Close Part" description="Close the active workbench part" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjnIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.editors.revisions.id.toggle" commandName="Toggle Revision Id Display" description="Toggles the display of the revision id" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjnYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.cleanAction" commandName="Build Clean" description="Discard old built state" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjnof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.installationDialog" commandName="Installation Information" description="Open the installation dialog" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjn4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.moveLineDown" commandName="Move Lines Down" description="Moves the selected lines down" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjoIf-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ToggleStepFilters" commandName="Use Step Filters" description="Toggles enablement of debug step filters" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjoYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.lineUp" commandName="Line Up" description="Go up one line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjoof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.windowStart" commandName="Window Start" description="Go to the start of the window" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjo4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.back" commandName="Back" description="Navigate back" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjpIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.wordNext" commandName="Select Next Word" description="Select the next word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjpYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.pageDown" commandName="Page Down" description="Go down one page" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjpof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.textEnd" commandName="Text End" description="Go to the end of the text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjp4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.eof" commandName="EOF" description="Send end of file" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjqIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.part.previousPage" commandName="Previous Page" description="Switch to the previous page" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjqYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.showInQuickMenu" commandName="Show In..." description="Open the Show In menu" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjqof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.copyLineUp" commandName="Duplicate Lines" description="Duplicates the selected lines and leaves the selection unchanged" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjq4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.ToggleMethodBreakpoint" commandName="Toggle Method Breakpoint" description="Creates or removes a method breakpoint" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjrIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.next" commandName="Next" description="Navigate to the next item" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjrYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.closePerspective" commandName="Close Perspective" description="Close the current perspective" category="_Lj-gH4f-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkBjrof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.closePerspective.perspectiveId" name="Perspective Id"/>
+  </commands>
+  <commands xmi:id="_LkBjr4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.project.closeProject" commandName="Close Project" description="Close the selected project" category="_Lj-gEof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjsIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.previousSibling" commandName="Previous Sibling" description="Go to Previous Sibling" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjsYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.ui.nextSibling" commandName="Next Sibling" description="Go to Next Sibling" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjsof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.findIncrementalReverse" commandName="Incremental Find Reverse" description="Incremental find reverse" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkBjs4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.StepReturn" commandName="Step Return" description="Step return" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKcIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.browser.openBundleResource" commandName="Open Resource in Browser" description="Opens a bundle resource in the default web browser." category="_Lj-gH4f-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkCKcYf-EfCOHddW-UyFKQ" elementId="plugin" name="Plugin"/>
+    <parameters xmi:id="_LkCKcof-EfCOHddW-UyFKQ" elementId="path" name="Path"/>
+  </commands>
+  <commands xmi:id="_LkCKc4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.aboutAction" commandName="About" description="Open the about dialog" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKdIf-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.performTextSearchFile" commandName="Find Text in File" description="Searches the files in the file for specific text." category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKdYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.columnNext" commandName="Next Column" description="Go to the next column" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKdof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.structure.select.last" commandName="Restore Last Selection" description="Restore last selection" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKd4f-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.performTextSearchWorkingSet" commandName="Find Text in Working Set" description="Searches the files in the working set for specific text." category="_Lj-gFIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKeIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.closeAllSaved" commandName="Close All Saved" description="Close all saved editors" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKeYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.redo" commandName="Redo" description="Redo the last operation" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKeof-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.format.document" commandName="Format" description="Format selection" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKe4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.goto.wordNext" commandName="Next Word" description="Go to the next word" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKfIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.cut.line" commandName="Cut Line" description="Cut a line of text, or multiple lines when invoked again without interruption" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKfYf-EfCOHddW-UyFKQ" elementId="com.vordel.rcp.policystudio.command.compareStore" commandName="Compare With..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKfof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.selectWorkingSets" commandName="Select Working Sets" description="Select the working sets that are applicable for this window." category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKf4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.expand_all" commandName="Expand All" description="Expands all folded regions" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKgIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.newWizard" commandName="New" description="Open the New item wizard" category="_Lj-gHYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkCKgYf-EfCOHddW-UyFKQ" elementId="newWizardId" name="New Wizard"/>
+  </commands>
+  <commands xmi:id="_LkCKgof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.newWindow" commandName="New Window" description="Open another window" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKg4f-EfCOHddW-UyFKQ" elementId="org.eclipse.quickdiff.toggle" commandName="Quick Diff Toggle" description="Toggles quick diff information display on the line number ruler" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKhIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.deleteNext" commandName="Delete Next" description="Delete the next character" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKhYf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.importer.configureProject" commandName="Configure and Detect Nested Projects..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKhof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.file.close" commandName="Close" description="Close the active editor" category="_Lj-gHYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKh4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.customizePerspective" commandName="Customize Perspective" description="Customize the current perspective" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKiIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.quickStartAction" commandName="Welcome" description="Show help for beginning users" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKiYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.moveLineUp" commandName="Move Lines Up" description="Moves the selected lines up" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKiof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.previousSubTab" commandName="Previous Sub-Tab" description="Switch to the previous sub-tab" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKi4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.hideShowEditors" commandName="Toggle Shared Area Visibility" description="Toggles the visibility of the shared area" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKjIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.showIn" commandName="Show In" category="_Lj-gGof-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkCKjYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.showIn.targetId" name="Show In Target Id" optional="false"/>
+  </commands>
+  <commands xmi:id="_LkCKjof-EfCOHddW-UyFKQ" elementId="sed.tabletree.collapseAll" commandName="Collapse All" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKj4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.help.displayHelp" commandName="Display Help" description="Display a Help topic" category="_Lj-gIYf-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkCKkIf-EfCOHddW-UyFKQ" elementId="href" name="Help topic href"/>
+  </commands>
+  <commands xmi:id="_LkCKkYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.folding.restore" commandName="Reset Structure" description="Resets the folding structure" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKkof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.pageDown" commandName="Select Page Down" description="Select to the bottom of the page" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKk4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.join.lines" commandName="Join Lines" description="Join lines of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKlIf-EfCOHddW-UyFKQ" elementId="org.eclipse.help.ui.indexcommand" commandName="Index" description="Show Keyword Index" category="_Lj-gIYf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKlYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.showContextMenu" commandName="Show Context Menu" description="Show the context menu" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKlof-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.copyRightToLeft" commandName="Copy from Right to Left" description="Copy Current Change from Right to Left" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKl4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.commands.OpenProfileConfigurations" commandName="Profile..." description="Open profile launch configuration dialog" category="_Lj-gF4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKmIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.markCompleted" commandName="Mark Completed" description="Mark the selected tasks as completed" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKmYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.recenter" commandName="Recenter" description="Scroll cursor line to center, top and bottom" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKmof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.forward" commandName="Forward" description="Navigate forward" category="_Lj-gGof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKm4f-EfCOHddW-UyFKQ" elementId="org.eclipse.jdt.ui.edit.text.java.correction.assist.proposals" commandName="Quick Fix" description="Suggest possible fixes for a problem" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKnIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.select.windowStart" commandName="Select Window Start" description="Select to the start of the window" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKnYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.window.nextPerspective" commandName="Next Perspective" description="Switch to the next perspective" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKnof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.edit.text.scroll.lineDown" commandName="Scroll Line Down" description="Scroll down one line of text" category="_Lj-gFof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKn4f-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.search.find.occurrences" commandName="Occurrences in File" description="Find occurrences of the selection in the file" category="_Lj-gE4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKoIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ToggleCoolbarAction" commandName="Toggle Main Toolbar Visibility" description="Toggles the visibility of the window toolbar" category="_Lj-gH4f-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKoYf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.sse.ui.outline.customFilter" commandName="&amp;Filters" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LkCKoof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.navigate.openResource" commandName="Open Resource" description="Open an editor on a particular resource" category="_Lj-gGof-EfCOHddW-UyFKQ">
+    <parameters xmi:id="_LkCKo4f-EfCOHddW-UyFKQ" elementId="filePath" name="File Path" typeId="org.eclipse.ui.ide.resourcePath"/>
+  </commands>
+  <commands xmi:id="_LkCKpIf-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.copyAllLeftToRight" commandName="Copy All from Left to Right" description="Copy All Changes from Left to Right" category="_Lj-gHof-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIycIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.RunWithConfigurationAction" commandName="Run As" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIycYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.RunHistoryMenuAction" commandName="Run History" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIycof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.RunDropDownAction" commandName="Run" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIyc4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.DebugWithConfigurationAction" commandName="Debug As" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIydIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.DebugHistoryMenuAction" commandName="Debug History" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIydYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.DebugDropDownAction" commandName="Debug" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIydof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.profileActionSet/org.eclipse.debug.internal.ui.actions.ProfileDropDownAction" commandName="Profile" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqIyd4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.profileActionSet/org.eclipse.debug.internal.ui.actions.ProfileWithConfigurationAction" commandName="Profile As" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqJZgIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.profileActionSet/org.eclipse.debug.internal.ui.actions.ProfileHistoryMenuAction" commandName="Profile History" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqJZgYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.search.searchActionSet/org.eclipse.search.OpenSearchDialogPage" commandName="Search..." description="Search" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqJZgof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.team.ui.actionSet/org.eclipse.team.ui.synchronizeAll" commandName="Synchronize..." description="Synchronize..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqJZg4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.team.ui.actionSet/org.eclipse.team.ui.ConfigureProject" commandName="Share Project..." description="Share the project with others using a version and configuration management system." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqKnoIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.ui.texteditor.ruler.actions/org.eclipse.ui.texteditor.BookmarkRulerAction" commandName="Text Editor Bookmark Ruler Action" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOsIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.ui.texteditor.ruler.actions/org.eclipse.ui.texteditor.SelectRulerAction" commandName="Text Editor Ruler Single-Click" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOsYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.core.runtime.xml.source.ruler.actions/org.eclipse.ui.texteditor.BookmarkRulerAction" commandName="Add Bookmark..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOsof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.core.runtime.xml.source.ruler.actions/org.eclipse.ui.texteditor.SelectRulerAction" commandName="Select Ruler" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOs4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.PulldownActions/org.eclipse.debug.ui.debugview.pulldown.ViewManagementAction" commandName="View Management..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOtIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.debugview.toolbar/org.eclipse.debug.ui.debugview.toolbar.removeAllTerminated" commandName="Remove All Terminated" description="Remove All Terminated Launches" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOtYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.removeAll" commandName="Remove All" description="Remove All Breakpoints" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOtof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.linkWithDebugView" commandName="Link with Debug View" description="Link with Debug View" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqLOt4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.workingSets" commandName="Working Sets..." description="Manage Working Sets" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1wIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.clearDefaultBreakpointGroup" commandName="Deselect Default Working Set" description="Deselect Default Working Set" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1wYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.setDefaultBreakpointGroup" commandName="Select Default Working Set..." description="Select Default Working Set" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1wof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.sortByAction" commandName="Sort By" description="Sort By" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1w4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.breakpointsview.toolbar/org.eclipse.debug.ui.breakpointsView.toolbar.groupByAction" commandName="Group By" description="Show" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1xIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.expressionsView.toolbar/org.eclipse.debug.ui.expresssionsView.toolbar.removeAll" commandName="Remove All" description="Remove All Expressions" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1xYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.expressionsView.toolbar/org.eclipse.debug.ui.expresssionsView.toolbar.AddWatchExpression" commandName="Add Watch Expression..." description="Create a new watch expression" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1xof-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.PinMemoryBlockAction" commandName="Pin Memory Monitor" description="Pin Memory Monitor" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1x4f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.NewMemoryViewAction" commandName="New Memory View" description="New Memory View" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1yIf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.togglemonitors" commandName="Toggle Memory Monitors Pane" description="Toggle Memory Monitors Pane" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqL1yYf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.linkrenderingpanes" commandName="Link Memory Rendering Panes" description="Link Memory Rendering Panes" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqMc0If-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.tablerendering.preferencesaction" commandName="Table Renderings Preferences..." description="&amp;Table Renderings Preferences..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqMc0Yf-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.togglesplitpane" commandName="Toggle Split Pane" description="Toggle Split Pane" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqMc0of-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.switchMemoryBlock" commandName="Switch Memory Monitor" description="Switch Memory Monitor" category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <commands xmi:id="_LqMc04f-EfCOHddW-UyFKQ" elementId="AUTOGEN:::org.eclipse.debug.ui.memoryView.toolbar/org.eclipse.debug.ui.memoryViewPreferencesAction" commandName="Preferences..." description="&amp;Preferences..." category="_Lj-gIIf-EfCOHddW-UyFKQ"/>
+  <addons xmi:id="_LjrlI4f-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.core.commands.service" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.core.commands/org.eclipse.e4.core.commands.CommandServiceAddon"/>
+  <addons xmi:id="_LjrlJIf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.contexts.service" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.services/org.eclipse.e4.ui.services.ContextServiceAddon"/>
+  <addons xmi:id="_LjrlJYf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.bindings.service" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.bindings/org.eclipse.e4.ui.bindings.BindingServiceAddon"/>
+  <addons xmi:id="_LjrlJof-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.workbench.commands.model" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.CommandProcessingAddon"/>
+  <addons xmi:id="_LjrlJ4f-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.workbench.contexts.model" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.ContextProcessingAddon"/>
+  <addons xmi:id="_LjrlKIf-EfCOHddW-UyFKQ" elementId="org.eclipse.e4.ui.workbench.bindings.model" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.swt/org.eclipse.e4.ui.workbench.swt.util.BindingProcessingAddon"/>
+  <addons xmi:id="_LjrlKYf-EfCOHddW-UyFKQ" elementId="Cleanup Addon" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.cleanupaddon.CleanupAddon"/>
+  <addons xmi:id="_LjrlKof-EfCOHddW-UyFKQ" elementId="DnD Addon" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.dndaddon.DnDAddon"/>
+  <addons xmi:id="_LjrlK4f-EfCOHddW-UyFKQ" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
+  <addons xmi:id="_LjrlLIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
+  <addons xmi:id="_LjvPgIf-EfCOHddW-UyFKQ" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
+  <addons xmi:id="_OcrcQQH0EfG21damTDnNyg" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <categories xmi:id="_Lj-gEIf-EfCOHddW-UyFKQ" elementId="org.eclipse.team.ui.category.team" name="Team" description="Actions that apply when working with a Team"/>
+  <categories xmi:id="_Lj-gEYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
+  <categories xmi:id="_Lj-gEof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.project" name="Project"/>
+  <categories xmi:id="_Lj-gE4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.edit" name="Edit"/>
+  <categories xmi:id="_Lj-gFIf-EfCOHddW-UyFKQ" elementId="org.eclipse.search.ui.category.search" name="Search" description="Search command category"/>
+  <categories xmi:id="_Lj-gFYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.ide.markerContents" name="Contents" description="The category for menu contents"/>
+  <categories xmi:id="_Lj-gFof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.textEditor" name="Text Editing" description="Text Editing Commands"/>
+  <categories xmi:id="_Lj-gF4f-EfCOHddW-UyFKQ" elementId="org.eclipse.debug.ui.category.run" name="Run/Debug" description="Run/Debug command category"/>
+  <categories xmi:id="_Lj-gGIf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.perspectives" name="Perspectives" description="Commands for opening perspectives"/>
+  <categories xmi:id="_Lj-gGYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ltk.ui.category.refactoring" name="Refactoring"/>
+  <categories xmi:id="_Lj-gGof-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.navigate" name="Navigate"/>
+  <categories xmi:id="_Lj-gG4f-EfCOHddW-UyFKQ" elementId="org.eclipse.gef.category.view" name="View" description="View"/>
+  <categories xmi:id="_Lj-gHIf-EfCOHddW-UyFKQ" elementId="org.eclipse.wst.xml.views.XPathView" name="XPath"/>
+  <categories xmi:id="_Lj-gHYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.file" name="File"/>
+  <categories xmi:id="_Lj-gHof-EfCOHddW-UyFKQ" elementId="org.eclipse.compare.ui.category.compare" name="Compare" description="Compare command category"/>
+  <categories xmi:id="_Lj-gH4f-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.window" name="Window"/>
+  <categories xmi:id="_Lj-gIIf-EfCOHddW-UyFKQ" elementId="org.eclipse.core.commands.categories.autogenerated" name="Uncategorized" description="Commands that were either auto-generated or have no category"/>
+  <categories xmi:id="_Lj-gIYf-EfCOHddW-UyFKQ" elementId="org.eclipse.ui.category.help" name="Help"/>
+</application:Application>

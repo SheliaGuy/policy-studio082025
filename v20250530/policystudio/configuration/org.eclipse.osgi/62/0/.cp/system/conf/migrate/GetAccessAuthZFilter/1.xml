@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="GetAccessAuthZFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="authnUrlSet" />
+          <property name="field.2" value="authzUrlSet" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

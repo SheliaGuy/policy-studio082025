@@ -1,0 +1,36 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+
+        <!-- Update v1.1 packages -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1/[Property]name=com.sun.jersey.config.property.packages" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name ="name" value="jersey.config.server.provider.packages"/>
+          <property name="value" value="com.vordel.apiportal.api.portal.v1_1,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.mappers"/>
+        </targetEntity>
+
+        <!-- Update v1.1 classnames -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1/[Property]name=com.sun.jersey.spi.container.ResourceFilters" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name ="name" value="jersey.config.server.provider.classnames"/>
+          <property name="value" value="org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory,com.vordel.apiportal.api.inject.StoreAccessContextProvider"/>
+        </targetEntity>
+        <!-- Update v1.2 packages -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=com.sun.jersey.config.property.packages" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name ="name" value="jersey.config.server.provider.packages"/>
+          <property name="value" value="com.vordel.apiportal.api.portal.v1_2,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.mappers"/>
+        </targetEntity>
+
+        <!-- Update v1.2 classnames -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=com.sun.jersey.spi.container.ResourceFilters" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name ="name" value="jersey.config.server.provider.classnames"/>
+          <property name="value" value="org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory, com.vordel.apiportal.api.inject.StoreAccessContextProvider"/>
+
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

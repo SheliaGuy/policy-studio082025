@@ -1,0 +1,50 @@
+<ui>
+	<panel columns="2">
+	    <NameAttribute />
+	    
+	    <panel span="2">
+            <group columns="2" label="INPUT_SETTINGS_LABEL" fill="false"> 
+			    <label label="FILE_TO_LOAD_SUMMARY" span="2" />
+				<FileChooserText field="fileIn" label="FILE_TO_LOAD_LABEL" title="FILE_TO_LOAD_LABEL" required="true" span="2" />
+		    </group>
+			
+	        <group columns="2" label="PROCESSING_SETTINGS_LABEL" fill="false">
+                 <label label="PROCESSING_DIRECTORY_LABEL" />
+                 <DirectoryChooser field="workDir" displayName="PROCESSING_DIRECTORY_DISP_NAME" title="PROCESSING_DIRECTORY_LABEL" />
+	             <label label="RESPONSE_DIRECTORY_LABEL" />
+	             <DirectoryChooser field="outDir" displayName="RESPONSE_DIRECTORY_DISP_NAME" title="RESPONSE_DIRECTORY_LABEL" />
+	             <ReferenceSelector field="filterCircuit" label="PROCESSING_POLICY_LABEL"
+	                 displayName="PROCESSING_POLICY_DISP_NAME" title="PROCESSING_POLICY_DIALOG_TITLE"
+	                 selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>
+	                 
+	              <label label="FILE_TYPE_LABEL" verticalAlignment="top"/>
+	
+	              <panel columns="2" margin="-10,-10,-10,-10">
+	                 <RadioGroupAttribute field="treatFileAs" columns="2">
+	                     <choice value="RAWFILE" label="FILE_TYPE_RAW_LABEL" span="2"/>
+	                     <choice value="HTTPMESSAGE" label="FILE_TYPE_HTTP_LABEL" span="2"/>
+	                     <choice value="FROM_EXTENSION" label="FILE_TYPE_EXTENSION_LABEL" span="2"/>
+	                     <choice value="CONTENT_TYPE" label="FILE_TYPE_CONTENT_TYPE_LABEL"/>
+	                     <panel margin="0,0,0,7">
+	                        <TextAttribute field="inFileContentType"/>
+	                     </panel>
+	                 </RadioGroupAttribute>
+	              </panel>
+	        </group>
+			
+	        <group columns="2" label="COMPLETION_LABEL" fill="false">
+	           <RadioGroupAttribute field="onComplete" columns="1">
+	               <choice value="NOTHING" label="COMPLETION_TYPE_NOTHING_LABEL"/>
+	               <choice value="DELETE" label="COMPLETION_TYPE_DELETE_LABEL"/>
+	               <choice value="MOVE" label="COMPLETION_TYPE_MOVE_LABEL"/>
+	               <panel columns="2" margin="-5,20,0,0">
+	                    <label label="OUTPUT_DIRECTORY_LABEL" />
+	                    <DirectoryChooser field="completeDir" displayName="COMPLETION_DIRECTORY_DISP_NAME" title="COMPLETION_DIRECTORY_DISP_NAME" />
+	                    <TextAttribute field="outPrefix" label="OUT_PREFIX_LABEL" displayName="OUT_PREFIX_DISP_NAME" />       
+	                    <TextAttribute field="outSuffix" label="OUT_SUFFIX_LABEL" displayName="OUT_SUFFIX_DISP_NAME" />       
+	               </panel>
+	           </RadioGroupAttribute>
+	        </group>
+        </panel>	    
+	</panel>
+</ui>

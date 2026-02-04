@@ -1,0 +1,31 @@
+<ui>
+  <panel span="2" margin="0,20,0,0" verticalSpacing="3" fill="false">
+    <panel columns="2" margin="0,0,0,0" fill="false">
+	    <page entity="[SoftCircuitReference]name=GLOBAL_POLICY_REQ,circuitPK=system.policy.request,priority=0">
+	      <panel columns="1" margin="0">
+	        <ButtonAttribute field="evaluate" label="FD_LABEL_POLICY_GLOBAL_REQ"/>
+	      </panel>              
+	    </page>
+    </panel>
+  
+    <page entity="[PortableCircuitReference]name=CUSTOM_POLICY_REQ,priority=1,circuitPK=-1"/>
+
+    <panel columns="2" margin="5,0,0,0" fill="false">
+      <ButtonAttribute field="evaluate" label="FD_LABEL_POLICY_FOR_PATH"/>
+      <panel margin="0" label="PANEL_REF">
+        <ReferenceSelector field="filterCircuit" displayName="FD_DESC_POLICY_FOR_PATH" title="FD_LABEL_POLICY_FOR_PATH" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" required="true"/>
+      </panel>              
+      <binding driver="FD_LABEL_POLICY_FOR_PATH" driven="PANEL_REF" class="com.vordel.client.ui.declarative.Enabler"/>                              
+    </panel>
+
+    <page entity="[PortableCircuitReference]name=CUSTOM_POLICY_RSP,priority=3,circuitPK=-1"/>
+    
+    <panel columns="2" margin="5,0,0,0" fill="false">
+	    <page entity="[SoftCircuitReference]name=GLOBAL_POLICY_RSP,circuitPK=system.policy.response,priority=4">
+	      <panel columns="1" margin="0">
+	        <ButtonAttribute field="evaluate" label="FD_LABEL_POLICY_GLOBAL_RSP"/>
+	      </panel>
+	    </page>
+	  </panel>
+  </panel>
+</ui>

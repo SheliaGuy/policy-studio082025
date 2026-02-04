@@ -1,0 +1,278 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the v1.1 servlet -->
+        <![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Property">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field name="value" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="URIHandler">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+		<field cardinality="1" default="" isKey="true" name="uriprefix" type="string"/>
+        <field cardinality="1" default="*" isKey="true" name="httpMethod" type="string"/>
+    	<field cardinality="1" default="LONGEST" name="pathMatching" type="string"/> <!-- EXACT, LONGEST -->
+        <field cardinality="?" default="-1" name="corsProfile" type="@CORS"/>
+    	<field cardinality="1" default="HTTP" name="corsUsage" type="string"/> <!-- HTTP, URIHANDLER -->
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="ServletApplication">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Servlet"/>
+		<field default="300" name="sessiontimeoutSeconds" type="integer"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Servlet">
+        <constant name="_version" type="integer" value="0"/>
+    <componentType name="Property"/>
+    <field isKey="true" name="uri" type="string"/>
+    <field name="class" type="string"/>
+    <field default="Anonymous" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="Process">
+        <constant name="_version" type="integer" value="0"/> <!-- Common features to all processes created by Vordel software. -->
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Process" name="JavaProcess">
+        <constant name="_version" type="integer" value="0"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="JavaProcess" name="NetService">
+    <constant name="_version" type="integer" value="5"/>
+    <!-- Static type-field. -->
+    <constant name="executableImage" type="string" value="vshell"/>
+    <componentType name="LoadableModule"/>
+    <componentType name="ClassLoader"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NativeModule">
+        <constant name="_version" type="integer" value="0"/>
+                <constant name="class" type="string" value="com.vordel.dwe.NativeModule"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="NativeModule" name="SocketProtocol">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType name="Interface"/>
+        <field cardinality="1" default="true" name="monitoringEnabled" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="SocketProtocol" name="HTTP">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.HTTP"/>
+        <componentType name="URIHandler"/>
+        <componentType name="VirtualHost"/>
+        <field cardinality="1" default="" isKey="true" name="name" type="string"/> <!--  ES needs name -->
+        <field cardinality="?" default="-1" name="corsProfile" type="@CORS"/>
+    </entityType>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="NetService">
+	<fval name="name"><value>Service</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Servlet">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>API Portal v1.1</value></fval>
+	<fval name="class"><value>com.vordel.apiportal.api.PortalServletContainer</value></fval>
+	<fval name="uri"><value>v1.1</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.api.json.POJOMappingFeature</value></fval>
+	<fval name="value"><value>true</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.config.property.packages</value></fval>
+	<fval name="value"><value>com.vordel.apiportal.api.portal.vbase,com.vordel.apiportal.api.portal.v1_1,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.spi.container.ResourceFilters</value></fval>
+	<fval name="value"><value>com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory,com.vordel.apiportal.api.filter.LicenseCheckFilterFactory,com.vordel.apiportal.api.filter.AlertingFilterFactory</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ServletApplication">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="uriprefix"><value>/api/portal/</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="sessiontimeoutSeconds"><value>300</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="HTTP">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+	</key>
+	<fval name="monitoringEnabled"><value>1</value></fval>
+	<fval name="name"><value>API Portal</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Servlet">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='OAuth 2.0 Services'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>API Server</value></fval>
+	<fval name="class"><value>com.vordel.apiportal.api.PortalServletContainer</value></fval>
+	<fval name="uri"><value>v1.1</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='OAuth 2.0 Services'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.api.json.POJOMappingFeature</value></fval>
+	<fval name="value"><value>true</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='OAuth 2.0 Services'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.config.property.packages</value></fval>
+	<fval name="value"><value>com.vordel.apiportal.api.portal.vbase,com.vordel.apiportal.api.portal.v1_1,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='OAuth 2.0 Services'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.1'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>com.sun.jersey.spi.container.ResourceFilters</value></fval>
+	<fval name="value"><value>com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory,com.vordel.apiportal.api.filter.LicenseCheckFilterFactory,com.vordel.apiportal.api.filter.AlertingFilterFactory</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ServletApplication">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='OAuth 2.0 Services'/>
+		</key>
+	</key>
+	<fval name="uriprefix"><value>/api/portal/</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="sessiontimeoutSeconds"><value>300</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="HTTP">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+	</key>
+	<fval name="monitoringEnabled"><value>1</value></fval>
+	<fval name="name"><value>OAuth 2.0 Services</value></fval>
+</entity>
+</entityStoreData>
+        ]]>
+      </esImport>	
+      <migrateEntities>
+        <!-- Set the resource config properties for v1.0 and v1.1 -->
+		
+		<!-- API Portal -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0/[Property]name=com.sun.jersey.config.property.packages" 
+          migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.apiportal.api.portal.vbase,com.vordel.apiportal.api.portal.v1_0,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers"/>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0/[Property]name=com.sun.jersey.spi.container.ResourceFilters" 
+          migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory,com.vordel.apiportal.api.filter.LicenseCheckFilterFactory,com.vordel.apiportal.api.filter.AlertingFilterFactory"/>
+        </targetEntity>
+		
+		<!-- OAuth Listener -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0/[Property]name=com.sun.jersey.config.property.packages" 
+          migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.apiportal.api.portal.vbase,com.vordel.apiportal.api.portal.v1_0,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers"/>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0/[Property]name=com.sun.jersey.spi.container.ResourceFilters" 
+          migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory,com.vordel.apiportal.api.filter.LicenseCheckFilterFactory,com.vordel.apiportal.api.filter.AlertingFilterFactory"/>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

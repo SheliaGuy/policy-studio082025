@@ -1,0 +1,16 @@
+---
+type: InetInterface
+fields:
+  name: API Portal Port
+  port: ${env.PORT.APIPORTAL}
+  protocol: any
+  opsSettingsUsage: PORT
+  recordInboundTxns: false
+  recordOutboundTxns: false
+  recordCircuitPath: false
+  recordTrace: false
+  recordSent: false
+  recordReceived: false
+  outputEncodings:
+  - deflate
+  - gzip

@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[UserStoreGroups]name=Groups"/>
+      <cut shk="/[UserStoreUsers]name=Users"/>
+
+      <!-- Remove UserStoreGroups and UserStoreUsers types -->
+      <convert stylesheet="${basedir}/resources/UserStore-UpgradeToVersion-2.xsl"/>
+
+    </upgradeEntityStore>
+  </target>
+</project>

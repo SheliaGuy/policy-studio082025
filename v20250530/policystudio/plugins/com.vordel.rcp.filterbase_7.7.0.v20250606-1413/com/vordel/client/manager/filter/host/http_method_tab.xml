@@ -1,0 +1,12 @@
+<ui>
+  <panel>
+    <panel fill="false">
+      <label label="HTTP_METHOD_HELP_DESCRIPTION_1"/>
+    </panel>
+    <panel columns="2">
+      <ComboAttribute field="httpMethod" label="HTTP_METHOD_HELP_DESCRIPTION_2"
+        contentSource="com.vordel.client.manager.filter.host.HTTPMethods.list"
+        includeBlank="false" readOnly="false" required="true" stretch="true" environmentalize="false"/>
+    </panel>  
+  </panel>
+</ui>

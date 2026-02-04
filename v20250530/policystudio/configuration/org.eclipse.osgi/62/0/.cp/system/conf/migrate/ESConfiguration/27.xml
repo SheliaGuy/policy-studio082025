@@ -1,0 +1,174 @@
+<project default="default">
+    <!-- we want to pick up the latest default generated policies, so delete the old one here -->
+    <target name="default">
+       <upgradeEntityStore productCondition="VordelGateway, OracleGateway">
+            <!-- GetOAuthClientTokenFilter import is needed to load 27/templatepolicies.xml -->
+            <esImport>
+            <![CDATA[
+            <entityStoreData>
+                <entityType name="CircuitContainer" extends="RootChild">
+                    <constant name="_version" type="integer" value="1"/>
+                    <componentType name="FilterCircuit" cardinality="*"/>
+                    <componentType name="CircuitContainer" cardinality="*"/>
+                    <componentType name="MVProperty" cardinality="*"/>
+                    <field name="name" type="string" isKey="true"/>
+                </entityType>
+                <entityType name="FilterCircuit" extends="RootChild">
+                    <constant name="_version" type="integer" value="4"/>
+                    <componentType name="Filter" cardinality="*"/>
+                    <componentType name="BoundCircuit" cardinality="1"/>
+                    <componentType name="Property" cardinality="*"/>
+                    <field name="start" type="@Filter" cardinality="1"/>
+                    <field name="fault" type="@Filter" cardinality="?"/>
+                    <field name="name" type="string" isKey="true"/>
+                    <field name="logMask" type="integer" cardinality="1" default="3"/>
+
+                    <field name="description" type="string" cardinality="?"/>
+                    <field name="category" type="@PolicyCategory" cardinality="1">
+                        <defaultRef>
+                            <key type="PolicyCategoryGroup">
+                              <id field="name" value="Policy Categories"/>
+                              <key type="PolicyCategory">
+                                <id field="name" value="miscellaneous"/>
+                            </key>
+                          </key>
+                        </defaultRef>
+                    </field>
+                </entityType>
+                <entityType name="Filter" extends="Entity" abstract="true">
+                    <constant name="_version" type="integer" value="5"/>
+                    <field name="successNode" type="@Filter" cardinality="?"/>
+                    <field name="failureNode" type="@Filter" cardinality="?"/>
+                    <field name="name" type="string" isKey="true"/>
+                    <field name="logMask" type="integer" cardinality="1" default="2"/>
+                    <field name="logFatal" type="string" cardinality="1" default="Filter aborted due to exception"/>
+                    <field name="logFailure" type="string" cardinality="1" default="Filter failed"/>
+                    <field name="logSuccess" type="string" cardinality="1" default="Filter passed"/>
+                    <field name="category" type="@Category" cardinality="1">
+                        <defaultRef>
+                            <key type="CategoryGroup">
+                              <id field="name" value="Filter Categories"/>
+                              <key type="Category">
+                                  <id field="name" value="miscellaneous"/>
+                              </key>
+                            </key>
+                        </defaultRef>
+                    </field>
+                  <field name="abortProcessingOnLogError" type="boolean" cardinality="1" default="0"/>
+                  <field name="logMaskType" type="string" cardinality="1" default="SERVICE"/>
+                  <field name="classloader" type="^ClassLoader" cardinality="*"/>
+                </entityType>
+                <entityType name="ConnectionFilter" extends="Filter">
+                    <constant name="_version" type="integer" value="19"/>
+                    <constant name="class" type="string" value="com.vordel.circuit.net.ConnectionFilter"/>
+                    <componentType name="SaveToFileFilter" cardinality="1"/>
+
+                    <!-- Credential profile -->
+                    <field name="profileInUse" type="boolean" cardinality="1" default="false"/>
+                    <field name="profileType" type="string" cardinality="?" default="reference" />
+                    <field name="profile" type="^NamedAuthnProfile" cardinality="?"/>
+                    <field name="profileSelector" type="string" cardinality="?" default="" />
+
+                    <!-- SSL Specific -->
+                    <field name="caCerts" type="^Certificate" cardinality="*"/>
+                    <field name="sslUsers" type="^Certificate" cardinality="*"/>
+                    <field name="useRootCerts" type="boolean" cardinality="1" default="true"/>
+                    <field name="ciphers" type="string" default="FIPS:!SSLv3:!aNULL"/> <!-- See OpenSSL "ciphers" manpage -->
+                    <!-- set of tokens for advanced SSL options: nosslv2, nosslv3, etc. -->
+                    <field name="ssloptions" type="string" cardinality="*">
+                        <defaultValue>nosslv2</defaultValue>
+                        <defaultValue>nosslv3</defaultValue>
+                        <defaultValue>notlsv1</defaultValue>
+                        <defaultValue>notlsv1_1</defaultValue>
+                    </field>
+                    <field name="sendProxyMode" type="boolean" cardinality="?" default="0"/>
+                    <field name="forwardClientHostHeader" type="boolean" cardinality="?" default="0"/>
+                    <field name="transparentProxy" type="boolean" cardinality="1" default="false"/>
+                    <field name="sendReceivedContentHeaders" type="boolean" cardinality="1" default="false"/>
+                    <field name="handleRedirects" type="boolean" cardinality="1" default="true"/>
+                    <field name="performRetries" type="boolean" cardinality="1" default="false"/>
+                    <field name="retryHTTPRanges" type="^HTTPStatusClass" cardinality="*"/>
+                    <field name="retryCount" type="string" cardinality="1" default="5"/>
+                    <field name="retryLatency" type="string" cardinality="1" default="500"/>
+                    <field name="slaBreachAsFailure" type="boolean" cardinality="1" default="false"/>
+                    <field name="saveTransactionOnFailure" type="boolean" cardinality="1" default="false"/>
+                    <field name="runPolicyOnConnectionFailure" type="boolean" cardinality="1" default="false"/>
+                    <field name="connectionFailurePolicy" type="^FilterCircuit" cardinality="?"/>
+                    <field name="proxyServer" type="^ProxyServer" cardinality="?"/>
+                    <field name="stickyness" type="integer" cardinality="?" default="0"/>
+                    <field name="stickyCookieName" type="string" cardinality="?" default="unnamed"/>
+                    <field name="stickyCookieExpiry" type="long" cardinality="?" default="600000"/>
+                    <field name="stickyCookiePath" type="string" cardinality="?" default=""/>
+                    <field name="stickyCookieDomain" type="string" cardinality="?" default=""/>
+                    <field name="loadResponseBody" type="boolean" cardinality="?" default="false"/>
+                    <field name="closePreviousConnection" type="boolean" cardinality="?" default="false"/>
+                </entityType>
+                <entityType name="ConnectToURLFilter" extends="ConnectionFilter">
+                    <constant name="_version" type="integer" value="4"/>
+                    <constant name="class" type="string" value="com.vordel.circuit.net.ConnectToURLFilter"/>
+                    <field name="url" type="string" cardinality="1" default="${http.request.uri}"/>
+                    <field name="method" type="string" cardinality="1" default='${http.request.verb}'/>
+                    <field name="body" type="string" cardinality="1" default='${content.body}'/>
+                    <field name="protoHeaders" type="string" cardinality="1" default='${http.headers}'/>
+                </entityType>
+
+                <entityType name="SaveToFileFilter" extends="Filter">
+                        <constant name="_version" type="integer" value="2" />
+                        <constant name="class" type="string"
+                                value="com.vordel.circuit.file.SaveToFileFilter" />
+                        <field name="fileName" type="string" cardinality="1" default="${id}.out" />
+                        <field name="directory" type="string" cardinality="1"
+                                default="${environment.VINSTDIR}/message-archive" />
+                        <field name="maxFileSize" type="integer" cardinality="1"
+                                default="1000" />
+                        <field name="maxNumberFiles" type="integer" cardinality="1"
+                                default="500" />
+                        <field name="includeHeaders" type="boolean" cardinality="1"
+                                default="0" />
+                        <field name="includeRequestLine" type="boolean" cardinality="1"
+                                default="0" />
+                </entityType>
+
+                <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Filter" name="GetOAuthClientTokenFilter">
+                    <constant name="_version" type="integer" value="6"/>
+                    <constant name="class" type="string" value="com.vordel.circuit.oauth.client.GetOAuthClientTokenFilter"/>
+                    <componentType cardinality="1" name="ConnectionFilter"/>
+                    <field cardinality="?" name="profile" type="^OAuthAppProfile"/>
+                    <field cardinality="?" default="${authentication.subject.id}" name="tokenKey" type="string"/>
+                </entityType>
+                <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CircuitChainFilter">
+                    <constant name="_version" type="integer" value="1"/>
+                    <constant name="class" type="string" value="com.vordel.circuit.CircuitChainFilter"/>
+                    <componentType cardinality="*" name="CircuitReference"/>
+                    <field name="start" type="^CircuitReference"/>
+                </entityType>
+                <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="CircuitChainFilter" name="SwitchFilter">
+                    <constant name="_version" type="integer" value="4"/>
+                    <constant name="class" type="string" value="com.vordel.circuit.switchcase.SwitchFilter"/>
+                    <field cardinality="1" name="attributeName" type="string"/>       
+                    <field cardinality="1" default="RETURN_DEFAULT_CIRCUIT" name="defaultOption" type="string"/> 
+                    <field cardinality="1" name="defaultCircuit" type="^FilterCircuit"/> 
+                </entityType>
+                <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="CircuitReference">
+                    <constant name="_version" type="integer" value="2"/>
+                    <componentType cardinality="*" name="Property"/>
+                    <field isKey="true" name="name" type="string"/>
+                    <field cardinality="1" name="priority" type="integer"/>
+                    <field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+                    <!-- The evaluation of the referenced circuit is conditional. By default evaluation is enabled. -->
+                    <field cardinality="1" default="true" name="evaluate" type="boolean"/>
+                </entityType>
+                <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="CircuitReference" name="SwitchCircuitReference">
+                    <constant name="_version" type="integer" value="1"/>
+                    <!-- See SwitchComparisonOption for valid type ids -->
+                    <field default="contains" name="comparatorType" type="string"/>
+                    <field default="" name="compareWith" type="string"/>
+                </entityType>
+            </entityStoreData>
+            ]]>
+            </esImport>
+            <importTypedoc typefile="${basedir}/resources/27/apimanager-templatepolicies.xml"/>
+        </upgradeEntityStore>
+    </target>
+</project>
+

@@ -1,0 +1,41 @@
+<!-- Piggy back the fixup for 6.3.0 minigateways into the NetService upgrade task -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <migrateEntities>
+        <targetEntity type="StaticContent">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+var mgtapiPK = EntityStore.ES_NULL_PK;
+
+function preEntityMigration(es, type) {
+    var finder = new ShorthandKeyFinder(es);
+    var mgte = finder.getEntity("/[NetService]/[HTTP]name=Management Services");
+    if (mgte != null) {
+        mgtapiPK = mgte.getPK();
+    }
+}
+
+function migrate(es, passphrase, e) {
+    if (e.getParentPK().equals(mgtapiPK)) {
+        var fsp = e.getStringValue("fileSystemPath");
+        if (!fsp.startsWith("$VDISTDIR")) {
+            Trace.info("Making static content relative to VDISTDIR for '" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "'...");
+            var newloc = "$VDISTDIR/" + fsp;
+            e.setStringField("fileSystemPath", newloc);
+            es.updateEntity(e);
+        }
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

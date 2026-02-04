@@ -1,0 +1,58 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /Server Settings/Portal Alerts
+- /Server Settings/Portal Alerts/Application Developer
+- /Server Settings/Portal Alerts/Application Developer/Enable Application Developer
+- /Server Settings/Portal Alerts/Application Developer/Approve Application Developer Registration
+- /Server Settings/Portal Alerts/Application Developer/Application Developer Approved
+- /Server Settings/Portal Alerts/Application Developer/Disable Application Developer
+- /Server Settings/Portal Alerts/Application Developer/Reset Application Developer Password
+- /Server Settings/Portal Alerts/Application Developer/Delete Application Developer
+- /Server Settings/Portal Alerts/Application
+- /Server Settings/Portal Alerts/Application/Enable Application
+- /Server Settings/Portal Alerts/Application/Application Approved
+- /Server Settings/Portal Alerts/Application/Remove Application API Access
+- /Server Settings/Portal Alerts/Application/Disable Application
+- /Server Settings/Portal Alerts/Application/Approve Application API Access
+- /Server Settings/Portal Alerts/Application/Approve Application Registration
+- /Server Settings/Portal Alerts/Application/Disable Application API Access
+- /Server Settings/Portal Alerts/Application/Enable Application API Access
+- /Server Settings/Portal Alerts/Application/Delete Application
+- /Server Settings/Portal Alerts/Application/Approve Application API Access Request
+- /Server Settings/Portal Alerts/Quota
+- /Server Settings/Portal Alerts/Quota/Application Quota Exceeded
+- /Server Settings/Portal Alerts/Quota/Application Specific Quota Deleted
+- /Server Settings/Portal Alerts/Quota/System Quota Exceeded
+- /Server Settings/Portal Alerts/Quota/Application Quota Warning Exceeded
+- /Server Settings/Portal Alerts/Quota/System Quota Warning Exceeded
+- /Server Settings/Portal Alerts/Quota/Application Default Quota Changed
+- /Server Settings/Portal Alerts/Quota/System Quota Changed
+- /Server Settings/Portal Alerts/Quota/Application Specific Quota Changed
+- /Server Settings/Portal Alerts/API Registration
+- /Server Settings/Portal Alerts/API Registration/API Proxy Undeprecated
+- /Server Settings/Portal Alerts/API Registration/API Proxy Retired
+- /Server Settings/Portal Alerts/API Registration/API Proxy Deprecated
+- /Server Settings/Portal Alerts/API Registration/API Proxy Published
+- /Server Settings/Portal Alerts/API Registration/API Proxy Unpublished
+- /Server Settings/Portal Alerts/Application Credentials
+- /Server Settings/Portal Alerts/Application Credentials/Create Application Credential
+- /Server Settings/Portal Alerts/Application Credentials/Delete Application Credential
+- /Server Settings/Portal Alerts/Application Credentials/Update Application Credential
+- /Server Settings/Portal Alerts/Application Credentials/Enable Application Credential
+- /Server Settings/Portal Alerts/Application Credentials/Disable Application Credential
+- /Server Settings/Portal Alerts/Organization
+- /Server Settings/Portal Alerts/Organization/Add Organization API Access
+- /Server Settings/Portal Alerts/Organization/Enable Organization API Access
+- /Server Settings/Portal Alerts/Organization/Remove Organization API Access
+- /Server Settings/Portal Alerts/Organization/Disable Organization API Access
+- /Server Settings/Portal Alerts/Organization/Enable Organization
+- /Server Settings/Portal Alerts/Organization/Disable Organization
+- /Server Settings/Portal Alerts/Organization/Create Organization
+- /Server Settings/Portal Alerts/Organization/Delete Organization
+- /Server Settings/Portal Alerts/API Catalog
+- /Server Settings/Portal Alerts/API Catalog/Disable API
+- /Server Settings/Portal Alerts/API Catalog/Enable API

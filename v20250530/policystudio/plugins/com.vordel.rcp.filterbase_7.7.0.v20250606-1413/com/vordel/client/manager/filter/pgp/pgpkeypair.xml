@@ -1,0 +1,23 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.cert.KeyPairDialogValidator" />
+  <scrollpanel>
+        <panel columns="2">
+        <TextAttribute field="alias" label="KEYPAIRS_ALIAS_LABEL" required="true" environmentalize="false"/>
+        
+        <group label="KEYPAIRS_KEYS_LABEL" columns="2" span="2" fill="false" margin="0,0,0,7">
+          <panel span="2" margin="0">
+          <text label="KEYPAIRS_PUBLICKEY_LABEL" field="publicKey" multiline="true" vscroll="true" wrap="true" heightHint="150" widthHint="550" readOnly="true" font="org.eclipse.jface.textfont"/>
+              <panel horizontalAlignment="right" margin="0">
+              <button label="KEYPAIRS_LOAD_PUBLICKEY_LABEL" tooltip="KEYPAIRS_LOAD_PUBLICKEY_TOOLTIP" />
+            </panel>
+            </panel>
+          <panel span="2" margin="0">
+            <text label="KEYPAIRS_PRIVATEKEY_LABEL" field="privateKey" multiline="true" vscroll="true" wrap="true" heightHint="150" widthHint="550" readOnly="true"/>
+            <panel horizontalAlignment="right" margin="0">
+              <button label="KEYPAIRS_LOAD_PRIVATEKEY_LABEL" tooltip="KEYPAIRS_LOAD_PRIVATEKEY_TOOLTIP" />
+            </panel>
+          </panel>
+        </group>
+        </panel>
+  </scrollpanel>        
+</ui>

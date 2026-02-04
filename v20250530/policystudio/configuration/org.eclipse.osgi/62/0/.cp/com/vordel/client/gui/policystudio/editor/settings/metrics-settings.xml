@@ -1,0 +1,19 @@
+<ui>
+<validator class="com.vordel.client.gui.policystudio.editor.settings.RTMSettingsPageValidator" />
+<panel columns="2" margin="0,0,0,7">
+	<ButtonAttribute field="enabled" label="REAL_TIME_MONITORING_ENABLED_LABEL" span="2" trackChanges="true" on="true" off="false"/>
+	<panel label="REAL_TIME_MONITORING_TITLE" margin="0" span="2">
+		<group label="REAL_TIME_MONITORING_MESSAGE_REPORTER_GROUP" span="2" fill="false" margin="0,0,0,7">
+			<ButtonAttribute field="metricsStoringEnabled" label="REAL_TIME_MONITORING_ENABLED_TO_DB_LABEL" span="2" trackChanges="true" on="true" off="false"/>
+			<panel columns="2" label="REAL_TIME_REPORTING_COMBO_PANEL">
+				<ReferenceSelector field="dbConn" selectableTypes="DbConnection" searches="DbConnectionGroup" label="REAL_TIME_MONITORING_DATABASE_CONNECTION_LABEL" title="REAL_TIME_MONITORING_DATABASE_CONNECTION_LABEL" />					
+			</panel>
+			<binding driver="REAL_TIME_MONITORING_ENABLED_TO_DB_LABEL" driven="REAL_TIME_REPORTING_COMBO_PANEL" class="com.vordel.client.ui.declarative.Enabler" />		
+	    </group>
+		<panel columns="2" margin="0,0,0,7">
+		  	<NumberAttribute field="systemMonitorPollingIntervalSecs" label="REAL_TIME_MONITORING_SYSMON_LABEL" trackChanges="true" />   
+		</panel>
+	</panel>
+	<binding driver="REAL_TIME_MONITORING_ENABLED_LABEL" driven="REAL_TIME_MONITORING_TITLE" class="com.vordel.client.ui.declarative.Enabler" />
+ </panel>
+</ui>

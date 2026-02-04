@@ -1,0 +1,139 @@
+<ui>
+	<panel>
+	
+		<panel>
+		<NameAttribute />
+
+		<group label="FTP_GENERAL_TAB_LABEL" span="2" columns="2" fill="false" margin="0">
+			<panel span="2" columns="2" margin="0,0,0,7">
+				<ButtonAttribute label="FTP_SCANNER_ENABLE" span="2" field="enabled" />
+			</panel>
+			<panel columns="2" margin="0,0,0,7">
+				<TextAttribute label="FTP_UPLOAD_HOST_LABEL" required="true"
+					field="host" />
+				<TextAttribute label="FTP_UPLOAD_USERNAME_LABEL"
+					field="username" />
+			</panel>		
+			<panel columns="2" margin="0,0,0,7">
+				<TextAttribute label="FTP_UPLOAD_PORT_LABEL" required="true"
+					field="port" />	
+				<PasswordAttribute label="FTP_UPLOAD_PASSWORD_LABEL"
+					field="password" />
+			</panel>
+		</group>
+		</panel>
+		<tabFolder>
+		<tab label="FTP_FILE_DETAILS_TAB_LABEL">
+		<panel span="2" columns="2" fill="false" margin="0,0,0,7">
+			<NumberAttribute label="FTP_SCANNER_POLL_RATE_LABEL"
+				required="true" field="pollRateMs" />
+			<TextAttribute label="FTP_SCANNER_DIR_LABEL" field="directory" />
+			<TextAttribute label="FTP_SCANNER_PATTERN_LABEL"
+				required="true" field="inPattern" />
+		    <ButtonAttribute label="FTP_SCANNER_MULTI_SESSION_LABEL"
+                span="2" field="multiSession" />
+            <ButtonAttribute label="FTP_SCANNER_LIMIT_FILES_LABEL"
+				span="2" field="limitFiles" />
+			<TextAttribute label="FTP_SCANNER_MAX_FILES_LABEL"
+				required="true" field="maxFiles" />	`
+		    <ReferenceSelector label="FTP_SCANNER_POLICY_LABEL"
+				title="FTP_SCANNER_POLICY_TO_USE_TITLE" required="true"
+				selectableTypes="FilterCircuit" field="filterCircuit"
+				searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" />
+		    <group label="FTP_ON_POLICY_SUCCESS_TAB_LABEL" span="2" columns="2"
+			fill="false" margin="0,0,0,7">
+			<RadioGroupAttribute field="onPolicySuccess" columns="1">
+				<choice value="FTP_DO_NOTHING" label="FTP_DO_NOTHING" />
+	        	<choice value="FTP_DELETE_FILE" label="FTP_DELETE_FILE" />
+	        	<choice value="FTP_MOVE_FILE" label="FTP_MOVE_FILE" />
+	        </RadioGroupAttribute>
+	        <TextAttribute label="FTP_MOVE_DIR_LABEL" required="false"
+					field="policySuccessMoveDir" span="2" />	
+	        </group>
+	        <group label="FTP_ON_POLICY_FAILURE_TAB_LABEL" span="2" columns="2"
+			fill="false" margin="0,0,0,7">
+			<RadioGroupAttribute field="onPolicyFailure" columns="1">
+				<choice value="FTP_DO_NOTHING" label="FTP_DO_NOTHING" />
+	        	<choice value="FTP_DELETE_FILE" label="FTP_DELETE_FILE" />
+	        	<choice value="FTP_MOVE_FILE" label="FTP_MOVE_FILE" />
+	        </RadioGroupAttribute>
+	        <TextAttribute label="FTP_MOVE_DIR_LABEL" required="false"
+					field="policyFailureMoveDir" span="2"/>	
+	        </group>
+			
+		
+		</panel>
+		</tab>
+		<tab label="FTP_UPLOAD_CONNECTION_TYPE_LABEL">
+		<panel span="2" columns="2" fill="true" margin="0,0,0,7">
+			<ComboStackPanel field="connectionType" span="2">
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_FTP" value="FTP"
+					columns="2" margin="0,0,0,7">
+					<ButtonAttribute label="FTP_UPLOAD_PASSIVE_LABEL"
+						span="2" field="passive" />
+					<label label="FTP_UPLOAD_FILE_TYPE_LABEL" />
+					<RadioGroupAttribute field="fileType" columns="2">
+						<choice value="ASCII" label="FTP_UPLOAD_FILE_TYPE_ASCII" />
+						<choice value="BINARY" label="FTP_UPLOAD_FILE_TYPE_BINARY" />
+					</RadioGroupAttribute>
+				</panel>
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_FTPS" value="FTPS" span="2" columns="2" margin="0,0,0,7">
+					<ButtonAttribute label="FTP_UPLOAD_PASSIVE_LABEL" span="2" field="ftpsPassive"/>
+					
+					<label label="FTP_UPLOAD_FILE_TYPE_LABEL" />
+					<RadioGroupAttribute field="ftpsFileType" columns="2">
+						<choice value="ASCII" label="FTP_UPLOAD_FILE_TYPE_ASCII" />
+						<choice value="BINARY" label="FTP_UPLOAD_FILE_TYPE_BINARY" />
+					</RadioGroupAttribute>
+
+                    <TextAttribute label="FTP_UPLOAD_SSL_PROTOCOL_LABEL" field="sslProtocol" />
+
+                    <panel span="2" margin="0,0,0,7">
+	                    <RadioGroupAttribute field="isImplicit" columns="2">
+	                        <choice value="true" label="FTP_UPLOAD_SSL_IS_IMPLICIT" />
+	                        <choice value="false" label="FTP_UPLOAD_SSL_IS_EXPLICIT" />
+	                    </RadioGroupAttribute>
+                    </panel>
+
+                    <TextAttribute label="FTP_UPLOAD_FTPS_PBSZ_LABEL" field="execPbsz" />
+                    <TextAttribute label="FTP_UPLOAD_FTPS_PROT_LABEL" field="execProt" />
+
+					<tabFolder span="2">
+						<tab label="FTP_UPLOAD_SSL_TRUSTED_CERTS_TAB">
+							<panel>
+								<CertTreeAttribute label="FTP_UPLOAD_SSL_TRUSTED_CERTS_LABEL"
+									field="trustedCerts" required="false" tableHeight="100" />
+							</panel>
+						</tab>
+						<tab label="FTP_UPLOAD_SSL_CLIENT_CERTS_TAB">
+							<panel>
+								<CertTreeAttribute label="FTP_UPLOAD_SSL_CLIENT_CERTS_LABEL"
+									field="clientCert" required="false" multiSelect="false"
+									keysOnly="true" tableHeight="100" />
+							</panel>
+						</tab>
+					</tabFolder>
+				</panel>
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_SFTP" value="SFTP"
+					span="2" columns="2" margin="0,0,0,7">
+					<ReferenceSelector field="sftpClientKeyPair"
+						selectableTypes="KeyPair" label="FTP_UPLOAD_SFTP_CLIENT_KEY_LABEL"
+						title="FTP_UPLOAD_SFTP_CLIENT_KEY_LABEL" searches="KeyPairs" />
+					<group label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_LABEL" fill="false" span="2" columns="2">
+					  <RadioGroupAttribute field="hostFingerprintHashAlg" columns="2">
+						  <choice value="MD5" label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_HASH_MD5_LABEL" />
+						  <choice value="SHA256" label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_HASH_SHA256_LABEL" />
+					  </RadioGroupAttribute>
+					  <TextAttribute field="hostFingerPrint" widthHint="300"/>
+					</group>
+				</panel>
+
+			</ComboStackPanel>
+		</panel>
+		</tab>
+	</tabFolder>
+	</panel>
+</ui>

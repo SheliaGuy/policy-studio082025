@@ -1,0 +1,1104 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="78">
+	<exportRoots>
+		<key type='KPSRoot'>
+			<id field='name' value='Key Property Stores'/>
+			<key type='KPSPackage'>
+				<id field='name' value='API Server'/>
+			</key>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="Entity" version="0"/>
+		<type name="KPSCassandraDataSource" version="2"/>
+		<type name="KPSDataSource" version="0"/>
+		<type name="KPSDataSourceGroup" version="0"/>
+		<type name="KPSPackage" version="3"/>
+		<type name="KPSReadWriteStore" version="0"/>
+		<type name="KPSRoot" version="0"/>
+		<type name="KPSStore" version="3"/>
+		<type name="KPSStoreGroup" version="0"/>
+		<type name="KPSType" version="0"/>
+		<type name="KPSTypeGroup" version="0"/>
+		<type name="KPSTypeProperty" version="0"/>
+		<type name="LoadableModule" version="2"/>
+		<type name="RootChild" version="0"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSTypeProperty">
+        <constant name="_version" type="integer" value="0"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="type" type="string"/>
+        <field cardinality="1" name="key" type="string"/>
+        <field cardinality="1" name="value" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSTypeGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSType"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSStoreGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSStore"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSType">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSTypeProperty"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSDataSourceGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="KPSDataSource"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSPackage">
+        <constant name="_version" type="integer" value="3"/>
+        <componentType cardinality="*" name="KPSTypeGroup"/>
+        <componentType cardinality="*" name="KPSStoreGroup"/> 
+        <componentType cardinality="*" name="KPSDataSourceGroup"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+        <field cardinality="1" name="alias" type="string"/>
+        <field cardinality="1" default="-1" name="dataSource" type="^KPSDataSource"/>
+        <field cardinality="1" default="0" name="internal" type="boolean"/>
+        <field cardinality="1" name="cache" type="^Cache"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSStore">
+        <constant name="_version" type="integer" value="3"/>
+    
+        <!-- JSON based properties - for store/object processor/etc development -->
+        <componentType cardinality="*" name="KPSProperty"/>
+
+        <!-- General properties -->
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+
+        <!-- Store impl, type and data source references -->
+        <field cardinality="1" name="impl" type="string"/>
+        <field cardinality="1" default="-1" name="type" type="^KPSType"/>
+        <field cardinality="1" default="-1" name="dataSource" type="^KPSDataSource"/>
+    
+        <!-- Store aliases -->
+        <field cardinality="*" name="aliases" type="string"/>
+
+        <!-- Optional cache -->
+        <field cardinality="1" default="-1" name="cacheToUse" type="^Cache"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSStore" name="KPSReadWriteStore">
+        <constant name="_version" type="integer" value="0"/>
+
+        <!-- Store keys and indexes -->
+        <field cardinality="1" name="key" type="string"/>
+        <field cardinality="*" name="readKey" type="string"/>
+        <field cardinality="*" name="indexes" type="string"/>
+
+        <!-- Properties to auto generate, encrypt, etc -->
+        <field cardinality="*" name="autoGenerated" type="string"/>
+        <field cardinality="*" name="encrypted" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="KPSDataSource">
+        <constant name="_version" type="integer" value="0"/>
+        <!-- Generic properties, for development -->
+        <componentType cardinality="*" name="KPSProperty"/>
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="description" type="string"/>
+        <field cardinality="1" name="impl" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="KPSDataSource" name="KPSCassandraDataSource">
+        <constant name="_version" type="integer" value="2"/>
+        <field cardinality="1" default="ONE" name="readConsistencyLevel" type="string"/>
+        <field cardinality="1" default="ONE" name="writeConsistencyLevel" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="LoadableModule" name="KPSRoot">
+        <constant name="_version" type="integer" value="0"/>
+        <constant name="class" type="string" value="com.vordel.kps.impl.KPS"/>
+        
+        <!-- 
+            The load order is less than the load order of the following clients that use this service:
+                OAuth2StoresGroup
+            and greater than the load order of the following services, which KPS uses:
+                DbConnectionGroup
+                Certificates
+        -->
+        <constant name="loadorder" type="integer" value="300"/>
+        
+        <componentType cardinality="*" name="KPSPackage"/>
+        
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+    </entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSPackage">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+	</key>
+	<fval name="alias"><value></value></fval>
+	<fval name="dataSource"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSDataSourceGroup'><id field='name' value='Data Sources'/><key type='KPSCassandraDataSource'><id field='name' value='Cassandra Storage'/></key></key></key></key>	</value></fval>
+	<fval name="description"><value>API Server KPS Schema</value></fval>
+	<fval name="internal"><value>1</value></fval>
+	<fval name="name"><value>API Server</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSCassandraDataSource">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSDataSourceGroup'>
+				<id field='name' value='Data Sources'/>
+			</key>
+		</key>
+	</key>
+	<fval name="description"><value>Cassandra Storage</value></fval>
+	<fval name="name"><value>Cassandra Storage</value></fval>
+	<fval name="readConsistencyLevel"><value>ONE</value></fval>
+	<fval name="writeConsistencyLevel"><value>ONE</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSDataSourceGroup">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+		</key>
+	</key>
+	<fval name="name"><value>Data Sources</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSStoreGroup">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+		</key>
+	</key>
+	<fval name="name"><value>Stores</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSReadWriteStore">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSStoreGroup'>
+				<id field='name' value='Stores'/>
+			</key>
+		</key>
+	</key>
+	<fval name="aliases">
+		<value>PortalOAuthStore</value>
+		<value>ClientApplicationRegistry</value>
+	</fval>
+	<fval name="autoGenerated">
+		<value>id</value>
+		<value>secret</value>
+	</fval>
+	<fval name="dataSource"><value contentType="reference">-1</value></fval>
+	<fval name="description"><value>OAuth Credentials store</value></fval>
+	<fval name="encrypted"><value>secret</value></fval>
+	<fval name="indexes">
+		<value>applicationId</value>
+		<value>createdBy</value>
+	</fval>
+	<fval name="key"><value>id</value></fval>
+	<fval name="name"><value>PortalOAuthStore</value></fval>
+	<fval name="readKey"><value>id</value></fval>
+	<fval name="type"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSTypeGroup'><id field='name' value='Types'/><key type='KPSType'><id field='name' value='PortalOAuth'/></key></key></key></key>	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSType">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+			</key>
+		</key>
+	</key>
+	<fval name="description"><value>OAuth Credentials for Applications</value></fval>
+	<fval name="name"><value>PortalOAuth</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeGroup">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+		</key>
+	</key>
+	<fval name="name"><value>Types</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>enabled</value></fval>
+	<fval name="type"><value>java.lang.Boolean</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>corsOrigins</value></fval>
+	<fval name="type"><value>java.util.List</value></fval>
+	<fval name="value"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdBy</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>applicationId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>cert</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>secret</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>id</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>type</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdOn</value></fval>
+	<fval name="type"><value>java.lang.Long</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuth'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>redirectUrls</value></fval>
+	<fval name="type"><value>java.util.List</value></fval>
+	<fval name="value"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSReadWriteStore">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSStoreGroup'>
+				<id field='name' value='Stores'/>
+			</key>
+		</key>
+	</key>
+	<fval name="aliases"><value>PortalOAuthResourcesStore</value></fval>
+	<fval name="autoGenerated"><value>id</value></fval>
+	<fval name="dataSource"><value contentType="reference">-1</value></fval>
+	<fval name="description"><value>Application and organization access to API</value></fval>
+	<fval name="encrypted"><value></value></fval>
+	<fval name="indexes">
+		<value>uriprefix</value>
+		<value>applicationId</value>
+	</fval>
+	<fval name="key"><value>id</value></fval>
+	<fval name="name"><value>PortalOAuthResourcesStore</value></fval>
+	<fval name="readKey">
+		<value>uriprefix</value>
+		<value>applicationId</value>
+	</fval>
+	<fval name="type"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSTypeGroup'><id field='name' value='Types'/><key type='KPSType'><id field='name' value='PortalOAuthResource'/></key></key></key></key>	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSType">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+			</key>
+		</key>
+	</key>
+	<fval name="description"><value>LIst of uris that are using non virtualized oauth security device</value></fval>
+	<fval name="name"><value>PortalOAuthResource</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuthResource'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>id</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuthResource'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>applicationId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuthResource'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>enabled</value></fval>
+	<fval name="type"><value>java.lang.Boolean</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalOAuthResource'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>uriprefix</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSReadWriteStore">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSStoreGroup'>
+				<id field='name' value='Stores'/>
+			</key>
+		</key>
+	</key>
+	<fval name="aliases"><value>PortalExternalClientStore</value></fval>
+	<fval name="autoGenerated"><value>id</value></fval>
+	<fval name="dataSource"><value contentType="reference">-1</value></fval>
+	<fval name="description"><value>Maps an external client ID to an application</value></fval>
+	<fval name="indexes">
+		<value>applicationId</value>
+		<value>internalClientId</value>
+	</fval>
+	<fval name="key"><value>id</value></fval>
+	<fval name="name"><value>PortalExternalClientStore</value></fval>
+	<fval name="readKey"><value>internalClientId</value></fval>
+	<fval name="type"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSTypeGroup'><id field='name' value='Types'/><key type='KPSType'><id field='name' value='PortalExternalClientStore'/></key></key></key></key>	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSType">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>PortalExternalClientStore</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>enabled</value></fval>
+	<fval name="type"><value>java.lang.Boolean</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>id</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>internalClientId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>clientId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>corsOrigins</value></fval>
+	<fval name="type"><value>java.util.List</value></fval>
+	<fval name="value"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>applicationId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>createdBy</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalExternalClientStore'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>createdOn</value></fval>
+	<fval name="type"><value>java.lang.Long</value></fval>
+	<fval name="value"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSReadWriteStore">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSStoreGroup'>
+				<id field='name' value='Stores'/>
+			</key>
+		</key>
+	</key>
+	<fval name="aliases"><value>PortalApplicationStore</value></fval>
+	<fval name="autoGenerated"><value>id</value></fval>
+	<fval name="dataSource"><value contentType="reference">-1</value></fval>
+	<fval name="description"><value>Applications registered for organizations</value></fval>
+	<fval name="encrypted"><value></value></fval>
+	<fval name="indexes">
+		<value>organizationId</value>
+		<value>createdBy</value>
+	</fval>
+	<fval name="key"><value>id</value></fval>
+	<fval name="name"><value>PortalApplicationStore</value></fval>
+	<fval name="readKey"><value>id</value></fval>
+	<fval name="type"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSTypeGroup'><id field='name' value='Types'/><key type='KPSType'><id field='name' value='PortalApplications'/></key></key></key></key>	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSType">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+			</key>
+		</key>
+	</key>
+	<fval name="description"><value>Portal applications</value></fval>
+	<fval name="name"><value>PortalApplications</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>image</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>id</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>name</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>enabled</value></fval>
+	<fval name="type"><value>java.lang.Boolean</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>email</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>quotaId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdOn</value></fval>
+	<fval name="type"><value>java.lang.Long</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdBy</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>description</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>phone</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value>java.lang.String</value></fval>
+	<fval name="name"><value>tags</value></fval>
+	<fval name="type"><value>java.util.Map</value></fval>
+	<fval name="value"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApplications'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>organizationId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSReadWriteStore">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSStoreGroup'>
+				<id field='name' value='Stores'/>
+			</key>
+		</key>
+	</key>
+	<fval name="aliases">
+		<value>PortalApiKeyStore</value>
+		<value>ApiKeyStore</value>
+	</fval>
+	<fval name="autoGenerated">
+		<value>id</value>
+		<value>secret</value>
+	</fval>
+	<fval name="dataSource"><value contentType="reference">-1</value></fval>
+	<fval name="description"><value>API Key Store</value></fval>
+	<fval name="encrypted"><value>secret</value></fval>
+	<fval name="indexes">
+		<value>applicationId</value>
+		<value>createdBy</value>
+	</fval>
+	<fval name="key"><value>id</value></fval>
+	<fval name="name"><value>PortalApiKeyStore</value></fval>
+	<fval name="readKey"><value>id</value></fval>
+	<fval name="type"><value contentType="reference">
+<key type='KPSRoot'><id field='name' value='Key Property Stores'/><key type='KPSPackage'><id field='name' value='API Server'/><key type='KPSTypeGroup'><id field='name' value='Types'/><key type='KPSType'><id field='name' value='PortalApiKeys'/></key></key></key></key>	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSType">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+			</key>
+		</key>
+	</key>
+	<fval name="description"><value>Individual API Keys &amp; secrets bound to individual users</value></fval>
+	<fval name="name"><value>PortalApiKeys</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>secret</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>id</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>deletedOn</value></fval>
+	<fval name="type"><value>java.lang.Long</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>enabled</value></fval>
+	<fval name="type"><value>java.lang.Boolean</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdBy</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="key"><value></value></fval>
+	<fval name="name"><value>corsOrigins</value></fval>
+	<fval name="type"><value>java.util.List</value></fval>
+	<fval name="value"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>applicationId</value></fval>
+	<fval name="type"><value>java.lang.String</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSTypeProperty">
+	<key type='KPSRoot'>
+		<id field='name' value='Key Property Stores'/>
+		<key type='KPSPackage'>
+			<id field='name' value='API Server'/>
+			<key type='KPSTypeGroup'>
+				<id field='name' value='Types'/>
+				<key type='KPSType'>
+					<id field='name' value='PortalApiKeys'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>createdOn</value></fval>
+	<fval name="type"><value>java.lang.Long</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="KPSRoot">
+	<fval name="name"><value>Key Property Stores</value></fval>
+</entity>
+</entityStoreData>

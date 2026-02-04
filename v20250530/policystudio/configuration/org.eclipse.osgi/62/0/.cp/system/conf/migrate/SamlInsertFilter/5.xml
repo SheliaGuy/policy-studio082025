@@ -1,0 +1,25 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+        <!-- Add a GenerateSigningFilter if the SamlInsertFilter signs the assertion|body|cert.
+             Add a GenerateSigningFilter for Holder of Key.  -->
+		  <migrateEntities>
+		      <targetEntity
+		            type="SamlInsertFilter"
+		            migrator="com.vordel.upgrade.es.fivezero.SamlInsertFilterAddSigningMigrator"/>
+		  </migrateEntities>
+
+      <importTypedoc typefile="${basedir}/resources/SamlInsertFilter-Temp-To-5.xml"/>
+    	
+  	  <migrateEntities>
+  	      <targetEntity
+  	            type="SamlInsertFilter"
+  	            migrator="com.vordel.upgrade.es.fivezero.SamlInsertFilterAddSubjectConfKeyInfoMigrator"/>
+  	  </migrateEntities>   
+    	
+      <convert stylesheet="${basedir}/resources/SamlInsertFilter-Update-To-5.xsl"/>
+    	 	
+    </upgradeEntityStore> 
+  </target>
+</project>

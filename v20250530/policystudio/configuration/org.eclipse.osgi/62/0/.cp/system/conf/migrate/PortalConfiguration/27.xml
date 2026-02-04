@@ -1,0 +1,51 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+         <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+}
+
+function postEntityMigration(es, type) {
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames", "com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames","com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames","com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames","com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+}
+
+function migrateServletProperty(es, shk, newValue) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+    if (null != e) {
+        var value = e.getStringValue("value");
+        if (!value.contains(newValue)) {
+            value = value + "," + newValue;
+            e.setStringField("value", value);
+            es.updateEntity(e);
+        }
+    }
+}
+              ]]>
+            </script>
+          </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

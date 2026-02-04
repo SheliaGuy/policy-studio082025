@@ -1,0 +1,26 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AttributeRegularExpression">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // We only want to selectorize the "attributeName" field if we are
+  // looking at a MessageAttrContentFilter so we need to check the parent.
+  
+  var parentEntity = es.getEntity(e.getParentPK());
+  if (parentEntity.getType().getName().equals("MessageAttrContentFilter"))
+    MakeSelectorised.makeSelectorised(es, e, "attributeName");
+   
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

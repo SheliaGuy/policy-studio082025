@@ -1,0 +1,507 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_CLOSURE
+- EXPORT_TRUNKS
+addOrReplace:
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Get info from APIGateways UserInfo Service/Persistence Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances,*
+- /Environment Configuration/Default User Store/sampleuser/email,sampleuser@apigateway.sample
+- /Policies/API Keys/Amazon V4 - ListUsers/Connect to URL
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Get an OAuth2 Client Access Token
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/createdOn
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize/Redirect to Authorization Server
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Refresh OAuth Client Access Token/Connection Details/Persistence Details
+- /Server Settings/Default System Settings/Ehcache Configuration
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/created
+- /System/Policy Categories
+- /Environment Configuration/Default User Store/sampleuser/hd,apigateway.sample
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Get info from APIGateways UserInfo Service
+- /Policies/API Keys/Amazon V2 - DescribeInstances/Connect to URL
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/corsOrigins
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token/Connection Details/Persistence Details
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/gender,
+- /Policies/OAuth Client/Salesforce/Salesforce status/Reflect Message
+- /External Connections/Auth Profiles/API Key Signers/Amazon Access Key Signing V4
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications
+- /External Connections/Auth Profiles/API Key Signers/Amazon Access Key Signing V2
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/local/user_info,*
+- /System/Filter Categories/attribute
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token and ID Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/status,*
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Get an OAuth2 Client Access Token/Connection Details/Persistence Details
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Verify ID Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeregions,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/tags
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Redirect to login
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*//client,*
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/AccessTokens
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Credentials App/resource.READ
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/ClientAccessTokens
+- /Policies/OAuth Client/Session Management
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/resource,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/resource,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/callback,*/GLOBAL_POLICY_RSP
+- /System/Filter Categories
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/cert
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Call 'Check/Create Session Cookie'
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/refreshToken
+- /Environment Configuration/Default User Store/regadmin/gender,male
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/authRequest
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/refresh,*/CUSTOM_POLICY_REQ
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Credentials App
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalApiKeyStore
+- /Policies/OAuth Client/Session Management/Is Logged In/False Filter
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers_wrongsigner,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/oauth2AccessToken
+- /Policies/OAuth Client/Session Management/Logout/Cache Control Header
+- /External Connections/Auth Profiles/API Keys/Amazon AWS V4 Signing/QA Amazon Account V4
+- /Policies/OAuth Client
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/hd,
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize
+- /Environment Configuration/Default User Store/regadmin
+- /Policies/OAuth Client/Google/Google Authorize/Redirect to Authorization Server
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/ClientRefreshTokens
+- /Policies/OAuth Client/Google/Google Access Calendar Resource
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Get an OAuth2 Client Access Token/Connection Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//signup/,*
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Redirect to Login Page
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/accessToken
+- /External Connections/Auth Profiles/SAML
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token
+- /Environment Configuration/Certificate Store
+- /System/Filter Categories/miscellaneous
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeregions,*/GLOBAL_POLICY_RSP
+- /Policies/API Keys/Amazon V2 - DescribeRegions/Connect to URL
+- /External Connections/Auth Profiles/HTTP Basic
+- /Environment Configuration/Default User Store/regadmin/role,admin
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/HTTP Redirect
+- /Policies/API Keys/Amazon V4 - ListGroups
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/corsOrigins
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Save the OAuth Token
+- /Policies/OAuth Client/Salesforce/Salesforce status
+- /External Connections/Auth Profiles/OAuth2/Google/Google App
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers,*/CUSTOM_POLICY_RSP
+- /Policies/API Keys/Amazon V4 - ListUsers - wrong signer/Connect to URL/Persistence Details
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Reflect Message
+- /External Connections/Auth Profiles/OAuth2/API Gateway
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/createdBy
+- /Policies/OAuth Client/Session Management/Check/Create Session Cookie/Check Session
+- /Environment Configuration/Service
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/refreshToken
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/uriprefix
+- /Libraries/Cache Manager/HTTP Sessions
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/applicationId
+- /Policies/OAuth Client/Session Management/Logout/Expires Header
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Call 'Is Logged In'
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/created
+- /Policies/OAuth Client/Session Management/Logout
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/Authorizations
+- /Environment Configuration/Default User Store/regadmin/given_name,Reg
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/email
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/authorise,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/clientId
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalApplicationStore
+- /Policies/OAuth Client/Google
+- /Environment Configuration/Default User Store/sampleuser/family_name,User
+- /Environment Configuration/Default User Store/regadmin/family_name,Admin
+- /Policies/API Keys/Amazon V4 - ListUsers
+- /Policies/API Keys/Amazon V2 - DescribeRegions/Connect to URL/Persistence Details
+- /Policies/OAuth Client/Session Management/Login/Cache Control Header
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Connect to Resource/Persistence Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/resource,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Redirect to Login Page
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Authzcode App
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/id
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Get Client Access Token using authentication.subject.id
+- /Policies/OAuth Client/Session Management/Login/Expires Header
+- /Policies/OAuth Client/Google/Google Authorize/Set openID Scope for Login
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listgroups,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/tokenId
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens
+- /Environment Configuration/Default User Store/regadmin/email_verified,true
+- /Policies/OAuth Client/Google/Google Authorize Callback/Get Google JSON Key Set for Verification
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Authzcode App/openid
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Call 'Is Logged In'
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize/Set openID Scopes for Login
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances_nocreds,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*/GLOBAL_POLICY_REQ
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Connect to URL
+- /Policies/API Keys/Amazon V4 - ListGroups/Connect to URL/Persistence Details
+- /Policies/OAuth Client/Session Management/Is Logged In
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/local/user_info,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/enabled
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/authorise,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Call 'Is logged in'
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Check available tokens
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/callback,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/authorise,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/Google/Google Authorize/Call 'Is Logged In'
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/resource,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/Session Management/Protect Client App/Redirect to Login Page
+- /Policies/API Keys
+- /Policies/API Keys/Amazon V4 - ListUsers/XML To JSON
+- /External Connections/Auth Profiles/API Keys
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Get Client Access Token From Storage using authentication.subject.id
+- /Environment Configuration/Key Property Stores/API Server/Data Sources
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Authzcode App/resource.WRITE
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances_nocreds,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/userAuthentication
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/createdOn
+- /Policies/OAuth Client/Session Management/Get Local User Info/Remove Cookie Header
+- /External Connections/Auth Profiles/OAuth2/SalesForce/salesforce jwt app
+- /Policies/OAuth Client/Google/Google Authorize
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/logout,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/status,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Refresh OAuth Client Access Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/callback,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/authentication
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens
+- /Environment Configuration/Key Property Stores/API Server/Data Sources/Cassandra Storage
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/email_verified,
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/applicationId
+- /Policies/API Keys/Amazon V4 - ListUsers - wrong signer
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback
+- /Policies/OAuth Client/Session Management/Logout/End Session
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/resource,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/login,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/authentication
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/callback,*/GLOBAL_POLICY_REQ
+- /Policies/OAuth Client/Session Management/Check/Create Session Cookie
+- /Environment Configuration/Default User Store/regadmin/picture,/xlib/images/regadmin.png
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listgroups,*/GLOBAL_POLICY_REQ
+- /Policies/API Keys/Amazon V2 - DescribeInstances/Connect to URL/Persistence Details
+- /Environment Configuration/Key Property Stores/OAuth/Type Group
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/authorise,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//images/,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/status,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Remove HTTP Header
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/apiKeyEncrypted
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Reflect Message
+- /Environment Configuration/Key Property Stores
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Connect to URL/Persistence Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo
+- /Policies/OAuth Client/Session Management/Login/Pragma Header
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/refresh,*/GLOBAL_POLICY_REQ
+- /External Connections/Auth Profiles/API Keys/Amazon AWS V4 Signing
+- /Libraries/Cache Manager/OAuth Client Access Token Cache
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/authorise,*/GLOBAL_POLICY_RSP
+- /Policies/API Keys/Amazon V4 - ListUsers/Connect to URL/Persistence Details
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listgroups,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/logout,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server
+- /Environment Configuration/Default User Store/sampleuser/role,resourceowner
+- /Environment Configuration/Default User Store/sampleuser/email_verified,true
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token/Connection Details
+- /External Connections/Auth Profiles/OAuth2/SalesForce/salesforce jwt app/prn
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/calendar,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/scopes
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/organizationId
+- /Policies/OAuth Client/Salesforce/Salesforce status/Build JSON response
+- /External Connections/Auth Profiles/OAuth2
+- /Policies/OAuth Client/Google/Google Authorize Callback/Get Info from Google UserInfo Service/Persistence Details
+- /Policies/OAuth Client/Google/Google Authorize/Set Application Scopes For Accessing Resource
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Call 'Is Logged In'
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/authorise,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/resource,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/Session Management/Protect Client App/Call 'Check/Create Session Cookie'
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/expiresIn
+- /External Connections/Auth Profiles/OAuth2/Google/Google App/openid
+- /Policies/API Keys/Amazon V2 - DescribeInstances - no creds
+- /Policies/OAuth Client/Google/Google Authorize Callback/Update local User store
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Reflect Message
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/resource,*
+- /External Connections/Auth Profiles/OAuth2/Google
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Confidential App/resource.WRITE
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/Session Management/Logout/Remove Cookie Header
+- /Policies/OAuth Client/Session Management/Login
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/Google/Google Authorize Callback/Save the OAuth Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh
+- /Policies/OAuth Client/Google/Google Authorize Callback/Set authenticated subject id
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/refresh,*
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/tokenType
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/clientId
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/authorise,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/corsOrigins
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/enabled
+- /Environment Configuration/Default User Store/regadmin/locale,en
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/status,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/redirectUrls
+- /Policies/OAuth Client/Google/Google Status
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Call 'Is Logged In'
+- /Environment Configuration/Default User Store/sampleuser
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/status,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/applicationID
+- /Policies/API Keys/Amazon V4 - ListUsers/HTTP Basic
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/subject
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Call 'Is Logged In'
+- /External Connections/Auth Profiles/API Key Signers/No Signing
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/local/user_info,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Default User Store/sampleuser/given_name,Sample
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Update local User store
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/status,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalExternalClientStore
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/family_name,
+- /Policies/OAuth Client/Google/Google Status/Retrieve OAuth Client Access Token From Token Storage using authentication.subject.id
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Build JSON response
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/authorise,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/Session Management/Protect Client App
+- /Policies/OAuth Client/Session Management/Logout/Redirect to login
+- /Policies/OAuth Client/Google/Google Status/Reflect Message
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/local/user_info,*/GLOBAL_POLICY_REQ
+- /System/Policy Categories/miscellaneous
+- /Policies/OAuth Client/Google/Google Authorize Callback/Get Info from Google UserInfo Service
+- /Environment Configuration/Default User Store
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Retrieve OAuth Client Access Token From Token Storage
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/calendar,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/resource,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/status,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/applicationId
+- /Policies/OAuth Client/Session Management/Get Local User Info/Check Session
+- /Policies/OAuth Client/Session Management/Is Logged In/True Filter
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//login/,*
+- /Environment Configuration/Default User Store/regadmin/hd,apigateway.sample
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes/code
+- /Policies/OAuth Client/Google/Google Status/Call 'Is Logged In'
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo/OAuth Client Port
+- /Policies/OAuth Client/Google/Google Authorize Callback/Redirect to Client app homepage
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/createdOn
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeregions,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Stores
+- /Policies/OAuth Client/Google/Google Authorize Callback
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/refreshToken
+- /External Connections/Auth Profiles/OAuth2/Google/Google App/email
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Redirect to Logout Page
+- /Policies/OAuth Client/Session Management/Is Logged In/Check Session
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/image
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/authorise,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/calendar,*/GLOBAL_POLICY_REQ
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Success Message
+- /Policies/OAuth Client/Google/Google Authorize Callback/Verify ID Token
+- /Environment Configuration/Default User Store/regadmin/email,regadmin@apigateway.sample
+- /Policies/API Keys/Amazon V4 - ListGroups/Connect to URL
+- /External Connections/Auth Profiles/OAuth2/SalesForce
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Credentials App/https://localhost:8090/auth/userinfo.email
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Redirect to Login Page
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Call 'Is Logged In'
+- /Policies/OAuth Client/Salesforce/Salesforce status/Redirect to login
+- /Policies/OAuth Client/Session Management/Login/Redirect to login
+- /Policies/OAuth Client/Google/Google Authorize Callback/Redirect to Login Page
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/status,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/callback,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/internalClientId
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalOAuthResourcesStore
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/clientId
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/id
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/End Anonymous Session
+- /Environment Configuration/Key Property Stores/OAuth
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/deletedOn
+- /External Connections/Authentication Repositories/Local Repositories
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/description
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/email,
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Reflect Message
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/enabled
+- /Policies/OAuth Client/Session Management/Get Local User Info/HTTP Redirect
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/enabled
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/authorise,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Google/Google Status/Build JSON Response
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/authorise,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/Salesforce/Salesforce authorise/Redirect to login
+- /Server Settings/Default System Settings
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/RefreshTokens
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/status,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/authorise,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/params
+- /Policies/OAuth Client/API Gateway
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/idToken
+- /Policies/OAuth Client/Salesforce/Salesforce status/Check available tokens
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//favicon.ico,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/clientId
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/createdBy
+- /External Connections/Auth Profiles/HTTP Basic/Get Application Image
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/callback,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances_nocreds,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/createdOn
+- /Policies/API Keys/Amazon V2 - DescribeInstances - no creds/Connect to URL/Persistence Details
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalOAuthStore
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/phone
+- /Environment Configuration/Key Property Stores/API Server/Types
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Set authenticated subject id
+- /Policies/OAuth Client/Session Management/Check/Create Session Cookie/Create Session
+- /Policies/OAuth Client/Session Management/Protect Client App/Get User Info from Store
+- /Policies/OAuth Client/API Gateway/API Gateway Status
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/refresh,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize/Call 'Check/Create Session Cookie'
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/name
+- /External Connections/Auth Profiles/API Key Signers
+- /Policies/OAuth Client/Session Management/Login/Store User in demo User store (cache)
+- /External Connections/Auth Profiles/OAuth2/Google/Google App/https://www.googleapis.com/auth/calendar
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listgroups,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Reflect Message
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/authRequest
+- /Policies/OAuth Client/Session Management/Login/Set Message
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers_wrongsigner,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Refresh OAuth Client Access Token/Connection Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/login,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers,*/CUSTOM_POLICY_REQ
+- /External Connections/Auth Profiles
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys
+- /Environment Configuration/Default User Store/sampleuser/locale,en
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/id
+- /Policies/OAuth Client/Google/Google Authorize Callback/Get Google JSON Key Set for Verification/Persistence Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/resource,*/CUSTOM_POLICY_REQ
+- /Libraries/OAuth2 Stores/Client Access Token Stores
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Get User Info from local User store
+- /Libraries/Cache Manager/Invalid Login Attempts
+- /Libraries/Cache Manager/OAuth Client State Cache
+- /External Connections/Auth Profiles/Kerberos
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/oauth2RefreshToken
+- /Policies/API Keys/Amazon V2 - DescribeInstances - no creds/Connect to URL
+- /Policies/API Keys/Amazon V2 - DescribeRegions
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Connect to Calendar Resource/Persistence Details
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/applicationId
+- /Policies/OAuth Client/Salesforce/Salesforce authorise
+- /External Connections/Authentication Repositories/Local Repositories/Local User Store
+- /System/Entity Store Configuration
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes/auth
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/accessToken
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeregions,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/expiresIn
+- /Policies/OAuth Client/Session Management/Login/Login via HTML Form
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token and ID Token/Connection Details/Persistence Details
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/quotaId
+- /External Connections/Auth Profiles/OAuth2/Google/Google App/profile
+- /External Connections/Authentication Repositories
+- /Policies/OAuth Client/Session Management/Is Logged In/If auth sub id in session represents user
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/AuthZCodes
+- /Libraries/Cache Manager
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/callback,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Redirect to Client app home page
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/authzCode
+- /Policies/OAuth Client/API Gateway/API Gateway Resource
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/login,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Certificate Store/CN=Change this for production
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/login,*
+- /Policies/OAuth Client/Session Management/Login/Redirect to Client app
+- /Policies/OAuth Client/Session Management/Get Local User Info
+- /Policies/OAuth Client/Session Management/Check/Create Session Cookie/True Filter
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances_nocreds,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/createdBy
+- /External Connections/Auth Profiles/API Keys/Amazon AWS V2 Signing/QA Amazon Account V2
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token and ID Token/Connection Details
+- /Policies/OAuth Client/API Gateway/API Gateway Resource/Connect to Resource
+- /Environment Configuration/Key Property Stores/OAuth/Store Group
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Retrieve Client Access Token using authentication.subject.id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/authorise,*
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/id
+- /Policies/OAuth Client/API Gateway/API Gateway Status/Redirect to Login Page
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/applicationId
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize/Set Application Scopes for Accessing Resource
+- /Policies/OAuth Client/Session Management/Is Logged In/Remove Cookie Header-2
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize/Call 'Is Logged In'
+- /Libraries/OAuth2 Stores/Client Access Token Stores/OAuth Client Access Token Store
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/calendar,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeregions,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/local/user_info,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/enabled
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/callback,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Session Management/Is Logged In/Remove Cookie Header
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/id
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers_wrongsigner,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/DataSources
+- /Policies/OAuth Client/Salesforce/Salesforce status/Retrieve OAuth Client Access Token From Token Storage
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/picture,
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token and ID Token
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Delete an OAuth Client Access Token
+- /System/Filter Categories/authentication
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/callback,*
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/userName
+- /Policies/API Keys/Amazon V2 - DescribeInstances/XML To JSON
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/logout,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Session Management/Protect Client App/Call Internal Service
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Exchange Authorization Code for Token and ID Token/Connection Details/Persistence Details
+- /Libraries/OAuth2 Stores
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Confidential App
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers,*/GLOBAL_POLICY_REQ
+- /Policies/OAuth Client/Salesforce/Salesforce status/Call 'Is logged in
+- /Policies/OAuth Client/Salesforce
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/secret
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/login,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/created
+- /Policies/OAuth Client/Google/Google Authorize Callback/Get User Info from local User store
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/status,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/status,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/status,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listgroups,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/salesforce/status,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Session Management/Logout/Pragma Header
+- /Policies/OAuth Client/Google/Google Status/Redirect to Login Page
+- /Policies/OAuth Client/Salesforce/Salesforce JWT/Retrieve OAuth Client Access Token From Token Storage
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/callback,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//xlib/,*
+- /Policies/OAuth Client/Session Management/Get Local User Info/Check User Store
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token and ID Token/Connection Details
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/createdBy
+- /Environment Configuration/Key Property Stores/OAuth/DataSources/Cassandra Storage
+- /Policies/OAuth Client/Salesforce/Salesforce JWT
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/status,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/resource,*
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/authorise,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/authorise,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/secret
+- /Policies/OAuth Client/API Gateway/API Gateway Authorize Callback/Create new authenticated session
+- /Environment Configuration/Default User Store/sampleuser/picture,/xlib/images/sampleuser.png
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token/Connection Details
+- /Policies/OAuth Client/Google/Google Status/Check available tokens
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/given_name,
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/logout,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers_wrongsigner,*
+- /Policies/OAuth Client/Google/Google Authorize Callback/Delete an OAuth Access Token
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/logout,*
+- /External Connections/Auth Profiles/OAuth2/API Gateway/Sample Client Credentials App/https://localhost:8090/auth/user.photos
+- /Policies/OAuth Client/API Gateway/API Gateway Refresh/Fail Message
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth Client/Google/Google Authorize Callback/Create new authenticated session
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/type
+- /Policies/API Keys/Amazon V4 - ListUsers - wrong signer/Connect to URL
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances_nocreds,*/GLOBAL_POLICY_REQ
+- /Policies/OAuth Client/Google/Google Access Calendar Resource/Connect to Calendar Resource
+- /Policies/OAuth Client/Session Management/Login/Retrieve from user store/locale,
+- /Policies/API Keys/Amazon V2 - DescribeInstances
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/applicationId
+- /Policies/OAuth Client/Google/Google Authorize Callback/Call 'Is Logged In'
+- /Policies/OAuth Client/Google/Google Authorize/Call 'Check/Create Session Cookie'
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/status,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//listusers_wrongsigner,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Default User Store/sampleuser/gender,female
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/apigateway/refresh,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//client/google/calendar,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth Client/Session Management/Get Local User Info/Reflect Message
+- /Policies/OAuth Client/Google/Google Authorize Callback/Exchange Authorization Code for Token/Connection Details/Persistence Details
+- /Environment Configuration/Service/OAuth2 Client API Keys Demo//describeinstances,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/clientId
+- /External Connections/Auth Profiles/API Keys/Amazon AWS V2 Signing
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/userName
+- /Policies/OAuth Client/Session Management/Protect Client App/Call Internal Service/authentication.subject.id

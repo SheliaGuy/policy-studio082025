@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SunAccessManagerFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Selectorize the 'ssoTokenAttrName' field, but not in the X509 AuthN filter
+  var parentEntity = es.getEntity(e.getParentPK());
+  if (!parentEntity.getType().getName().equals("SunAccessManagerX509AuthNFilter"))
+    MakeSelectorised.makeSelectorised(es, e, "ssoTokenAttrName");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

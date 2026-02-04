@@ -1,0 +1,82 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="NegotiableSSLInterface">
+          <script>
+           <![CDATA[
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.trace);
+                importPackage(Packages.com.vordel.es.xes);
+                function migrate(es, passphrase, e, destStore) {
+                    try {
+                        // Check does "Use DH Key only once" option turn on and if not
+                        // Print Warning message "%Entityname% configuration: the EDH Once Only is turned off, but it is always turned on in the new system, 
+                        // and is not configurable anymore."
+                        
+                        var currentSslOptions = e.getStringValues("ssloptions");
+                        var dhParams = e.getStringValue("dhParams");
+                        if (currentSslOptions == null || !currentSslOptions.contains("dhonce")) {
+                            if(dhParams != null && dhParams.length() > 0) {
+                                Trace.always("@UPGRADE(@LABEL(Use EDH key once only option)@TYPE(EDH_KEY_OPTION),@SEVERITY(WARNING),@DESC(The option Use EDH key once only was disabled in the previous configuration, but it is now no longer configurable. There is no further action to take. This option is now permanently enabled.)@ESPK(" +             
+                                    PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                            }
+                        }
+                        else {
+                            // If dhonce option is presented remove its from ssloptions
+                            var currSslOptionsVals = e.getField("ssloptions").getValues();
+                            var destSslOptionsVals = [];
+                            for (i = 0; i < currSslOptionsVals.length; i++) {
+                                if (currSslOptionsVals[i].getData() != "dhonce") {                                    
+                                    destSslOptionsVals.push(currSslOptionsVals[i]);
+                                }
+                            }
+                            e.setField("ssloptions", destSslOptionsVals);
+                            es.updateEntity(e);
+                        }
+                        
+                        // Check for presence of EDH key size in dH parameters, and if present:
+                        // Print Error message "Error in %Entityname% configuration, the EDH key must be at least 1024 bits size" if the key size < 1024;
+                        // Check is Use DH Key only once option in turn on and if not
+                        // Print Warning message "%Entityname% configuration: the EDH Once Only is turned off, but it is always turned on in the new system, 
+                        // and is not configurable anymore." 
+                        
+                        if (dhParams != null && dhParams.length() > 0) {
+                            if (dhParams.match("^[0-9]+$") != null) {
+                                // Case 1: dhParams field is a key size
+                                var dhKeySize = parseInt(dhParams, 10);
+                                if( dhKeySize != NaN && dhKeySize < 1024) {
+                                    Trace.always("@UPGRADE(@LABEL(EDH key size)@TYPE(SSL_EDH_KEY_SIZE),@SEVERITY(CRITICAL),@DESC(Error in " + 
+                                        e.getStringValue("name") + " configuration: the EDH key must be at least 1024 bits size.)@ESPK(" +             
+                                        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))"); 
+                                }
+                            }
+                            else {
+                                // Case 2: dhParams field is a string of parameters
+                                var dhParamTextRegex = new RegExp("-----BEGIN DH PARAMETERS-----([a-zA-Z0-9+\/=\n\r]+)-----END DH PARAMETERS-----$");
+                                var textMatches = dhParamTextRegex.exec(dhParams);
+                                // 184 threshold corresponds to the length of base64 string with DH key size 1024 bits
+                                if ((textMatches != null && textMatches[1].length < 184 ) || // dhParam is in PEM/PKCS3 format
+                                    (dhParams.match("^[a-zA-Z0-9+\/=\n\r]+$") != null && dhParams.length < 184) ) { // dhParam is string in base64 format                              
+                                    Trace.always("@UPGRADE(@LABEL(EDH key size)@TYPE(SSL_EDH_KEY_SIZE),@SEVERITY(CRITICAL),@DESC(Error in " + 
+                                        e.getStringValue("name") + " configuration: the EDH key must be at least 1024 bits size.)@ESPK(" +             
+                                        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                                }
+                                if (textMatches == null && dhParams.match("^[a-zA-Z0-9+\/=\n\r]+$") == null) {
+                                    Trace.always("@UPGRADE(@LABEL(EDH key format)@TYPE(SSL_EDH_KEY_FORMAT),@SEVERITY(WARNING),@DESC(Error in " + 
+                                        e.getStringValue("name") + " configuration: found unsupported EDH key format.)@ESPK(" +             
+                                        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                                }
+                            }
+                        }
+                    } catch(err) {            
+                        Trace.error("Error NegotiableSSLInterface upgrading: " +  err.message);
+                    }
+                }
+           ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

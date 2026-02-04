@@ -1,0 +1,32 @@
+<ui>
+
+	<group label="ISSUE_TOKEN_GROUP" fill="false">
+
+		<RadioGroupAttribute field="scopeChoice" columns="4">
+			<choice value="Application" label="USING_APPLICATION" />
+			<panel indent="30" columns="3" span="4" margin="1">
+				<ComboAttribute field="scopesMustMatch" label="SCOPES_MATCH"
+					contentSource="com.vordel.client.manager.filter.oauth2.provider.ScopesMatch.VALUES"
+					includeBlank="false" required="true" readOnly="true" />
+				<label label="SCOPES_REGISTERED" />
+			</panel>
+
+			<panel indent="30" columns="3" span="4" margin="1">
+				<label label="NO_SCOPES_REGISTERED" />
+			</panel>
+
+			<choice value="Circuit" label="USING_POLICY" />
+			<panel indent="30" columns="2" fill="false" span="2" margin="1">
+				<ReferenceSelector field="scopeCircuitPK"
+					selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+					 title="GET_SCOPES_USING_CIRCUIT" />
+			</panel>
+			
+			<panel indent="30" columns="2" span="2" fill="true" margin="1">
+				<TextAttribute field="scopesForToken" label="STORE_SCOPES_IN"
+					readOnly="false" />
+			</panel> 
+
+		</RadioGroupAttribute>
+	</group>
+</ui>

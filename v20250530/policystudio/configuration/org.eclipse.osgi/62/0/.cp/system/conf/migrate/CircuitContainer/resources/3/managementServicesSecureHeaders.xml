@@ -1,0 +1,601 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="14">
+	<exportRoots>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Protect Management Interfaces'/>
+				<key type='CircuitDelegateFilter'>
+					<id field='name' value='Add Secure Headers'/>
+				</key>
+			</key>
+		</key>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='LDAP Sample Policies'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Protect Management Interfaces (LDAP)'/>
+					<key type='CircuitDelegateFilter'>
+						<id field='name' value='Add Secure Headers'/>
+					</key>
+				</key>
+			</key>
+		</key>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+			</key>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="AddHTTPHeaderFilter" version="5"/>
+		<type name="Category" version="4"/>
+		<type name="CategoryGroup" version="0"/>
+		<type name="CircuitContainer" version="2"/>
+		<type name="CircuitDelegateFilter" version="1"/>
+		<type name="Entity" version="0"/>
+		<type name="Filter" version="5"/>
+		<type name="FilterCircuit" version="4"/>
+		<type name="NamedTopLevelGroup" version="0"/>
+		<type name="PolicyCategory" version="1"/>
+		<type name="PolicyCategoryGroup" version="1"/>
+		<type name="RootChild" version="0"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="CircuitContainer">
+    <constant name="_version" type="integer" value="2"/>
+    <componentType cardinality="*" name="FilterCircuit"/>
+    <componentType cardinality="*" name="CircuitContainer"/>
+    <componentType cardinality="*" name="MVProperty"/>
+    <field isKey="true" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="FilterCircuit">
+        <constant name="_version" type="integer" value="4"/>
+		<componentType cardinality="*" name="Filter"/>
+		<componentType cardinality="1" name="BoundCircuit"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="start" type="@Filter"/>
+		<field cardinality="?" name="fault" type="@Filter"/>
+		<field isKey="true" name="name" type="string"/>
+		<field cardinality="1" default="3" name="logMask" type="integer"/>
+
+		<field cardinality="?" name="description" type="string"/>		
+		<field cardinality="1" name="category" type="@PolicyCategory">
+            <defaultRef>
+                <key type="PolicyCategoryGroup">
+                  <id field="name" value="Policy Categories"/>
+                  <key type="PolicyCategory">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="NamedTopLevelGroup">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="PolicyCategoryGroup">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType cardinality="*" name="PolicyCategory"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="CategoryGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="Category"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Category">
+        <constant name="_version" type="integer" value="4"/>
+        <field isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Category" name="PolicyCategory">
+        <constant name="_version" type="integer" value="1"/>
+        <!-- If "hide" is true, the GWT app will not show policies in this category
+             by default. Config switch may be set to show them. -->
+        <field default="0" name="hide" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="Filter">
+        <constant name="_version" type="integer" value="5"/>
+        <field cardinality="?" name="successNode" type="@Filter"/>
+        <field cardinality="?" name="failureNode" type="@Filter"/>
+        <field isKey="true" name="name" type="string"/>
+        <field cardinality="1" default="2" name="logMask" type="integer"/>
+        <field cardinality="1" default="Filter aborted due to exception" name="logFatal" type="string"/>
+        <field cardinality="1" default="Filter failed" name="logFailure" type="string"/>
+        <field cardinality="1" default="Filter passed" name="logSuccess" type="string"/>
+        <field cardinality="1" name="category" type="@Category">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+      <field cardinality="1" default="0" name="abortProcessingOnLogError" type="boolean"/>
+      <field cardinality="1" default="SERVICE" name="logMaskType" type="string"/>
+      <field cardinality="*" name="classloader" type="^ClassLoader"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="AddHTTPHeaderFilter">
+        <constant name="_version" type="integer" value="5"/>
+		<constant name="class" type="string" value="com.vordel.circuit.conversion.AddHTTPHeaderFilter"/>
+		<field cardinality="1" name="headerName" type="string"/>	
+        <field cardinality="1" name="headerValue" type="string"/>	
+        <field cardinality="1" default="0" name="base64Encode" type="boolean"/>
+        <field cardinality="1" default="1" name="overwriteExistingHeader" type="boolean"/>
+        <field cardinality="1" default="httpheaders" name="addWhere" type="string"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CircuitDelegateFilter">
+        <constant name="_version" type="integer" value="1"/>
+		<constant name="class" type="string" value="com.vordel.circuit.CircuitDelegateFilter"/>
+		<field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+	</entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<addIfAbsent>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitDelegateFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Protect Management Interfaces'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="circuitPK"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Management Services'/><key type='FilterCircuit'><id field='name' value='Management Services Secure Headers'/></key></key>	</value></fval>
+	<fval name="logFailure"><value>Failed in calling policy shortcut</value></fval>
+	<fval name="logFatal"><value>Error in calling policy shortcut circuit. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in calling policy shortcut</value></fval>
+	<fval name="name"><value>Add Secure Headers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<fval name="name"><value>Management Services</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>X-Content-Type-Options</value></fval>
+	<fval name="headerValue"><value>nosniff</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add X-Content-Type-Options</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add X-XSS-Protection'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Category">
+	<key type='CategoryGroup'>
+		<id field='name' value='Filter Categories'/>
+	</key>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="FilterCircuit">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+	</key>
+	<fval name="category"><value contentType="reference">
+		<key type='PolicyCategoryGroup'>
+			<id field='name' value='Policy Categories'/>
+			<key type='PolicyCategory'>
+				<id field='name' value='management'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="description"><value></value></fval>
+	<fval name="fault"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Protect Management Interfaces'/>
+				<key type='SOAPFaultFilter'>
+					<id field='name' value='SOAP Fault'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logMask"><value>3</value></fval>
+	<fval name="name"><value>Protect Management Interfaces</value></fval>
+	<fval name="start"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Protect Management Interfaces'/>
+				<key type='JavaScriptFilter'>
+					<id field='name' value='Did this request arrive over mutual SSL ?'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>X-XSS-Protection</value></fval>
+	<fval name="headerValue"><value>1; mode=block</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add X-XSS-Protection</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add Content-Security-Policy'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategoryGroup">
+	<fval name="name"><value>Policy Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="FilterCircuit">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+	</key>
+	<fval name="category"><value contentType="reference">
+		<key type='PolicyCategoryGroup'>
+			<id field='name' value='Policy Categories'/>
+			<key type='PolicyCategory'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="description"><value></value></fval>
+	<fval name="logMask"><value>3</value></fval>
+	<fval name="name"><value>Management Services Secure Headers</value></fval>
+	<fval name="start"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add X-Frame-Options'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategory">
+	<key type='PolicyCategoryGroup'>
+		<id field='name' value='Policy Categories'/>
+	</key>
+	<fval name="hide"><value>0</value></fval>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>Cache-Control</value></fval>
+	<fval name="headerValue"><value>no-cache, no-store, must-revalidate</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add Cache-Control</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>Pragma</value></fval>
+	<fval name="headerValue"><value>no-cache</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add Pragma</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add Cache-Control'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+	</key>
+	<fval name="name"><value>LDAP Sample Policies</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>Expires</value></fval>
+	<fval name="headerValue"><value>0</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add Expires</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add Pragma'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitDelegateFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='LDAP Sample Policies'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Protect Management Interfaces (LDAP)'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="circuitPK"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Management Services'/><key type='FilterCircuit'><id field='name' value='Management Services Secure Headers'/></key></key>	</value></fval>
+	<fval name="logFailure"><value>Failed in calling policy shortcut</value></fval>
+	<fval name="logFatal"><value>Error in calling policy shortcut circuit. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in calling policy shortcut</value></fval>
+	<fval name="name"><value>Add Secure Headers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CategoryGroup">
+	<fval name="name"><value>Filter Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="FilterCircuit">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='LDAP Sample Policies'/>
+		</key>
+	</key>
+	<fval name="category"><value contentType="reference">
+		<key type='PolicyCategoryGroup'>
+			<id field='name' value='Policy Categories'/>
+			<key type='PolicyCategory'>
+				<id field='name' value='management'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="description"><value></value></fval>
+	<fval name="fault"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='LDAP Sample Policies'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Protect Management Interfaces (LDAP)'/>
+					<key type='SOAPFaultFilter'>
+						<id field='name' value='SOAP Fault'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logMask"><value>3</value></fval>
+	<fval name="name"><value>Protect Management Interfaces (LDAP)</value></fval>
+	<fval name="start"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='LDAP Sample Policies'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Protect Management Interfaces (LDAP)'/>
+					<key type='JavaScriptFilter'>
+						<id field='name' value='Did this request arrive over mutual SSL ?'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>Content-Security-Policy</value></fval>
+	<fval name="headerValue"><value>${env.MANAGEMENT.CONTENTSECURITYPOLICY}</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add Content-Security-Policy</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add Expires'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AddHTTPHeaderFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Management Services'/>
+		<key type='FilterCircuit'>
+			<id field='name' value='Management Services Secure Headers'/>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="addWhere"><value>httpheaders</value></fval>
+	<fval name="base64Encode"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="headerName"><value>X-Frame-Options</value></fval>
+	<fval name="headerValue"><value>DENY</value></fval>
+	<fval name="logFailure"><value>Failed in adding the HTTP header to the message</value></fval>
+	<fval name="logFatal"><value>Error in adding the HTTP header to the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in adding the HTTP header to the message</value></fval>
+	<fval name="name"><value>Add X-Frame-Options</value></fval>
+	<fval name="overwriteExistingHeader"><value>1</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Management Services Secure Headers'/>
+				<key type='AddHTTPHeaderFilter'>
+					<id field='name' value='Add X-Content-Type-Options'/>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+</addIfAbsent>
+<addOrReplace>
+</addOrReplace>
+<cutBranchIfPresent>
+</cutBranchIfPresent>
+</entityStoreData>

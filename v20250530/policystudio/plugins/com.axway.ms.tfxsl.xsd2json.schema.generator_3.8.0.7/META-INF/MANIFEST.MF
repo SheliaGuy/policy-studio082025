@@ -1,0 +1,142 @@
+Manifest-Version: 1.0
+Bundle-SymbolicName: com.axway.ms.tfxsl.xsd2json.schema.generator
+Archiver-Version: Plexus Archiver
+Built-By: root
+Require-Bundle: org.eclipse.core.runtime,com.axway.logging;bundle-vers
+ ion="3.5.0"
+Bundle-ManifestVersion: 2
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8,JavaSE-1.7
+Bundle-ActivationPolicy: lazy
+Bundle-Vendor: AXWAY
+Import-Package: com.axway.ms.security.xml,org.junit
+Export-Package: com.axway.ms.tfxsl.xsd2json.schema.generator
+Bundle-Name: Generator
+Bundle-Version: 3.8.0.7
+Bundle-ClassPath: lib/jackson-annotations.jar,lib/jackson-core.jar,lib
+ /jackson-databind.jar,lib/jackson-module-jaxb-annotations.jar,lib/jac
+ kson-module-jsonSchema.jar,lib/javaparser-core.jar,lib/javassist.jar,
+ lib/jaxb-api.jar,lib/jaxb-core.jar,lib/jaxb-jxc.jar,lib/jaxb-xjc.jar,
+ .
+Bundle-Activator: com.axway.ms.tfxsl.xsd2json.schema.generator.interna
+ l.Activator
+Created-By: Apache Maven 3.2.3
+Build-Jdk: 1.8.0_121
+Eclipse-BundleShape: dir
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/Xsd2JsonSchemaGener
+ ator.class
+SHA-256-Digest: OcLXKyfntuev1DBiqmOgA8LpjB8Bz/718e2ipXFLSeU=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/JaxbMapping.class
+SHA-256-Digest: 8qZXPGIJNRO4yUQU+e4wd/bNbRWZl4AlLj2yGLzyYCI=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/ModelVisitor.class
+SHA-256-Digest: /nE5yKu8hoXf0ZXfIRDViTtvgBcC+8uzAO/DNusNRv0=
+
+Name: lib/jaxb-xjc.jar
+SHA-256-Digest: 1gLp/cSIUS7gYqTNIwaqoy8cKL8NCuYCSy2TosjWK9s=
+
+Name: lib/jaxb-api.jar
+SHA-256-Digest: teYM2Le1/wHOSnTF3QCPT70UztNJXQtHuFz+3BgiEfI=
+
+Name: lib/jackson-module-jsonSchema.jar
+SHA-256-Digest: vHYSpPMXn9ElnR0dqC9fDyrIdSlMSknUQWHdwO/JNNk=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/Xsd2JsonSchemaGener
+ atorException.class
+SHA-256-Digest: kQnivgN34DhB0WlelV0OWj7Sz2+jaGl9zYwZHkni9Eo=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/TypeModel.class
+SHA-256-Digest: LzO/OiTEIwCJx1CN0vf0uzREnZrTQ/CLIEo8B7bxjHU=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/CustomSchemaFactory
+ Wrapper.class
+SHA-256-Digest: ocHbqv16WXf4zEruxIZT4bhbaC+uy/XyX2mG+a5bUi4=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/FieldModel.class
+SHA-256-Digest: p2AjOZd4WkYOsp6CszHLdAdJ7jO4dk1Hg7OXiCCeyqo=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/typeMappings.proper
+ ties
+SHA-256-Digest: vnh9JHK3Ui59EfROZqs2CFllnfWLga7QN+NzPzaqCEY=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/CustomJsonSchemaFac
+ tory.class
+SHA-256-Digest: LkVul9b5JM1mjRkVlxMXn7x0NC70FhlKb7vV2gIqUlg=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/JaxbMapping$1.class
+SHA-256-Digest: nHRjgAUUtaeU/YjBy4pqINoJhOjTOwVZmdNJCG+UWdY=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/JacksonMapping.clas
+ s
+SHA-256-Digest: etgpPK0e2EeU+lnfZbyFSSjtEd4edlvaPeMQEXVBb+Q=
+
+Name: lib/jaxb-core.jar
+SHA-256-Digest: sT2gxlWj1ZCiqUVVNkjEB+Y0dkjJ96P4EbezqKGXS6o=
+
+Name: lib/jackson-annotations.jar
+SHA-256-Digest: yHby6F0PEIo0zdEczJ2NeHVpc2fvx1vxConCwmrumUw=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/AnnotationPropertyM
+ odel.class
+SHA-256-Digest: sgPTEAHvBr2CcRmqYssWAHPWRTazKdJbl/nRX/C2c30=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/CustomStringSchema.
+ class
+SHA-256-Digest: KQh4avNsUuHeGg/GdSxdyuN408dupbAnMnPQHwocmYU=
+
+Name: META-INF/maven/com.axway.mappingservices.bomvm.tfxslbase/com.axw
+ ay.ms.tfxsl.xsd2json.schema.generator/pom.properties
+SHA-256-Digest: Ely1O3UWfZxtSx17LWV1tDmMKO8qoXHA9R1BSbuVBVg=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/internal/Activator.
+ class
+SHA-256-Digest: a5B7BHZ6opBu1mBQu7sja8PlRgZg8t1v55agjYg9KwM=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/ModelVisitor$TypeVi
+ sitor.class
+SHA-256-Digest: eLGRVDGAc9NQq/T84OBWfNKYEWTSoLJ3a+ssD0YqJxE=
+
+Name: META-INF/maven/com.axway.mappingservices.bomvm.tfxslbase/com.axw
+ ay.ms.tfxsl.xsd2json.schema.generator/pom.xml
+SHA-256-Digest: QLF01iK8ZTOD7MSpxXs/zlE2piJFGF5YfLJdS9FD0cU=
+
+Name: resources/bindings.xml
+SHA-256-Digest: 3Ps5BeC03WprZuiD5QYTzq6cL/rQtVLFi01iEQ5yIpE=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/AnnotationModel.cla
+ ss
+SHA-256-Digest: z01mEAYS1F3V9Fw3+oeimRUK8SN+j6Obr5WLjms60Rc=
+
+Name: lib/javaparser-core.jar
+SHA-256-Digest: EuYFUUvLNM8oc1cK0/zU3GrUtrloMWdZwpbt/fa7Zn8=
+
+Name: lib/javassist.jar
+SHA-256-Digest: P1eA2stLKK0UcQD3Q2G7M4pFBp2ANLJHNbuCktKFZhQ=
+
+Name: lib/jackson-databind.jar
+SHA-256-Digest: Sbtxpz/NzfWcQKGgHXJF9B06i6luphgrcg8MYWckF1c=
+
+Name: lib/jaxb-jxc.jar
+SHA-256-Digest: JcvKWU7AaCodAofEovy19qKpcYIp1UoK0J2vXP8YC04=
+
+Name: META-INF/svnrevision.txt
+SHA-256-Digest: wk+CKsEdp91o0/pO3mccTmFoMbUIwqERZdBCNH9y9Fo=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/CustomSchemaFactory
+ Wrapper$CustomWrapperFactory.class
+SHA-256-Digest: fz0Vkr/ychnqAvlshsmJsz7Xr17l7CSD22CoivEIS6E=
+
+Name: lib/jackson-module-jaxb-annotations.jar
+SHA-256-Digest: cqjvEkb3otxoDeZ7xQCcxd5xs4Ja35hybSkGQ6NldsA=
+
+Name: lib/jackson-core.jar
+SHA-256-Digest: Zf4m11VKRAllLIbuOPLpS8QpNDJtiLPHjGH2b/IiLFM=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/ModelClassLoader.cl
+ ass
+SHA-256-Digest: WhR4meZKjWBmCncKXpM1/+GM+SWBVepzdO4yGR4CiLw=
+
+Name: com/axway/ms/tfxsl/xsd2json/schema/generator/ModelCompiler.class
+SHA-256-Digest: y/wl4jfbfo7VGTC+PMaW6CVyotttIqLsTV3AOXqisxA=
+

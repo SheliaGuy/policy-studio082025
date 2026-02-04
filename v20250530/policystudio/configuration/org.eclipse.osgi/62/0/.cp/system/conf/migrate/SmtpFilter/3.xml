@@ -1,0 +1,39 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SmtpFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating SMTPFilter from version 2 to version 3");
+	newType = UpgradeUtils.updateField(es, type, "contentAsAttachment", "boolean", "?", "");
+	UpgradeUtils.addFieldType(es, newType, "bodyLocation", "string", "?", "BODY_IN_TEXT");
+}
+
+function migrate(es, passphrase, e) {	
+		if(e.getBooleanValue("contentAsAttachment")){
+			e.setStringField("bodyLocation", "BODY_IN_ATTACHMENT");
+		}else{
+			e.setStringField("bodyLocation", "BODY_IN_TEXT");
+		}
+		Trace.always("Removing Field 'contentAsAttachment'");
+		e.removeField("contentAsAttachment");
+		es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+	UpgradeUtils.removeField(es, type, "contentAsAttachment");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

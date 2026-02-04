@@ -1,0 +1,10 @@
+
+# ========================= object classes for TFXSLT2 test ===========================
+
+OBJECT_CLASS_NAME=tfxslt_edislave
+  COMMENT=Test TFXSLT with EdiSlave.
+
+OBJECT_CLASS_NAME=tfxslt_is
+  COMMENT=Test TFXSLT in IS.
+
+# ========================= End: object classes for TFXSLT2 test ======================

@@ -1,0 +1,129 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <esImport>
+                <!-- Import the task-dependent types before upgrade -->
+                <![CDATA[
+<entityStoreData>
+    <entityType name="SourceDocument" extends="Entity">
+        <constant name="_version" type="integer" value="0"/>
+        <field name="ID" type="string" isKey="true"/>
+        <field name="messageAttribute" type="string" cardinality="1"/>
+        <field name="schemaName" type="string" cardinality="1"/>
+        <field name="order" type="integer" cardinality="1"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+            </esImport>
+            <migrateEntities>
+                <targetEntity type="TFXSLTMappingFilter">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating TFXSLTMappingFilter from version 2 to version 3");
+    Trace.always("Adding component type SourceDocument");
+
+    UpgradeUtils.addComponentType(es, type, "SourceDocument", "+");
+}
+
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating filter " + getAnnotationName(es, e, false));
+
+    try {
+        var sourceDocument = EntityStoreDelegate.createDefaultedEntity(es, "SourceDocument");
+        sourceDocument.setStringField("ID", getUUID());
+        sourceDocument.setStringField("messageAttribute", "content.body");
+        sourceDocument.setIntegerField("order", 1);
+
+        var mapESPK = e.getReferences("map");
+        var mapESPKIt = mapESPK.iterator();
+        while (mapESPKIt.hasNext()) {
+            var eachPpk = mapESPKIt.next();
+            var mappingType = eachPpk.getTypeNameOfReferencedEntity();
+
+            if ("TFXSLTMapping".equals(mappingType)) {
+                var entityVal = EntityStoreDelegate.getEntity(es, eachPpk);
+                var externalSourceSchema = entityVal.getStringValue("externalSourceSchema");
+                var sourceType = entityVal.getStringValue("sourceType");
+                Trace.always("Filter sourceType = " + sourceType + " and externalSourceSchema = " + externalSourceSchema);
+
+                var schema = "Unknown";
+
+                if (externalSourceSchema == true) {
+
+                    var externalSourceSchemaFilename = entityVal.getStringValue("externalSourceSchemaFilename");
+                    schema = externalSourceSchemaFilename;
+                }
+                else {
+                    var shkf = new ShorthandKeyFinder(es);
+
+                    if ("JSON".equals(sourceType)) {
+                        var sourceJSONSchemaPKs = entityVal.getReferenceValue("sourceJsonSchemaRef");
+
+                        if (!sourceJSONSchemaPKs.equals(EntityStore.ES_NULL_PK)) {
+                            var shk = PortableESPK.toPortableKey(es, sourceJSONSchemaPKs).toShorthandString();
+                            var jsonEntity = shkf.getEntity(shk);
+
+                            schema = jsonEntity.getStringValue("URL");
+                        }
+                    }
+                    else {
+
+                        var values = entityVal.getField("sourceXsdKey").getValueList();
+
+                        if (values.size() > 1) {
+                            var resourceMapId = values.get(1).getData();
+                            var resourceMap = shkf.getEntity("/[ResourceRepository]/[ResourceMapGroup]name=maps/[ResourceMap]ID=" + resourceMapId);
+
+                            if (resourceMap != null) {
+                                schema = resourceMap.getStringValue("uri");
+                                var tagsPK = shkf.getEntity("/[ResourceRepository]/[ResourceTagGroup]").getPK();
+                                var resourceTags = shkf.getEntities(tagsPK, "[ResourceTag]resourceID=" + resourceMapId);
+
+                                if (resourceTags.size() > 0) {
+                                    schema = schema + "{" + resourceTags.get(0).getStringValue("version") + "}";
+                                }
+                            }
+                        }
+                    }
+                }
+
+                sourceDocument.setStringField("schemaName", schema);
+
+                Trace.always("Filter input schema: " + schema);
+            }
+        }
+
+        es.addEntity(e.getPK(), sourceDocument);
+        es.updateEntity(e);
+        Trace.always("Filter " + getAnnotationName(es, e, true) + " migrated");
+
+    } catch (err) {
+        Trace.always(err);
+        Trace.always("Unable to upgrade Filter " + getAnnotationName(es, e, true));
+    }
+}
+
+function getAnnotationName(es, e, shortDesc) {
+    var shortName = e.getStringValue("name");
+    return shortDesc ? shortName : shortName + " with ESPK " + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+}
+
+function getUUID() {
+    return UUID.randomUUID().toString();
+}
+            ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

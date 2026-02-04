@@ -1,0 +1,31 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SmtpFilter">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Update SmtpFilter to version 4.");
+    newType = UpgradeUtils.addFieldType(es, type, "cc", "string", "?", "");
+    UpgradeUtils.addFieldType(es, newType, "bcc", "string", "?", "");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+}
+
+  ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

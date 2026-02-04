@@ -1,0 +1,5 @@
+{
+    "orgName": "${org.name}",
+    "orgAdminName": "${orgAdmin.name}",
+    "message": "Trial created successfully"
+}

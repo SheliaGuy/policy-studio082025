@@ -1,0 +1,31 @@
+<!--
+    Upgrade CSP Header for API Portal Secures Policy to value stored in environment variable - env.SERVICES.CONTENTSECURITYPOLICY
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity instance="/[CircuitContainer]name=API Manager Policies/[FilterCircuit]name=Secure Headers/[AddHTTPHeaderFilter]name=Add Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+    e.setStringField("headerValue", contentSecurityPolicyHeaderValue);
+    es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

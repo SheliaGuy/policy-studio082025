@@ -1,0 +1,6 @@
+---
+type: StaticContent
+fields:
+  fileSystemPath: $VORDEL_ROOT/src/webapps/emc/src/
+  indexfile: vordel/apiportal/app-login/index.html
+  uriprefix: /

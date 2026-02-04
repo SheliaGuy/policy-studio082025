@@ -1,0 +1,25 @@
+<panel columns="2">
+	<tabFolder span="2">
+	  <tab label="OES_SSM_SETTINGS_TAB_LABEL">
+        <panel columns="2">
+        	<ButtonAttribute field="enabled" label="OES_SETTINGS_APPLICATION_ENABLED_LABEL" span="2" trackChanges="true" />
+			<TextAttribute field="appConfigName" label="OES_SETTINGS_APPLICATION_NAME_LABEL" trackChanges="true"/>
+			<TextAttribute field="configId" label="OES_SETTINGS_CONFIG_ID_LABEL" trackChanges="true"/>
+			<panel span="2">
+				<TablePage type="Property"
+					dialogClass="com.vordel.client.manager.filter.oracle.oes.SSMPropertyDialog"
+					columnProperties="name,value" sortColumns="name,value"
+					columnResources="APP_CONFIG_PROPERTY_NAME_COLUMN,APP_CONFIG_PROPERTY_VALUE_COLUMN" columnWidths="300,150"
+					deleteText="APP_CONFIG_DELETE_SELECTED_PROPERTY_CONFIRM"
+					dialog.setFlavor="property_type_dialog.xml" trackChanges="true"/>
+			</panel>
+			<TextAttribute field="domainName" label="OES_SETTINGS_POLICY_DOMAIN_NAME_LABEL" trackChanges="true"/>
+        </panel>
+      </tab>
+      <tab label="OES_SSM_NAME_AUTHORITY_DEFINITION_TAB_LABEL">
+        <panel>
+        	<TextAttribute field="nameAuthorityDefinition" label="OES_SSM_NAME_AUTHORITY_DEFINITION_FILE_LABEL" trackChanges="true" multiline="true"/>
+        </panel>
+      </tab>
+  	</tabFolder>
+</panel>

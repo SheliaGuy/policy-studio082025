@@ -1,0 +1,112 @@
+<ui>
+	<panel margin="0,0,0,7">
+	<section label="RETRIES_SETTINGS_GROUP_NAME">
+		<panel>
+			<ButtonAttribute field="performRetries"
+				label="CONNECTION_PERFORM_RETRIES_LABEL" span="2" />
+			<group label="RETRIES_SETTINGS_GROUP_NAME" columns="2">
+				<group label="CONNECTION_RETRY_ON_LABEL" span="2">
+					<HTTPStatusTableAttribute field="retryHTTPRanges"
+						tableHeight="100" />
+				</group>
+				<TextAttribute field="retryCount" label="CONNECTION_RETRY_COUNT_LABEL" />
+				<TextAttribute field="retryLatency" label="CONNECTION_RETRY_LATENCY_LABEL" />
+			</group>
+			<binding driver="CONNECTION_PERFORM_RETRIES_LABEL" driven="RETRIES_SETTINGS_GROUP_NAME"
+				class="com.vordel.client.ui.declarative.Enabler" />
+		</panel>
+	</section>
+
+	<section label="FAILURE_SETTINGS_GROUP_NAME">
+		<panel columns="2">
+			<ButtonAttribute field="slaBreachAsFailure"
+				label="CONNECTION_SLA_BREACH_AS_FAILURE_LABEL" span="2" />
+			<ButtonAttribute field="saveTransactionOnFailure"
+				label="CONNECTION_SAVE_TRANSACTION_ON_FAILURE_LABEL" span="2" />
+			<group label="PERSISTENCE_DETAILS">
+				<page resource="save_to_file_page_anonymous.xml"
+					class="com.vordel.client.manager.filter.file.SaveToFileFilterPage"
+					entity="[SaveToFileFilter]name=Persistence Details" />
+			</group>
+			<ButtonAttribute field="runPolicyOnConnectionFailure"
+				label="CONNECTION_POLICY_ON_FAILURE_LABEL" span="2" />
+			<panel span="2" columns="2" indent="15" margin="0" label="XXX">
+				<ReferenceSelector field="connectionFailurePolicy"
+					selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+					label="CONNECTION_FAILURE_POLICY_SELECTION_DIALOG_TITLE" title="CHOOSE_CONNECTION_FAILURE_POLICY" />
+			</panel>
+		</panel>
+	</section>
+	<binding driver="CONNECTION_SAVE_TRANSACTION_ON_FAILURE_LABEL"
+		driven="PERSISTENCE_DETAILS" class="com.vordel.client.ui.declarative.Enabler" />
+	<binding driver="CONNECTION_POLICY_ON_FAILURE_LABEL" driven="XXX"
+		class="com.vordel.client.ui.declarative.Enabler" />
+
+	<section label="PROXY_SETTINGS_GROUP_NAME">
+		<panel columns="1">
+			<ButtonAttribute field="sendProxyMode" label="CONNECTION_USE_PROXY"
+				span="2" />
+			<panel span="2" columns="2" indent="15" margin="0"
+				label="PROXY_SERVER_PANEL">
+				<ReferenceSelector field="proxyServer"
+					selectableTypes="ProxyServer" searches="ProxyServerGroup" label="PROXY_SERVER_LABEL"
+					title="CHOOSE_PROXY_SERVER_TITLE" />
+			</panel>
+			<binding driver="CONNECTION_USE_PROXY" driven="PROXY_SERVER_PANEL"
+				class="com.vordel.client.ui.declarative.Enabler" />
+			<ButtonAttribute field="transparentProxy" label="CONNECTION_TRANSPARENT_PROXY"
+				span="2" />
+		</panel>
+	</section>
+	<section label="ADVANCED_SETTINGS_GROUP_NAME">
+		<panel columns="1">
+			<ButtonAttribute field="handleRedirects" label="CONNECTION_HANDLE_REDIRECTS"
+				span="2" />
+		</panel>
+	</section>
+
+	<section label="HEADER_SETTINGS_GROUP_NAME">
+		<panel>
+			<ButtonAttribute field="sendReceivedContentHeaders"
+				label="CONNECTION_SEND_RECEIVED_CONTENT_HEADERS" span="2" />
+
+			<Condition criteria="ifnot" property="httphostheader.disabled">
+				<group label="HOST_HEADER_GROUP_NAME" columns="2" fill="false">
+					<RadioGroupAttribute field="forwardClientHostHeader"
+						columns="2">
+						<choice value="1" label="HOST_HEADER_FROM_CLIENT" />
+						<choice value="0" label="HOST_HEADER_FROM_VORDEL" />
+					</RadioGroupAttribute>
+				</group>
+			</Condition>
+		</panel>
+	</section>
+
+	<section label="RESPONSE_BODY_GROUP_NAME">
+		<panel>
+			<ButtonAttribute field="loadResponseBody"
+				label="CONNECTION_LOAD_RESPONSE_BODY" span="2" />
+		</panel>
+	</section>
+
+	<section label="CONNECTION_GROUP_NAME">
+		<panel>
+			<ButtonAttribute field="closePreviousConnection"
+				label="CONNECTION_CLOSE_PREVIOUS_CONNECTION" span="2" />
+		</panel>
+	</section>
+	<section label="OVERRIDE_GROUP_NAME">
+		<panel columns="2">
+			<ButtonAttribute field="overrideTimeouts" label="OVERRIDE_TIMEOUTS_LABEL" span="2" />
+			<group label="OVERRIDE_GROUP_NAME" columns="2">
+				<NumberAttribute  field="connectTimeout" label="OVERRIDE_CONNECTION_TIMEOUT_LABEL" required="false" />
+				<NumberAttribute  field="activetimeout" label="OVERRIDE_ACTIVE_TIMEOUT_LABEL" required="false" />
+				<NumberAttribute  field="maxTransTimeout" label="OVERRIDE_TRANSACTION_TIMEOUT_LABEL" required="false" />
+				<NumberAttribute  field="idletimeout" label="OVERRIDE_IDLE_TIMEOUT_LABEL" required="false" />
+			</group>
+			<binding driver="OVERRIDE_TIMEOUTS_LABEL" driven="OVERRIDE_GROUP_NAME"
+					 class="com.vordel.client.ui.declarative.Enabler" />
+		</panel>
+	</section>
+	</panel>
+</ui> 

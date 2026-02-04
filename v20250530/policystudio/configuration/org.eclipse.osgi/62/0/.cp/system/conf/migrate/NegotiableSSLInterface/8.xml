@@ -1,0 +1,26 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="NegotiableSSLInterface">
+          <script>
+            <![CDATA[
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.es.xes);
+
+    function migrate(es, passphrase, e, destStore) {
+        // Add warnings for all the HTTPS listeners
+        var name = e.getStringValue("name");
+        var port = e.getStringValue("port");
+
+        Trace.always("@UPGRADE(@LABEL(Client initiated SSL renegotiation is allowed.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider disabling SSL renegotiation.)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+        }
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

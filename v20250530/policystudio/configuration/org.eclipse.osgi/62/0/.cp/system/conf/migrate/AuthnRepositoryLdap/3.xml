@@ -1,0 +1,64 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+        <entityStoreData>
+            <entityType name="AuthnRepositoryLdap" extends="AuthnRepositoryBase">
+                <constant name="_version" type="integer" value="3"/>
+                <constant name="class" type="string" value="com.vordel.security.auth.repository.LDAPRepository"/>	
+                <field name="ldapDir" type="@LdapDirectory" cardinality="1"/>  
+                <field name="searchBase" type="string" cardinality="?"/>  
+                <field name="searchClass" type="string" cardinality="?"/>  
+                <field name="searchAttrib" type="string" cardinality="?"/>  
+                <field name="loginAttrib" type="string" cardinality="?"/>  
+                <field name="authzAttribute" type="string" cardinality="?"/>  
+                <field name="authZAttribFormat" type="string" cardinality="?"/>
+                        <field name="useSearchAttrInBase" type="boolean" cardinality="1" default="0"/>
+                <field name="allowBlankPasswords" type="boolean" cardinality="1" default="0"/>
+            </entityType>
+        </entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="AuthnRepositoryLdap">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating LDAP Authn Repository from version 2 to version 3");
+}
+                        
+function migrate(es, passphrase, e, destStore) {        
+    Trace.always("Migrating LDAP Authn Repository  \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    var baseCriteriaPrefix = "{basecriteria}";
+    var searchAttrib = e.getStringValue("searchAttrib"); 
+    var needsUpdate = true;
+    Trace.always(baseCriteriaPrefix + "  " + searchAttrib); 
+    Trace.always(baseCriteriaPrefix.length + "  " + searchAttrib.length()); 
+    if (searchAttrib && searchAttrib.length() >= baseCriteriaPrefix.length && searchAttrib.substring(0, baseCriteriaPrefix.length) == baseCriteriaPrefix){
+        //remove prefix and set useSearchAttrInBase to true
+        Trace.always(baseCriteriaPrefix + " found, setting 'Use Search Attribute' to true for '" + e.getStringValue("name") + "'");
+        var newSearchAttrib = searchAttrib.substring(baseCriteriaPrefix.length, searchAttrib.length());
+        e.setStringField("searchAttrib", newSearchAttrib);
+        e.setBooleanField("useSearchAttrInBase", true);
+        es.updateEntity(e);
+    }else{
+        Trace.always(baseCriteriaPrefix + " not found, no changes required for '" + e.getStringValue("name") + "'");
+    }
+
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

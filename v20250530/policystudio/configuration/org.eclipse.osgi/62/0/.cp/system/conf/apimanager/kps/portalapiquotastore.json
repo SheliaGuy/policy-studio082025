@@ -1,0 +1,20 @@
+{
+    "storeId" : "PortalApiQuotaStore",
+    "typeId" : "PortalApiQuota",
+    "objects" : [{
+            "ID" : "91b2dc6b-cdd3-42f1-8d48-2b56ac440631",
+            "type" : "APPLICATION",
+            "quotaID" : "00000000-0000-0000-0000-000000000001",
+            "apiID" : "*",
+            "methodID" : "*",
+            "constraintIDs" : []
+        }, {
+            "ID" : "440455c6-c171-4fcc-be9f-0afbe1d6a094",
+            "type" : "API",
+            "quotaID" : "00000000-0000-0000-0000-000000000000",
+            "apiID" : "*",
+            "methodID" : "*",
+            "constraintIDs" : []
+        }
+    ]
+}

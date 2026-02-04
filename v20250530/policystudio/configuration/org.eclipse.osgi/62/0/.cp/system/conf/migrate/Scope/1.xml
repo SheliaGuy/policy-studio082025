@@ -1,0 +1,11 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <cut shk="/[OAuthScopeGroup]name=OAuth Scopes"/>
+
+            <removeEntityType productcondition="VordelGateway,VordelNodeManager,VordelReporter,OracleGateway,OracleNodeManager,OracleReporter" 
+                entitytypes="OAuthScopeGroup,Scope"/>
+            
+        </upgradeEntityStore>
+    </target>
+</project>

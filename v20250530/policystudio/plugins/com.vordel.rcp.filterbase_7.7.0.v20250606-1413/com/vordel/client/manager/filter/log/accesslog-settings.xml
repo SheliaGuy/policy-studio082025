@@ -1,0 +1,6 @@
+<ui>
+    <panel columns="2">
+		<ButtonAttribute field="enabled" label="LOG_ACCESS_ENABLED" trackChanges="true" span="2"/>
+		<TextAttribute field="pattern" label="LOG_ACCESS_PATTERN" trackChanges="true"/>
+	</panel>
+</ui>

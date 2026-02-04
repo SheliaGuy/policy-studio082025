@@ -1,0 +1,90 @@
+<project default="default">
+  <target name="default">
+ <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+<entityType extends="OAuth2AccessTokenFilter" name="ValidateOAuth2AccessTokenFilter">
+    <constant name="_version" type="integer" value="1"/>
+    <constant name="class" type="string" value="com.vordel.circuit.oauth.provider.ValidateOAuthAccessTokenFilter"/>
+    <componentType name="WithScopes" cardinality="*"/>
+    <field cardinality="1" default="HEADER" name="accessTokenLocation" type="string"/>
+    <field cardinality="?" name="accessTokenLocationSelector" type="string"/>
+    <field cardinality="?" default="Bearer" name="authorizationHeaderPrefix" type="string"/>
+    <field cardinality="?" name="accessTokenLocationQueryString" type="string"/>
+    <field cardinality="?" name="accessTokenLocationForm" type="string"/>
+    <field name="allowedScopes" type="@Scope" cardinality="*"/> 
+</entityType>
+
+<entityType name="WithScopes" extends="Entity" abstract="false">
+        <constant name="_version" type="integer" value="0"/>
+        <field name="name" type="string" isKey="true"/>
+</entityType>
+
+</entityStoreData>
+ ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="ValidateOAuth2AccessTokenFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating ValidateOAuth2AccessTokenFilter from version 0 to version 1");
+    Trace.always("Removing allowedScopes (type reference to Scope) and Adding WithScopes (componentType)");
+}
+
+function migrate(es, passphrase, e, destStore) {         
+    // For this entity get the allowedScopes setup so that we can populate the new kps with the values
+    var pks = [];
+    var scopes = [];
+    
+    pks = e.getReferences("allowedScopes");
+    Trace.info("Number of references to allowedScopes is:" + pks.size());
+    if (pks.size() > 0) {
+        var iter = pks.iterator();
+        while (iter.hasNext()) {
+            var next = iter.next();
+            Trace.info("pk:" + next);
+            if (!next.equals(EntityStore.ES_NULL_PK)) {
+                var entityVal = EntityStoreDelegate.getEntity(es,next);
+                var scopeVal = entityVal.getStringValue("scope");
+                scopes.push(scopeVal);
+            }
+        } 
+    }
+    // now update the entity type WithScopes
+    if (scopes.length > 0) {
+        for (var s=0;s< scopes.length;s++) {
+        Trace.info("Create a new component type");
+        var withScopes = EntityStoreDelegate.createDefaultedEntity(es, "WithScopes");
+        Trace.info("Setting the component type name field");
+        withScopes.setStringField("name", scopes[s]);
+        es.addEntity(e.getPK(), withScopes);
+        }
+    }
+    Trace.info("removing allowed scopes field"); 
+    e.removeField("allowedScopes");
+    Trace.info("updating entity"); 
+    es.updateEntity(e);
+    Trace.info("entity update complete"); 
+} 
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeField(es, type,"allowedScopes");
+}
+
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

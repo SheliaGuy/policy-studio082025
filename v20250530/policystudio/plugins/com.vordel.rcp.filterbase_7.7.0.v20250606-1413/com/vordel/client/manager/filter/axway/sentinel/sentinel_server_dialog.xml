@@ -1,0 +1,34 @@
+<panel columns="2" margin="0,0,0,7">
+	<NameAttribute />
+
+	<group label="SENTINEL_SERVER_LABEL" span="2" columns="2" fill="false" margin="0,0,0,7">
+		<TextAttribute field="host" label="SENTINEL_SERVER_HOST_LABEL" required="true" />
+		<NumberAttribute field="port" label="SENTINEL_SERVER_PORT_LABEL" required="true" min="1" max="65535" />
+	</group>
+
+	<group label="SENTINEL_SERVER_OVERFLOW_LABEL" span="2" columns="2" fill="false" margin="0,0,0,7">
+		<ButtonAttribute field="useOverflowFile" label="SENTINEL_SERVER_USE_OVERFLOW_FILENAME_LABEL" span="2" />
+		<TextAttribute field="overflowFile" label="SENTINEL_SERVER_OVERFLOW_FILENAME_LABEL" required="true" />
+		<TextAttribute field="overflowFileSizeMB" label="SENTINEL_SERVER_OVERFLOW_FILESIZE_LABEL" required="true" />
+	</group>
+	
+	<TextAttribute field="encoding" label="SENTINEL_SERVER_ENCODING_LABEL" required="true" />
+	
+	<group label="SENTINEL_USER_AGENT_LABEL" span="2" fill="false">
+		<RadioGroupAttribute field="useProductName" columns="3">
+			<choice value="true" label="SENTINEL_USER_AGENT_USE_PRODUCT_NAME_LABEL" />
+			<choice value="false" label="SENTINEL_USER_AGENT_USE_PRODUCT_OR_FOLLOWING_LABEL" />
+            <panel>
+                <TextAttribute field="productName" />
+            </panel>
+		</RadioGroupAttribute>
+		
+		<RadioGroupAttribute field="useLocalAddr" columns="3">
+			<choice value="true" label="SENTINEL_USER_AGENT_USE_HOST_NAME_LABEL" />
+			<choice value="false" label="SENTINEL_USER_AGENT_USE_HOST_OR_FOLLOWING_LABEL" />
+            <panel>
+                <TextAttribute field="localAddr" />
+            </panel>
+		</RadioGroupAttribute>
+	</group>
+</panel>

@@ -1,0 +1,8 @@
+<project default="default">
+    <!-- we want to pick up the latest default circuitry for mgt api, so delete them here -->
+    <target name="default">
+	    <upgradeEntityStore>
+		<cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\//[ServletApplication]uriprefix=\//[Servlet]uri=api"/>
+       </upgradeEntityStore>
+    </target>
+</project>

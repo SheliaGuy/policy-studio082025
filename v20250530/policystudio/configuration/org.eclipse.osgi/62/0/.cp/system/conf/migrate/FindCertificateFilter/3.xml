@@ -1,0 +1,24 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="FindCertificateFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // If the value of the 'certLocation' field is set to MSG_ATTRIBUTE 
+  // selectorize the 'certDetails' field.
+  if (e.getIntegerValue("certLocation") == 1) 
+    MakeSelectorised.makeSelectorised(es, e, "certDetails");
+
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

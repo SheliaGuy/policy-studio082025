@@ -1,0 +1,44 @@
+<project default="default">
+    <!--
+      PS-registered APIs not part of API Manager any longer.
+      The types will remain until we completely decouple API Manager configuration from ES.
+     -->
+    <target name="default">
+       <upgradeEntityStore>
+         <migrateEntities>
+           <targetEntity type="APIBroker">
+             <script>
+               <![CDATA[
+                 importPackage(Packages.com.vordel.trace);
+                 importPackage(Packages.com.vordel.es);
+                 importPackage(Packages.com.vordel.es.util);
+                 importPackage(Packages.com.vordel.es.xes);
+                 
+                 function preEntityMigration(es, type) {
+
+                   var shkf = new ShorthandKeyFinder(es);
+                   var restapis = shkf.getEntities("/[NetService]**/[HTTP]**/[APIBroker]");
+    
+                   for (var i=0; i<restapis.size(); i++) {
+                     var restapi = restapis.get(i);
+                     var name = restapi.getStringValue("name");
+                     var uri = restapi.getStringValue("uriprefix");
+                     Trace.always("@UPGRADE(@LABEL(Discarded REST API)@TYPE(RESTAPI_DISCARDED),@SEVERITY(CRITICAL),@TEXT(" + name + " listening on " + uri + ")@ESPK(" + 
+                         PortableESPK.toPortableKey(es, restapi.getParentPK()).toShorthandString()+ "))");
+                   }  
+                 }
+                 function migrate(es, passphrase, e) {
+                 }
+
+                 function postEntityMigration(es, type) {
+                 }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+         <cut shk="/[NetService]**/[HTTP]**/[APIBroker]"/>
+         <cut shk="/[CircuitContainer]name=Generated Policies/[CircuitContainer]name=REST API's"/>         
+         
+       </upgradeEntityStore>
+    </target>
+</project>

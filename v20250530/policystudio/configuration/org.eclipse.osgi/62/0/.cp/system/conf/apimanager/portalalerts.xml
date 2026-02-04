@@ -1,0 +1,699 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="138">
+	<exportRoots>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Portal Alerts'/>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="Entity" version="0"/>
+		<type name="NamedTopLevelGroup" version="0"/>
+		<type name="PortalCallback" version="0"/>
+		<type name="PortalCallbackGroup" version="1"/>
+		<type name="RootChild" version="0"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="PortalCallback">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field name="id" type="string"/>
+		<field name="type" type="string"/>
+		<field name="enabled" type="boolean"/>
+		<field cardinality="?" name="filterCircuit" type="^FilterCircuit"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="NamedTopLevelGroup">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="PortalCallbackGroup">
+        <constant name="_version" type="integer" value="1"/>
+		<componentType cardinality="*" name="PortalCallback"/>
+		<componentType cardinality="*" name="PortalCallbackGroup"/>
+	</entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<fval name="name"><value>Portal Alerts</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>Application Developer</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Enable Application Developer'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.enable</value></fval>
+	<fval name="name"><value>Enable Application Developer</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Approve Application Developer Registration'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.register</value></fval>
+	<fval name="name"><value>Approve Application Developer Registration</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Application Developer Approved'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.approve</value></fval>
+	<fval name="name"><value>Application Developer Approved</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Disable Application Developer'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.disable</value></fval>
+	<fval name="name"><value>Disable Application Developer</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Reset Application Developer Password'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.resetpwd</value></fval>
+	<fval name="name"><value>Reset Application Developer Password</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Developer'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Developer'/><key type='FilterCircuit'><id field='name' value='Delete Application Developer'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.appdev.delete</value></fval>
+	<fval name="name"><value>Delete Application Developer</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>Application</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Enable Application'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.enable</value></fval>
+	<fval name="name"><value>Enable Application</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Application Approved'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.approve</value></fval>
+	<fval name="name"><value>Application Approved</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Remove Application API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.removeapi</value></fval>
+	<fval name="name"><value>Remove Application API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Disable Application'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.disable</value></fval>
+	<fval name="name"><value>Disable Application</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Approve Application API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.approveapi</value></fval>
+	<fval name="name"><value>Approve Application API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Approve Application Registration'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.register</value></fval>
+	<fval name="name"><value>Approve Application Registration</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Disable Application API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.disableapi</value></fval>
+	<fval name="name"><value>Disable Application API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Enable Application API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.enableapi</value></fval>
+	<fval name="name"><value>Enable Application API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Delete Application'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.delete</value></fval>
+	<fval name="name"><value>Delete Application</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application'/><key type='FilterCircuit'><id field='name' value='Approve Application API Access Request'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.application.requestapi</value></fval>
+	<fval name="name"><value>Approve Application API Access Request</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>Quota</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='Application Quota Exceeded'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.run.appquota.exceeded</value></fval>
+	<fval name="name"><value>Application Quota Exceeded</value></fval>
+	<fval name="type"><value>Run-time</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='Application Specific Quota Changed'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.quota.override.deleted</value></fval>
+	<fval name="name"><value>Application Specific Quota Deleted</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='System Quota Exceeded'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.run.sysquota.exceeded</value></fval>
+	<fval name="name"><value>System Quota Exceeded</value></fval>
+	<fval name="type"><value>Run-time</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='Application Quota Warning Exceeded'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.run.appquota.warning</value></fval>
+	<fval name="name"><value>Application Quota Warning Exceeded</value></fval>
+	<fval name="type"><value>Run-time</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='System Quota Warning Exceeded'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.run.sysquota.warning</value></fval>
+	<fval name="name"><value>System Quota Warning Exceeded</value></fval>
+	<fval name="type"><value>Run-time</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='Application Default Quota Changed'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.quota.default.changed</value></fval>
+	<fval name="name"><value>Application Default Quota Changed</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='System Quota Changed'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.quota.system.changed</value></fval>
+	<fval name="name"><value>System Quota Changed</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Quota'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Quota'/><key type='FilterCircuit'><id field='name' value='Application Specific Quota Changed'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.quota.override.changed</value></fval>
+	<fval name="name"><value>Application Specific Quota Changed</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>API Registration</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Registration'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Registration'/><key type='FilterCircuit'><id field='name' value='API Proxy Undeprecated'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apiproxy.undeprecate</value></fval>
+	<fval name="name"><value>API Proxy Undeprecated</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Registration'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Registration'/><key type='FilterCircuit'><id field='name' value='API Proxy Retired'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apiproxy.retire</value></fval>
+	<fval name="name"><value>API Proxy Retired</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Registration'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Registration'/><key type='FilterCircuit'><id field='name' value='API Proxy Deprecated'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apiproxy.deprecate</value></fval>
+	<fval name="name"><value>API Proxy Deprecated</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Registration'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Registration'/><key type='FilterCircuit'><id field='name' value='API Proxy Published'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apiproxy.publish</value></fval>
+	<fval name="name"><value>API Proxy Published</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Registration'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Registration'/><key type='FilterCircuit'><id field='name' value='API Proxy Unpublished'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apiproxy.unpublish</value></fval>
+	<fval name="name"><value>API Proxy Unpublished</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>Application Credentials</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Credentials'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Credentials'/><key type='FilterCircuit'><id field='name' value='Create Application Credential'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.applicationcredentials.create</value></fval>
+	<fval name="name"><value>Create Application Credential</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Credentials'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Credentials'/><key type='FilterCircuit'><id field='name' value='Delete Application Credential'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.applicationcredentials.delete</value></fval>
+	<fval name="name"><value>Delete Application Credential</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Credentials'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Credentials'/><key type='FilterCircuit'><id field='name' value='Update Application Credential'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.applicationcredentials.update</value></fval>
+	<fval name="name"><value>Update Application Credential</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Credentials'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Credentials'/><key type='FilterCircuit'><id field='name' value='Enable Application Credential'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.applicationcredentials.enable</value></fval>
+	<fval name="name"><value>Enable Application Credential</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Application Credentials'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Application Credentials'/><key type='FilterCircuit'><id field='name' value='Disable Application Credential'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.applicationcredentials.disable</value></fval>
+	<fval name="name"><value>Disable Application Credential</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>Organization</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Add Organization API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.addapi</value></fval>
+	<fval name="name"><value>Add Organization API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Enable Organization API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.enableapi</value></fval>
+	<fval name="name"><value>Enable Organization API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Remove Organization API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.removeapi</value></fval>
+	<fval name="name"><value>Remove Organization API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Disable Organization API Access'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.disableapi</value></fval>
+	<fval name="name"><value>Disable Organization API Access</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Enable Organization'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.enable</value></fval>
+	<fval name="name"><value>Enable Organization</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Disable Organization'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.disable</value></fval>
+	<fval name="name"><value>Disable Organization</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Create Organization'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.create</value></fval>
+	<fval name="name"><value>Create Organization</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='Organization'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='Organization'/><key type='FilterCircuit'><id field='name' value='Delete Organization'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.organization.delete</value></fval>
+	<fval name="name"><value>Delete Organization</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallbackGroup">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+	</key>
+	<fval name="name"><value>API Catalog</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Catalog'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Catalog'/><key type='FilterCircuit'><id field='name' value='Disable API'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apicatalog.disable</value></fval>
+	<fval name="name"><value>Disable API</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalCallback">
+	<key type='PortalCallbackGroup'>
+		<id field='name' value='Portal Alerts'/>
+		<key type='PortalCallbackGroup'>
+			<id field='name' value='API Catalog'/>
+		</key>
+	</key>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="filterCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Alerts'/><key type='CircuitContainer'><id field='name' value='API Catalog'/><key type='FilterCircuit'><id field='name' value='Enable API'/></key></key></key></key>	</value></fval>
+	<fval name="id"><value>alert.apicatalog.enable</value></fval>
+	<fval name="name"><value>Enable API</value></fval>
+	<fval name="type"><value>Governance</value></fval>
+</entity>
+</entityStoreData>

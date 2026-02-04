@@ -1,0 +1,134 @@
+<!--
+  [RDAPI-23400] Add HTTP secure headers to Gateway Manager 302 responses.
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore productcondition="VordelNodeManager">
+      <migrateEntities>
+        <targetEntity instance="/[CircuitContainer]name=Management Services/[FilterCircuit]name=Protect Management Interfaces/[RedirectFilter]name=HTTP Redirect to \/login">
+          <script>
+            <![CDATA[
+              /*jslint white: true */
+              importPackage(Packages.java.io);
+              importPackage(Packages.java.lang);
+              importPackage(Packages.java.util);
+              importPackage(Packages.com.vordel.es);
+              importPackage(Packages.com.vordel.es.util);
+              importPackage(Packages.com.vordel.es.xes);
+              importPackage(Packages.com.vordel.trace);
+              importPackage(Packages.com.vordel.upgrade.es.up);
+
+              function migrate(es, passphrase, e) {
+                try {
+                  importSecureHeadersPolicy(es);
+
+                  var addSecureHeadersSHK = "/[CircuitContainer]name=Management Services/[FilterCircuit]name=Protect Management Interfaces/[CircuitDelegateFilter]name=Add Secure Headers";
+                  var shkf = new ShorthandKeyFinder(es);
+                  var addSecureHeaders = shkf.getEntity(addSecureHeadersSHK);
+
+                  if (addSecureHeaders != null) {
+                    e.setReferenceField("successNode", addSecureHeaders.getPK());
+                    es.updateEntity(e);
+                  } else {
+                    Trace.error("[Add Secure Headers] policy not found!");
+                  }
+                } catch(err) {
+                  Trace.error("Failed to update [Protect Management Interfaces] policy: " + err);
+                }
+              }
+              
+              function importSecureHeadersPolicy(es) {
+                try {
+                  var secureHeadersSHK = "/[CircuitContainer]name=Management Services/[FilterCircuit]name=Management Services Secure Headers";
+                  var shkf = new ShorthandKeyFinder(es);
+                  var secureHeaders = shkf.getEntity(secureHeadersSHK);
+
+                  var migrateDir = ImportUpgrader.getVDistMigrateDir();
+                  if (migrateDir != null && secureHeaders == null) {
+                    importTypeDocFile(es, migrateDir.getPath() + "/CircuitContainer/resources/3/managementServicesSecureHeaders.xml");
+                  }
+                } catch(err) {
+                  Trace.error ("Import Secure Headers Policy failed!");
+                  Trace.error("Exception : " + err);
+                }
+              }
+
+              function importTypeDocFile(es, fullFileName) {
+                try {
+                  Trace.info ("Importing file " + fullFileName);
+                  inStream = new FileInputStream(fullFileName);
+                  es.importData(inStream);
+                } catch(err) {
+                  Trace.error ("Failed to import typedoc file " + fullFileName);
+                  Trace.error("Exception : " + err);
+                }
+              }
+            ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[CircuitContainer]name=Management Services/[CircuitContainer]name=LDAP Sample Policies/[FilterCircuit]name=Protect Management Interfaces (LDAP)/[RedirectFilter]name=HTTP Redirect to \/login">
+          <script>
+            <![CDATA[
+              /*jslint white: true */
+              importPackage(Packages.java.io);
+              importPackage(Packages.java.lang);
+              importPackage(Packages.java.util);
+              importPackage(Packages.com.vordel.es);
+              importPackage(Packages.com.vordel.es.util);
+              importPackage(Packages.com.vordel.es.xes);
+              importPackage(Packages.com.vordel.trace);
+              importPackage(Packages.com.vordel.upgrade.es.up);
+
+              function migrate(es, passphrase, e) {
+                try {
+                  importSecureHeadersPolicy(es);
+                
+                  var addSecureHeadersSHK = "/[CircuitContainer]name=Management Services/[CircuitContainer]name=LDAP Sample Policies/[FilterCircuit]name=Protect Management Interfaces (LDAP)/[CircuitDelegateFilter]name=Add Secure Headers";
+                  var shkf = new ShorthandKeyFinder(es);
+                  var addSecureHeaders = shkf.getEntity(addSecureHeadersSHK);
+
+                  if (addSecureHeaders != null) {
+                    e.setReferenceField("successNode", addSecureHeaders.getPK());
+                    es.updateEntity(e);
+                  } else {
+                    Trace.error("[Add Secure Headers] policy not found!");
+                  }
+                } catch(err) {
+                  Trace.error("Failed to update [Protect Management Interfaces (LDAP)] policy: " + err);
+                }
+              }
+
+              function importSecureHeadersPolicy(es) {
+                try {
+                  var secureHeadersSHK = "/[CircuitContainer]name=Management Services/[FilterCircuit]name=Management Services Secure Headers";
+                  var shkf = new ShorthandKeyFinder(es);
+                  var secureHeaders = shkf.getEntity(secureHeadersSHK);
+
+                  var migrateDir = ImportUpgrader.getVDistMigrateDir();
+                  if (migrateDir != null && secureHeaders == null) {
+                    importTypeDocFile(es, migrateDir.getPath() + "/CircuitContainer/resources/3/managementServicesSecureHeaders.xml");
+                  }
+                } catch(err) {
+                  Trace.error ("Import Secure Headers Policy failed!");
+                  Trace.error("Exception : " + err);
+                }
+              }
+
+              function importTypeDocFile(es, fullFileName) {
+                try {
+                  Trace.info ("Importing file " + fullFileName);
+                  inStream = new FileInputStream(fullFileName);
+                  es.importData(inStream);
+                } catch(err) {
+                  Trace.error ("Failed to import typedoc file " + fullFileName);
+                  Trace.error("Exception : " + err);
+                }
+              }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

@@ -1,0 +1,50 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore productCondition="VordelGateway">
+            <migrateEntities>
+                <targetEntity type="ESConfiguration">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type, destStore) {
+}
+
+function migrate(es, passphrase, e, destStore) {
+}
+
+function postEntityMigration(es, type) {
+    var feature = "com.vordel.apiportal.api.filter.MonitoringBindingFeature";
+    var shkServlet = "/[NetService]name=Service/[HTTP]name=API Portal"
+                   + "/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=";
+    var shkClasses = "/[Property]name=jersey.config.server.provider.classnames";
+    var versions = ["v1.2", "v1.3", "v1.4"];
+
+    // Upgrade APIPortal REST API Servlet Applications
+    for (var i = 0; i < versions.length; i++) {
+        migrateServletProperty(es, shkServlet + versions[i] + shkClasses, feature, versions[i]);
+    }
+}
+
+function migrateServletProperty(es, shk, newValue, version) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+
+    if (null != e) {
+        var value = e.getStringValue("value");
+        if (!value.contains(newValue)) {
+            Trace.info("Adding monitoring feature to API Portal servlet " + version);
+            value = value + "," + newValue;
+            e.setStringField("value", value);
+            es.updateEntity(e);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

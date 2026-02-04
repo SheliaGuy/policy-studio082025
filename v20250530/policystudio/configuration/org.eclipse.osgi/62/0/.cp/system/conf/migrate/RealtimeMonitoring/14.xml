@@ -1,0 +1,16 @@
+<!-- Remove RealtimeMonitoring from Analytics only -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore productCondition="VordelReporter,OracleReporter">
+      <cut shk="/[RealtimeMonitoring]"/> 
+      <!-- Remove surplus types -->
+      <removeEntityType entitytypes="RealtimeMonitoring"/>    
+    </upgradeEntityStore>
+  </target>
+</project>
+       
+
+    
+ 
+
+    

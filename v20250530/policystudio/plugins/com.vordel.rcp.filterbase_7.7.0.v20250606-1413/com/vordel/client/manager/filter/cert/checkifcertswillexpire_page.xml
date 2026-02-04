@@ -1,0 +1,18 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+		<NumberAttribute field="days" label="CHECK_GATEWAY_CERTS_DAYS" required="true"/>
+		<ButtonAttribute field="checkGatewayCertStore" label="CHECK_GATEWAY_CERTS" span="2" />
+		<ButtonAttribute field="checkGatewayKeyStore" label="CHECK_GATEWAY_KEYSTORE" span="2" />
+		<panel indent="20" columns="2" label="checkGatewayKeyStorePanel" span="2" fill="false">
+            <PasswordAttribute field="gatewayKeyStorePassword" label="GATEWAY_KEYSTORE_PASSWORD"/>
+        </panel>
+        <binding driver="CHECK_GATEWAY_KEYSTORE" driven="checkGatewayKeyStorePanel" class="com.vordel.client.ui.declarative.Enabler" />
+		<ButtonAttribute field="checkCustomKeyStore" label="CHECK_GATEWAY_CUSTOM_KEYSTORE" span="2" />
+		<panel indent="20" columns="2" label="checkCustomKeyStorePanel" span="2" fill="false">
+             <TextAttribute field="customKeyStoreLocation" label="GATEWAY_CUSTOM_KEYSTORE_LOCATION" />
+             <PasswordAttribute field="customKeyStorePassword" label="GATEWAY_CUSTOM_KEYSTORE_PASSWORD" />
+        </panel>
+         <binding driver="CHECK_GATEWAY_CUSTOM_KEYSTORE" driven="checkCustomKeyStorePanel" class="com.vordel.client.ui.declarative.Enabler" />            
+	</panel>
+</ui>

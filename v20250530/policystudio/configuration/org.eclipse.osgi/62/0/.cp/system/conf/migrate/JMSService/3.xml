@@ -1,0 +1,75 @@
+<!--
+    added the following fields
+		SSLCipherSuite
+		jmsClientID
+		
+    removed the following fields
+		mq.useSSL
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+  <entityType name="JMSService" extends="Entity">
+    <constant name="_version" type="integer" value="3"/>
+    <componentType name="Property"/>
+    <field name="name" type="string" cardinality="1" isKey="true"/>
+    <field name="initialContextFactory" type="string" cardinality="1"/>
+    <field name="providerURL" type="string" cardinality="1"/>
+    <field name="connectionFactory" type="string" cardinality="1"/>
+    <field name="userName" type="string" cardinality="1"/>
+    <field name="password" type="encrypted" cardinality="1"/>
+    <field name="jmsConnStartupAsync" type="boolean" cardinality="?" default="false"/>
+    <field name="serviceType" type="string" cardinality="?" default="JMS"/>
+    <field name="SSLTrustedCerts" type="^Certificate" cardinality="*"/>
+    <field name="SSLCertificate" type="^Certificate" cardinality="?"/>
+    <field name="mq.transporType" type="integer" cardinality="?" default="1"/>
+    <field name="mq.hostName" type="string" cardinality="?"/>
+    <field name="mq.port" type="integer" cardinality="?"/>
+    <field name="mq.queueManager" type="string" cardinality="?"/>
+    <field name="mq.channel" type="string" cardinality="?"/>
+    <field name="mq.sslCipherSpec" type="string" cardinality="?"/>
+    <field name="mq.sslFipsRequired" type="boolean" cardinality="?" default="false"/>
+    <!-- modified fields -->
+    <field name="jmsReConnectOnConnFailure" type="boolean" cardinality="?" default="true"/>
+    <!-- old fields -->
+    <field name="mq.useSSL" type="boolean" cardinality="?"/>
+    <!-- new fields -->
+    <field name="jmsClientID" type="string" cardinality="?"/>
+    <field name="SSLCipherSuite" type="string" cardinality="?"/>
+  </entityType>
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="JMSService">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating JMSService entities from version 2 to version 3");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating JMSService \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    if (! e.containsKey("jmsReConnectOnConnFailure"))
+        e.setBooleanField("jmsReConnectOnConnFailure", false);
+    e.removeField("mq.useSSL");
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

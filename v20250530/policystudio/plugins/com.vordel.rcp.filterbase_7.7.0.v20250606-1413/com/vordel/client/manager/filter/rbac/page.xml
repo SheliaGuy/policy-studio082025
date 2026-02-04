@@ -1,0 +1,6 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+	  <NameAttribute />
+	  <MsgAttrAttribute label="ROLE_ATTRIBUTE_NAME_LABEL" field="roleMessageAttribute" required="true" />
+	</panel>
+</ui>

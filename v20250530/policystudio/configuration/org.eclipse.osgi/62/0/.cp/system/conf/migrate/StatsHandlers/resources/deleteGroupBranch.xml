@@ -1,0 +1,8 @@
+<entityStoreData>
+  <cutBranchIfPresent>
+    <key type='NetService'><id field='name' value='Vordel XML Gateway'/><key type='StatsHandlers'><id field='name' value='StatsHandlers'/></key></key>   
+  </cutBranchIfPresent>
+  <cutBranchIfPresent>
+    <key type='NetService'><id field='name' value='SOA Security Gateway'/><key type='StatsHandlers'><id field='name' value='StatsHandlers'/></key></key>   
+  </cutBranchIfPresent>
+</entityStoreData>

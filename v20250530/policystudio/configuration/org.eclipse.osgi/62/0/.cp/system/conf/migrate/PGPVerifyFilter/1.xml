@@ -1,0 +1,153 @@
+ <project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      
+	  	<esImport>
+<![CDATA[
+<entityStoreData>
+	  <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="PGPVerifyFilter">
+    <constant name="_version" type="integer" value="0"/>
+    <constant name="class" type="string" value="com.vordel.circuit.pgp.VerifyFilter"/>
+    <field cardinality="1" default="0" name="publicKeyLocation" type="integer"/>
+    <field cardinality="?" name="keyPair" type="^PGPKeyPair"/>
+    <field cardinality="?" name="keyPairAliasAttribute" type="string"/>
+    <field cardinality="?" name="publicKeyAttribute" type="string"/>
+    <field cardinality="1" default="application/octet-stream" name="contentType" type="string"/>
+    <field cardinality="1" default="false" name="clearSign" type="boolean"/>
+    <field cardinality="1" default="0" name="signMethod" type="integer"/>
+  </entityType>
+  <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" name="PGPDecryptFilter" extends="Filter">
+    <constant name="_version" type="integer" value="2"/>
+    <constant name="class" type="string" value="com.vordel.circuit.pgp.DecryptFilter"/>
+    <field name="privateKeyLocation" type="integer" cardinality="1" default="0"/>
+    <field name="keyPair" type="^PGPKeyPair" cardinality="?"/>
+    <field name="keyPairAliasAttribute" type="string" cardinality="?"/>
+    <field name="privateKeyAttribute" type="string" cardinality="?"/>
+    <field name="contentType" type="string" cardinality="1" default="application/octet-stream"/>
+    
+    <field name="decrypt" type="boolean" cardinality="1" default="true"/>
+    <field name="verify" type="boolean" cardinality="1" default="false"/>
+    <field name="signKeyLocation" type="integer" cardinality="1" default="0"/>
+    <field name="signKeyPair" type="^PGPKeyPair" cardinality="?"/>
+    <field name="signKeyAttribute" type="string" cardinality="?"/>
+    <field name="signKeyPairAliasAttribute" type="string" cardinality="?"/>
+    <field name="signMethod" type="integer" cardinality="1" default="0"/>
+    <field name="signMethodTwoPass" type="integer" cardinality="1" default="0"/>
+  </entityType>
+ </entityStoreData>
+]]>
+</esImport> 
+<migrateEntities>
+        <targetEntity type="PGPVerifyFilter">
+          <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   importPackage(Packages.com.vordel.es.util);
+   importPackage(Packages.com.vordel.es.xes);
+   importPackage(Packages.java.lang);
+   importPackage(Packages.java.util);
+
+   
+   function preEntityMigration(es, type) {
+		
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {      
+      var newFilterRef = createNewFilter(es, e);
+	  updateCircuitRefs(es, e, newFilterRef);  
+	  deleteOldFilter(es, e);
+   }
+   
+   function deleteOldFilter(es, e) {
+		Trace.always("Deleting old PGP Verify filter (PGPVerifyFilter). Name: " + e.getStringValue("name"));
+		e.setReferenceField("keyPair", EntityStore.ES_NULL_PK);
+		e.setReferenceField("classloader", EntityStore.ES_NULL_PK);
+		e.setReferenceField("failureNode", EntityStore.ES_NULL_PK);
+		e.setReferenceField("successNode", EntityStore.ES_NULL_PK);
+		es.updateEntity(e);
+		es.deleteEntity(e.getPK());
+   }
+
+   function postEntityMigration(es, type) {
+       
+   }
+   
+   function createNewFilter(es, e) {
+
+		Trace.always("Processing old PGP Verify filter (PGPVerifyFilter). Name: " + e.getStringValue("name"));
+		
+		var newFilter = new Entity(es.getTypeForName("PGPDecryptFilter"));		
+		newFilter.setStringField("name", e.getStringValue("name"));
+		newFilter.setBooleanField("verify", true);
+		newFilter.setBooleanField("decrypt", false);
+		newFilter.setIntegerField("signKeyLocation", e.getIntegerValue("publicKeyLocation"));
+		newFilter.setStringField("signKeyPairAliasAttribute", e.getStringValue("keyPairAliasAttribute"));
+		newFilter.setStringField("signKeyAttribute", e.getStringValue("publicKeyAttribute"));
+		newFilter.setStringField("contentType", e.getStringValue("contentType"));
+		newFilter.setIntegerField("signMethod", e.getIntegerValue("signMethod"));
+		newFilter.setReferenceField("signKeyPair", e.getReferenceValue("keyPair"));
+		newFilter.setReferenceField("classloader", e.getReferenceValue("classloader"));
+		newFilter.setReferenceField("failureNode", e.getReferenceValue("failureNode"));
+		newFilter.setReferenceField("successNode", e.getReferenceValue("successNode"));
+		
+		newFilter.setIntegerField("logMask", e.getIntegerValue("logMask"));
+		newFilter.setStringField("logFatal", e.getStringValue("logFatal"));
+		newFilter.setStringField("logFailure", e.getStringValue("logFailure"));
+		newFilter.setStringField("logSuccess", e.getStringValue("logSuccess"));
+		newFilter.setReferenceField("category", e.getReferenceValue("category"));
+		newFilter.setBooleanField("abortProcessingOnLogError", e.getBooleanValue("abortProcessingOnLogError"));
+		newFilter.setStringField("logMaskType", e.getStringValue("logMaskType"));
+				
+		var result = es.addEntity(e.getParentPK(), newFilter);
+		newFilter = es.getEntity(result);
+		es.updateEntity(newFilter);
+		
+		var parentEntity = es.getEntity(e.getParentPK());
+		if(parentEntity.getReferenceValue("start") != EntityStore.ES_NULL_PK && parentEntity.getReferenceValue("start").equals(e.getPK())){
+			parentEntity.setReferenceField("start", result);
+			es.updateEntity(parentEntity);
+		}
+			
+		return result;
+	}
+	
+	function updateCircuitRefs(es, e, newFilterRef) {
+
+		var filters = es.listChildren(e.getParentPK(), es.getTypeForName("Filter"));
+		var it = filters.iterator();
+
+		while (it.hasNext()) {
+		   
+			var filter = es.getEntity(it.next());
+			var modified = false;
+			var successRef = filter.getReferenceValue("successNode");
+			if (successRef.equals(e.getPK())) {
+				filter.setReferenceField("successNode", newFilterRef);
+				modified = true;
+			}
+
+			var failureRef = filter.getReferenceValue("failureNode");
+			if (failureRef.equals(e.getPK())) {
+				filter.setReferenceField("failureNode", newFilterRef);
+				modified = true;
+			}
+
+			if (modified) {
+				es.updateEntity(filter);
+			}
+		}
+	}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+
+      <cut shk="/[FilterCircuit]/[PGPVerifyFilter]**"/>
+      <cut shk="/[CircuitContainer]**/[FilterCircuit]/[PGPVerifyFilter]**"/> 
+      <removeEntityType entitytypes="PGPVerifyFilter"/>
+      
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.graphicalmapping.feature"
+      label="%label"
+      version="3.13.0.1"
+      provider-name="%providerName">
+
+   <license url="">
+      %license
+   </license>
+
+   <requires>
+      <import plugin="org.apache.commons.io"/>
+      <import feature="com.axway.logging.feature" version="0.0.0"/>
+   </requires>
+
+   <plugin
+         id="com.axway.ms.core"
+         download-size="334"
+         install-size="666"
+         version="3.13.0.1"
+         unpack="false"/>
+
+   <plugin
+         id="com.axway.ms.mapping.ui"
+         download-size="474"
+         install-size="531"
+         version="3.13.0.1"/>
+
+</feature>

@@ -1,0 +1,17 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+      <!-- Make "category" unrequired field -->
+      <importTypedoc typefile="${basedir}/resources/FilterCircuit-Temp-To-2.xml"/>
+    	
+      <!-- Remove "category" field -->
+      <convert stylesheet="${basedir}/resources/FilterCircuit-Update-To-2.xsl"/>
+      
+      <!-- Let the catch-all load typedocs at end load new FilterCircuit typedoc
+          which has a "category" field of type "PolciyCategory" (version 1 had
+          "category" field of type "Category" -->
+      
+    </upgradeEntityStore> 
+  </target>
+</project>

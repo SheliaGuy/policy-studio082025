@@ -1,0 +1,62 @@
+<entityStoreData>    
+	<entityType name="IntegrityVerifySignatureFilter" extends="Filter">
+        <constant name="_version" type="integer" value="5"/>
+		<constant name="class" type="string" value="com.vordel.circuit.sig.IntegrityVerifySignatureFilter"/>
+
+		<field name="actor" type="string" cardinality="?"/>		
+				
+		<field name="sigPosition" type="integer" cardinality="?"/>		    
+		<field name="sigLocation" type="@XPath" cardinality="?"/>	
+				    
+		<field name="signedContent" type="@XPath" cardinality="*"/>	
+		<field name="signedContentElementSpecifier" type="@ElementSpecifier" cardinality="*"/> 		
+		<field name="extractNodesFromMessageAttribute" type="boolean" cardinality="1" default="0"/> 
+		<field name="extractNodeListAttributeName" type="string" cardinality="1" default="node.list" />		
+
+        <field name="allAttachmentsSigned" type="boolean" cardinality="1" default="0"/>		    						
+
+		<field name="keyLocation" type="@LdapDirectory" cardinality="?"/>		
+        <field name="verifyingCert" type="@Certificate" cardinality="?"/>
+        <field name="certAttribute" type="string" cardinality="1" default=""/>
+        
+        <field name="defaultDerivedKeyLabel" type="string" cardinality="1" default="WS-SecureConversationWS-SecureConversation"/>
+        <field name="signatureConfirmationType" type="string" cardinality="1" default="none"/>
+        <field name="verifyForAuthentication" type="boolean" cardinality="1" default="0"/>   		       	 		        	
+        <field name="algorithmSuite" type="string" cardinality="1"/>
+        <field name="failIfNoSignatures" type="boolean" cardinality="1" default="1"/>   
+        <field name="sourceAttribute" type="string" cardinality="?" />         		
+         		
+        <!-- Override the category to give it a different default -->
+        <field name="category" type="@Category" cardinality="1">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="content-filtering"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+	</entityType>
+
+<!-- Internationalization for logging / audit trail -->
+  <entity xmlns="http://www.vordel.com/2005/06/24/entityStore" type="InternationalizationFilter">
+    <key type="Internationalization">
+      <id field="name" value="Internationalization Default"/>
+    </key>
+    <fval name="type">
+            <value>IntegrityVerifySignatureFilter</value>
+        </fval>
+    <fval name="logFatal">
+            <value>Integrity: Signature verification error. Error: ${circuit.exception}</value>
+        </fval>
+    <fval name="logFailure">
+            <value>Integrity: Signature verification failed</value>
+        </fval>
+    <fval name="logSuccess">
+            <value>Integrity: Signature verification passed</value>
+        </fval>
+  </entity>
+
+
+</entityStoreData>

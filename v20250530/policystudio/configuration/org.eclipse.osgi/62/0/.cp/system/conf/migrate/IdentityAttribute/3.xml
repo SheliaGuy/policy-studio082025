@@ -1,0 +1,65 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+	          <entityType name="IdentityAttribute" extends="Entity">
+              <constant name="_version" type="integer" value="3"/>
+
+              <field name="name" type="string" isKey="true"/>
+              <field name="value" type="string" isKey="true"/>
+              <field name="type" type="string" cardinality="1" default="String"/>
+              <field name="encryptedValue" type="encrypted" cardinality="?"/>
+            </entityType>
+          </entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="IdentityAttribute">
+          <!-- 
+          Script to encrypt IdentityAttributes marked with the 'encrypted' type
+           -->
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.common.crypto);
+importPackage(Packages.com.vordel.common.base64);
+importPackage(Packages.java.util);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+    // check to see if the type is encrypted
+    var type = e.getStringValue("type");
+
+    if (type.equals("Encrypted")) {
+        // we need to encrypt the current value
+        var value = e.getStringValue("value");
+        
+        var cipher = new PasswordCipher(passphrase);
+        var encrypted = cipher.encrypt(value.getBytes());
+
+        e.setEncryptedValue("encryptedValue", encrypted);
+        
+        // reset the current value
+        e.setStringField("value", "");
+    }
+
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

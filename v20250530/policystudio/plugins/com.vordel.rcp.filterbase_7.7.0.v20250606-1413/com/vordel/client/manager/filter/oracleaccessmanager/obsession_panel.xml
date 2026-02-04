@@ -1,0 +1,20 @@
+<ui>
+	<panel columns="2" span="2">
+		<group label="ORACLE_ACCESS_MANAGER_SESSION_CREATION_LABEL"
+			span="2" fill="false">
+			<panel columns="2">
+				<TextAttribute field="location"
+					label="ORACLE_ACCESS_MANAGER_LOCATION_LABEL" required="true" />
+				<panel span="2">
+					<label label="ORACLE_ACCESS_MANAGER_PARAMETERS_LABEL" span="2" />
+
+					<TablePage type="Property"
+						dialogClass="com.vordel.client.manager.filter.oracleaccessmanager.ParametersDialog"
+						columnProperties="name,value" sortColumns="name,value"
+						columnResources="COLUMN_VARIABLE,COLUMN_VALUE" columnWidths="300,200"
+						deleteText="DELETE_PARAMETER_CONFIRMATION" dialog.setFlavor="parameters_dialog.xml"/>
+				</panel>
+			</panel>
+		</group>
+	</panel>
+</ui>

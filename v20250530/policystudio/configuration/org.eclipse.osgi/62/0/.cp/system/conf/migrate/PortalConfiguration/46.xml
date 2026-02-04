@@ -1,0 +1,339 @@
+<!--
+Add X-Content-Type-Options to StaticContent and StaticFile resolvers for OAuth 2.0 Services and API Manager
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[XMLFirewall]**/[StaticContent]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[XMLFirewall]**/[StaticFile]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]**/[StaticContent]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]**/[StaticFile]">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var header = { name: "X-Content-Type-Options", value: "nosniff" };
+    var propType = es.getTypeForName("Property");
+
+    // check to see if this property exists
+    var children = es.listChildren(e.getPK(), propType);
+    var it = children.iterator();
+    var found = false;
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        if ("X-Content-Type-Options".equals(child.getStringValue("name"))) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", header.name);
+            newProp.setStringField("value", header.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Failed to add property " + header.name + " on " + e + ". " + err);
+        }
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+  </project>

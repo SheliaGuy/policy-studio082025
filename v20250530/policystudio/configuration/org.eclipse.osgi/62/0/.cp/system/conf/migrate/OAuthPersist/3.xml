@@ -1,0 +1,55 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  
+      <esImport>
+           <![CDATA[
+ <entityStoreData>
+  <entityType name="OAuthPersist" extends="Entity" abstract="true">
+    <constant name="_version" type="integer" value="3"/>
+
+    <!-- option 1 - is to use  EHCache persistence
+         option 2 - is to use  Database persistence
+         option 3 - is to use  Cassandra persistence
+    -->
+     <field name="name" type="string" isKey="true"/>
+    <field name="type" type="integer" cardinality="1" default="1"/>
+    <field name="cache" type="^Cache" cardinality="?"/>
+    <field name="database" type="^DbConnection" cardinality="?"/>
+    <field name="purge" type="long" default="60"/>
+    <field name="purgeBatchSize" type="integer" default="1000"/>
+    <field name="readConsistencyLevel" type="string" cardinality="1" default="ONE" />
+    <field name="writeConsistencyLevel" type="string" cardinality="1" default="ANY" />
+    <field name="digestAlgorithm" type="string" cardinality="1" default="SHA-256" />
+  </entityType>
+ </entityStoreData>
+     ]]>
+        </esImport>
+	
+      <migrateEntities>
+        <targetEntity type="OAuthPersist">
+          <script>
+            <![CDATA[
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.es.xes);
+    importPackage(Packages.com.vordel.es.util);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating OAuthPersist from version 2 to version 3");
+    Trace.always("Migrating OAuthPersist \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+    e.setStringField("digestAlgorithm", "SHA-1");
+    es.updateEntity(e);           
+    TraceEntity.trace(es.getEntity(e.getPK()), Trace.TRACE_ALWAYS);
+    Trace.always("Migration of OAuthPersist from version 2 to 3 complete");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+
+

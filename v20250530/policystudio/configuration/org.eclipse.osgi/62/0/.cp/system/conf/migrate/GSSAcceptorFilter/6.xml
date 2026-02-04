@@ -1,0 +1,22 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="GSSAcceptorFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Get the value of the tokenMessageAttribute field from the entity to be updated 
+  MakeSelectorised.makeSelectorised(es, e, "tokenMessageAttribute");
+
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

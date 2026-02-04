@@ -1,0 +1,51 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+         <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+
+}
+
+function postEntityMigration(es, type) {
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=RateLimitFilter.rateLimitSize","5000");
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3/[Property]name=RateLimitFilter.rateLimitSize","5000");
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4/[Property]name=RateLimitFilter.rateLimitSize","5000");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=RateLimitFilter.rateLimitSize","5000");
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3/[Property]name=RateLimitFilter.rateLimitSize","5000");
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4/[Property]name=RateLimitFilter.rateLimitSize","5000");
+}
+
+function migrateServletProperty(es, shk, newValue) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+
+    if (null != e) {
+        e.setStringField("value", newValue);
+        es.updateEntity(e);
+    }
+}
+              ]]>
+            </script>
+          </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

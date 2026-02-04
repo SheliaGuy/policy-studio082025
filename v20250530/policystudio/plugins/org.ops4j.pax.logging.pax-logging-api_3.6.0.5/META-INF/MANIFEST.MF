@@ -1,0 +1,68 @@
+Manifest-Version: 1.0
+Export-Package: org.apache.avalon.framework.logger;provider=paxlogging
+ ;uses:="org.apache.log";version="4.3",org.apache.commons.logging;prov
+ ider=paxlogging;uses:="org.ops4j.pax.logging,org.osgi.framework";vers
+ ion="1.1.1",org.apache.commons.logging;version="1.0.4";provider=paxlo
+ gging,org.apache.commons.logging.impl;provider=paxlogging;uses:="org.
+ apache.commons.logging";version="1.1.1",org.apache.commons.logging.im
+ pl;version="1.0.4";provider=paxlogging,org.apache.juli.logging;provid
+ er=paxlogging;uses:="org.ops4j.pax.logging,org.osgi.framework";versio
+ n="1.0",org.apache.log4j;provider=paxlogging;uses:="org.ops4j.pax.log
+ ging,org.osgi.framework,org.apache.log4j.spi";version="1.2.15",org.ap
+ ache.log4j.spi;provider=paxlogging;uses:="org.apache.log4j";version="
+ 1.2.15",org.apache.log4j.xml;provider=paxlogging;uses:="javax.xml.par
+ sers,org.w3c.dom";version="1.2.15",org.knopflerfish.service.log;provi
+ der=paxlogging;uses:="org.osgi.service.log,org.osgi.framework";versio
+ n="1.1.0",org.ops4j.pax.logging;provider=paxlogging;uses:="org.osgi.s
+ ervice.log,org.osgi.framework,org.osgi.util.tracker,org.knopflerfish.
+ service.log";version="1.5.0",org.ops4j.pax.logging.avalon;provider=pa
+ xlogging;uses:="org.ops4j.pax.logging,org.osgi.framework,org.apache.a
+ valon.framework.logger";version="1.5.0",org.ops4j.pax.logging.slf4j;p
+ rovider=paxlogging;uses:="org.ops4j.pax.logging,org.slf4j.helpers,org
+ .slf4j,org.osgi.framework,org.slf4j.spi";version="1.5.0",org.osgi.ser
+ vice.log;uses:="org.osgi.framework";version="1.3",org.slf4j;provider=
+ paxlogging;uses:="org.slf4j.helpers,org.slf4j.spi";version="1.5.6",or
+ g.slf4j;version="1.4.3";provider=paxlogging,org.slf4j.helpers;provide
+ r=paxlogging;uses:="org.slf4j.spi,org.slf4j";version="1.5.6",org.slf4
+ j.helpers;version="1.4.3";provider=paxlogging,org.slf4j.spi;provider=
+ paxlogging;uses:="org.slf4j";version="1.5.6",org.slf4j.spi;version="1
+ .4.3";provider=paxlogging
+Bundle-ClassPath: pax-logging-api.jar
+Built-By: gnodet
+Eclipse-BundleShape: dir
+Tool: Bnd-0.0.357
+Bundle-Name: OPS4J Pax Logging - API
+Created-By: Apache Maven Bundle Plugin
+Bundle-Vendor: OPS4J - Open Participation Software for Java
+Build-Jdk: 1.6.0_17
+Bundle-Version: 3.6.0.5
+Bnd-LastModified: 1272987894485
+Bundle-Activator: org.ops4j.pax.logging.internal.Activator
+Bundle-ManifestVersion: 2
+Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.html
+Bundle-Description: The Pax Logging API Library is to allow for the Pa
+ x Logging Service to be reloaded without stopping the many    depende
+ nt bundles. It also contains the OSGi Log Service API and the Knopfle
+ rfish Log API.
+Bundle-SymbolicName: org.ops4j.pax.logging.pax-logging-api
+Import-Package: javax.xml.parsers,org.ops4j.pax.logging;provider=paxlo
+ gging;version="[0.9.5,2.0.0)",org.ops4j.pax.logging.avalon;provider=p
+ axlogging;version="[0.9.5,2.0.0)",org.osgi.framework;version="[1.0.0,
+ 2.0.0)",org.osgi.service.event;resolution:=optional;version="[1.0.0,2
+ .0.0)",org.osgi.service.log;version="[1.3.0,2.0.0)",org.osgi.util.tra
+ cker;version="[1.0.0,2.0.0)",org.w3c.dom
+Bundle-DocURL: http://www.ops4j.org/projects/pax/logging/pax-logging-a
+ pi
+Archiver-Version: Plexus Archiver
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-api/pom.properties
+SHA-256-Digest: Im+Z8mOjgK/D8z6DVRX9sI0k0ukH22A1lNuArrdlnNA=
+
+Name: pax-logging-api.jar
+SHA-256-Digest: KpgSnXWYqRGpM84tFV6FzG7ucTPZ9e7oJeBu7UxDXJ4=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-api/pom.xml
+SHA-256-Digest: oApA2eVvTuXCEz/6WAtdQULQnc1Y7tA5wvjPcobiIsw=
+

@@ -1,0 +1,11 @@
+
+<ui>
+	<group label="OAUTH_ADDITIONAL_FIELDS_FOR_TOKEN" columns="2"
+		span="2" fill="false">
+		<TablePage type="Property" tableHeight="150"
+			dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2TokenFieldsDialog"
+			columnProperties="name,value" columnResources="NAME,VALUE"
+			columnWidths="300,200" deleteText="DELETE_PROPERTY_TEXT"
+			dialog.setFlavor="oauth2tokenfields.xml" />
+	</group>
+</ui>

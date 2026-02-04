@@ -1,0 +1,4 @@
+<panel columns="2" margin="0,0,0,7">
+   	<NameAttribute/>
+    <CronAttribute field="expression" label="CRON_EXPRESSION_DIALOG_EXPRESSION_LABEL" required="true"/>
+</panel>

@@ -1,0 +1,58 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<panel columns="2" span="2">
+			<tabFolder span="2">
+				<tab label="OAUTH_APPLICATION_VALIDATION">
+					<panel>
+						<!-- <include resource="applicationvalidationtemplate.xml" /> -->
+						<panel>
+							<group span="2" label="OAUTH_AUTHN_CLIENT" fill="false">
+
+								<group span="4" label="OAUTH_FIND_APP" fill="false">
+									<RadioGroupAttribute field="locationOfClientDetails"
+										label="OAUTH_FIND_CREDENTIALS" span="4">
+										<choice value="QueryString" label="OAUTH_FORMBODY" />
+										<panel columns="2" fill="false" indent="15">
+											<TextAttribute field="clientIdHeaderName"
+												label="OAUTH_CLIENT_ID" />
+										</panel>
+										<choice value="AuthorizationHeader" label="OAUTH_AUTHORIZATION_HEADER" />
+									</RadioGroupAttribute>
+								</group>
+								
+								<TextAttribute field="kpsAlias" label="OAUTH_USE_KPS" required="true" span="2" />
+								<ButtonAttribute field="validateScopes" label="OAUTH_VALIDATE_SCOPES" span="2" />
+							</group>
+
+
+                        	<group span="2" label="OAUTH_AUTHN_RESOURCE" fill="false">
+
+		                      <TextAttribute field="userAuthentication" label="IMPLICIT_GRANT_USER_AUTHENTICATION" required="true" />
+	                        </group>
+						</panel>
+					</panel>
+				</tab>
+
+				<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+					<panel>
+						<include resource="accesstokengenerationtemplate.xml" />
+						<include resource="accesstokenresponsetemplate.xml" />
+					</panel>
+				
+				</tab>
+				
+			    <tab label="OAUTH_MONITORING_SETTINGS">
+                    <panel>
+                        <include resource="oauthmonitoringtemplate.xml" />
+                    </panel>
+                </tab>
+				
+			</tabFolder>
+		</panel>
+
+	</panel>
+</ui>

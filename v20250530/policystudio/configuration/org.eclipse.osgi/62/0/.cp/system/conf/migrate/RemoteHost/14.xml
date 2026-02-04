@@ -1,0 +1,83 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+
+    <entityType name="RemoteHost" extends="NativeModule">
+        <constant name="_version" type="integer" value="14"/>
+        <constant name="loadorder" type="integer" value="500000"/> <!-- load a bit early -->
+        <componentType name="Watchdog" cardinality="1"/>
+        <componentType name="LoadBalanceConfig" cardinality="1"/>
+        <componentType name="AddressRank" cardinality="*"/>
+        <field name="alias" type="string" isKey="true"/>
+        <field name="name" type="string" />
+        <field name="port" type="string" cardinality="1" default="80"/>
+        <field name="allowHTTP11" type="boolean" cardinality="1" default="0"/>
+        <field name="maxConnections" type="integer" cardinality="1" default="128"/>
+        <field name="activetimeout" type="integer" cardinality="1" default="30000"/>
+        <field name="idletimeout" type="integer" cardinality="1" default="15000"/>
+        <field name="inputBufSize" type="integer" cardinality="1" default="8192"/>
+        <field name="outputBufSize" type="integer" cardinality="1" default="8192"/>
+        <field name="includeContentLengthRequest" type="boolean" cardinality="1" default="0"/>
+        <field name="includeContentLengthResponse" type="boolean" cardinality="1" default="0"/>
+        <field name="addressCacheTime" type="integer" cardinality="1" default="300000"/>
+        <field name="sessionCacheSize" type="integer" default="32"/>    
+        <field name="verifyServerHostname" type="boolean" cardinality="1" default="1"/>
+        <field name="offerTlsServerName" type="boolean" cardinality="1" default="0"/>
+
+        <!--
+            The list of content-encodings that we will receive or send
+            We cannot distinguish between an empty list, and an absent property,
+            so we use the magic single value ".inherit" to mean "derive settings
+            from parent context
+        -->
+        <field name="inputEncodings" type="string" cardinality="*" default=".inherit"/>
+        <field name="outputEncodings" type="string" cardinality="*" default=".inherit"/>
+
+    </entityType>
+
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="RemoteHost">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.client.manager);
+importPackage(Packages.com.vordel.es);
+   
+function migrate(es, passphrase, e, destStore) {
+    var name = e.getStringValue("name");
+    Trace.debug("Updating RemoteHost name=" + name); 
+    if (name.equals("stockquote.com")) {
+        name = "StockQuote Host";
+    } 
+    
+    e.setStringField("alias", name);
+    i = 0;
+    while (true) {
+        try {
+            es.updateEntity(e);  
+            break;         
+        } catch(err) {
+            if (err.message.indexOf("com.vordel.es.DuplicateKeysException") != -1) {
+          	    i = i + 1
+                newName = name + i;
+                Trace.error("DuplicateKeysException when upgrading RemoteHost, try again with alias=" + newName);
+                e.setStringField("alias", newName);
+            } else {
+                throw err.message;
+            }
+        }
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

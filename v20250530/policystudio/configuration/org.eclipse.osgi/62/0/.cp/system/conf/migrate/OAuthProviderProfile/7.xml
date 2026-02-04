@@ -1,0 +1,68 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OAuthProviderProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) { 	
+}
+          	
+function migrate(es, passphrase, e) {
+      Trace.always("Migrating OAuth Provider Profile \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+      try {
+        var cacheRef = e.getReferenceValue("cacheToUse");   
+        var shkf = new ShorthandKeyFinder(es);
+        var cacheSHK = PortableESPK.toPortableKey(es, cacheRef).toShorthandString();
+      	var cacheEnt = shkf.getEntity(cacheSHK);
+        if( cacheEnt != null ) {
+          	upgradeCache(es, cacheEnt, cacheSHK);     	
+        } else {
+          Trace.error("The Cache associated with the OAuth Provider Profile cannot be found");
+        }
+    } catch(err) {
+        Trace.error("Error upgrading OAuth Provider Profile: " + err.message);
+    }
+}
+          	
+function upgradeCache(es, cacheEnt, cacheRef) {
+    var cacheUpdatedEternal = false;
+    var cacheUpdatedTime = false;
+    
+    if( cacheEnt.getBooleanValue("eternal") == true ) {
+        cacheEnt.setBooleanField("eternal", false);
+        cacheUpdatedEternal = true;
+    }
+
+    if( cacheEnt.getLongValue("timeToIdleSeconds") == 0 
+        || cacheEnt.getLongValue("timeToLiveSeconds") == 0 ) {
+       cacheEnt.setLongField("timeToIdleSeconds", 60);
+       cacheEnt.setLongField("timeToLiveSeconds", 120);
+       cacheUpdatedTime = true;
+    }
+
+    if( cacheUpdatedEternal || cacheUpdatedTime ) {
+      es.updateEntity(cacheEnt);
+      if( cacheUpdatedEternal ) {
+         Trace.always("@UPGRADE(@LABEL(OAuth State Cache), @SEVERITY(WARNING), @DESC(The eternal field for the cache, " + cacheEnt.getStringValue("name") + ", was set to false.)@ESPK(" + cacheRef + "))");
+      }
+      if( cacheUpdatedTime ) {
+         Trace.always("@UPGRADE(@LABEL(OAuth State Cache), @SEVERITY(WARNING), @DESC(The timeToIdle and timeToLive fields for the cache, " + cacheEnt.getStringValue("name") + ", where set to 60 and 120 seconds.)@ESPK(" + cacheRef + "))");
+      }
+    }
+}
+          	
+function postEntityMigration(es, type) {}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,19 @@
+---
+name: KPSCassandraDataSource
+version: 3
+fields:
+  readConsistencyLevel:
+    type: string
+    defaultValues:
+    - data: ONE
+    cardinality: 1
+  writeConsistencyLevel:
+    type: string
+    defaultValues:
+    - data: ONE
+    cardinality: 1
+  pageSize:
+    type: integer
+    defaultValues:
+    - data: 5000
+    cardinality: 1

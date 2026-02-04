@@ -1,0 +1,5 @@
+---
+type: StaticFile
+fields:
+  file: $VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html
+  uriprefix: /login-failed

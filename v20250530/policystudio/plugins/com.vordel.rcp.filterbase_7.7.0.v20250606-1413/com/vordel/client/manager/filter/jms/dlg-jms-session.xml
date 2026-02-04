@@ -1,0 +1,35 @@
+<ui>
+  <panel>
+    <tabFolder>
+        <tab label="JMS_SESSION_LABEL">
+            <panel columns="2" margin="0,0,0,7">  
+ 
+               <ReferenceSelector field="servicePK" selectableTypes="JMSService" searches="JMSServiceGroup" 
+                                  label="JMS_CONNECTION_NAME_DISP_NAME" title="JMS_CONNECTION_NAME_DISP_NAME" required="true"/>
+                
+               <NumberAttribute label="JMS_SESSION_CLONECOUNT" field="cloneCount" required="true"/>                    
+
+               <ComboAttribute field="messageRemovalPolicy"  label="JMS_SESSION_MESSAGE_REMOVAL_POLICY"
+			        contentSource="com.vordel.client.manager.filter.jms.JMSSessionDialog.messageRemovalPolicies"
+			        includeBlank="false" readOnly="true" required="true" stretch="true"/>
+
+               <TextAttribute field="messageRemovalProperty" label="JMS_SESSION_MESSAGE_REMOVAL_PROPERTY" required="true" clearDisabled="false" />
+
+               <comboBinding driver="JMS_SESSION_MESSAGE_REMOVAL_POLICY" 
+                     driven="JMS_SESSION_MESSAGE_REMOVAL_PROPERTY"
+                     class="com.vordel.client.manager.filter.jms.ComboSimpleEnabler"  
+                     valueSelected="FROM_PROPERTY" enableDriven="true"/>               
+
+               </panel>
+        </tab>
+     
+        <tab label="OPERATIONS_MONITORING_SETTINGS_LABEL">
+            <panel>  
+                <include resource="AuditSettings-page.xml" class="com.vordel.client.manager.AuditSettingsPage"/>                      
+            </panel>                  
+        </tab>
+        
+    </tabFolder>
+  </panel>  
+</ui>
+ 

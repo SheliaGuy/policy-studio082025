@@ -1,0 +1,32 @@
+<ui>
+  <panel>
+    <group label="VALIDATION_TAB" columns="2" fill="false">
+      <label label="VALIDATION_MSG"/>
+      <panel margin="0" columns="2">
+        <ButtonAttribute field="validationMethod" label="VAL_OVERRIDE" on="delegate" off="wsdlSchema" fill="false"/>
+        <panel label="VAL_CIRCUIT" margin="0" fill="true">
+          <ReferenceSelector field="validationCircuit" title="CHOOSE_VC" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" widthHint="200"/>
+        </panel>
+      </panel>
+    </group>
+
+    <group label="ROUTING_TAB" columns="2" fill="false">
+      <label label="ROUTING_MSG_A"/>
+      <page label="URI_VIEWER" entity="[OperationCircuitChain]name=Request From Front End" class="com.vordel.client.manager.filter.ws.URIViewer"/> 
+      <label label="ROUTING_MSG_B"/>
+      <panel margin="0" columns="2">
+        <ButtonAttribute label="ROUTING_CHOICE_OVERRIDE" field="routingMode" on="delegate" off="direct" fill="false"/>
+        <panel label="ROUTING_CIRCUIT" margin="0" fill="true">
+          <ReferenceSelector field="routingCircuit" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" title="CHOOSE_RC" />
+        </panel>
+      </panel>
+    </group>
+    <group label="WSDL_GROUP" fill="false">
+      <ButtonAttribute field="advertiseWSDL" label="ADVERTISE_WSDL"/>
+    </group>
+    
+    <binding driver="ROUTING_CHOICE_OVERRIDE" driven="ROUTING_CIRCUIT" class="com.vordel.client.ui.declarative.Enabler"/>
+    <binding driver="VAL_OVERRIDE" driven="VAL_CIRCUIT" class="com.vordel.client.ui.declarative.Enabler"/>
+    <validator class="com.vordel.client.manager.filter.ws.WSEngineValidator"/>
+  </panel> 
+</ui>

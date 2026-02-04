@@ -1,0 +1,45 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="ESConfiguration">
+            <script>
+                <![CDATA[
+                    importPackage(Packages.com.vordel.es);
+                    importPackage(Packages.com.vordel.es.util);
+                    importPackage(Packages.com.vordel.upgrade.es);
+                    importPackage(Packages.com.vordel.es.xes);
+                    importPackage(Packages.com.vordel.trace);
+                    importPackage(Packages.com.vordel.version);
+
+                    function preEntityMigration(es, type) {
+                        Trace.always("Adding field 'typerepoVersion' to type " + type.getName());
+                        var newType = UpgradeUtils.addFieldType(es, type, "typerepoVersion", "string", "?", null);
+                        Trace.always(type + " definition updated");
+                    }
+
+                    function migrate(es, passphrase, e) {
+                       try {
+
+                          Trace.info("About to remove field extendedVersion");
+                          e.removeField("extendedVersion");
+                          Trace.info("Field extendedVersion removed");
+
+                          Trace.info("Updating Entity");
+                          es.updateEntity(e);
+                          Trace.info("Entity updated");
+                       } catch(err) {
+                         Trace.error("Failed to migrate ESConfiguration " + err);
+                       }
+                    }
+
+                    function postEntityMigration(es, type) {
+                         UpgradeUtils.removeField(es, type, "extendedVersion");
+                    }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

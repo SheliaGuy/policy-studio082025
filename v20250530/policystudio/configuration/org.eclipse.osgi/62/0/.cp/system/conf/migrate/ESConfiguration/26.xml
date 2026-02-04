@@ -1,0 +1,40 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalVirtualizedAPI">
+                <script>
+                <![CDATA[
+                /*jslint white: true */
+                importPackage(Packages.java.util);
+                importPackage(Packages.java.lang);
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.es.util);
+                importPackage(Packages.com.vordel.trace);
+
+                function migrate(es, passphrase, e) {
+                    var CUSTOM_PROPS_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalVirtualizedAPI/[KPSTypeProperty]name=customProperties";
+                    try {
+                        var shkf = new ShorthandKeyFinder(es);
+                        var customProps = shkf.getEntity(CUSTOM_PROPS_SHK);
+                        if (!customProps) {
+                            Trace.always("Adding 'customProperties' property to PortalVirtualizedAPI");
+                            var customPropsEntity = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+                            customPropsEntity.setStringField("name", "customProperties");
+                            customPropsEntity.setStringField("type", "java.util.Map");
+                            customPropsEntity.setStringField("key", "java.lang.String");
+                            customPropsEntity.setStringField("value", "java.lang.String");
+                            es.addEntity(e.getPK(), customPropsEntity);
+                        }
+                    } catch(err) {
+                        Trace.always("Failed to update PortalVirtualizedAPI with new KPSTypeProperty [customProperties]. " + err);
+                    }
+                }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

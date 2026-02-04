@@ -1,0 +1,6 @@
+<panel columns="2">
+    <TextAttribute field="mimeType" label="MIME_DIALOG_TYPE_LABEL" required="true" environmentalize="false"/>
+    <MultiValueTextAttribute field="extension" label="MIME_DIALOG_EXTENSION_LABEL" required="false"/>
+    <ComboAttribute field="bodyFactory" label="MIME_DIALOG_BODY_FACTORY_LABEL" includeBlank="false" required="false" readOnly="true" 
+            contentSource="com.vordel.client.manager.filter.contentfiltering.MimeBodyFactory.bodyFactories" widthHint="140"/>
+</panel>

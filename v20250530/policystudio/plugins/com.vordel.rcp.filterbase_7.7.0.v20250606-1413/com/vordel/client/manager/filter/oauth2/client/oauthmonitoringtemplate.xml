@@ -1,0 +1,34 @@
+<ui>
+    <group label="OAUTH_SERVICE_MONITOR_PANEL" fill="false">
+    <!--  <page entity="[ServiceContextFilter]name=Monitoring Details">
+       <TextAttribute field="serviceName"
+            label="OAUTH_SERVICE_NAME_LABEL" />
+    
+         <BitMaskAttribute field="metricsMask">
+            <choice value="1" label="OAUTH_SERVICE_MONITOR_WEBSERVICE_USAGE" />
+        </BitMaskAttribute>
+
+        <TextAttribute field="clientAttributeName"
+            label="OAUTH_SERVICE_MONITOR_CLIENT_ATTRIBUTE_NAME" />
+        <ButtonAttribute field="compositeContext"
+            label="OAUTH_SERVICE_MONITOR_COMPOSITE_CONTEXT" />
+            </page>
+            -->
+
+
+        <panel fill="true">
+          <ButtonAttribute field="recordOutboundTxns" 
+                           label="CIRCUIT_ACTIVATION_TM_RECORD_OUTBOUND_LABEL" 
+                           trackChanges="true"/>
+        </panel>
+      </group>
+       
+      <group label="CIRCUIT_ACTIVATION_TRACE_SETTINGS_GROUP_LABEL" columns="2" fill="false">
+        <panel fill="true">
+          <ComboAttribute field="tracelevel" 
+                          label="CIRCUIT_ACTIVATION_TM_TRACE_LEVEL" 
+                          required="true" readOnly="false" trackChanges="true"
+                          contentSource="com.vordel.client.manager.dlg.SystemSettingsHelper.logLevels" />
+        </panel> 
+      </group>    
+</ui>

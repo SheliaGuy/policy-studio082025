@@ -1,0 +1,62 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+	          <entityType name="SaveToFileFilter" extends="Filter">
+		          <constant name="_version" type="integer" value="0" />
+		          <constant name="class" type="string" value="com.vordel.circuit.file.SaveToFileFilter" />
+		          <field name="fileName" type="string" cardinality="1" default="${id}.out" />
+		          <field name="directory" type="string" cardinality="1" default="${VINSTDIR}/message-archive" />
+		          <field name="maxFileSize" type="integer" cardinality="1" default="1000" />
+		          <field name="maxNumberFiles" type="integer" cardinality="1" default="500" />
+		          <field name="includeHeaders" type="boolean" cardinality="1" default="0" />
+	          </entityType>
+          </entityStoreData>
+        ]]>
+      </esImport>
+
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+	          <entityType name="ConnectionFilter" extends="Filter">
+              <constant name="_version" type="integer" value="9"/>
+		          <constant name="class" type="string" value="com.vordel.circuit.net.ConnectionFilter"/>
+
+              <componentType name="SaveToFileFilter" cardinality="1"/>
+
+              <field name="caCerts" type="^Certificate" cardinality="*"/>
+		          <field name="sslUsers" type="^Certificate" cardinality="*"/>
+		          <field name="sendProxyMode" type="boolean" cardinality="?" default="0"/>	
+		          <field name="httpAuthUser" type="string" cardinality="?"/>	
+		          <field name="httpAuthPass" type="encrypted" cardinality="?"/>	
+		          <field name="httpAuthType" type="string" cardinality="?" default="none"/> <!-- enum: "basic"|"digest" -->
+		          <field name="forwardClientHostHeader" type="boolean" cardinality="?" default="0"/>
+              <field name="ciphers" type="string" default="DEFAULT"/> <!-- See OpenSSL "ciphers" manpage -->
+              <field name="gssInitiator" type="^GSSInitiator" cardinality="?"/> 
+		          <field name="pushTokenWithoutPrompt" type="boolean" cardinality="1" default="1"/>	
+		          <field name="negotiatePassOnServiceOK" type="boolean" cardinality="1" default="0"/>	
+		          <field name="servicePrincipal" type="^GSSPrincipal" cardinality="?"/>		
+		          <field name="sendBodyAfterEstablishContext" type="boolean" cardinality="1" default="0"/>			
+		          <field name="transparentProxy" type="boolean" cardinality="1" default="false"/>
+              <field name="handleRedirects" type="boolean" cardinality="1" default="true"/>
+              <field name="performRetries" type="boolean" cardinality="1" default="false"/>
+              <field name="retryHTTPRanges" type="@HTTPStatusClass" cardinality="*"/>
+              <field name="retryCount" type="integer" cardinality="1" default="5"/>
+              <field name="retryLatency" type="integer" cardinality="1" default="500"/>
+              <field name="slaBreachAsFailure" type="boolean" cardinality="1" default="false"/>
+              <field name="saveTransactionOnFailure" type="boolean" cardinality="1" default="false"/>
+              <field name="runPolicyOnConnectionFailure" type="boolean" cardinality="1" default="false"/>
+              <field name="connectionFailurePolicy" type="@FilterCircuit" cardinality="?"/>
+            </entityType>
+          </entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="ConnectionFilter" migrator="com.vordel.upgrade.es.fivezero.ConnectionFilterSaveToFileMigrator"/>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

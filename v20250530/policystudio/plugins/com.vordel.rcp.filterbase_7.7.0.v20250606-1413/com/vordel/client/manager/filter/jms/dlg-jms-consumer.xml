@@ -1,0 +1,78 @@
+<ui>
+  <panel>
+    <tabFolder>
+        <tab label="JMS_CONSUMER_GENERAL_LABEL">
+          <panel columns="2">
+          <group label="JMS_READER_SOURCE_GROUP" span="2" columns="2" fill="false">
+            <ComboAttribute field="destinationType" label="JMS_CONSUMER_DESTINATION_TYPE_LABEL"
+                    contentSource="com.vordel.client.manager.filter.jms.JMSReaderPage.destinationTypes"
+                    includeBlank="false" readOnly="true" required="true" stretch="true"/>
+
+            <TextAttribute field="destination" label="JMS_CONSUMER_DESTINATION_LABEL" required="true"/>
+            
+            <TextAttribute field="selector" label="JMS_CONSUMER_SELECTOR_LABEL" required="false"/>
+
+          </group>
+          <group label="JMS_CONSUMER_TYPE_GROUP" span="2" columns="2" fill="false">
+            <ButtonAttribute field="isDurableSubscriber" label="JMS_CONSUMER_IS_DURABLE_SUBSCRIBER_LABEL"
+                     span="2" required="true" on="1" off="0" />
+            <TextAttribute field="subscriberName" required="false" label="JMS_CONSUMER_DURABLE_SUBSCRIBER_NAME_LABEL" />
+
+            <binding driver="JMS_CONSUMER_DESTINATION_TYPE_LABEL,JMS_CONSUMER_IS_DURABLE_SUBSCRIBER_LABEL" driven="JMS_CONSUMER_TYPE_GROUP,JMS_CONSUMER_DURABLE_SUBSCRIBER_NAME_LABEL" 
+                     class="com.vordel.client.manager.filter.jms.JMSConsumerDialog" />   
+
+          </group>
+          <group label="JMS_READER_PROCESSING_GROUP" span="2" columns="2" fill="false">
+            <ComboAttribute field="extractMethod" label="JMS_CONSUMER_EXTRACTION_METHOD_LABEL"
+                    contentSource="com.vordel.client.manager.filter.jms.JMSConsumerDialog.extractMethods"
+                    includeBlank="false" readOnly="true" required="true" stretch="true"/>
+
+            <TextAttribute field="attributeName" label="JMS_MESSAGE_ATTRIBUTE_NAME" required="false" clearValueWhenDisabled="false"/>
+
+            <comboBinding driver="JMS_CONSUMER_EXTRACTION_METHOD_LABEL" 
+                     driven="JMS_MESSAGE_ATTRIBUTE_NAME" 
+                     class="com.vordel.client.manager.filter.jms.ComboSimpleEnabler"  
+                     valueSelected="1" enableDriven="false"/>               
+
+            <ReferenceSelector field="filterCircuit" label="JMS_CONSUMER_FILTER_CIRECUIT_LABEL"
+                     title="JMS_CONSUMER_FILTER_CIRECUIT_TITLE" selectableTypes="FilterCircuit"
+                     searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" required="true"/>
+
+            <ButtonAttribute field="sendReply" span="2" label="JMS_CONSUMER_FILTER_SEND_RESPONSE_LABEL"
+                     required="true" on="1" off="0" />
+          </group>
+          </panel>
+        </tab>
+
+        <tab label="OPERATIONS_AUDIT_SETTINGS_LABEL">
+            <panel>  
+						   <group label="LOGGING_LEVEL_LABEL" coluns="2" fill="false">
+						     <label span="2" label="JMS_LOGGING_LEVEL_HELP_DESCRIPTION"/>
+						     <BitMaskAttribute field="logMask" columns="3">
+						       <choice value="1" label="LOG_LEVEL_FATAL"/>
+						       <choice value="2" label="LOG_LEVEL_FAILURE"/>
+						       <choice value="4" label="LOG_LEVEL_SUCCESS"/>
+						     </BitMaskAttribute>
+						   </group>
+						   <group label="LOG_PAYLOAD_LABEL" coluns="2" fill="false">
+						      <BitMaskAttribute field="payloadMask" columns="2">
+						        <choice value="1" label="LOG_PAYLOAD_ON_REQUEST"/>
+						        <choice value="2" label="LOG_PAYLOAD_ON_RESPONSE"/>
+						        <choice value="4" label="LOG_PAYLOAD_ON_REMOTE_SEND"/>
+						        <choice value="8" label="LOG_PAYLOAD_ON_REMOTE_RECEIVE"/>
+						      </BitMaskAttribute>
+						   </group>
+					</panel>
+			</tab>
+			     
+<!-- 
+        <tab label="OPERATIONS_MONITORING_SETTINGS_LABEL">
+            <panel>  
+                <include resource="AuditSettings-page.xml" class="com.vordel.client.manager.AuditSettingsPage"/>                      
+            </panel>                  
+        </tab>
+ -->
+    </tabFolder>
+  </panel>
+</ui>
+ 

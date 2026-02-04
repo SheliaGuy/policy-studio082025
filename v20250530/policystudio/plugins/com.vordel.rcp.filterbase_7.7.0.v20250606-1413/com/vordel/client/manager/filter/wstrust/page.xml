@@ -1,0 +1,207 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.wstrust.STSClientFilterPageValidator" />
+
+  <panel columns="2">
+    <NameAttribute />
+		<tabFolder span="2">
+			<tab label="REQUEST_TAB">
+				<panel>
+				    <group label="ISSUE_REQUEST_SETTINGS" columns="2">
+                        <panel columns="2" span="1" fill="false">                   
+                            <RadioGroupAttribute field="requestType" columns="2" label="WS_TRUST_REQUEST_TYPE_RADIO">
+			                    <choice label="WS_TRUST_REQUEST_TYPE_ISSUE" value="Issue" />
+			                    <choice label="WS_TRUST_REQUEST_TYPE_VALIDATE" value="Validate" />
+			                </RadioGroupAttribute>
+                            <ComboAttribute field="tokenType" label="WSTRUST_TOKEN_TYPE" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.tokenTypes" required="false" includeBlank="true"/>
+                        </panel>
+                        
+                        <tabFolder span="2">
+                            <tab label="WS_TRUST_POP_KEY_TAB">
+                                <panel>
+			                        <group label="WS_TRUST_POP_KEY_GROUP" columns="2" span="2">                                        
+			                            <ComboAttribute field="keyType" label="WSTRUST_KEY_TYPE" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.keyTypes" required="false" includeBlank="true"/>
+			                            <NumberAttribute field="keySize" label="WSTRUST_KEY_SIZE" required="false" />
+
+  			                            <group label="WS_TRUST_SYMMETRIC_POP_KEY_GROUP" columns="2" span="2" fill="false">                                 
+				                            <panel columns="2" span="1">                   
+					                            <RadioGroupAttribute field="entropyType" columns="3" label="WS_TRUST_ENTROPY_TYPE_RADIO">
+								                    <choice label="WS_TRUST_ENTROPY_TYPE_NONE" value="None" />
+								                    <choice label="WS_TRUST_ENTROPY_TYPE_BINARY_SECRET" value="BinarySecret" />
+								                    <choice label="WS_TRUST_ENTROPY_TYPE_ENCRYPTED_KEY" value="EncryptedKey" />
+								                </RadioGroupAttribute>
+								               
+				                                <ComboAttribute field="binarySecretType" label="WSTRUST_BINARY_SECRET_TYPE_LABEL" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.binarySecretTypes" required="false" includeBlank="true"/>
+				                                <TextAttribute field="binarySecretMessageAttribute" label="WSTRUST_BINARY_SECRET_MESSAGE_ATTRIBUTE"  />
+					    					    <ComboAttribute field="computedKeyAlgorithm" label="WSTRUST_COMPUTED_KEY_ALGORITHM" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.computedAlgorithms" required="false" includeBlank="true"/>
+			                                </panel>
+			                            </group>
+			                            
+			                            <group label="WS_TRUST_PUBLIC_POP_KEY_GROUP" columns="2" span="2" fill="false">                                        
+			                                <ComboAttribute field="useKeyFormat" label="WSTRUST_USE_KEY_FORMAT" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.useKeyFormats" required="false" includeBlank="true"/>
+			                                <TextAttribute field="useKeyMessageAttribute" label="WSTRUST_USE_KEY_MESSAGE_ATTRIBUTE"  />
+			                            </group>              
+								    </group> 
+							    </panel>                           
+                            </tab>
+        
+                            <tab label="WS_TRUST_ON_BEHALF_OF_TAB">
+                                <panel>
+			                        <group label="WS_TRUST_ON_BEHALF_OF_GROUP" columns="2" span="2" fill="false">         
+			                            <panel columns="5" span="2">                               
+				                            <RadioGroupAttribute label="WS_TRUST_ON_BEHALF_OF_TYPE" field="onBehalfOfContentType" columns="5">
+							                    <choice label="WSTRUST_ON_BEHALF_OF_TYPE_NONE" value="None" />
+							                    <choice label="WSTRUST_ON_BEHALF_OF_TYPE_TOKEN" value="Token" />
+							                    <choice label="WSTRUST_ON_BEHALF_OF_TYPE_EMBEDDED_STR" value="EmbeddedSTR" />
+							                    <choice label="WSTRUST_ON_BEHALF_OF_TYPE_STR" value="STR" />
+							                    <choice label="WSTRUST_ON_BEHALF_OF_TYPE_ENDPOINT_REFERENCE" value="EndpointReference" />
+							                </RadioGroupAttribute>
+						                </panel>
+						                <TextAttribute field="onBehalfOfMessageAttribute" label="WSTRUST_ON_BEHALF_OF_MESSAGE_ATTRIBUTE"  />
+			                            <TextAttribute field="onBehalfOfEndpointAddress" label="WSTRUST_ON_BEHALF_OF_ENDPOINT_ADDRESS_LABEL" />
+				                        <ComboAttribute field="onBehalfOfIdentityType" label="WSTRUST_ON_BEHALF_OF_IDENTITY_TYPE_LABEL" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.identityTypes" required="false" includeBlank="true"/>
+				                        <TextAttribute field="onBehalfOfIdentityValue" label="WSTRUST_ON_BEHALF_OF_IDENTITY_VALUE_LABEL" />
+				                        <TextAttribute field="onBehalfOfIdentityKeyInfoMessageAttribute" label="WSTRUST_ON_BEHALF_OF_IDENTITY_KEY_INFO_LABEL" />
+			                        </group>     
+		                        </panel>                       
+                            </tab>
+                            
+                            <tab label="WS_TRUST_TOKEN_SCOPE_TAB">
+                                <panel>
+				                    <group label="ADDRESSING_GROUP_LABEL" columns="2" span="2" fill="false">
+				                         <TextAttribute field="endpointAddress" label="ENDPOINT_ADDRESS_LABEL" />
+				                         <ComboAttribute field="identityType" label="IDENTITY_TYPE_LABEL" readOnly="true" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.identityTypes" required="false" includeBlank="true"/>
+				                         <TextAttribute field="identityValue" label="IDENTITY_VALUE_LABEL" />
+				                         <TextAttribute field="identityKeyInfoMessageAttribute" label="IDENTITY_KEY_INFO_LABEL" />
+									</group>  
+									
+				                    <group label="LIFETIME_GROUP_LABEL" columns="2" span="2" fill="false">
+									    <LifeTimeAttribute label="LIFETIME_LABEL" field="lifetime" required="false" />
+				                        <TextAttribute field="lifetimeFormat" label="LIFETIME_FORMAT_LABEL" />
+									</group>
+                                </panel>								                          
+                            </tab>
+                         
+                            <tab label="WS_TRUST_VALIDATE_TAB">
+                                <panel>
+			                        <group label="WS_TRUST_VALIDATE_TARGET_GROUP" columns="2" span="2" fill="false">         
+			                            <panel columns="3" span="2">                               
+				                            <RadioGroupAttribute label="WS_TRUST_VALIDATE_TARGET_TYPE" field="validateTargetType" columns="3">
+							                    <choice label="WS_TRUST_VALIDATE_TARGET_TYPE_TOKEN" value="Token" />
+							                    <choice label="WS_TRUST_VALIDATE_TARGET_TYPE_EMBEDDED_STR" value="EmbeddedSTR" />
+							                    <choice label="WS_TRUST_VALIDATE_TARGET_TYPE_STR" value="STR" />
+							                </RadioGroupAttribute>
+						                </panel>
+						                <TextAttribute field="tokenToValidateMessageAttribute" label="WSTRUST_VALIDATE_TARGET_MESSAGE_ATTRIBUTE" />
+			                        </group>     
+		                        </panel>                       
+                            </tab>
+
+					        <binding driver="WS_TRUST_REQUEST_TYPE_RADIO, 
+					                         WSTRUST_KEY_TYPE,
+					                         WS_TRUST_ENTROPY_TYPE_RADIO, 
+					                         IDENTITY_TYPE_LABEL,
+					                         WS_TRUST_ON_BEHALF_OF_TYPE,
+					                         WSTRUST_ON_BEHALF_OF_IDENTITY_TYPE_LABEL,
+					                         WSTRUST_USE_KEY_FORMAT" 
+					             driven="WS_TRUST_POP_KEY_GROUP, 
+					                     WSTRUST_KEY_SIZE, WS_TRUST_SYMMETRIC_POP_KEY_GROUP, WS_TRUST_PUBLIC_POP_KEY_GROUP,
+					                     WSTRUST_BINARY_SECRET_TYPE_LABEL,
+					                     WSTRUST_BINARY_SECRET_MESSAGE_ATTRIBUTE,
+					                     WSTRUST_USE_KEY_MESSAGE_ATTRIBUTE,
+					                     WS_TRUST_ON_BEHALF_OF_GROUP, 
+					                     ADDRESSING_GROUP_LABEL, 
+					                     WS_TRUST_VALIDATE_TARGET_GROUP,
+					                     
+					                     IDENTITY_VALUE_LABEL, IDENTITY_KEY_INFO_LABEL,
+					                     
+					                     WSTRUST_ON_BEHALF_OF_MESSAGE_ATTRIBUTE, WSTRUST_ON_BEHALF_OF_ENDPOINT_ADDRESS_LABEL, WSTRUST_ON_BEHALF_OF_IDENTITY_TYPE_LABEL, WSTRUST_ON_BEHALF_OF_IDENTITY_VALUE_LABEL, WSTRUST_ON_BEHALF_OF_IDENTITY_KEY_INFO_LABEL"
+					             class="com.vordel.client.manager.filter.wstrust.STSEnablerDriver" />                                 
+                        </tabFolder>
+					</group> 
+				</panel>
+			</tab>
+		
+			<tab label="POLICY_TAB">
+			  <scrollpanel>
+					<panel>
+						<group label="WSTRUST_SECURITY_GROUP_LABEL">
+							<panel columns="2">
+								<ReferenceSelector field="preMessageCreationCircuit"
+									selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="WSTRUST_PRE_MESSAGE_CREATION_SECURITY_LABEL"
+									title="CHOOSE_WSTRUST_PRE_MESSAGE_CREATION_SECURITY_CIRCUIT" />							
+								<ReferenceSelector field="postMessageCreationCircuit"
+									selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="WSTRUST_REQUEST_SECURITY_LABEL"
+									title="CHOOSE_WSTRUST_REQUEST_SECURITY_CIRCUIT" />
+								<ReferenceSelector field="postRoutingCircuit"
+									selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="WSTRUST_RESPONSE_SECURITY_LABEL"
+									title="CHOOSE_WSTRUST_RESPONSE_SECURITY_CIRCUIT" />
+							</panel>
+						</group>
+					</panel>
+				</scrollpanel>
+			</tab>
+
+			<tab label="ROUTING_TAB">
+               <scrollpanel>
+					<group label="STS_GROUP_LABEL">
+						<panel>
+							<group label="URL_GROUP_LABEL">
+								<RadioGroupAttribute field="routingMode">
+									<choice value="direct" label="ROUTING_CHOICE_SPECIFIED" />
+									<panel columns="2">
+										<TextAttribute field="specifiedURL" label="SPECIFIED_URL" />
+									</panel>
+									<choice value="delegate" label="ROUTING_CHOICE_DELEGATE" />
+									<panel columns="2">
+										<ReferenceSelector field="routingCircuit"
+											selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="ROUTING_CIRCUIT" title="CHOOSE_RC" />
+									</panel>
+									<choice value="none" label="ROUTING_CHOICE_NONE" />
+								</RadioGroupAttribute>
+							</group>
+							<group label="CONNECTION_DETAILS">
+								<page class="com.vordel.client.manager.filter.net.ConnectionPage" resource="connection_page_anonymous.xml"
+									setTableHeight="200" entity="[ConnectionFilter]name=Connection Details" />
+							</group>
+						</panel>
+
+					</group>
+				</scrollpanel>
+			</tab>
+
+		    <tab label="RESPONSE_TAB">
+				<panel>
+				    <group label="RESPONSE_SETTINGS_LABEL" columns="2">
+                        <ButtonAttribute field="verifyReturnedTokenType" label="WSTRUST_RESPONSE_VERIFY_RETURNED_TOKEN_LABEL" span="2" />       	
+                        <MsgAttrAttribute field="tokenMessageAttribute" label="WSTRUST_RESPONSE_EXTRACT_TOKEN_MESSAGE_ATTRIBUTE_LABEL" required="false" tooltip="WSTRUST_RESPONSE_EXTRACT_TOKEN_MESSAGE_ATTRIBUTE_TOOLTIP"/>
+		                <ComboAttribute field="insertActor" label="WSTRUST_RESPONSE_INSERT_TOKEN_INTO_WSSECURITY_ACTOR" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.insertActors" required="false" includeBlank="true"/>
+                        <ButtonAttribute field="extractTokenLifetime" label="WSTRUST_RESPONSE_EXTRACT_TOKEN_LIFETIME_LABEL" span="2" />       	
+                    </group>            	
+				</panel>
+			</tab>
+			
+			<tab label="ADVANCED_TAB">
+				<panel>
+					<group label="NAMESPACE_SETTINGS_LABEL" columns="2" fill="false">
+		                <ComboAttribute field="wsTrustNamespace" label="WSTRUST_VERSION_LABEL" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.wsTrustNamespaces" required="true"/>
+						<ComboAttribute field="soapNamespace" label="SOAP_VERSION_LABEL" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.soapNamespaces" required="true"/>
+   		                <ComboAttribute field="wsAddressingNamespace" label="WSADDRESSING_NAMESPACE_LABEL" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.wsAddressingNamespaces" required="true"/>
+		                <ComboAttribute field="wsPolicyNamespace" label="WSPOLICY_NAMESPACE_LABEL" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.wsPolicyNamespaces" required="true"/>
+		                <ComboAttribute field="requestActor" label="WSTRUST_REQUEST_WSSECURITY_ACTOR" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.insertActors" required="false" includeBlank="true"/>					
+					</group>
+					<group label="ALGORITHMS_SETTINGS_LABEL" columns="2" fill="false">
+		                <ComboAttribute field="canonicalizationAlgorithm" label="WSTRUST_CANO_ALG" readOnly="true" contentSource="com.vordel.security.Algorithms.canoAlgorithms" required="false" includeBlank="true"/>
+		                <ComboAttribute field="encryptionAlgorithm" label="WSTRUST_ENC_ALG" readOnly="true" contentSource="com.vordel.security.Algorithms.encAlgorithms" required="false" includeBlank="true"/>
+		                <ComboAttribute field="encryptWith" label="WSTRUST_ENC_WITH" readOnly="true" contentSource="com.vordel.security.Algorithms.encAlgorithms" required="false" includeBlank="true"/>
+		                <ComboAttribute field="signWith" label="WSTRUST_SIGN_WITH" readOnly="true" contentSource="com.vordel.security.Algorithms.sigAlgorithms" required="false" includeBlank="true"/>
+					</group>
+					<group label="ADVANCED_SETTINGS_LABEL" columns="2" fill="false">
+		                <ComboAttribute field="contentType" label="CONTENT_TYPE_LABEL" contentSource="com.vordel.client.manager.filter.wstrust.STSClientAttributeHelper.contentTypes" required="true"/>
+						<ButtonAttribute field="storeAndRestoreMessage"
+							label="STORE_AND_RESTORE_MESSAGE_LABEL" span="2" />
+					</group>
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

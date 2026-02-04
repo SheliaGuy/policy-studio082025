@@ -1,0 +1,12 @@
+<ui>
+	<panel columns="2" fill="false" span="2">
+			<group span="4" label="OAUTH_FIND_APP" fill="false">
+				<RadioGroupAttribute field="locationOfClientDetails"
+					label="OAUTH_FIND_CREDENTIALS" span="4">
+					<choice value="AuthorizationHeader" label="OAUTH_AUTHORIZATION_HEADER" />
+					<choice value="QueryString" label="OAUTH_FORMBODY" />
+				</RadioGroupAttribute>
+				<label label="OAUTH_CLIENT_CREDENTIALS_REQUIREMENT"/>
+			</group>
+    </panel>
+</ui>

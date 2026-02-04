@@ -1,0 +1,24 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Connect to URL
+  name: Amazon V2 - DescribeRegions
+  description: ""
+children:
+- type: ConnectToURLFilter
+  fields:
+    url: https://ec2.amazonaws.com/?Action=DescribeRegions
+    profileInUse: true
+    profile: /External Connections/Auth Profiles/API Keys/Amazon AWS V2 Signing/QA Amazon Account V2
+    caCerts: []
+    ciphers: DEFAULT
+    ssloptions: []
+    name: Connect to URL
+  logging:
+    fatal: 'Error occurred while routing request to endpoint. Error: ${circuit.exception}'
+    failure: Failed to route request to endpoint.
+    success: Successfully routed request to endpoint
+  children:
+  - type: SaveToFileFilter
+    fields:
+      name: Persistence Details

@@ -1,0 +1,171 @@
+<!--
+Tidy this entity up and remove unused fields. Some fields unused
+for a while:-
+ - messageMonitoringEnabled
+ - keepMsgContentForMsgMonEnabled
+ - storingTimeWindowLength
+ - keepNumCompletedMessages
+ - keepCompletedMessagesForSecs
+ - watchAgeOrNumber 
+Remove these fields as equivalent fields are now stored in the
+EventLog entity type as CustomMessageAttribute types:-
+ - storeMsgAttributes
+ - msgAttributesToStore
+
+Import a relaxed version of the type to remove cardinality restrictions.
+
+Get the "msgAttributesToStore" from RealtimeMonitoring
+and copy them into the EventLog as CustomMessageAttribute.
+-->
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore productCondition="VordelGateway,VordelNodeManager,OracleGateway,OracleNodeManager">
+        <esImport>
+          <![CDATA[
+    <entityStoreData>
+    <entityType name="RealtimeMonitoring" extends="NamedLoadableModule">
+        <constant name="_version" type="integer" value="11"/>
+        <constant name="class" type="string" value="com.vordel.reporting.rtm.RealtimeMonitoring"/>
+        <constant name="loadorder" type="integer" value="95"/>
+        <componentType name="MetricsMetadata" cardinality="*"/>
+
+        <field name="enabled" type="boolean" cardinality="1" default="true"/>
+        <!-- maximum number of metric groups stored in memory for any metric group type,
+             i.e., maximum number of clients, services, etc. for which metrics will be
+             maintained in the Gateway -->
+        <field name="maxNumMetricGroupsPerType" type="integer" cardinality="1" default="100000"/>
+
+        <field name="messageMonitoringEnabled" type="boolean" cardinality="*" default="false"/>
+        <field name="keepMsgContentForMsgMonEnabled" type="boolean" cardinality="*" default="false"/>
+
+        <!-- whether the monitoring data is to be stored in database for use with Reporter
+             or other products -->
+        <field name="metricsStoringEnabled" type="boolean" cardinality="1" default="false"/>
+        <field name="dbConn" type="^DbConnection" cardinality="1" default="-1"/>
+        <!-- the length of the monitoring timewindows in seconds for which data is to be stored  
+             This has to be one of the intervals supported as 'TimeWindowType' in rtmonitoring 
+             (the length of timewindows in rtmonitoring) -->
+        <field name="storingTimeWindowLength" type="integer" cardinality="*" default="300"/>
+        <field name="keepNumCompletedMessages" type="integer" cardinality="*" default="100"/>
+        <field name="keepCompletedMessagesForSecs" type="integer" cardinality="*" default="3600"/>
+        <field name="watchAgeOrNumber" type="integer" cardinality="*" default="0"/>
+
+        <field name="storeMsgAttributes" type="boolean" cardinality="*" default="false"/>
+        <field name="msgAttributesToStore" type="string" cardinality="*"/>
+        <field name="systemMonitorPollingIntervalSecs" type="integer" cardinality="1" default="3"/>
+    </entityType>
+
+    <entityType name="CustomMessageAttribute" extends="Entity">
+        <constant name="_version" type="integer" value="0"/> 
+        <field name="name" type="string" cardinality="1" isKey="true" />
+        <field name="enabled" type="boolean" cardinality="1" default="1" />
+    </entityType>
+
+    <entityType name="EventLog" extends="NamedLoadableModule">
+        <constant name="_version" type="integer" value="0"/>
+        <constant name="class" type="string" value="com.vordel.metrics.eventlog.logger.EventLogConfig"/>
+        <constant name="loadorder" type="integer" value="94"/>
+        <componentType name="CustomMessageAttribute" cardinality="*"/>
+        <field name="enabled" type="boolean" cardinality="1" default="true"/>
+        <field name="eventLogDir" type="string" cardinality="1" default="${environment.VDISTDIR}/events"/>
+    </entityType>
+
+    <entity type="EventLog">
+        <fval name="name">
+            <value>Event Log Configuration</value>
+        </fval>
+    </entity>
+    </entityStoreData>
+
+         ]]>
+      </esImport> 
+
+       <migrateEntities>
+         <targetEntity type="RealtimeMonitoring">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+                         
+   function migrate(es, passphrase, e, destStore) { 
+       Trace.info("RealtimeMonitoring migrate started");
+       copyCustomAttributes(es, e);
+
+       Trace.always("Removing 'messageMonitoringEnabled'");       
+       e.removeField("messageMonitoringEnabled");
+       Trace.always("Removing 'keepMsgContentForMsgMonEnabled'");       
+       e.removeField("keepMsgContentForMsgMonEnabled");
+       Trace.always("Removing 'storingTimeWindowLength'"); 
+       e.removeField("storingTimeWindowLength");
+       Trace.always("Removing 'keepNumCompletedMessages'"); 
+       e.removeField("keepNumCompletedMessages");
+       Trace.always("Removing 'keepCompletedMessagesForSecs'"); 
+       e.removeField("keepCompletedMessagesForSecs");
+       Trace.always("Removing 'watchAgeOrNumber'"); 
+       e.removeField("watchAgeOrNumber");
+       Trace.always("Removing 'storeMsgAttributes'"); 
+       e.removeField("storeMsgAttributes");
+       Trace.always("Removing 'msgAttributesToStore'"); 
+       e.removeField("msgAttributesToStore");
+       es.updateEntity(e);
+       Trace.info("Entity updated");
+   }
+
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "messageMonitoringEnabled");
+       UpgradeUtils.removeField(es, type, "keepMsgContentForMsgMonEnabled");
+       UpgradeUtils.removeField(es, type, "storingTimeWindowLength");
+       UpgradeUtils.removeField(es, type, "keepNumCompletedMessages");
+       UpgradeUtils.removeField(es, type, "keepCompletedMessagesForSecs");
+       UpgradeUtils.removeField(es, type, "watchAgeOrNumber");
+       UpgradeUtils.removeField(es, type, "storeMsgAttributes");
+       UpgradeUtils.removeField(es, type, "msgAttributesToStore");
+   }
+
+   function copyCustomAttributes(es, realtimeMonitoringEntity) { 
+       Trace.info("Copy custom message attributes");
+
+       var rootPK = es.getRootPK();
+       var eventLogEntityType = es.getTypeForName("EventLog");
+       var pks = es.findChildren(
+            rootPK, null, eventLogEntityType);
+       if (pks.size() == 0) {
+           return;
+       }
+
+       var eventLogPk = pks.iterator().next();
+       var eventLogEntity = es.getEntity(eventLogPk);
+
+       var storeMsgAttributes = realtimeMonitoringEntity.getBooleanValue("storeMsgAttributes");
+       if (!storeMsgAttributes) {
+           return;
+       }
+
+       var customMessageAttributeEntityType = es.getTypeForName("CustomMessageAttribute");
+       var customAttributeNames = realtimeMonitoringEntity.getStringValues("msgAttributesToStore");
+       var customAttributeNamesIt = customAttributeNames.iterator();
+       while (customAttributeNamesIt.hasNext()) {
+           var customAttributeName = customAttributeNamesIt.next();
+           Trace.always("Copy custom message attribute field '" + customAttributeName + "' from RealtimeMonitoring to EventLog");
+           var newEntity = EntityStoreDelegate.createDefaultedEntity(
+                   es, customMessageAttributeEntityType);
+           newEntity.setStringField("name", customAttributeName);
+           es.addEntity(eventLogEntity.getPK(), newEntity); 
+       }
+    }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>
+     
+
+       
+
+    
+ 
+
+    

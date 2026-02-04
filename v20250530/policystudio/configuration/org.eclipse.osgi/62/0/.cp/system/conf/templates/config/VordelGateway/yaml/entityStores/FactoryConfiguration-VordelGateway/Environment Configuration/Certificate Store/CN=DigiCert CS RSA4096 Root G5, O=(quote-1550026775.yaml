@@ -1,0 +1,5 @@
+---
+type: Certificate
+fields:
+  dname: CN=DigiCert CS RSA4096 Root G5, O="DigiCert, Inc.", C=US
+  content: '{{file "CN=DigiCert CS RSA4096 Root G5, O=(quote-1550026775-cert.pem"}}'

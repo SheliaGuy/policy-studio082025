@@ -1,0 +1,80 @@
+<treeNodes>
+
+<treeNode>
+	<type name="WebServiceRepository"/>
+	<childTypes>
+		<type name="WebServiceGroup"/>		
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="WebServiceGroup"/>
+	<childTypes>
+		<type name="WebServiceGroup"/>	
+		<type name="WebService"/>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="WebService"/>
+	<childTypes>
+	    <type name="Schema"/>
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="Schema"/>
+	<childTypes>
+	</childTypes>
+	<actions>
+        <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteSchemaAction"/>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SchemaCache"/>
+    <childTypes>
+        <type name="SchemaContainer"/>
+	    <type name="Schema"/>
+	</childTypes>
+	<actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddSchemaContainerAction"/>        
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddSchemaAction"/>        
+        <action id="paste"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SchemaContainer"/>
+    <childTypes>
+        <type name="SchemaContainer"/>
+	    <type name="Schema"/>
+	</childTypes>
+	<actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddSchemaContainerAction"/>        
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddSchemaAction"/>     
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="SchemaCache"><id field="name" value="Schema Cache"/></key>
+	</forEntity>
+	<type name="SchemaCache"/>
+</seedNode>
+
+<seedNode>
+ <forEntity>
+        <key type="WebServiceRepository"><id field="name" value="Web Service Repository"/></key>
+	</forEntity>
+	<type name="WebServiceRepository"/>
+</seedNode>
+
+</treeNodes>

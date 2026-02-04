@@ -1,0 +1,79 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.cert.ocsp.OCSPFilterPageValidator" />
+
+    <panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+    <TextAttribute field="specifiedURL" label="URL" required="true"/>
+        <tabFolder span="2">
+            <tab label="SETTINGS_TAB">
+                <scrollpanel>
+                    <panel columns="2" margin="0,0,0,7">
+                        <TextAttribute field="certMessageAttribute" label="MESSAGE_ATTRIBUTE" />
+                        <group label="MESSAGE_SECURITY_GROUP" fill="false" span="2">
+                            <panel columns="2">
+
+                                <certSelector label="SIGNING_CERT" field="signingKey" required="false" view="privateKey" />
+
+                                <group label="VALIDATION" fill="false" span="2">
+                                    <RadioGroupAttribute field="validateResponse" columns="4">
+                                        <choice value="0" label="VALIDATION_NONE" span="4"/>
+                                        <choice value="1" label="VALIDATION_RESPONSE" span="4"/>
+                                    </RadioGroupAttribute>
+                                    <panel indent="30" fill="false" margin="1" label="VALIDATION_PANEL">
+                                        <ButtonAttribute field="validateWithResponse" label="VALIDATION_CERT_IN_RESPONSE" />
+                                        <ButtonAttribute field="validateWithReqCert" label="VALIDATION_CERT_CA_CERT" />
+                                        <ButtonAttribute field="validateWithCert" label="VALIDATION_USE_SPECIFIED_CERT" />
+                                        <panel indent="30" columns="2" fill="false" span="2" margin="1">
+                                            <certSelector field="validateResponseCertificate" required="false" />
+                                        </panel>
+                                        <panel columns="3" margin="1">
+                                            <NumberAttribute label="CLOCK_SKEW" field="clockSkew" required="true" min="1" max="1000000" />
+                                            <label label="CLOCK_SKEW_UNITS" />
+                                        </panel>
+                                        <panel columns="6" fill="true" margin="1">
+                                            <label label="VALID_UNTIL" />
+                                            <ButtonAttribute field="validUntilExpiration" label="VALID_UNTIL_EXPIRATION" />
+                                            <NumberAttribute label="VALID_UNTIL_DATE" field="validUntil" required="false" min="1" max="2147483647" />
+                                            <ComboAttribute field="validUntilUnits" contentSource="com.vordel.client.manager.filter.cert.ocsp.OCSPFilterPage.validUnits" required="false" readOnly="true"/>
+                                        </panel>
+                                        <panel columns="4" fill="true" margin="1">
+                                            <NumberAttribute label="VALID_FOR" field="validFor" required="true" min="1" max="2147483647" />
+                                            <ComboAttribute field="validForUnits" contentSource="com.vordel.client.manager.filter.cert.ocsp.OCSPFilterPage.validUnits" required="true" readOnly="true"/>
+                                        </panel>
+                                    </panel>
+                                    <binding driver="VALIDATION_RESPONSE" driven="VALIDATION_PANEL" class="com.vordel.client.ui.declarative.Enabler"/>
+                                </group>
+                                <ButtonAttribute field="useNonce" label="NONCE_RANDOM" />
+                            </panel>
+                        </group>
+                        <group label="CACHING_GROUP" fill="false" span="2">
+                            <panel columns="2">
+                                <ReferenceSelector field="cacheToUse" label="CACHE_ATTRIBUTE" title="CACHE_ATTRIBUTE" selectableTypes="Cache,DistributedCache" searches="CacheManager"/>
+                            </panel>
+                        </group>
+                    </panel>
+                </scrollpanel>
+            </tab>
+            <tab label="ROUTING_TAB">
+                <panel>
+                    <page class="com.vordel.client.manager.filter.net.ConnectionPage" resource="connection_page_anonymous.xml" setTableHeight="95" entity="[ConnectionFilter]name=Connection Details"/>
+                </panel>
+            </tab>
+            <tab label="RUN_POLICIES_ADVANCED_TAB">
+                <scrollpanel>
+                    <panel columns="2">
+                        <group label="RUN_POLICIES_GROUP" fill="false" span="2">
+                           <ReferenceSelector field="postMessageCreationCircuit"
+                                    selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="POST_MESSAGE_CREATION"
+                                    title="POST_MESSAGE_CREATION" />
+                           <ReferenceSelector field="postRoutingCircuit"
+                                    selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="POST_RECEIVE_RESPONSE"
+                                    title="POST_RECEIVE_RESPONSE" />
+                        </group>
+                        <ButtonAttribute field="recordOutboundTxns" label="RECORD_OUTBOUND_LABEL" trackChanges="true"/>
+                    </panel>
+                </scrollpanel>
+            </tab>
+        </tabFolder>
+    </panel>
+</ui>

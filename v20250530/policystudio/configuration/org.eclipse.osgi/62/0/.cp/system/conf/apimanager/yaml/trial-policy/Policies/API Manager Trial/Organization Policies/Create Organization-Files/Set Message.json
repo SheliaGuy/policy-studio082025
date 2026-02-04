@@ -1,0 +1,9 @@
+{
+    "name": "${request.params.body.orgName}",
+    "email": "${orgAdmin.email}",
+    "enabled": true,
+    "development": true,
+    "virtualHost": "${org.vhost}",
+    "isTrial": ${request.params.body.isTrial},
+    "trialDuration": ${org.trialDuration}
+}

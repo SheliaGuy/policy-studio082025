@@ -1,0 +1,53 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+  <entityType name="PDProcess" extends="Entity">
+    <constant name="_version" type="integer" value="2"/>
+    <componentType name="ConnectionCredentials" cardinality="1"/>
+    <componentType name="Deployment" cardinality="*"/>
+    <field name="uuid" type="string"/>
+    <field name="deployURL" type="string" isKey="true"/>
+    <field name="productVersion" type="string" cardinality="?"/>
+    <field name="productKey" type="string" cardinality="?" />
+    <field name="hostName" type="string"/>
+    <field name="serviceVersion" type="string"/>
+    <field name="serviceType" type="string"/>
+    <field name="serviceID" type="string"/>
+  </entityType>
+</entityStoreData>
+        ]]> 
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="PDProcess">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    Trace.info("Updating PDProcess '"+PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+"'...");
+
+    var prodVersion = e.getStringValue("productVersion");
+    var prodKey = e.getStringValue("productKey");
+    var hostName = e.getStringValue("hostName");
+
+    e.setStringField("serviceVersion", prodVersion);
+    e.setStringField("serviceType", prodKey);
+    e.setStringField("serviceID", hostName);
+          	
+    e.removeField("productKey");
+    e.removeField("productVersion");
+
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>      
+    </upgradeEntityStore>
+  </target>
+</project>

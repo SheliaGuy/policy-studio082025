@@ -1,0 +1,79 @@
+<!-- NOOP -->
+<project default="default">
+  <target name="default">
+      <!-- Import the latest InetInterface and set the traffic monitor to off for the mgt api -->
+      <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="InetInterface" extends="Interface">
+        <constant name="_version" type="integer" value="3"/>
+        <!-- Load these late, so we don't listen until we've started most 
+             things -->
+        <constant name="loadorder" type="integer" value="1500000"/>
+
+        <!-- Note: port is a "string", not "integer from 0 to 65535" -->
+        <field name="port" type="string" isKey="true"/>
+
+        <!-- Address: specific interface to listen on, or "*" for wildcard -->
+        <field name="address" type="string" isKey="true" default="*"/>
+
+        <!-- Socket backlog, see socket(2) (or (3)) -->
+        <field name="backlog" type="integer" default="64"/>
+
+        <!-- Timeout for an idle connection -->
+        <field name="idletimeout" type="integer" default="60000"/>
+
+        <!-- Timeout for a connection that is involved in a transaction -->
+        <field name="activetimeout" type="integer" default="60000"/>
+
+        <!-- ipv6, ipv4, or any -->
+        <field name="protocol" type="string" default="ipv4"/>
+
+        <!-- Max memory per-request on this interface -->
+        <field name="maxRequestMemory" type="string" default="16777216"/>
+
+        <!-- Allow listening on non-local address for transparent proxy support. -->
+        <field name="transparentProxy" type="boolean" isKey="false" default="false"/>
+        <field name="reuseAddress" type="boolean" isKey="false" default="false"/>
+
+        <field name="opsSettingsUsage" type="string" cardinality="1" default="SYSTEM"/>
+        <field name="recordInboundTxns" type="boolean" cardinality="1" default="true"/>
+        <field name="recordOutboundTxns" type="boolean" cardinality="1" default="true"/>
+        <field name="recordCircuitPath" type="boolean" cardinality="1" default="true"/>
+        <field name="recordTrace" type="boolean" cardinality="1" default="true"/>
+    </entityType>   
+</entityStoreData>
+          ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="InetInterface">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+    var port = e.getStringValue("port");
+    if (port.equals("8090")) {
+        Trace.info("Turning off traffic monitoring on management API on port 8090");
+        e.setStringField("opsSettingsUsage", "PORT");
+        e.setStringField("recordInboundTxns", "false");
+        e.setStringField("recordOutboundTxns", "false");
+        e.setStringField("recordCircuitPath", "false");
+        e.setStringField("recordTrace", "false");
+        es.updateEntity(e);
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,41 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="JWTSignFilter">
+            <script>
+                <![CDATA[
+                    importPackage(Packages.com.vordel.es);
+                    importPackage(Packages.com.vordel.es.util);
+                    importPackage(Packages.com.vordel.upgrade.es);
+                    importPackage(Packages.com.vordel.es.xes);
+                    importPackage(Packages.com.vordel.trace);
+
+                    function preEntityMigration(es, type) {
+                        Trace.always("Adding field 'privateGenerateKid' to type " + type.getName());
+                        UpgradeUtils.addFieldType(es, type, "privateGenerateKid", "boolean", "?", "true");
+                        Trace.always(type + " definition updated");
+                    }
+
+                    function migrate(es, passphrase, e) {
+                        updateEntityBooleanField(es, e, "privateGenerateKid", false);
+                    }
+
+                    function updateEntityBooleanField(es, e, field, fieldValue) {
+                        try {
+                            Trace.info("Set field '"+ field + "' to '" + fieldValue.toString() + "' for existing filters");
+                            e.setBooleanField(field, fieldValue);
+                            es.updateEntity(e);
+                            Trace.info("Field '"+ field + "' updated");
+                        } catch(err) {
+                           Trace.error("Failed to migrate JWTSignFilter: " + err);
+                        }
+                    }
+
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

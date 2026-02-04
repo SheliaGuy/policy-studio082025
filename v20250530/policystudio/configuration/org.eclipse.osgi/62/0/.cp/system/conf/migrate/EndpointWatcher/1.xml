@@ -1,0 +1,13 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="EndpointWatcher" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="up" />
+          <property name="field.2" value="down" />
+          <property name="field.3" value="endpoint" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

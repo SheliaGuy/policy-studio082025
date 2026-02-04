@@ -1,0 +1,73 @@
+<!--
+Upgrade PortalApiKeyStore to include an encrypted apiEncryptedKey property
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSTypeGroup]name=Types/[KPSType]name=PortalApiKeys">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+
+    var APIKEYENCRYPTION_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSTypeGroup]name=Types/[KPSType]name=PortalApiKeys/[KPSTypeProperty]name=apiKeyEncrypted"
+    try {
+        var shkf = new ShorthandKeyFinder(es);
+        var apiEncryptedKey = shkf.getEntity(APIKEYENCRYPTION_SHK);
+        if(!apiEncryptedKey) {
+            Trace.always("Adding 'apiKeyEncrypted' property to PortalApiKeys");
+            apiEncryptedKey = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+            apiEncryptedKey.setStringField("name", "apiKeyEncrypted");
+            apiEncryptedKey.setStringField("type", "java.lang.String");
+            es.addEntity(e.getPK(), apiEncryptedKey);
+        }
+    } catch(err) {
+        Trace.always("Failed to update PortalApiKeys with new KPSTypeProperty, apiKeyEncrypted. " + err);
+    }
+}
+]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSStoreGroup]name=Stores/[KPSReadWriteStore]name=PortalApiKeyStore">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+    var encryptedVals = e.getField("encrypted").getValueList();
+    var encryptedFieldFound = false;
+    for (var i = 0; i < encryptedVals.size(); i++) {
+        var encryptedVal = encryptedVals.get(i);
+        if (encryptedVal.getData().equals("apiKeyEncrypted")) {
+            encryptedFieldFound = true;
+            break;
+        }
+    }
+    if (!encryptedFieldFound) {
+        encryptedVals.add(new Value("apiKeyEncrypted"));
+        array = java.lang.reflect.Array.newInstance(com.vordel.es.Value, encryptedVals.size());
+        for (var i =0; i < encryptedVals.size(); i++) {
+            array[i] = encryptedVals.get(i);
+        }
+        e.setField("encrypted", array);
+
+        es.updateEntity(e);
+    }
+}
+]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

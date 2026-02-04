@@ -1,0 +1,71 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SystemSettings">
+          <!-- 
+          Script to remove the 'xmlSaxParserValidation'
+          
+          1) Soften the type to allow removal of the field
+          2) Remove the field for given instances
+          3) Remove the field from the type definition
+           -->
+          <script>          
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.client.policy);
+importPackage(Packages.java.io);
+importPackage(Packages.java.util);
+importPackage(Packages.javax.xml.parsers);
+importPackage(Packages.org.w3c.dom);
+
+function preEntityMigration(es, type) {    
+    var field = getFieldElement(type, "xmlSaxParserValidation");
+    field.setAttribute("cardinality", "?");
+    updateType(es, field.getOwnerDocument());
+}
+
+function migrate(es, passphrase, e) {
+    e.removeField("xmlSaxParserValidation");
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {    
+    var field = getFieldElement(type, "xmlSaxParserValidation");
+    var doc = field.getOwnerDocument();
+    field.getParentNode().removeChild(field);
+    updateType(es, doc);
+}
+
+function getFieldElement(type, name) {
+    var bosType = new ByteArrayOutputStream();
+    type.write(bosType);
+    var bis = new ByteArrayInputStream(bosType.toByteArray());
+    var doc = type.getBuilder().parse(bis);
+    var l = doc.getDocumentElement().getElementsByTagName("field");
+    var i = 0;
+
+    for (i=0; i<l.getLength(); i++) {
+        elem = l.item(i);
+        if (elem.getAttribute("name").equals(name)) {
+            return elem;
+        }
+    }
+    return null;
+}
+
+function updateType(es, doc) {
+    var bos = new ByteArrayOutputStream();
+    EntityTypeImpl.write(bos, null, doc);
+    es.updateType(new ByteArrayInputStream(bos.toByteArray()));
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

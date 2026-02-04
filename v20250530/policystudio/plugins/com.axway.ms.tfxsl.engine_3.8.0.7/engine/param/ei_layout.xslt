@@ -1,0 +1,7 @@
+
+ENTRY=XSLT_RESULT
+TYPE=RESULT
+INPUTSIZE=$insize
+OUTPUTSIZE=$outsize
+CF_RC=$rc
+LOGMSG=$protfile

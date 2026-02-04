@@ -1,0 +1,43 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<tabFolder span="2">
+			<tab label="OAUTH_APPLICATION_VALIDATION">
+				<panel columns="3" fill="false" span="2">
+					<ReferenceSelector field="authzCodeCache"
+						selectableTypes="AuthzCodePersist" searches="OAuth2StoresGroup,AuthzCodeStoreGroup"
+						label="OAUTH_VERIFY_AUTHZ_CODE" title="OAUTH_VERIFY_AUTHZ_CODE"
+						required="true" />
+				</panel>
+				<include resource="applicationvalidationtemplate.xml" />
+			</tab>
+			<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+			<scrollpanel>
+				<panel>
+					<include resource="accesstokengenerationtemplate.xml" />
+					<include resource="refreshtokentemplate.xml" />
+					<include resource="accesstokenresponsetemplate.xml" />
+
+				</panel>
+			</scrollpanel>
+			</tab>
+
+			<tab label="OAUTH_MONITORING_SETTINGS">
+				<panel>
+					<include resource="oauthmonitoringtemplate.xml" />
+				</panel>
+			</tab>
+			<!-- 
+			<tab label="OAUTH_ADVANCED_SETTINGS">
+				<panel>
+					<include resource="accesstokenresponsetemplate.xml" />
+				</panel>
+			</tab>  -->
+
+
+		</tabFolder>
+	</panel>
+</ui>

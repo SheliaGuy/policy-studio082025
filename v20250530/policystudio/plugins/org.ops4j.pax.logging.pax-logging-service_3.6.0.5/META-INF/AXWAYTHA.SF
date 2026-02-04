@@ -1,0 +1,17 @@
+Signature-Version: 1.0
+SHA-256-Digest-Manifest-Main-Attributes: LVlbzCuQeIBUhJKvG0dc6R/mCpEFL
+ jYIclXvFIkBls4=
+SHA-256-Digest-Manifest: iP725BcQANbLNPqREMVnmpN8DR1N/GYASjM8MfaolF4=
+Created-By: 1.7.0_75 (Oracle Corporation)
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-service/pom.properties
+SHA-256-Digest: 58i4fNvt8j5QjXpnTP1Cz+XYEQU4vTpWMnrEo/0R19k=
+
+Name: pax-logging-service.jar
+SHA-256-Digest: OQg6zpfmXMdacT217kq3fyxFQvCGpxL9QJkJWEQLs9o=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-service/pom.xml
+SHA-256-Digest: h1Q8I8cpOVvM3fOidDsQ6hhv68DnVX3DNg5ayAkRNe8=
+

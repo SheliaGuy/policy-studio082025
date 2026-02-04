@@ -1,0 +1,26 @@
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Created-By: Apache Maven 3.6.1
+Built-By: axway
+Build-Jdk: 11.0.27
+Specification-Title: XML Bind Library
+Specification-Version: 7.7.0.20250530-1
+Specification-Vendor: Axway Software
+Implementation-Title: XML Bind Library
+Implementation-Version: 7.7.0.20250530-1
+Implementation-Vendor-Id: com.vordel
+Implementation-Vendor: Axway Software
+SCM-Revision: ${env.SVN_REVISION}null
+Bundle-ManifestVersion: 2
+Bundle-Name: XML Bind Library
+Bundle-SymbolicName: com.axway.apigw.xml-bind-bundle
+Bundle-Version: 7.7.0
+Bundle-Vendor: Axway
+Eclipse-BundleShape: dir
+Bundle-ClassPath: .
+Export-Package: javax.xml.bind,javax.xml.bind.annotation,javax.xml.bind.
+ annotation.adapters,javax.xml.bind.attachment,javax.xml.bind.helpers,ja
+ vax.xml.bind.util,com.sun.xml.txw2,com.sun.xml.txw2.annotation,com.sun.
+ xml.txw2.output
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+

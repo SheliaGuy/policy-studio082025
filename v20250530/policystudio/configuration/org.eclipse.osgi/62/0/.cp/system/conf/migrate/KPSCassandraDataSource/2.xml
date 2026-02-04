@@ -1,0 +1,26 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KPSCassandraDataSource">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type) {
+  Trace.always("Migrating KPSCassandraDataSource entities to version 2");
+}
+
+function migrate(es, passphrase, e) {
+    if (e.getStringValue("writeConsistencyLevel").equals("ANY")) {
+        e.setStringField("writeConsistencyLevel", "ONE");
+    }
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

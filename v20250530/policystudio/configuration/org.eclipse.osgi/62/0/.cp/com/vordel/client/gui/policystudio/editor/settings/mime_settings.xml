@@ -1,0 +1,8 @@
+<panel>
+    <TablePage type="MimeType"
+        dialogClass="com.vordel.client.manager.filter.contentfiltering.MimeDialog"
+        columnProperties="mimeType,extension,bodyFactory" sortColumns="mimeType"
+        columnResources="MIME_SETTINGS_MIME_TYPE_TABLE_COLUMN,MIME_SETTINGS_EXTENSION_TABLE_COLUMN,MIME_SETTINGS_BODY_FACTORY_TABLE_COLUMN" columnWidths="300,150,150"
+        deleteText="MIME_SETTINGS_REMOVE_MIME_SURE"
+        dialog.setFlavor="mime_type_dialog.xml" />
+</panel>

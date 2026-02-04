@@ -1,0 +1,16 @@
+<treeNodes>
+
+<treeNode>
+    <type name="SystemSettings"/>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="SystemSettings"><id field="name" value="Default System Settings"/></key>
+	</forEntity>
+	<type name="SystemSettings"/>
+</seedNode>
+
+</treeNodes>

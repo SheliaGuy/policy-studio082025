@@ -1,0 +1,28 @@
+<entityStoreData>
+	<entityType name="FilterCircuit" extends="RootChild">
+        <constant name="_version" type="integer" value="2"/>
+		<componentType name="Filter" cardinality="*"/>
+		<field name="start" type="@Filter" cardinality="1"/>
+		<field name="fault" type="@Filter" cardinality="?"/>
+		<field name="name" type="string" isKey="true"/>
+		<field name="logMask" type="integer" cardinality="1" default="3"/>
+
+		<field name="description" type="string" cardinality="?"/>		
+		
+		
+		<!-- Change cardinality of this so we can delete it.
+		     We are changing the type from Category->PolicyCategory -->
+		     
+		<field name="category" type="@Category" cardinality="*">
+            <defaultRef>
+                <key type="PolicyCategoryGroup">
+                  <id field="name" value="Policy Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+		
+	</entityType>	
+</entityStoreData>

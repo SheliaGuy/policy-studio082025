@@ -1,0 +1,30 @@
+<!-- Fixup for CreateOAuth2AccessTokenFilter, explicitly add scopesMustMatch field--> 
+<project default="default"> 
+  <target name="default"> 
+    <upgradeEntityStore> 
+      <migrateEntities> 
+        <targetEntity type="CreateOAuth2AccessTokenFilter"> 
+          <script> 
+            <![CDATA[ 
+importPackage(Packages.com.vordel.es); 
+importPackage(Packages.com.vordel.es.util); 
+importPackage(Packages.com.vordel.trace); 
+importPackage(Packages.com.vordel.upgrade.es); 
+ 
+function preEntityMigration(es, type) { 
+    Trace.debug("Adding fields scopesMustMatch " + type.getName()); 
+ 
+    // Update the type to add the new fields 
+    type = UpgradeUtils.addFieldType(es, type, "scopesMustMatch", "string", "1", "Any"); 
+}
+function migrate(es, passphrase, entity) {
+    Trace.always("Migrating " + entity.getStringValue("name"))    
+
+}
+           ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

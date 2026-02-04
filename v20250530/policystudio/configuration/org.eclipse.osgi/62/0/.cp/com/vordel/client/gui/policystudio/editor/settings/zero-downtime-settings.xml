@@ -1,0 +1,7 @@
+<panel columns="2" margin="0,0,0,7">
+    <ButtonAttribute field="zeroDowntimeDeploymentEnabled" label="ZERO_DOWNTIME_DEPLOYMENT_ENABLED" trackChanges="true" span="2"/>
+    <NumberAttribute field="delayBeforeDeployment" label="DELAY_BEFORE_DEPLOYMENT" trackChanges="true" min="1" max="20"/>
+    <NumberAttribute field="delayAfterDeployment" label="DELAY_AFTER_DEPLOYMENT" trackChanges="true" min="1" max="20"/>
+    <ButtonAttribute field="zeroDowntimeShutdownEnabled" label="ZERO_DOWNTIME_SHUTDOWN_ENABLED" trackChanges="true" span="2"/>
+    <NumberAttribute field="delayBeforeShutdown" label="DELAY_BEFORE_SHUTDOWN" trackChanges="true" min="1" max="20"/>
+</panel>

@@ -1,0 +1,95 @@
+<ui>
+	<validator
+		class="com.vordel.client.manager.filter.oauth2.provider.ScopeGenerationValidator" />
+	<panel columns="2" span="2">
+		<NameAttribute />
+
+		<tabFolder span="2">
+			<tab label="OAUTH_APPLICATION_VALIDATION">
+				<panel columns="2">
+					<group label="OAUTH_AUTHORIZATION_REQUEST_FLOW_HTML_TEMPLATES"
+						columns="2" span="2" fill="false">
+						<label span="2" label="OAUTH_AUTHORIZATION_REQUEST_AUTHN_MESSAGE" />
+						<TextAttribute field="loginTemplateLocation"
+							label="OAUTH_AUTHORIZATION_REQUEST_FLOW_LOGIN" required="true" />
+						<TextAttribute field="grantAccessTemplateLocation"
+							label="OAUTH_AUTHORIZATION_REQUEST_FLOW_AUTHZ" required="true" />
+						<label span="2" label="OAUTH_AUTHORIZATION_REQUEST_AUTHN_SELECTOR" />
+						<TextAttribute field="subjectAttr" label="OAUTH_SELECTOR" />
+					</group>
+                    <group label="OAUTH_AUTHORIZATION_SKIP_AUTHZ_MESSAGE"
+						columns="2" span="2" fill="false">
+                        <ButtonAttribute field="skipAuthorization"
+                                label="OAUTH_SKIP_AUTHZ" span="2" />
+                    </group>
+				</panel>
+			</tab>
+			<tab label="OAUTH_AUTHZ_CODE_GENERATION">
+				<panel>
+					<panel columns="3" fill="false">
+						<ReferenceSelector field="authzCodeCache"
+							selectableTypes="AuthzCodePersist" searches="OAuth2StoresGroup,AuthzCodeStoreGroup"
+							label="OAUTH_AUTHORIZATION_REQUEST_STORE_CODE" title="OAUTH_AUTHORIZATION_REQUEST_CHOOSE_CACHE"
+							required="true" />
+					</panel>
+					<panel columns="2" fill="false">
+						<TextAttribute field="accessCodeTemplateLocation"
+							label="ACCESS_CODE_TEMPLATE_LOCATION" required="true" />
+					</panel>
+
+
+					<group label="OAUTH_AUTHORIZATION_REQUEST_GENERATE_CODE"
+						columns="4" fill="false">
+						<panel columns="4" margin="0,0,0,7" horizontalSpacing="12">
+							<NumberAttribute field="authzCodeLength" label="AUTHZ_CODE_LENGTH"
+								required="true" min="10" />
+							<NumberAttribute field="authzCodeExpiresInSecs"
+								label="AUTHZ_CODE_EXPIRES_SECS" required="true" max="60O" />
+						</panel>
+					</group>
+
+					<group label="OAUTH_ADDITIONAL_FIELDS_FOR_CODE" columns="2"
+						span="2" fill="false">
+						<TablePage type="AdditionalCodeInfo" tableHeight="150"
+							dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2TokenFieldsDialog"
+							columnProperties="name,value" columnResources="NAME,VALUE"
+							columnWidths="300,200" deleteText="DELETE_PROPERTY_TEXT"
+							dialog.setFlavor="oauth2tokenfields.xml" />
+					</group>
+
+				</panel>
+			</tab>
+
+			<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+				<scrollpanel>
+					<panel>
+						<include resource="accesstokengenerationtemplate.xml" />
+						<include resource="accesstokenresponsetemplate.xml" />
+						<include resource="scopestemplate.xml" />
+					</panel>
+				</scrollpanel>
+			</tab>
+
+			<tab label="OAUTH_ADVANCED_TAB">
+				<scrollpanel>
+					<panel>
+						<include resource="oauthmonitoringtemplate.xml" />
+						<group label="TRAFFIC_MONITORING" columns="2" span="2" fill="false">
+							<ButtonAttribute field="recordOutboundTxns"
+								label="OAUTH_SERVICE_MONITOR_RECORD_OUTBOUND" />
+						</group>
+
+						<group label="RESOURCE_OWNER_COOKIE_GROUP_LABEL" columns="2"
+							span="2" fill="false">
+							<TextAttribute field="resourceOwnerCookieName"
+								label="RESOURCE_OWNER_COOKIE_NAME" required="true" />
+						</group>
+						<page
+							class="com.vordel.client.manager.filter.oauth2.provider.authorize.OAuthCookiePage"
+							entity="[Cookie]name=Cookie Details" span="4" />
+					</panel>
+				</scrollpanel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

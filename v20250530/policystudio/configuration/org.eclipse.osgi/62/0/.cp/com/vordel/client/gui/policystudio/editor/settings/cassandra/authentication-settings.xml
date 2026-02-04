@@ -1,0 +1,15 @@
+<ui>
+	<validator
+		class="com.vordel.client.gui.policystudio.editor.settings.cassandra.AuthenticationSettingsValidator" />
+	<panel span="2" fill="false">
+		<label label="USERNAME_WARNING_LABEL" span="2" widthHint="200"></label>
+	</panel>
+	<panel columns="2">
+		<TextAttribute field="username" label="USERNAME_LABEL"
+			required="false" displayName="USERNAME_DISPLAY_NAME" widthHint="200"
+			trackChanges="true" />
+		<PasswordAttribute field="password" label="PASSWORD_LABEL"
+			required="false" displayName="PASSWORD_DISPLAY_NAME" widthHint="200"
+			trackChanges="true" />
+	</panel>
+</ui>

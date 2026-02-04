@@ -1,0 +1,25 @@
+<ui>
+	<panel>
+		<scrollpanel>
+			<panel>
+				<panel columns="2" span="2" margin="0,0,0,7">
+
+					<NameAttribute />
+					<TextAttribute field="authzUrl" label="AUTHZ_URL"
+						required="true" />
+					<TextAttribute field="tokenUrl" label="TOKEN_URL"
+						required="true" />
+					<ReferenceSelector field="tokenStore"
+						selectableTypes="ClientAccessTokenPersist" searches="OAuth2StoresGroup,ClientAccessTokenStoreGroup"
+						label="OAUTH_CACHE_ACCESS_TOKEN" title="OAUTH_CACHE_ACCESS_TOKEN"
+						required="true" />
+
+					<ReferenceSelector field="cacheToUse"
+						selectableTypes="Cache,DistributedCache" searches="CacheManager"
+						label="CACHE_TO_STORE_STATE" title="CACHE_TO_STORE_STATE_TITLE"
+						required="true" />
+				</panel>
+			</panel>
+		</scrollpanel>
+	</panel>
+</ui>

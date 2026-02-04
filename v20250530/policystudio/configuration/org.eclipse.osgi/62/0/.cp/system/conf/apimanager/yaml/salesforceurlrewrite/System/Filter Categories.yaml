@@ -1,0 +1,8 @@
+---
+type: CategoryGroup
+fields:
+  name: Filter Categories
+children:
+- type: Category
+  fields:
+    name: miscellaneous

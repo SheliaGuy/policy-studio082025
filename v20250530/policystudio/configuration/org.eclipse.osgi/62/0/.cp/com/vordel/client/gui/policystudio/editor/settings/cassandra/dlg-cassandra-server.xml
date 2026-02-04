@@ -1,0 +1,11 @@
+<ui>
+	<panel columns="2" margin="8">
+		<TextAttribute field="name" label="NAME_LABEL" required="true"
+			displayName="NAME_DISPLAY_NAME" widthHint="200" environmentalize="false" />
+		<TextAttribute field="host" label="HOST_LABEL" required="true"
+			displayName="HOST_DISPLAY_NAME" widthHint="200" />
+		<NumberAttribute field="port" label="PORT_LABEL"
+			required="true" displayName="PORT_DISPLAY_NAME" widthHint="200" min="1"
+			max="65535" />
+	</panel>
+</ui>

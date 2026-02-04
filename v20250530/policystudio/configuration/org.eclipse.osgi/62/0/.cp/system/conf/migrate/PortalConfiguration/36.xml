@@ -1,0 +1,72 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalRemoteHost">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+    var propType = es.getTypeForName("KPSTypeProperty");
+
+    var properties = [
+        { name: "alias", type: "java.lang.String" },
+        { name: "loadBalancing", type: "java.lang.String" },
+        { name: "responseTimeDecay", type: "java.lang.Long" },
+        { name: "addressing", type: "java.lang.String" },
+        { name: "watchdog", type: "java.lang.String" }
+    ];
+
+    for (var j = 0; j < properties.length; j++) {
+        var p = properties[j];
+
+        try {
+            Trace.info("Adding field '" + p.name + "' to PortalRemoteHost");
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", p.name);
+            newProp.setStringField("type", p.type);
+            es.addEntity(e.getPK(), newProp);
+        } catch (err) {
+            Trace.always("Failed to add property '" + p.name + "' on " + e + ". Error: " + err);
+        }
+    }
+}
+
+]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSStoreGroup]name=Stores/[KPSReadWriteStore]name=PortalRemoteHost">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+    // add organizationId as an index on table PortalRemoteHost
+    try {
+        Trace.info("Adding organizationId as index on table PortalRemoteHost");
+        var indexes = e.getField("indexes").getValueList();
+        indexes.add(new Value("organizationId"));
+        var arr = java.lang.reflect.Array.newInstance(com.vordel.es.Value, 0);
+        e.setField("indexes", indexes.toArray(arr));
+        es.updateEntity(e);
+    } catch (err) {
+        Trace.always("Failed to add organizationId as index on table PortalRemoteHost. Error: " + err);
+    }
+}
+
+]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

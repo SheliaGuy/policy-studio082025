@@ -1,0 +1,12 @@
+<entityStoreData>
+    
+    <!-- Remove the Internationalization as refer to PolicyCategories -->
+    <cutBranchIfPresent>
+        <key type='Internationalization'><id field='name' value='Internationalization Default'/></key>
+    </cutBranchIfPresent>
+	
+    <!-- Remove entity instance of PolicyCategoryGroup -->
+	<cutBranchIfPresent>	
+	    <key type='PolicyCategoryGroup'><id field='name' value='Policy Categories'/></key>
+	</cutBranchIfPresent>	
+</entityStoreData>

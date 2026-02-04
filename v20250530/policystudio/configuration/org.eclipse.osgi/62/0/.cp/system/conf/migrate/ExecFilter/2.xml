@@ -1,0 +1,42 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+  <entityType name="ExecFilter" extends="Filter">
+    <constant name="_version" type="integer" value="2"/>
+    <constant name="class" type="string" value="com.vordel.circuit.exec.ExecFilter"/>
+    <!-- environment variables -->
+    <componentType name="Property" cardinality="*"/>
+    <field name="cmdLine" type="string" cardinality="1"/>
+    <field name="workingDirectory" type="string" cardinality="1" default="${environment.VINSTDIR}"/>
+    <field name="arguments" type="string" cardinality="*"/>
+    <field name="exitValue" type="integer" cardinality="1" default="0"/>
+    <field name="timeout" type="integer" cardinality="1" default="60000"/>
+    <field name="block" type="boolean" cardinality="1" default="true"/>
+   </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="ExecFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var dir = e.getStringValue("workingDirectory");
+    
+    if (null != dir && dir.indexOf("${VINSTDIR}") != -1) {
+	e.setStringField("workingDirectory", dir.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+        es.updateEntity(e);           
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

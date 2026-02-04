@@ -1,0 +1,47 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+	<esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+         <entityStoreData>
+	     <entityType name="SocketProtocol" extends="NativeModule" abstract="true">
+	        <constant name="_version" type="integer" value="0"/>
+		 <componentType name="Interface"/>
+	        <field name="monitoringEnabled" type="boolean" cardinality="1" default="true"/>
+	     </entityType>      
+	 </entityStoreData>
+
+        ]]>
+      </esImport>
+       <migrateEntities>
+         <targetEntity type="SocketProtocol">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating SocketProtocol from version 0 to version 1");
+       Trace.always("Removing 'monitoringEnabled' (boolean field)");
+       UpgradeUtils.updateField(es, type, "monitoringEnabled", "string", "?", "SocketProtocol");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       Trace.always("About to remove field monitoringEnabled");
+       e.removeField("monitoringEnabled");
+       Trace.always("Field monitoringEnabled removed so updating entity");
+       es.updateEntity(e);
+       Trace.always("Entity updated");
+   }
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "monitoringEnabled");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

@@ -1,0 +1,8 @@
+<ui>
+  <panel columns="2">
+    <NameAttribute />
+    </panel>
+  <panel columns="1">
+	<include resource="connection_page_anonymous.xml" />
+  </panel>
+</ui>

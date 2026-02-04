@@ -1,0 +1,49 @@
+<ui>
+	<validator class="com.vordel.client.manager.filter.throttling.MaximumNumberMsgsPageValidator" />
+	<panel>
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+		<group label="Rate Limit Algorithm">
+			<ComboStackPanel field="algorithm" columns="3" span="2">
+				<panel value="FTW" label="Floating Time Window" columns="2">
+					<panel columns="5" fill="false" span="3">
+						<NumberAttribute field="numberMessages" label="MAX_MESSAGES_ALLOW_LABEL" required="true" min="1" max="1000000000" />
+						<NumberAttribute field="timePeriod" label="MAX_MESSAGES_MESSAGES_EVERY_LABEL" required="true" min="1" max="1000000000" />
+						<ComboAttribute field="timePeriodUnit" contentSource="com.vordel.client.manager.filter.throttling.MaximumNumberMsgsPage.timePeriodUnits"
+							includeBlank="false" readOnly="true" required="true" stretch="false" trackChanges="true" />
+					</panel>
+					<label label="MAX_MESSAGES_USE_STORAGE_LABEL" />
+					<ReferenceSelector field="cacheToUse" selectableTypes="Cache,DistributedCache" searches="CacheManager" title="CHOOSE_STORAGE_TITLE" displayName="MAX_MESSAGES_USE_STORAGE_LABEL"
+						required="true" trackChanges="true" />
+					<ButtonAttribute field="trackPerKey" label="MAX_MESSAGES_RATE_LIMIT_BASED_ON_LABEL" />
+					<TextAttribute field="key" />
+					<group label="WHEN_DOES_DAY_HOUR_START_LABEL" columns="2" span="3">
+						<ComboAttribute field="timePeriodStartHour" label="A_DAY_STARTS_AT_LABEL"
+							contentSource="com.vordel.client.manager.filter.throttling.MaximumNumberMsgsPage.hourOfDay" includeBlank="false" readOnly="true"
+							required="true" />
+						<ComboAttribute field="timePeriodStartDay" label="A_WEEK_STARTS_AT_LABEL"
+							contentSource="com.vordel.client.manager.filter.throttling.MaximumNumberMsgsPage.daysOfWeek" includeBlank="false" readOnly="true"
+							required="true" />
+					</group>
+				</panel>
+				<panel value="SRL" label="Smooth Rate Limiting" columns="3">
+					<panel columns="3" fill="false" span="3">
+						<NumberAttribute field="numberMessagesPerSecond" label="MAX_MESSAGES_ALLOW_LABEL" required="true" min="1" max="1000000000" />
+						<label label="messages per second" />
+					</panel>
+					<RadioGroupAttribute field="strategy" label="RATE_LIMIT_DISTRIBUTION_STRATEGY_LABEL">
+						<choice value="EVENLY" label="RATE_LIMIT_DISTRIBUTION_STRATEGY_EVENLY_LABEL" />
+						<choice value="DYNAMICALLY" label="RATE_LIMIT_DISTRIBUTION_STRATEGY_DYNAMICALLY_LABEL" />
+					</RadioGroupAttribute>
+					<label/>
+					<NumberAttribute field="burstSize" label="RATE_LIMIT_DISTRIBUTION_BURSTSIZE_LABEL" required="true" min="0" max="1000000000" clearValueWhenDisabled="false" />
+				</panel>
+			</ComboStackPanel>
+		</group>
+		<group label="INCLUDE_RATE_LIMITING_HEADERS_IN_RESPONSE_GROUP_LABEL">
+			<ButtonAttribute field="insertRateLimitingHeaders" label="MAX_MESSAGES_RATE_LIMIT_HEADERS_BUTTON" />
+			<TextAttribute field="xRateLimitResponseHeaderStem" label="MAX_MESSAGES_RATE_LIMIT_HEADERS_STEM_LABEL" clearValueWhenDisabled="false" />
+		</group>
+	</panel>
+</ui>

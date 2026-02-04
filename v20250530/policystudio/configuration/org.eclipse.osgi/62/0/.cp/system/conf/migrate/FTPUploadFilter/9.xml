@@ -1,0 +1,44 @@
+<!--
+  [RDAPI-24242] Upgrade hash algorithm to SHA-256 in SFTP fingerprint checks
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity type="FTPUploadFilter">
+                    <script>
+                        <![CDATA[
+                            importPackage(Packages.com.vordel.trace);
+                            importPackage(Packages.com.vordel.upgrade.es);
+                            importPackage(Packages.com.vordel.es);
+                            importPackage(Packages.com.vordel.es.xes);
+
+                            function preEntityMigration(es, type) {
+                                Trace.always("Migrate FTPUploadFilter 8 to 9");
+                                UpgradeUtils.addFieldType(es, type, "hostFingerprintHashAlg", "string", "?", "SHA256");
+                            }
+
+                            function migrate(es, passphrase, e, destStore) {
+                                try {
+                                    var hostFingerPrint = e.getStringValue("hostFingerPrint")
+                                    if (hostFingerPrint) {
+                                        Trace.always("Setting the new server fingerprint hash field");
+                                        Trace.always("@UPGRADE(@LABEL(FTP Download/Upload Filter - SFTP server fingerprint hash)@TYPE(FTP_UPLOAD_FILTER),@SEVERITY(WARNING)," +
+                                            "@DESC(MD5 fingerprint is deprecated for security reasons and will be removed in the future. Please use SHA-256 instead.)" +
+                                            "@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+                                        e.setStringField("hostFingerprintHashAlg", "MD5");
+                                        es.updateEntity(e);
+                                    }
+                                } catch(err) {
+                                    Trace.error("Error upgrading FTPUploadFilter entity: " + err.message);
+                                }
+                                
+                            }
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>
+

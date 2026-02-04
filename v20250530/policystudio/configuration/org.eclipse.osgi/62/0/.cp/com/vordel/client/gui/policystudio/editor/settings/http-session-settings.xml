@@ -1,0 +1,4 @@
+<panel columns="2" margin="0,0,0,7">
+    <ReferenceSelector field="cacheToUse" selectableTypes="Cache,DistributedCache" searches="CacheManager" label="CACHE_TO_USE_LABEL" title="CACHE_TO_USE_TITLE" trackChanges="true"/>
+    <NumberAttribute field="clearExpiredSessionsPeriodSecs" label="CLEAR_EXPIRED_SESSIONS_PERIOD_LABEL" trackChanges="true"/>
+</panel>

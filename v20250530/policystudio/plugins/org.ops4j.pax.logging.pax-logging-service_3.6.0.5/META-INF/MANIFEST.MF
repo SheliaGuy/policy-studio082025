@@ -1,0 +1,54 @@
+Manifest-Version: 1.0
+Export-Package: org.ops4j.pax.logging.spi;provider=paxlogging;version=
+ "1.5.0"
+Bundle-ClassPath: pax-logging-service.jar
+Built-By: gnodet
+Eclipse-BundleShape: dir
+Tool: Bnd-0.0.357
+Bundle-Name: OPS4J Pax Logging - Service
+Created-By: Apache Maven Bundle Plugin
+Bundle-Vendor: OPS4J - Open Participation Software for Java
+Build-Jdk: 1.6.0_17
+Bundle-Version: 3.6.0.5
+Bnd-LastModified: 1272987920297
+Bundle-Activator: org.ops4j.pax.logging.service.internal.Activator
+Bundle-ManifestVersion: 2
+Bundle-Description: Pax Logging Service is a Log4J driven service that
+  supports Jakarta Commons Logging,    Log4J, Avalon Logging, SLF4J an
+ d Pax Logging clients. Note that all this clients must use the Pax Lo
+ gging    Client library in the proper way. See documentation for deta
+ ils.
+Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.html
+Import-Package: javax.management;resolution:=optional,javax.naming;res
+ olution:=optional,javax.swing;resolution:=optional,javax.swing.border
+ ;resolution:=optional,javax.swing.event;resolution:=optional,javax.sw
+ ing.table;resolution:=optional,javax.swing.text;resolution:=optional,
+ javax.swing.tree;resolution:=optional,javax.xml.parsers,org.apache.av
+ alon.framework.logger;version="4.3",org.apache.commons.logging;versio
+ n="1.1",org.apache.juli.logging;version="1.0",org.knopflerfish.servic
+ e.log;provider=paxlogging;version="[1.1.0,2.0.0)",org.ops4j.pax.loggi
+ ng;version="[0.9.5,2.0.0)",org.ops4j.pax.logging.avalon;version="1.5"
+ ,org.ops4j.pax.logging.slf4j;version="1.5",org.ops4j.pax.logging.spi;
+ provider=paxlogging;version="1.5",org.osgi.framework;version="[1.0.0,
+ 2.0.0)",org.osgi.service.cm;version="[1.0.0,2.0.0)",org.osgi.service.
+ event;resolution:=optional;version="[1.0.0,2.0.0)",org.osgi.service.l
+ og;version="[1.3.0,2.0.0)",org.osgi.util.tracker;version="[1.3.0,2.0.
+ 0)",org.slf4j;version="1.5",org.w3c.dom,org.xml.sax,org.xml.sax.helpe
+ rs
+Bundle-SymbolicName: org.ops4j.pax.logging.pax-logging-service
+Bundle-DocURL: http://www.ops4j.org/projects/pax/logging/pax-logging-s
+ ervice
+Embed-Dependency: log4j;inline=true
+Archiver-Version: Plexus Archiver
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-service/pom.properties
+SHA-256-Digest: kP1ZRIYCVIvHqOUc7INdGwJaH2y2/ZgdlH4lYko868I=
+
+Name: pax-logging-service.jar
+SHA-256-Digest: ovJqjt0YK4+5VK9EKKOApLAClx2gjXLUDXSXiZdRMs8=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/org.ops4j.
+ pax.logging.pax-logging-service/pom.xml
+SHA-256-Digest: oBaE4sVOB297g2rhdCuLk90xUF7j5THLFgJIMxJDP34=
+

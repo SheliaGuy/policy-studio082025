@@ -1,0 +1,44 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+<![CDATA[
+<entityStoreData>
+     <entityType name="GetOAuthClientTokenFilter" extends="Filter" abstract="false">
+    <constant name="_version" type="integer" value="3"/>
+    <constant name="class" type="string" value="com.vordel.circuit.oauth.client.GetOAuthClientTokenFilter"/>
+    <componentType name="ConnectionFilter" cardinality="1"/>
+    <field name="profile" type="^OAuthAppProfile" cardinality="?"/>
+    <field name="useExplicit" type="boolean" cardinality="1" default="false"/>
+  </entityType>
+</entityStoreData>
+]]>
+</esImport>
+
+      <migrateEntities>
+        <targetEntity type="GetOAuthClientTokenFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+                        
+function migrate(es, passphrase, e, destStore) {        
+    Trace.always("Migrating GetOAuthClientTokenFilter  \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    var profileRef = e.getReferenceValue("profile");
+    if (profileRef != null || !EntityStore.ES_NULL_PK.equals(profileRef)) {
+        e.setBooleanField("useExplicit", true);
+        es.updateEntity(e);
+    }
+
+    Trace.always("Entity updated");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

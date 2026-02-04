@@ -1,0 +1,11 @@
+---
+type: SSLInterface
+fields:
+  serverCert: /Environment Configuration/Certificate Store/CN=Change this for production
+  caCert: []
+  ciphers: FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA:!SHA1:!SHA256:!SHA384
+  ssloptions:
+  - nosslv2
+  - nosslv3
+  name: 18080
+  port: 18080

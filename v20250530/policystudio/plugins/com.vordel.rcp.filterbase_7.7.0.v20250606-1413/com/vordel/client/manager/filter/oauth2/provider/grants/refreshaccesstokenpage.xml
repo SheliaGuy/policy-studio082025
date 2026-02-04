@@ -1,0 +1,56 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<panel columns="2" span="2">
+			<tabFolder span="2">
+				<tab label="OAUTH_APPLICATION_VALIDATION">
+					<panel>
+						<include resource="applicationvalidationtemplate.xml" />
+					</panel>
+				</tab>
+
+				<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+					<scrollpanel>
+						<panel>
+							<include resource="accesstokengenerationtemplate.xml" />
+							<group label="REFRESH_TOKEN_DETAILS" columns="6" fill="false">
+								<RadioGroupAttribute field="refreshChoice">
+
+									<choice value="NewRefresh" label="GENERATE_NEW_REFRESH"
+										span="2" />
+									<panel span="4" indent="25" columns="4" margin="0,0,0,7" horizontalSpacing="12" fill="false"
+										label="REFRESH_TOKEN_PANEL">
+										<TextAttribute field="refreshTokenExpiresInSecs"
+											label="OAUTH_REFRESH_TOKEN_EXPIRES_IN" required="true" />
+
+										<TextAttribute field="refreshTokenlength"
+											label="OAUTH_REFRESH_TOKEN_LENGTH" required="true" />
+									</panel>
+
+
+									<choice value="NoRefresh" label="DONT_GENERATE_REFRESH"
+										span="2" />
+									<choice value="PreserveRefresh" label="PRESERVE_REFRESH"
+										span="2" />
+								</RadioGroupAttribute>
+
+							</group>
+							<include resource="accesstokenresponsetemplate.xml" />
+						</panel>
+					</scrollpanel>
+				</tab>
+
+				<tab label="OAUTH_MONITORING_SETTINGS">
+					<panel>
+						<include resource="oauthmonitoringtemplate.xml" />
+					</panel>
+				</tab>
+
+			</tabFolder>
+		</panel>
+
+	</panel>
+</ui>

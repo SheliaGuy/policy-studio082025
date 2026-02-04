@@ -1,0 +1,23 @@
+<ui>
+	<panel columns="2" span="2">
+		<NameAttribute />
+		<TextAttribute field="userId" label="AUTHZ_PASSPORT_USERID_LABEL"
+			displayName="AUTHZ_PASSPORT_USERID_DISPLAY_NAME" required="true"
+			environmentalize="true" />
+
+		<TextAttribute field="resource" label="AUTHZ_PASSPORT_RESOURCE_LABEL"
+			displayName="AUTHZ_PASSPORT_RESOURCE_DISPLAY_NAME" required="true"
+			environmentalize="true" />
+
+		<TextAttribute field="action" label="AUTHZ_PASSPORT_ACTION_LABEL"
+			displayName="AUTHZ_PASSPORT_ACTION_DISPLAY_NAME" required="true"
+			environmentalize="true" />
+
+		<SoftRefListAttribute field="passportConn"
+			label="AUTHZ_PASSPORT_REPOSITORY_LABEL" displayName="AUTHZ_PASSPORT_REPOSITORY_DISPLAY_NAME" 
+			refName="name" required="true"
+			src="/[AuthnRepositoryGroup]name=Authentication Repositories/[AuthnRepositoryBaseGroup]/[AuthnRepositoryPassPort]" />
+	</panel>
+
+
+</ui>

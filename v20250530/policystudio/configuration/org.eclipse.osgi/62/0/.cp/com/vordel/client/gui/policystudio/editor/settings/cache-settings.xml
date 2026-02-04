@@ -1,0 +1,13 @@
+<panel columns="2" margin="0,0,0,7">
+    <TextAttribute field="peerProviderClass" label="CACHE_SETTINGS_PEER_PROVIDER_CLASS_LABEL" trackChanges="true"/>
+    <TextAttribute field="peerProviderPropertySeparator" label="CACHE_SETTINGS_PEER_PROVIDER_PROPERTY_SEPERATOR_LABEL" trackChanges="true"/>
+    <TextAttribute field="peerProviderProperties" label="CACHE_SETTINGS_PEER_PROVIDER_PROPERTIES_LABEL" trackChanges="true"/>
+    <TextAttribute field="peerListenerClass" label="CACHE_SETTINGS_PEER_LISTENER_CLASS_LABEL" trackChanges="true"/>
+    <TextAttribute field="peerListenerPropertySeparator" label="CACHE_SETTINGS_PEER_LISTENER_PROPERTY_SEPERATOR_LABEL" trackChanges="true"/>   
+    <TextAttribute field="peerListenerProperties" label="CACHE_SETTINGS_PEER_LISTENER_PROPERTIES_LABEL" trackChanges="true"/>
+    <panel>
+    </panel>
+    <panel>
+        <ButtonAttribute field="notifyCacheReplicators" label="CACHE_SETTINGS_NOTIFY_REPLICATORS_LABEL" trackChanges="true" span="2"/>  
+    </panel>
+</panel>

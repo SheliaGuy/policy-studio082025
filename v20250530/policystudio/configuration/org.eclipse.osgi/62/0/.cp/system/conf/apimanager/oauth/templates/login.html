@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>API Server Sign in</title>
+    <link href="/xlib/dist/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<style media="screen" type="text/css">
+body {
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background-color: #eee;
+}
+
+.form-signin {
+  max-width: 330px;
+  padding: 15px;
+  margin: 0 auto;
+}
+.form-signin .form-signin-heading,
+.form-signin .checkbox {
+  margin-bottom: 10px;
+}
+.form-signin .checkbox {
+  font-weight: normal;
+}
+.form-signin .form-control {
+  position: relative;
+  font-size: 16px;
+  height: auto;
+  padding: 10px;
+  margin: 5px 0 5px 0;
+  -webkit-box-sizing: border-box;
+     -moz-box-sizing: border-box;
+          box-sizing: border-box;
+}
+.form-signin .form-control:focus {
+  z-index: 2;
+}
+.form-signin input[type="text"] {
+  margin-bottom: -1px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.form-signin input[type="password"] {
+  margin-bottom: 10px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.form-signin div{
+  margin-top: 10px;
+}
+
+
+.Ndb, .Odb {
+    font-weight: bold;
+}
+.Ndb {
+    font-size: 12px;
+    height: 31px;
+    line-height: 31px;
+}
+.isa {
+    background-color: #DD4B39;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+    color: #FFFFFF;
+}
+.isA {
+    background-color: #4b79a0;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+    color: #FFFFFF;
+}
+.Y3d {
+    -moz-user-select: none;
+    display: inline-block;
+    font-family: Roboto,arial,sans-serif;
+    outline: medium none;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.Ndb.isa .Ega {
+    background: url("//ssl.gstatic.com/s2/oz/images/sprites/signinbutton-094c03c836f9f91d08b943a90778d34e.png") no-repeat scroll -32px -44px rgba(0, 0, 0, 0);
+    height: 32px;
+    margin-top: -1px;
+    width: 32px;
+}
+
+.Ndb.isA .EgAx {
+    background: url("/images/apigateway_smaller.png") no-repeat scroll rgba(0, 0, 0, 0);
+    height: 32px;
+    margin-top: -1px;
+    width: 32px;
+}
+.isa .Ega {
+    border-color: #BB3F30;
+}
+.Ega {
+    border-right-width: 1px;
+}
+.Ega {
+    border-style: solid;
+    border-width: 0;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.Ndb .tLb {
+    padding: 0 20px;
+}
+.isa .tLb {
+    border-radius: 0 3px 3px 0;
+    display: inline-block;
+}
+.tLb {
+    display: inline-block;
+}
+    </style>
+
+</head>
+  <body>
+
+    <div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <p class="navbar-brand" href="#">Your Company Logo</p>
+        </div>
+        
+      </div>
+    </div> 
+    <div class="container">
+
+      <form class="form-signin" role="form" method="POST" action="/oauth/login" >
+        <h2 class="form-signin-heading" style="text-align:center;">Login</h2>
+        <input type="text" id="UserName" name="UserName" class="form-control" placeholder="Username" required autofocus>
+        <input type="password" id="Passwd" name="Passwd" class="form-control" placeholder="Password" required> 
+        <input type="hidden" name="continue" id="continue" value="${continue.value}" />        
+        <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
+        <div id="errormessage"></div>
+      </form>
+
+      <br/>      
+    </div> 
+    <script type="text/javascript">
+     var hash = document.location.hash;
+     if (hash) {         
+         document.getElementById("errormessage").innerHTML="<div  class='alert alert-danger' role='alert'>Login failed, please try again</div>"; 
+     } else {
+         document.getElementById("errormessage").innerHTML=""; 
+     }
+  </script>
+</body>
+</html>

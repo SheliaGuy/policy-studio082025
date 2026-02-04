@@ -1,0 +1,41 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="OESSecurityRuntimeLoadableModule" extends="NamedLoadableModule">
+        <componentType name="Property" cardinality="*"/>
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.circuit.oracle.oes.SecurityRuntimeLoadableModule"/>
+        <constant name="loadorder" type="integer" value="400"/>
+        <field name="enabled" type="boolean" cardinality="1" default="false"/>
+        <field name="appConfigName" type="string" cardinality="1"/>
+        <field name="configId" type="string" cardinality="1"/>
+        <field name="domainName" type="string" cardinality="1"/>
+		<field name="nameAuthorityDefinition" type="string" cardinality="1"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="OESSecurityRuntimeLoadableModule">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var name = e.getStringValue("name");
+    e.setStringField("appConfigName", name);
+    e.setStringField("name", "OES SSM Settings");
+    es.updateEntity(e);
+    Trace.info("OESSecurityRuntimeLoadableModuleMigrator: appConfigName: " + name);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

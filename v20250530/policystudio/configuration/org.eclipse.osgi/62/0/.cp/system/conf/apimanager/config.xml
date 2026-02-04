@@ -1,0 +1,236 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="138">
+	<exportRoots>
+		<key type='SMTPServerGroup'>
+			<id field='name' value='SMTP Servers'/>
+			<key type='SMTPServer'>
+				<id field='name' value='Portal SMTP'/>
+			</key>
+		</key>
+		<key type='PortalConfiguration'>
+			<id field='name' value='Portal Config'/>
+		</key>
+		<key type='ESConfiguration'>
+			<id field='name' value='Entity Store Configuration'/>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="ESConfiguration" version="42"/>
+		<type name="Entity" version="0"/>
+		<type name="LoadableModule" version="2"/>
+		<type name="NamedLoadableModule" version="0"/>
+		<type name="PortalConfiguration" version="52"/>
+		<type name="RootChild" version="0"/>
+		<type name="SMTPServer" version="1"/>
+		<type name="SMTPServerGroup" version="1"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="SMTPServer">
+        <constant name="_version" type="integer" value="1"/>
+     <field cardinality="1" isKey="true" name="name" type="string"/>
+     <field cardinality="1" name="smtpServer" type="string"/>
+     <field cardinality="1" default="25" name="smtpPort" type="integer"/>
+     <field cardinality="1" default="NONE" name="connectionType" type="string"/>
+     <field name="username" type="string"/>
+     <field cardinality="1" name="password" type="encrypted"/>
+     <field cardinality="1" default="0" name="mailDebugOn" type="string"/>
+	 </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="ESConfiguration">
+        <constant name="_version" type="integer" value="42"/>
+        <!--
+            Give this singleton a key.
+        -->
+        <field isKey="true" name="name" type="string"/>
+        <!--
+            We use this field to verify that the passphrase for the
+            encryped data is synchronized between the server and client, and
+            between multiple invocations of the client
+        -->
+        <field name="passphraseTest" type="encrypted"/>
+        <field name="version" type="string"/>
+        <!-- The product key should never change for the lifetime of the product -->
+        <field name="productKey" type="string"/>
+        <field cardinality="?" name="gitrev" type="string"/>
+        <!--
+            This field contains the typerepo version used to create an EntityStore config.
+        -->
+        <field cardinality="1" name="typerepoVersion" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NamedLoadableModule">
+        <constant name="_version" type="integer" value="0"/>
+		<field cardinality="1" isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedLoadableModule" name="PortalConfiguration">
+    <constant name="_version" type="integer" value="52"/>
+    <constant name="class" type="string" value="com.vordel.apiportal.config.PortalConfiguration"/>
+    <constant name="loadorder" type="integer" value="5000"/>
+
+    <field cardinality="?" name="smtpServer" type="^SMTPServer"/>
+    <field cardinality="?" name="ldapServer" type="^LdapDirectory"/>
+
+    <field default="1" name="useEmbedded" type="boolean"/> <!-- if true, ignore "ldapServer", and assume the embedded solution pack is present. -->
+    <field default="cn=apiadmin,ou=organizations,ou=APIPortal" name="adminDN" type="string"/>
+    <field default="ou=organizations,ou=APIPortal" name="organizationRoot" type="string"/>
+    <field default="ou=APIPortal" name="portalRoot" type="string"/>
+    <field default="ou=organizations" name="orgDn" type="string"/>
+    <field default="Community" name="communityName" type="string"/>
+    <field default="apiadmin" name="adminName" type="string"/>
+    <field default="" name="adminPassword" type="encrypted"/>
+    <field default="apiadmin@localhost" name="adminEmail" type="string"/>
+    <field default="0" name="ldapPort" type="integer"/>
+
+    <field default="" name="latestRestApiVersionUri" type="string"/>
+
+    <field default="AUTO" name="quotaCaching" type="string"/>
+    <field default="30" name="quotaCachingMinWindowSecs" type="integer"/>
+    <field default="ONE" name="quotaReadConsistency" type="string"/>
+    <field default="ONE" name="quotaWriteConsistency" type="string"/>
+    <field default="5000" name="quotaPageSize" type="integer"/>
+	<field cardinality="?" name="quotaCachingDatabase" type="^DbConnection"/>
+
+    <field default="600000" name="vapiEventTTLMs" type="long"/>
+	<field default="0" name="vapiPollerInitialDelayMs" type="long"/>
+    <field default="1000" name="vapiPollerPeriodMs" type="long"/>
+	<field default="5000" name="vapiPollerStopWaitMs" type="long"/>
+	<field default="0" name="vapiNotifierCorePoolSize" type="integer"/>
+	<field default="-1" name="vapiNotifierMaxPoolSize" type="integer"/>
+	<field default="60000" name="vapiNotifierKeepAliveMs" type="long"/>
+	<field default="5000" name="vapiNotifierStopWaitMs" type="long"/>
+	<field default="1" name="lifecycleSchedulerCorePoolSize" type="integer"/>
+    <field default="5000" name="lifecycleSchedulerStopWaitMs" type="long"/>
+    <field default="5000" name="asyncExecutorStopWaitMs" type="long"/>
+
+	<field default="80" name="systemQuotaWarnThresholdPercent" type="integer"/>
+	<field default="80" name="applicationQuotaWarnThresholdPercent" type="integer"/>
+
+	<field default="false" name="excludeApiDeprecatedHeader" type="boolean"/>
+	<field default="false" name="excludeApiRetireTimeHeader" type="boolean"/>
+
+	<field default="" name="oauth2Hostname" type="string"/>
+	<field default="" name="oauth2Port" type="string"/>
+	<field default="/api/oauth/authorize" name="oauth2LoginPath" type="string"/>
+	<field default="/api/oauth/authorize" name="oauth2TokenRequestPath" type="string"/>
+	<field default="/api/oauth/token" name="oauth2TokenPath" type="string"/>
+
+	<field default="false" name="usrprovEnabled" type="boolean"/>
+	<field cardinality="*" name="usrprovAuthNCircuit" type="^FilterCircuit"/>
+	<field cardinality="*" name="usrprovGetUserInfoCircuit" type="^FilterCircuit"/>
+	<field cardinality="*" name="usrprovAccountCreateSuccessCircuit" type="^FilterCircuit"/>
+	<field cardinality="*" name="usrprovAccountCreateFailureCircuit" type="^FilterCircuit"/>
+	<field cardinality="?" name="ssoCalloutPolicy" type="^FilterCircuit"/>
+
+    <field cardinality="*" name="apiregAuthenticationPolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregGlobalRequestPolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregGlobalResponsePolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregRequestPolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregRoutingPolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregResponsePolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregOAuthTokenInfoPolicies" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregFaultHandlerPolicies" type="^FilterCircuit"/>
+    <field cardinality="?" name="promotionCircuit" type="^FilterCircuit"/>
+    <field cardinality="*" name="apiregOAuthTokenStores" type="^AccessTokenPersist"/>
+    <field cardinality="*" name="apiregOAuthClientProfiles" type="^OAuthAppProfile"/>
+
+	<field cardinality="1" default="false" name="metricsStoringEnabled" type="boolean"/>
+	<field cardinality="?" name="dbConn" type="^DbConnection"/>
+    <field cardinality="1" default="Strict" name="cookieSameSite" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedLoadableModule" name="SMTPServerGroup">
+    <constant name="_version" type="integer" value="1"/>
+    <constant name="class" type="string" value="com.vordel.circuit.smtp.SMTPServerGroup"/>
+    <constant name="loadorder" type="integer" value="500"/>
+    <componentType cardinality="*" name="SMTPServer"/>
+  </entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<addOrReplace>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalConfiguration">
+	<fval name="adminDN"><value>cn=apiadmin,ou=organizations,ou=APIPortal</value></fval>
+	<fval name="adminEmail"><value>apiadmin@localhost</value></fval>
+	<fval name="adminName"><value>apiadmin</value></fval>
+	<fval name="adminPassword"><value></value></fval>
+	<fval name="apiregFaultHandlerPolicies">
+		<value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Generated Policies'/><key type='CircuitContainer'><id field='name' value='REST API&apos;s'/><key type='CircuitContainer'><id field='name' value='Templates'/><key type='FilterCircuit'><id field='name' value='Default Fault Handler'/></key></key></key></key>	</value>
+		<value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Generated Policies'/><key type='CircuitContainer'><id field='name' value='REST API&apos;s'/><key type='CircuitContainer'><id field='name' value='Templates'/><key type='FilterCircuit'><id field='name' value='Default GraphQL Fault Handler'/></key></key></key></key>	</value>
+	</fval>
+	<fval name="apiregOAuthTokenStores"><value contentType="reference">
+<key type='OAuth2StoresGroup'><id field='name' value='OAuth2 Stores'/><key type='AccessTokenStoreGroup'><id field='name' value='Access Token Stores'/><key type='AccessTokenPersist'><id field='name' value='OAuth Access Token Store'/></key></key></key>	</value></fval>
+	<fval name="applicationQuotaWarnThresholdPercent"><value>80</value></fval>
+	<fval name="asyncExecutorStopWaitMs"><value>5000</value></fval>
+	<fval name="communityName"><value>Community</value></fval>
+	<fval name="cookieSameSite"><value>Strict</value></fval>
+	<fval name="excludeApiDeprecatedHeader"><value>false</value></fval>
+	<fval name="excludeApiRetireTimeHeader"><value>false</value></fval>
+	<fval name="latestRestApiVersionUri"><value></value></fval>
+	<fval name="ldapPort"><value>0</value></fval>
+	<fval name="lifecycleSchedulerCorePoolSize"><value>1</value></fval>
+	<fval name="lifecycleSchedulerStopWaitMs"><value>5000</value></fval>
+	<fval name="metricsStoringEnabled"><value>false</value></fval>
+	<fval name="name"><value>Portal Config</value></fval>
+	<fval name="oauth2Hostname"><value></value></fval>
+	<fval name="oauth2LoginPath"><value>/api/oauth/authorize</value></fval>
+	<fval name="oauth2Port"><value></value></fval>
+	<fval name="oauth2TokenPath"><value>/api/oauth/token</value></fval>
+	<fval name="oauth2TokenRequestPath"><value>/api/oauth/authorize</value></fval>
+	<fval name="orgDn"><value>ou=organizations</value></fval>
+	<fval name="organizationRoot"><value>ou=organizations,ou=APIPortal</value></fval>
+	<fval name="portalRoot"><value>ou=APIPortal</value></fval>
+	<fval name="quotaCaching"><value>CASSANDRA</value></fval>
+	<fval name="quotaCachingMinWindowSecs"><value>30</value></fval>
+	<fval name="quotaPageSize"><value>5000</value></fval>
+	<fval name="quotaReadConsistency"><value>ONE</value></fval>
+	<fval name="quotaWriteConsistency"><value>ONE</value></fval>
+	<fval name="smtpServer"><value contentType="reference">
+<key type='SMTPServerGroup'><id field='name' value='SMTP Servers'/><key type='SMTPServer'><id field='name' value='Portal SMTP'/></key></key>	</value></fval>
+	<fval name="systemQuotaWarnThresholdPercent"><value>80</value></fval>
+	<fval name="useEmbedded"><value>1</value></fval>
+	<fval name="usrprovAccountCreateFailureCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Identity Provider'/><key type='FilterCircuit'><id field='name' value='Account Creation Failure'/></key></key></key>	</value></fval>
+	<fval name="usrprovAccountCreateSuccessCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Identity Provider'/><key type='FilterCircuit'><id field='name' value='Account Creation Success'/></key></key></key>	</value></fval>
+	<fval name="usrprovAuthNCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Identity Provider'/><key type='CircuitContainer'><id field='name' value='LDAP'/><key type='FilterCircuit'><id field='name' value='Authenticate LDAP Account'/></key></key></key></key>	</value></fval>
+	<fval name="usrprovEnabled"><value>0</value></fval>
+	<fval name="usrprovGetUserInfoCircuit"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='Sample Policies'/><key type='CircuitContainer'><id field='name' value='API Management Identity Provider'/><key type='CircuitContainer'><id field='name' value='LDAP'/><key type='FilterCircuit'><id field='name' value='Retrieve LDAP Account Information'/></key></key></key></key>	</value></fval>
+	<fval name="vapiEventTTLMs"><value>600000</value></fval>
+	<fval name="vapiNotifierCorePoolSize"><value>0</value></fval>
+	<fval name="vapiNotifierKeepAliveMs"><value>60000</value></fval>
+	<fval name="vapiNotifierMaxPoolSize"><value>-1</value></fval>
+	<fval name="vapiNotifierStopWaitMs"><value>5000</value></fval>
+	<fval name="vapiPollerInitialDelayMs"><value>0</value></fval>
+	<fval name="vapiPollerPeriodMs"><value>200</value></fval>
+	<fval name="vapiPollerStopWaitMs"><value>5000</value></fval>
+</entity>
+</addOrReplace>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="SMTPServer">
+	<key type='SMTPServerGroup'>
+		<id field='name' value='SMTP Servers'/>
+	</key>
+	<fval name="connectionType"><value>NONE</value></fval>
+	<fval name="mailDebugOn"><value>0</value></fval>
+	<fval name="name"><value>Portal SMTP</value></fval>
+	<fval name="smtpPort"><value>25</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="SMTPServerGroup">
+	<fval name="name"><value>SMTP Servers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ESConfiguration">
+	<fval name="name"><value>Entity Store Configuration</value></fval>
+	<fval name="passphraseTest"><value>aHR0cDsvL3d3dy52b3JkZWwuY29t</value></fval>
+	<fval name="productKey"><value>VordelGateway</value></fval>
+	<fval name="typerepoVersion"><value>1.42.1</value></fval>
+	<fval name="version"><value>7.7.0</value></fval>
+</entity>
+</entityStoreData>

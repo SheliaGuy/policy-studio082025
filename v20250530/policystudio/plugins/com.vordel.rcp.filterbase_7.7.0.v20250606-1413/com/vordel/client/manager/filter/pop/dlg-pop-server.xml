@@ -1,0 +1,39 @@
+<ui>
+    <validator class="com.vordel.client.manager.filter.pop.PopValidator" />
+
+    <panel>              
+          <panel columns="2" fill="true">                                                              
+                <NameAttribute/>       
+          </panel>      
+        <group label="POP_SERVER_SETTINGS_BORDER" span="1" columns="2" fill="false" margin="0,0,0,7">       
+            <TextAttribute field="popServer" label="POP_SERVER_LABEL" required="true" 
+                    displayName="POP_SERVER_DESC"/>
+            <NumberAttribute field="popPort" label="POP_SERVER_PORT" required="true" 
+                    min="1" max="65535" displayName="POP_SERVER_PORT_DESC"/>
+            
+            <ComboAttribute field="connectionType" label="POP_CLIENT_CONNECTION_LABEL" required="true" 
+                    readOnly="true" displayName="POP_CLIENT_CONNECTION_DESC"
+                    contentSource="com.vordel.client.manager.filter.pop.ConnectionTypeHelper.connectionTypes"/>
+                    
+            <TextAttribute field="username" label="POP_SERVER_USER_NAME" required="true" 
+                    displayName="POP_SERVER_USER_NAME_DESC"/>
+            <PasswordAttribute field="password" label="POP_SERVER_PASSWORD" required="true"/>
+            
+            <NumberAttribute field="pollRateMs" label="POP_POLL_RATE_LABEL" required="true" 
+                    min="1" displayName="POP_POLL_RATE_DISP_NAME"/>
+            
+            <ButtonAttribute field="deleteMessage" span="2" columns="2" label="POP_DELETE_MESSAGE_LABEL" 
+                    required="true" on="1" off="0" />
+                    
+            <ButtonAttribute field="mailDebugOn" span="2" columns="2" label="POP_EMAIL_DEBUG_LABEL" 
+                    required="true" on="1" off="0" />
+        </group>
+          
+        <group label="POP_POLICY_LABEL" span="1" columns="1">
+        
+        	<ReferenceSelector field="filterCircuit" title="POP_CIRCUIT_DISP_NAME" 
+        		selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" required="true" />           
+        </group>
+    </panel>
+    
+</ui>

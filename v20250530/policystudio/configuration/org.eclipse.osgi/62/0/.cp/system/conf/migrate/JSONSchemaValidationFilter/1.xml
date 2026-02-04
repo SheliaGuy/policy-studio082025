@@ -1,0 +1,47 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="JSONSchemaValidationFilter" extends="Filter">
+        <constant name="_version" type="integer" value="1"/>
+        <constant name="class" type="string" value="com.vordel.circuit.schema.JSONSchemaValidationFilter"/>
+        <field name="schemaTypeChosen" type="integer" cardinality="1" default="1"/>
+        <field name="schemaTypeChosen" type="string" cardinality="1" default="USE_JSON_SCHEMA"/>
+        <field name="jsonSchemaRef" type="@JSONSchema" cardinality="?"/>
+        <field name="objectToUse" type="string" cardinality="1" default="" />
+        <field name="storeInMsgAttr" type="string" cardinality="1" default="" />
+    </entityType>
+</entityStoreData>
+ ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="JSONSchemaValidationFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating JSONSchemaValidationFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    var chosen = (e.getIntegerValue("schemaTypeChosen"));
+    if (chosen == 1) {
+        e.setStringField("schemaTypeChosen", "USE_JSON_SCHEMA");
+    } else {
+        e.setStringField("schemaTypeChosen", "USE_JAVA_CLASS");
+    }
+    es.updateEntity(e); 
+    Trace.always("JSONSchemaValidationFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

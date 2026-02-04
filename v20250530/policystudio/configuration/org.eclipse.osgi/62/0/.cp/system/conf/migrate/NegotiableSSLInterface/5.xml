@@ -1,0 +1,61 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="NegotiableSSLInterface">
+          <script>
+     <![CDATA[
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.trace);
+                importPackage(Packages.com.vordel.es.xes);
+                function migrate(es, passphrase, e, destStore) {
+                    // If the ssloptions were the default value of 
+                    // none for version 4, then we wish to keep that default.
+                    // However if no value is set then then load of the typedocs that happens
+                    // at the end of an entity store upgrade will put the new default
+                    // values of "nosslv2" and "nosslv3" in as the new settings
+                    // for "Management HTTPS Interface" in Node Manager.
+                    // Stop that from happening by setting "sslooptions" to "" here
+                    // if there is no current values for "ssloptions".
+                    try {
+                        var ssloptions = e.getStringValue("ssloptions");
+                        var name = e.getStringValue("name");
+                        if (ssloptions == null && name.equals("Management HTTPS Interface")) {
+                            Trace.info("Set ssloptions to blank value for interface '" + name + "'");
+                            e.setStringField("ssloptions", "");
+                            es.updateEntity(e);
+                        }
+                    } catch(err) {            
+                        Trace.error("Error NegotiableSSLInterface upgrading: " +  err.message);
+                    }
+
+                    // Add upgrade warnings for the Upgrade Analysis Tool
+                    var currentCiphers = e.getStringValue("ciphers"); 
+                    var newDefaultCiphers = destStore.getTypeForName("SSLInterface").getFieldType("ciphers").getDefault();
+                    if (currentCiphers != newDefaultCiphers) {
+                        // The new default is FIPS:!SSLv3:!aNULL, but this may change in the future, post 7.5.1
+                        var name = e.getStringValue("name");
+                        var port = e.getStringValue("port");
+
+                        Trace.always("@UPGRADE(@LABEL(Default SSL Ciphers not being used)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL interface '" + name + "' on port '" + port + "', to have the recommended Advanced SSL Ciphers setting of '" + newDefaultCiphers + "'.)@ESPK(" + 
+                                     PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");            
+                    }
+
+                    var currentSslOptions = e.getStringValues("ssloptions");
+                    var newDefaultSslOptions = destStore.getTypeForName("SSLInterface").getFieldType("ssloptions").getDefaults();
+                    for (var i = 0; i < newDefaultSslOptions.size(); i++) {
+                        var newDefaultSslOpt = newDefaultSslOptions.get(i);
+                        if (currentSslOptions == null || !currentSslOptions.contains(newDefaultSslOpt)) {
+                            Trace.always("@UPGRADE(@LABEL(Default SSL Options not being used)@TYPE(SSL_PORT_OPTIONS_CHECK),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL interface '" + name + "' on port '" + port + "', to have the recommended Advanced SSL setting of '" + newDefaultSslOpt + "'.)@ESPK(" + 
+                                         PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");  
+                        }
+                    }
+                }
+ ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

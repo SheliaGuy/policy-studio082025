@@ -1,0 +1,45 @@
+<ui>
+<tabFolder span="2">
+  <tab label="CIRCUIT_ACTIVATION_ATTRS_TAB_TITLE">
+  
+  	<panel columns="2">
+      <NameAttribute />
+      <group label="CIRCUIT_ACTIVATION_GRP_TITLE" span="2" >
+        <TablePage id="REQ_ATTRS_TABLE" 
+            	   type="InputPropertyDefinition"
+          		   dialogClass="com.vordel.client.manager.filter.RequiredAttributeDialog"
+          		   columnProperties="description,name,type,selector" 
+          		   sortColumns="description,name,type,selector"
+          		   columnResources="ATTR_TABLE_COLUMN_NAME,ATTR_TABLE_COLUMN_ATTR_NAME,ATTR_TABLE_COLUMN_TYPE,ATTR_TABLE_COLUMN_VALUE" 
+          	 	   columnWidths="200,200,200,300"
+          		   deleteText="DELETE_ATTR_CONFIRMATION"
+          		   dialog.setFlavor="required_attribute_dialog.xml"
+          		   />
+      </group>
+    </panel>
+  </tab>
+  
+  <tab label="CIRCUIT_ACTIVATION_TM_TAB_TITLE">
+    <panel>
+	  <group label="CIRCUIT_ACTIVATION_TM_SETTINGS_GROUP_LABEL" columns="2" fill="false">
+		<panel fill="true">
+	      <ButtonAttribute field="recordOutboundTxns" 
+	                       label="CIRCUIT_ACTIVATION_TM_RECORD_OUTBOUND_LABEL" 
+	                       trackChanges="true"/>
+	      <ButtonAttribute field="recordCircuitPath" 
+	                       label="CIRCUIT_ACTIVATION_TM_RECORD_CIRCUIT_PATH_LABEL" 
+	                       trackChanges="true"/>
+	    </panel>
+	  </group> 
+	  <group label="CIRCUIT_ACTIVATION_TRACE_SETTINGS_GROUP_LABEL" columns="2" fill="false">
+	    <panel fill="true">
+	      <ComboAttribute field="tracelevel" 
+	                      label="CIRCUIT_ACTIVATION_TM_TRACE_LEVEL" 
+	                      required="true" readOnly="false" trackChanges="true"
+			              contentSource="com.vordel.client.manager.filter.LogLevelHelper.logLevels" />
+		</panel> 
+	  </group>
+	</panel>    
+  </tab>
+</tabFolder>
+</ui>

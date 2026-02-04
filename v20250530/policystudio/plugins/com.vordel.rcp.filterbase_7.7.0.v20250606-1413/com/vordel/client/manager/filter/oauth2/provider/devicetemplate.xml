@@ -1,0 +1,21 @@
+<ui>
+
+		<group span="3" columns="3" label="ACCESS_TOKEN_LOCATION" fill="false">
+			<RadioGroupAttribute field="accessTokenLocation"
+				columns="3">
+
+				<choice value="HEADER" label="IN_HEADER" span="2" />
+				<panel columns="3" fill="true">
+					<ComboAttribute field="authorizationHeaderPrefix"
+						contentSource="com.vordel.client.manager.filter.oauth2.provider.OAuthHeaderTypesHelper.connectionTypes"
+						includeBlank="false" required="true" readOnly="true" />
+
+				</panel>
+				
+	        	<choice value="QUERYSTRING" label="TOKEN_IN_QUERY_STRING" span="2"/>
+	        		 <panel fill="true">
+	        		 	<TextAttribute field="accessTokenLocationQueryString" required="false" />
+	        		 </panel>
+			</RadioGroupAttribute>
+		</group>
+</ui>

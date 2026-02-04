@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+       	<importTypedoc typefile="${basedir}/resources/GenerateSignatureFilter-v5.xml"/>
+		  <migrateEntities>		 		 
+		      <targetEntity
+		            type="GenerateSignatureFilter"
+		            migrator="com.vordel.upgrade.es.fivezero.IntegrityVerifySignatureFilterToV5Migrator"/>
+		  </migrateEntities>      	
+    </upgradeEntityStore> 
+  </target>
+</project>

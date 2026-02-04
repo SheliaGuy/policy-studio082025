@@ -1,0 +1,20 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!--
+  Configuration file for the Entity Store factory.
+-->
+<entityStore>
+  <!--
+    A list of classes which implement the Entity Store API. They must
+    be loaded by the EntityStoreFactory before they are available for
+    client use.
+  -->
+  <providers>
+    <!--
+      Always available providers - absence of these represent a
+      serious problem with the install image:
+    -->
+    <LoadClass name="com.vordel.es.provider.file.FileStore"/>
+    <LoadClass name="com.vordel.es.fed.FederatedEntityStore"/>
+    <LoadClass name="com.axway.gw.es.yaml.YamlEntityStore"/>
+  </providers>
+</entityStore>

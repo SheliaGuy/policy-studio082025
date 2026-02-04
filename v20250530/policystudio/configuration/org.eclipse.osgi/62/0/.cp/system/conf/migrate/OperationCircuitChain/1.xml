@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OperationCircuitChain" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="beforeOperationHooks" />
+          <property name="field.2" value="afterOperationHooks" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

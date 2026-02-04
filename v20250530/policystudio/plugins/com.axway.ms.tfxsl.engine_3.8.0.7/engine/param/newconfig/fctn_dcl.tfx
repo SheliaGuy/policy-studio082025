@@ -1,0 +1,18 @@
+
+# ========================= job steps for TFX test ============================ 
+
+fctnclass=TFX_EDISLAVE
+  sequence=*
+    used_cf=TFX
+    slave=edislave
+    maxslaveload=4
+    max_calls=1
+    nice_prio=0
+    max_retry=0
+    fctncall=$ACTISEDI/lib/convert/tfx_run mode=$(MODE) fd=$(FDE) in=$(INPUT) out=$(OUTPUT) encoding=$(ENCODING) protfile=$PROTFILE resultfile=$RESULT >& $PROTFILE
+	    in_rcclass=OK
+	    rcc_reaction=RETURN
+	    in_rcclass=NOT_OK
+	    rcc_reaction=FAIL
+
+# ========================= End: job steps for TFX test =====================

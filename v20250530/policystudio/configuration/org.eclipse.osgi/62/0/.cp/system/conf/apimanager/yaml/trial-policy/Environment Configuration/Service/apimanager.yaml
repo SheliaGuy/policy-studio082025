@@ -1,0 +1,17 @@
+---
+type: RemoteHost
+fields:
+  alias: apimanager
+  name: apimanager
+  port: 8075
+  allowHTTP11: true
+  verifyServerHostname: false
+  offerTlsServerName: false
+children:
+- type: RoundRobinLbCfg
+  fields:
+    name: 99960f76-7b73-4e03-9e07-5f5e7933c203
+- type: AddressRank
+  fields:
+    rank: 0
+    addresses: localhost:8075

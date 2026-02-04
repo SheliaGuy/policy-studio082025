@@ -1,0 +1,36 @@
+<entityStoreData>    
+	<entityType name="IntegrityVerifySignatureFilter" extends="Filter">
+        <constant name="_version" type="integer" value="1"/>
+		<constant name="class" type="string" value="com.vordel.circuit.sig.IntegrityVerifySignatureFilter"/>
+
+		<field name="actor" type="string" cardinality="?"/>		
+				
+		<field name="sigPosition" type="integer" cardinality="?"/>		    
+		<field name="sigLocation" type="@XPath" cardinality="?"/>	
+				    
+		<field name="signedContent" type="@XPath" cardinality="?"/>	
+        <field name="allAttachmentsSigned" type="boolean" cardinality="1" default="0"/>		    						
+
+		<field name="keyLocation" type="@LdapDirectory" cardinality="?"/>		
+        <field name="verifyingCert" type="@Certificate" cardinality="?"/>
+        <field name="certAttribute" type="string" cardinality="1" default=""/>
+        
+        <field name="defaultDerivedKeyLabel" type="string" cardinality="1" default="WS-SecureConversationWS-SecureConversation"/>
+        <field name="signatureConfirmationType" type="string" cardinality="1" default="none"/>
+        <field name="verifyForAuthentication" type="boolean" cardinality="1" default="0"/>   		       	 		        
+			
+        <field name="algorithmSuite" type="string" cardinality="1"/>
+         		
+        <!-- Override the category to give it a different default -->
+        <field name="category" type="@Category" cardinality="1">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="content-filtering"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+    </entityType>
+</entityStoreData>	

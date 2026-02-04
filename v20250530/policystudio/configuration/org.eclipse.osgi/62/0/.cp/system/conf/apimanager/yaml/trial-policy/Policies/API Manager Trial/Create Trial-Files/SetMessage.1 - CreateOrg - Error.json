@@ -1,0 +1,6 @@
+{
+	"errors": [ {
+		"state": "createOrg",
+		"message": "${stage.error}"
+	} ]
+}

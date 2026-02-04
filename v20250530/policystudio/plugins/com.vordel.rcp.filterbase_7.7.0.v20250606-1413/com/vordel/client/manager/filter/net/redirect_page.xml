@@ -1,0 +1,10 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+    <TextAttribute field="httpResponseStatus" label="REDIRECT_HTTP_STATUS_CODE_LABEL" required="true" />
+    <TextAttribute field="url" label="REDIRECT_URL_LABEL" required="true" />
+    <TextAttribute field="outputContentType" label="REDIRECT_CONTENT_TYPE_LABEL" />
+    <label label="REDIRECT_MESSAGE_BODY_LABEL" />
+    <TextAttribute field="content" multiline="true" vscroll="true" wrap="true" heightHint="300" required="true" span="2"/>
+    </panel>
+</ui>

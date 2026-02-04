@@ -1,0 +1,96 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+        <entityStoreData>
+            <entityType name="TimeFilter" extends="Filter">
+                <constant name="class" type="string" value="com.vordel.circuit.time.TimeFilter" />
+                <constant name="_version" type="integer" value="3"/>
+
+                <field name="timeOfDaySelected" type="boolean" cardinality="1" default="true" />
+
+                <!-- The field timeOption is a string and is used in determining the value
+                        of the checkbox selected in the GUI. We default to USER_TIME with the other
+                        option being OTHER_TIME -->
+                <field name="timeOption" type="string" cardinality="1" default="USER_TIME" />
+
+                <!-- Fields representing the start and end time in hours, minutes and seconds -->
+                <field name="startTimeHour" type="integer" cardinality="1" default="09" />
+                <field name="startTimeMinute" type="integer" cardinality="1" default="00" />
+                <field name="startTimeSecond" type="integer" cardinality="1" default="00" />
+
+                <field name="endTimeHour" type="integer" cardinality="1" default="17" />
+                <field name="endTimeMinute" type="integer" cardinality="1" default="00" />
+                <field name="endTimeSecond" type="integer" cardinality="1" default="00" />
+
+                <!-- Fields representing the 7 days of the week -->
+                <field name="monday" type="boolean" cardinality="1" default="false" />
+                <field name="tuesday" type="boolean" cardinality="1" default="false" />
+                <field name="wednesday" type="boolean" cardinality="1" default="false" />
+                <field name="thursday" type="boolean" cardinality="1" default="false" />
+                <field name="friday" type="boolean" cardinality="1" default="false" />
+                <field name="saturday" type="boolean" cardinality="1" default="false" />
+                <field name="sunday" type="boolean" cardinality="1" default="false" />
+
+                <!-- Fields representing incoming attributes set in a previous filter or message -->
+                <field name="startName" type="string" cardinality="1" default="09:00:00" />
+                <field name="endName" type="string" cardinality="1" default="17:00:00" />
+                <field name="formatName" type="string" cardinality="1" default="HH:mm:ss" />
+                <field name="cronExpression" type="string" cardinality="?" default="* * 9-17 * * ? *" /> 
+                <field name="cronExpressionRef" type="@CronExpression" cardinality="1"/>
+                <field name="allowMessage" type="boolean" cardinality="1" default="false" />
+        </entityType>
+        </entityStoreData>
+        ]]>
+      </esImport>
+      
+      <migrateEntities>
+        <targetEntity type="TimeFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.text);
+
+function migrate(es, passphrase, e) {
+
+   //Get the value of the cronExpression field from the to be updated entity
+   expression  = e.getStringValue("cronExpression");
+   Trace.debug("Cron Expression value is:" +expression);
+   //An auto generated name for this new upgraded entity
+   simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss.SSS");
+   name = "Cron expression from filter: " + e.getStringValue("name") + ", upgraded " + simpleDateFormat.format(new Date());
+   Trace.debug("Cron expression generated name is:" +name);
+  
+   //Create a new Entity and set the field values name and expression to the old entity values 
+   refcron = EntityStoreDelegate.createDefaultedEntity(es, "CronExpression");
+   refcron.setStringField("name", name);
+   refcron.setStringField("expression", expression);
+
+   shkf = new ShorthandKeyFinder(es);
+   grp = shkf.getEntity("/[CronExpressionGroup]");
+   
+   //add the entity to its parent group pk (CronExpressionGroup) in this case 
+   espk = es.addEntity(grp.getPK(), refcron);
+   e.setReferenceField("cronExpressionRef", espk);
+   e.removeField("cronExpression");
+   es.updateEntity(e);
+   TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+function postEntityMigration(es, type) {
+   Trace.info("Removing 'cronExpression' field from TimeFilter type");
+   UpgradeUtils.removeField(es, type, "cronExpression");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

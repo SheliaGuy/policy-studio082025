@@ -1,0 +1,96 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SendToS3BucketFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.text);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating SendToS3BucketFilter from version 1 to version 2");
+    Trace.always("Updating 'awsCredential' (reference field) to be a required field.");
+}
+
+
+function migrate(es, passphrase, e) {
+    filterName = e.getStringValue("name");
+	shkf = new ShorthandKeyFinder(es);
+    //Check if the entity has a value for the field awsCredential
+    awsCredentialPK  = e.getReferenceValue("awsCredential");
+    if (awsCredentialPK.equals(EntityStore.ES_NULL_PK)) {
+        Trace.debug("No AWS credential field set for filter " + filterName);
+        
+	dummyAmazonApiKeyEntity = generateDummyAmazonAPIKeyEntity(es, filterName);
+        Trace.debug("Dummy AWS credentials created");
+        dummyAmazonApiKeyProviderProfileEntity = generateDummyAmazonAPIKeyProviderProfileEntity(shkf);
+        Trace.debug("Dummy APIKeyProviderProfile created");
+
+        dummyAPIKeyProfilePK = es.addEntity(dummyAmazonApiKeyProviderProfileEntity.getPK(), dummyAmazonApiKeyEntity);
+        Trace.debug("Adding dummy AWS credential to profile named " + dummyAmazonApiKeyProviderProfileEntity.getStringValue("name"));
+        //now lets update the filter to use as a reference the dummy amazon api key
+        ppk = PortableESPK.toPortableKey(es, dummyAPIKeyProfilePK);
+        e.setReferenceField("awsCredential", ppk);
+        Trace.debug("Updating reference field awsCrendential to value " + ppk);
+        es.updateEntity(e);
+        TraceEntity.trace(es.getEntity(e.getPK()), Trace.TRACE_DEBUG);
+	Trace.always("@UPGRADE(@LABEL(Amazon AWS filter upgraded)@TYPE(DUMMY_AMAZON_APIKEY_CREATED),@SEVERITY(WARNING),@TEXT(No AWS credential found for filter named '" + filterName + "'. Dummy AWS credential created. Please modify with a valid credential.)@ESPK(" +   PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+    }
+
+	//Check if the entity has a value for the field clientConfiguration
+        awsConfigurationPK  = e.getReferenceValue("clientConfiguration");
+	if (awsConfigurationPK.equals(EntityStore.ES_NULL_PK)) {		
+	defaultConfigEntity = shkf.getEntity("/[AWSSettings]name=Amazon Web Services Settings/[AWSClientConfiguration]name=Default AWS Client Configuration");
+	portableDefaultConfigPk = PortableESPK.toPortableKey(es, defaultConfigEntity.getPK());
+        e.setReferenceField("clientConfiguration", portableDefaultConfigPk);
+        Trace.debug("Updating reference field clientConfiguration to value " + portableDefaultConfigPk);
+        es.updateEntity(e);
+        TraceEntity.trace(es.getEntity(e.getPK()), Trace.TRACE_DEBUG);
+	Trace.always("@UPGRADE(@LABEL(Amazon AWS filter upgraded)@TYPE(DEFAULT_AWS_SETTINGS_CREATED),@SEVERITY(WARNING),@TEXT(No Client Configuration credential found for filter named '" + filterName + "'. It has now been set to the default configuration. Please modify as needed.)@ESPK(" +   PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+    }
+}
+
+function generateDummyAmazonAPIKeyProviderProfileEntity(shkf) {
+    dummyProviderEntity = shkf.getEntity("/[AuthProfilesGroup]name=Auth Profiles/[ApiKeyGroup]name=API Keys/[ApiKeyProviderProfile]name=Dummy Amazon Profile");
+    if (dummyProviderEntity == null) {
+	dummyProviderEntity = EntityStoreDelegate.createDefaultedEntity(shkf.getEntityStore(), "ApiKeyProviderProfile");		
+        dummyProviderEntity.setStringField("name", "Dummy Amazon Profile");    
+        apiKeyGroupEntity = shkf.getEntity("/[AuthProfilesGroup]name=Auth Profiles/[ApiKeyGroup]name=API Keys");
+        pk = shkf.getEntityStore().addEntity(apiKeyGroupEntity.getPK(), dummyProviderEntity);
+        return shkf.getEntityStore().getEntity(pk);
+    }
+    return dummyProviderEntity;
+}
+
+function generateDummyAmazonAPIKeyEntity(es, filterName) {
+    dummyAmazonApiKey = EntityStoreDelegate.createDefaultedEntity(es, "ApiKeyProfile");
+    dummyAmazonApiKey.setStringField("apikey", "AmazonAPIKey");
+    name = "Dummy Amazon APIKey for " + filterName + ", upgraded " + getTimestamp();
+    Trace.always("Generated AWS credential name is :" + name);
+    dummyAmazonApiKey.setStringField("name", name);
+    TraceEntity.trace(dummyAmazonApiKey, Trace.TRACE_DEBUG);
+	return dummyAmazonApiKey;
+}
+
+function getTimestamp() {
+    simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss.SSS");
+    return simpleDateFormat.format(new Date());
+}
+
+function postEntityMigration(es, type) {
+    typeUpgraded = UpgradeUtils.updateField(es, type, "awsCredential", "^ApiKeyProfile", "1", null);
+    Trace.always("Type " + typeUpgraded.getName() + " updated. Field 'awsCredential' cardinality now set to '" + typeUpgraded.getFieldType("awsCredential").getCardinality() + "'");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

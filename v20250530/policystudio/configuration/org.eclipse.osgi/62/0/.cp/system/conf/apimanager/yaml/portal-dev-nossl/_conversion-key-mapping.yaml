@@ -1,0 +1,46 @@
+---
+"-1101671610491738695": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/request-forgotten-pw-failed,*
+"-1245639856884942816": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/login-failed,*
+"-1326405074077204825": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/validation-success,*
+"-1769321183521492538": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)RateLimitFilter.rateLimitOffset
+"-1804590387323250986": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.classnames
+"-2515278388804019832": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3
+"-3051791824869591641": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)RateLimitFilter.rateLimitSize
+"-3086434906038394533": /Environment Configuration/(NetService)Service/(HTTP)Portal Listener/(PortalAPIBroker)/,*
+"-3672863325470175855": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)RateLimitFilter.rateLimitOffset
+"-4722265510325178771": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/reset-forgotten-pw-failed,*
+"-483821454316478164": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(InetInterface)API Portal Port
+"-5518059766636199376": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"-5935272238017037303": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticContent)/dojo,*
+"-6212213861793010460": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)RateLimitFilter.rateLimitSize
+"-6461622357011391762": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2
+"-7010958622195226975": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/registration-success,*
+"-7056842014852062531": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticContent)/docs,*
+"-754688212461147825": /Environment Configuration/(NetService)Service/(HTTP)API Portal
+"-7788252144884016428": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"-7900720370306030939": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"-7912172763145089096": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)UnauthenticatedRateLimitFilter.rateLimitOffset
+"-7951944878750882489": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.packages
+"-8188953590569893032": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*
+"-8323787606276461584": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"-8610914386610099329": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)RateLimitFilter.rateLimitSize
+"-8613536662220121475": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/validation-failed,*
+"-94919512085280527": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/logout,*
+"0": /
+"1259644424885441993": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/request-forgotten-pw-success,*
+"1414687621008829128": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/home,*
+"1830194470597316402": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticContent)/lib,*
+"1907598140027160926": /Environment Configuration/(NetService)Service
+"3251182274550009555": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4
+"3418326464115044769": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)RateLimitFilter.rateLimitOffset
+"3804532477500859702": /Environment Configuration/(NetService)Service/(HTTP)Portal Listener
+"4365874809214974540": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.classnames
+"4552909997318478961": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.packages
+"4690960649856879631": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/password-reset,*
+"4797552501356775987": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.classnames
+"5235705156333386856": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/reset-forgotten-pw-success,*
+"5651506856483157450": /Environment Configuration/(NetService)Service/(HTTP)Portal Listener/(InetInterface)Portal Traffic HTTP Interface
+"5945969179720975961": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticFile)/registration-failed,*
+"7204070733002550140": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)UnauthenticatedRateLimitFilter.rateLimitSize
+"8221707283744532495": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.packages
+"9079788530744918020": /Environment Configuration/(NetService)Service/(HTTP)API Portal/(StaticContent)/,*

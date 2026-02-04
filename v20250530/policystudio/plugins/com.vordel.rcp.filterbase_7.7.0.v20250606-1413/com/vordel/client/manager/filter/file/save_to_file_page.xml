@@ -1,0 +1,6 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+    <include resource="save_to_file_page_anonymous.xml" />
+  </panel>
+</ui>

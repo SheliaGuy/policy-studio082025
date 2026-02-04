@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.ms.tfxsl.base.allIncluded.feature"
+      label="%featureName"
+      version="3.5.0.39"
+      provider-name="%featureVendor">
+
+   <copyright>
+      %copyright
+   </copyright>
+
+   <license>
+      %license
+   </license>
+
+   <url>
+      <discovery label="Axway" url="http://www.axway.com"/>
+   </url>
+
+   <includes
+         id="com.axway.ms.tfxsl.base.feature"
+         version="3.8.0.7"/>
+
+   <includes
+         id="com.axway.graphicalmapping.feature"
+         version="3.13.0.1"/>
+
+   <includes
+         id="com.axway.logging.feature"
+         version="3.13.0.1"/>
+
+   <includes
+         id="com.axway.ms.security.feature"
+         version="3.13.0.1"/>
+
+   <includes
+         id="com.axway.commons.feature"
+         version="3.13.0.1"/>
+
+</feature>

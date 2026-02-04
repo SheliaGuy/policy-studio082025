@@ -1,0 +1,7 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <convert stylesheet="${basedir}/resources/RemoveExpires.xsl"/>   
+    </upgradeEntityStore> 
+  </target>
+</project>

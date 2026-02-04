@@ -1,0 +1,27 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="STSClientFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Selectorize old attribute-based fields 
+  MakeSelectorised.makeSelectorised(es, e, "useKeyMessageAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "binarySecretMessageAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "onBehalfOfMessageAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "onBehalfOfIdentityKeyInfoMessageAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "identityKeyInfoMessageAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "tokenToValidateMessageAttribute");
+  
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

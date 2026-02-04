@@ -1,0 +1,32 @@
+
+# ========================= jobs for TFXSLT2 test =========================================
+
+JOBNAME=A.TFXSLT.EDISLV
+  USED_CF=TFXSLT
+  EVENT_TRIGG=
+  PARAM_FORMAL=STEPFILE ENCODING_IN ENCODING_OUT OUTPUT_ALL TF_FACTORY PARAMFILE TRACE TRACEFILE
+  WAIT_REMOVE_JOB=01:00:00
+  E_COMMENT=Perform a TFXSLT transformation. 
+  COMMENT=Führt eine TFXSLT-Transformation aus. 
+  JOBSTEP=TFXSLT_EDISLAVE STEPFILE=$(STEPFILE) ENCODING_IN=$(ENCODING_IN) ENCODING_OUT=$(ENCODING_OUT) OUTPUT_ALL=$(OUTPUT_ALL) TF_FACTORY=$(TF_FACTORY) INPUT=$(EDIOBJ.COMP.FN) OUTPUT=MKOUTFILE(EDIOBJ.TF.FN,$(EDIOBJ.COMP.FN).tfxslt)
+    background=N
+    max_retry=5
+    retry_delay=5:00
+    appl_messg=N
+    step_sequ=N
+
+JOBNAME=A.TFXSLT.IS
+  USED_CF=TFXSLT
+  EVENT_TRIGG=
+  PARAM_FORMAL=STEPFILE ENCODING_IN ENCODING_OUT OUTPUT_ALL TF_FACTORY PARAMFILE TRACE TRACEFILE
+  WAIT_REMOVE_JOB=01:00:00
+  E_COMMENT=Perform a TFXSLT transformation. 
+  COMMENT=Führt eine TFXSLT-Transformation aus. 
+  JOBSTEP=TFXSLT_IS STEPFILE=$(STEPFILE) ENCODING_IN=$(ENCODING_IN) ENCODING_OUT=$(ENCODING_OUT) OUTPUT_ALL=$(OUTPUT_ALL) TF_FACTORY=$(TF_FACTORY) INPUT=$(EDIOBJ.COMP.FN) OUTPUT=MKOUTFILE(EDIOBJ.TF.FN,$(EDIOBJ.COMP.FN).tfxslt)
+    background=N
+    max_retry=5
+    retry_delay=5:00
+    appl_messg=N
+    step_sequ=N
+
+# ========================= End: jobs for TFXSLT2 test ====================================

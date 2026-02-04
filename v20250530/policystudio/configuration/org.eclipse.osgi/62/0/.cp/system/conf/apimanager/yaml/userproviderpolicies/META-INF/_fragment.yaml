@@ -1,0 +1,57 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /System/Entity Store Configuration
+- /Policies/Sample Policies
+- /Policies/Sample Policies/API Management Identity Provider
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Authenticate Active Directory Account
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Authenticate Active Directory Account/Attribute Authentication
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.role
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.email
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.loginName
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.phone
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.name
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.organization
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.enabled
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email/mail,
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email/Retrieve User Email
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email/cn,
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email/telephoneNumber,
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Retrieve User Email/description,
+- /Policies/Sample Policies/API Management Identity Provider/Active Directory/Retrieve Active Directory Account Information/Set extidentity.description
+- /External Connections/Authentication Repositories
+- /External Connections/Authentication Repositories/LDAP Repositories
+- /External Connections/Authentication Repositories/LDAP Repositories/API Management Sample LDAP Repository
+- /External Connections/LDAP Directories
+- /External Connections/LDAP Directories/API Management Sample Active Directory Connection
+- /Policies/Sample Policies/API Management Identity Provider/Account Creation Success
+- /Policies/Sample Policies/API Management Identity Provider/Account Creation Success/Read Account
+- /Policies/Sample Policies/API Management Identity Provider/Account Creation Success/Trace Account
+- /Policies/Sample Policies/API Management Identity Provider/Account Creation Failure
+- /Policies/Sample Policies/API Management Identity Provider/Account Creation Failure/Trace Error
+- /External Connections/Authentication Repositories/LDAP Repositories/API Management Sample Active Directory Repository
+- /External Connections/LDAP Directories/API Management Sample LDAP Connection
+- /Policies/Sample Policies/API Management Identity Provider/LDAP
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Authenticate LDAP Account
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Authenticate LDAP Account/Attribute Authentication
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.loginName
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.email
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.role
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.organization
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.enabled
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email/cn,
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email/Retrieve User Email
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email/description,
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email/telephoneNumber,
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Retrieve User Email/mail,
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.description
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.name
+- /Policies/Sample Policies/API Management Identity Provider/LDAP/Retrieve LDAP Account Information/Set extidentity.phone

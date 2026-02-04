@@ -1,0 +1,19 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AuthnRepositoryOracleAccessManager">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+    UpgradeUtils.replace(es, e, "location", "${http.request.clientaddr}", "${http.request.clientaddr.getAddress().getHostAddress()}");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

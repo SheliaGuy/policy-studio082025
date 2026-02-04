@@ -1,0 +1,4 @@
+<project>
+<!-- Added "soapVersion" field to distinguish between WSDL operations with the same name, but bound to different
+SOAP WSDL bindings, i.e. SOAP 11 and SOAP 12. -->
+</project>

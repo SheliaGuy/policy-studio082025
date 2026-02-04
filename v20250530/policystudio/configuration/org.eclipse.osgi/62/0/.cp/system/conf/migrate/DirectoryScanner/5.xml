@@ -1,0 +1,70 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="DirectoryScanner" extends="TransportModule">
+        <constant name="_version" type="integer" value="5"/>
+        <constant name="class" type="string" value="com.vordel.dwe.dirscan.DirectoryScanner"/>
+        <constant name="descriptorClass" type="string" value="com.vordel.client.manager.filter.dirscan.DirScannerTransportDescriptor"/>
+        
+        <field name="name" type="string" isKey="true" />
+        <field name="pollRateMs" type="integer" default="60000" isKey="false"/>
+
+        <field name="inDir" type="string" />
+        <field name="inMatchType" type="string" default="EXTENSION" /> <!-- NAME, EXTENSION, REGEX --> 
+        <field name="inPattern" type="string"/>
+        <field name="inPatternName" type="string"/>
+        <field name="inPatternExtension" type="string"/>
+        
+        <field name="sortFiles" type="boolean" default="false" />
+        <field name="sortType" type="string" default="NAME" /> <!-- NAME, NAMECASEINSENSITIVE, EXTENSION, EXTENSIONCASEINSENSITIVE, SIZE, LASTMODIFIED -->
+        <field name="sortDirection" type="string" default="ASCENDING" /> <!-- ASCENDING, DESCENDING -->
+
+        <field name="queueFiles" type="boolean" default="false" />
+        
+        <field name="workDir" type="string"/>
+        <field name="outDir" type="string"/>
+        <field name="inFileType" type="string" default="RAWFILE" /> <!-- RAWFILE, HTTP, EXTENSION, CONTENTTYPE -->
+        <field name="inFileContentType" type="string" />
+        <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+
+        <field name="completionType" type="string" default="NOTHING" /> <!-- NOTHING, DELETE, MOVE -->
+        <field name="completeDir" type="string"/>
+        <field name="outPrefix" type="string"/>
+        <field name="outSuffix" type="string"/>
+    </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="DirectoryScanner">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var completeDir = e.getStringValue("completeDir");
+    
+    Trace.debug("Updating DirectoryScanner completionType = MOVE");
+    
+    if (null != completeDir && completeDir.length() > 0) {
+	e.setStringField("completionType", "MOVE");
+    }
+	    
+    var pattern = e.getStringValue("inPattern");
+    if (null != pattern && pattern.length() > 0) {
+    	Trace.debug("Updating DirectoryScanner inMatchType = REGEX");
+    	e.setStringField("inMatchType", "REGEX");
+    }
+    	
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,12 @@
+<ui>
+	<validator class="com.vordel.client.manager.filter.oauth2.provider.AccessTokenValidator" />
+
+	<panel columns="2">
+		<ReferenceSelector field="tokenStore"
+			selectableTypes="AccessTokenPersist" searches="OAuth2StoresGroup,AccessTokenStoreGroup"
+			label="VERIFY_ACCESS_TOKEN_IN_CACHE" title="SELECT_ACCESS_TOKEN_STORE"
+			required="true" />
+		<include resource="devicetemplate.xml" />
+		<include resource="scopestemplate.xml" />
+	</panel>
+</ui>

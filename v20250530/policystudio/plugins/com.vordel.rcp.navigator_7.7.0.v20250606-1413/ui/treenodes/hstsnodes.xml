@@ -1,0 +1,29 @@
+<treeNodes>
+
+<treeNode>
+	<type name="HSTSProfileGroup" />
+	<childTypes>
+		<type name="HSTSProfile" />
+	</childTypes>
+	<actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.AddHSTSAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="HSTSProfile"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.EditHSTSAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="HSTSProfileGroup"><id field="name" value="HSTS Profiles"/></key>
+	</forEntity>
+	<type name="HSTSProfileGroup"/>
+</seedNode>
+
+</treeNodes>

@@ -1,0 +1,235 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /System/Entity Store Configuration
+- /Policies/Sample Policies
+- /Policies/Sample Policies/API Management Alerts
+- /Policies/Sample Policies/API Management Alerts/API Catalog
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Enable API
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Enable API/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Enable API/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Disable API
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Disable API/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Catalog/Disable API/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Send Alert
+- /Policies/Sample Policies/API Management Alerts/Send Alert/REST Call Success
+- /Policies/Sample Policies/API Management Alerts/Send Alert/Send API Manager Alert
+- /Policies/Sample Policies/API Management Alerts/Send Alert/Send API Manager Alert//Libraries/Default Alert Configuration/API Manager Email Alerts
+- /Policies/Sample Policies/API Management Alerts/Application
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application API Access
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application API Access/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Application Approved
+- /Policies/Sample Policies/API Management Alerts/Application/Application Approved/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Application Approved/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Enable Application/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application Registration
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application Registration/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application Registration/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access Request
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access Request/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access Request/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Approve Application API Access Request/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application/Delete Application
+- /Policies/Sample Policies/API Management Alerts/Application/Delete Application/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Delete Application/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Remove Application API Access
+- /Policies/Sample Policies/API Management Alerts/Application/Remove Application API Access/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application/Remove Application API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Remove Application API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application API Access
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application API Access/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application/Disable Application/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Changed
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Changed/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Changed/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Specific Quota Changed
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Specific Quota Changed/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Specific Quota Changed/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Exceeded
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Exceeded/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Exceeded/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Exceeded
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Exceeded/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Exceeded/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Warning Exceeded
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Warning Exceeded/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/System Quota Warning Exceeded/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Warning Exceeded
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Warning Exceeded/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Quota Warning Exceeded/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Default Quota Changed
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Default Quota Changed/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Quota/Application Default Quota Changed/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Enable Application Developer
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Enable Application Developer/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Enable Application Developer/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Reset Application Developer Password
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Reset Application Developer Password/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Reset Application Developer Password/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Application Developer Approved
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Application Developer Approved/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Application Developer Approved/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Approve Application Developer Registration
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Approve Application Developer Registration/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Approve Application Developer Registration/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Disable Application Developer
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Disable Application Developer/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Disable Application Developer/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Delete Application Developer
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Delete Application Developer/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Developer/Delete Application Developer/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Disable Application Credential
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Disable Application Credential/Switch on Attribute Value
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Disable Application Credential/Switch on Attribute Value/Id-0001522831264414-ffffffffb008fcdd-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Disable Application Credential/Switch on Attribute Value/Id-0001523285873228-ffffffffb9a029e0-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Disable Application Credential/Switch on Attribute Value/Id-0001523285845902-000000001ebe24e4-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Created
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Created/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Created/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Created/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Enabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Enabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Enabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Enabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Disabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Disabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Disabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Disabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Updated
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Updated/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Updated/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Updated/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Deleted
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Deleted/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Deleted/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/APIKey/APIKey Deleted/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Updated
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Updated/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Updated/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Updated/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Deleted
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Deleted/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Deleted/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Deleted/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Enabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Enabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Enabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Enabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Disabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Disabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Disabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Disabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Created
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Created/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Created/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/External/External Credential Created/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Deleted
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Deleted/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Deleted/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Deleted/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Disabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Disabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Disabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Disabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Created
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Created/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Created/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Created/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Updated
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Updated/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Updated/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Updated/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Enabled
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Enabled/Read Application
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Enabled/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/OAuth/OAuth Credential Enabled/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Create Application Credential
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Create Application Credential/Switch on Attribute Value
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Create Application Credential/Switch on Attribute Value/Id-0001523272914344-0000000032813174-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Create Application Credential/Switch on Attribute Value/Id-0001523272943702-0000000062c23855-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Create Application Credential/Switch on Attribute Value/Id-0001522831264414-ffffffffb008fcdd-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Delete Application Credential
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Delete Application Credential/Switch on Attribute Value
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Delete Application Credential/Switch on Attribute Value/Id-0001522831264414-ffffffffb008fcdd-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Delete Application Credential/Switch on Attribute Value/Id-0001523285812848-ffffffff80fb952d-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Delete Application Credential/Switch on Attribute Value/Id-0001523285769171-ffffffffe3bf4ce0-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Update Application Credential
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Update Application Credential/Switch on Attribute Value
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Update Application Credential/Switch on Attribute Value/Id-0001522831264414-ffffffffb008fcdd-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Update Application Credential/Switch on Attribute Value/Id-0001523285969406-000000005b72e6cb-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Update Application Credential/Switch on Attribute Value/Id-0001523285988807-000000004169ae6b-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Enable Application Credential
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Enable Application Credential/Switch on Attribute Value
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Enable Application Credential/Switch on Attribute Value/Id-0001523285931885-0000000032030c35-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Enable Application Credential/Switch on Attribute Value/Id-0001522831264414-ffffffffb008fcdd-1
+- /Policies/Sample Policies/API Management Alerts/Application Credentials/Enable Application Credential/Switch on Attribute Value/Id-0001523285909226-000000000d542e78-1
+- /Server Settings/Mime Types
+- /Server Settings/Mime Types/text/plain
+- /Libraries/Default Alert Configuration
+- /Libraries/Default Alert Configuration/API Manager Email Alerts
+- /Policies/Sample Policies/API Management Alerts/Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Add Organization API Access
+- /Policies/Sample Policies/API Management Alerts/Organization/Add Organization API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Add Organization API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Add Organization API Access/Read Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization API Access
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization API Access/Read Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Disable Organization API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Remove Organization API Access
+- /Policies/Sample Policies/API Management Alerts/Organization/Remove Organization API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Remove Organization API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Remove Organization API Access/Read Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Delete Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Delete Organization/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Delete Organization/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization API Access
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization API Access/Read Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization API Access/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Enable Organization API Access/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/Organization/Create Organization
+- /Policies/Sample Policies/API Management Alerts/Organization/Create Organization/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/Organization/Create Organization/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Registration
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Unpublished
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Unpublished/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Unpublished/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Retired
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Retired/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Retired/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Deprecated
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Deprecated/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Deprecated/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Undeprecated
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Undeprecated/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Undeprecated/Call 'Send Alert'
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Published
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Published/Set Attribute Filter
+- /Policies/Sample Policies/API Management Alerts/API Registration/API Proxy Published/Call 'Send Alert'

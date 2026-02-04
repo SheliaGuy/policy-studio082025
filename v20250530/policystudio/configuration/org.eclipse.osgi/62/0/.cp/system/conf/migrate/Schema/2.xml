@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+		  <migrateEntities>
+		      <targetEntity
+		            type="Schema"
+		            migrator="com.vordel.upgrade.es.fivezero.SchemaURLDecoderMigrator"/>
+		  </migrateEntities>
+     </upgradeEntityStore> 
+  </target>
+</project>

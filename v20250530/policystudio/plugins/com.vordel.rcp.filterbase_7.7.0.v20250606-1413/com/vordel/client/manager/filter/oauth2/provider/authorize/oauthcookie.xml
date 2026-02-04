@@ -1,0 +1,19 @@
+<ui>
+	<group label="TRANSACTION_COOKIE_GROUP_LABEL" columns="2" span="2" fill="false">
+		<TextAttribute field="cookieName" label="COOKIE_NAME_LABEL"
+			required="true" />
+		<TextAttribute field="cookieDomain" label="COOKIE_DOMAIN_LABEL"
+			required="false" />
+		<TextAttribute field="cookiePath" label="COOKIE_PATH_LABEL"
+			required="false" />
+		<LifeTimeAttribute field="cookieMaxAge" label="COOKIE_MAXAGE_LABEL"
+			required="true" />
+		<ButtonAttribute field="cookieSecure" label="COOKIE_SECURE_LABEL"
+			span="2" />
+		<ButtonAttribute field="cookieHttpOnly" label="COOKIE_HTTPONLY_LABEL"
+			span="2" />
+        <ComboAttribute field="cookieSameSite" label="COOKIE_SAMESITE_LABEL"
+            readOnly="true" includeBlank="false"
+            contentSource="com.vordel.client.manager.filter.util.CookieHelper.SAME_SITE_VALUES" required="false"/>
+	</group>
+</ui>

@@ -1,0 +1,11 @@
+<ui>
+	<scrollpanel>
+		<panel>
+			<panel columns="2" fill="false">
+				<NameAttribute />
+				<TextAttribute field="tokenKey" label="OAUTH_TOKEN_ID"
+					required="true" />
+			</panel>
+		</panel>
+	</scrollpanel>
+</ui>

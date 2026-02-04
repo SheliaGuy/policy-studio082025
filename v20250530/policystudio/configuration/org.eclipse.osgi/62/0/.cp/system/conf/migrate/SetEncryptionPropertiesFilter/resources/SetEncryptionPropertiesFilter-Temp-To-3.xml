@@ -1,0 +1,57 @@
+<entityStoreData>
+	<entityType name="SetEncryptionPropertiesFilter" extends="Filter">
+       <constant name="_version" type="integer" value="3"/>
+       <constant name="class" type="string" value="com.vordel.circuit.crypt.SetEncryptionPropertiesFilter"/>
+       <componentType name="KeyInfoFormat" cardinality="1"/> 
+       <field name="nodesToEncrypt" type="@XPath" cardinality="1"/>
+       <field name="encryptNodeType" type="integer" cardinality="1" default="1"/>
+       <field name="encryptionAlgorithm" type="string" cardinality="1" default="http://www.w3.org/2001/04/xmlenc#aes256-cbc"/>
+       <field name="insertTimestamp" type="boolean" cardinality="1" default="0"/>   
+       <field name="insertReferenceList" type="boolean" cardinality="1" default="1"/>   
+       <field name="referenceListActor" type="string" cardinality="?" default="##current##"/>   
+       <field name="recipient" type="@EncryptionRecipient" cardinality="+">
+           <defaultRef>  
+               <key type="EncryptionRecipients">
+                   <id field="name" value="Encryption Recipients"/>
+                   <key type="EncryptionRecipient">
+                       <id field="name" value="Default Recipient"/>
+                   </key>
+               </key>
+            </defaultRef>
+       </field>		
+	   <field name="readableFormat" type="boolean" cardinality="1" default="0"/> 		
+	   <field name="overideEncTypeNodeName" type="string" cardinality="?"/>
+	   <field name="overideEncTypeNodeNamespace" type="string" cardinality="?"/>
+	   <field name="overideEncryptNodeType" type="integer" cardinality="1" default="1"/>
+       <field name="keyWrapAlgorithm" type="string" cardinality="1" default="http://www.w3.org/2001/04/xmlenc#rsa-1_5"/>       
+       <field name="symmetricEncryptionKeyType" type="string" cardinality="1" default="generated" />	         
+       <field name="symmetricKeyAttribute" type="string" cardinality="?" default="symmetric.key" />
+       
+       <field name="includeSymmetricKeyInMessage" type="boolean" cardinality="1" default="1"/>         						              
+       <field name="symmetricKeyEmbedMethod" type="string" cardinality="1" default="6"/>
+       <field name="useDerivedKey" type="boolean" cardinality="1" default="0"/>
+       
+       <!-- start deprecated -->
+	   <field name="usePreviousSymmetricKey" type="boolean" cardinality="1" default="0"/>
+	   <!-- end deprecated -->
+	</entityType>	
+
+<!-- Internationalization for logging / audit trail -->
+  <entity xmlns="http://www.vordel.com/2005/06/24/entityStore" type="InternationalizationFilter">
+    <key type="Internationalization">
+      <id field="name" value="Internationalization Default"/>
+    </key>
+    <fval name="type">
+            <value>SetEncryptionPropertiesFilter</value>
+        </fval>
+    <fval name="logFatal">
+            <value>Error occurred while setting the XML encryption. Error: ${circuit.exception}</value>
+        </fval>
+    <fval name="logFailure">
+            <value>Setting XML encryption properties failed</value>
+        </fval>
+    <fval name="logSuccess">
+            <value>Setting XML encryption properties passed</value>
+        </fval>
+  </entity>				
+</entityStoreData>

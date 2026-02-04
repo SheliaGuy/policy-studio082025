@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Id: 07e54c96-f88c-4c20-a39d-5fdeae855ec4
+Timestamp: 1749219119840
+Format: JAR
+

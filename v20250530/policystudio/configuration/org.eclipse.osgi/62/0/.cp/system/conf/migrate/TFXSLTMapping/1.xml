@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="TFXSLTMapping" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="sourceJsonSchemaRef" />
+          <property name="field.2" value="targetJsonSchemaRef" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

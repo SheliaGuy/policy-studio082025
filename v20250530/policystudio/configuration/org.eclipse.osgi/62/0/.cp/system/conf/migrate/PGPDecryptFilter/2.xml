@@ -1,0 +1,13 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="PGPDecryptFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="signKeyPair" />
+          <property name="field.2" value="signKeyAttribute" />
+          <property name="field.3" value="signKeyPairAliasAttribute" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

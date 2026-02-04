@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="NegotiableSSLInterface">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e, destStore) {
+    // Add warnings for all the HTTPS listeners, notifying users that HSTS is available
+    Trace.always("@UPGRADE(@LABEL(Strict Transport Security feature now available.)@TYPE(HSTS),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL settings by referencing a HSTS profile. See product documentation for more details.)@ESPK(" +
+        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+}
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,7 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+		<ReferenceSelector field="icapServer" selectableTypes="ICAPServer" searches="ICAPServerGroup" label="SERVER_LABEL"
+		      title="CHOOSE_ICAP_SERVER_TITLE" required="true"/>
+	</panel>
+</ui>

@@ -1,0 +1,29 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.cert.KeyPairDialogValidator" />
+  <scrollpanel>
+    <panel columns="2">
+	    <TextAttribute field="alias" label="KEYPAIRS_ALIAS_LABEL" required="true" environmentalize="false"/>
+	    
+	    <group label="KEYPAIRS_KEYS_LABEL" columns="2" span="2" fill="false" margin="0,0,0,7">
+        <TextAttribute field="algorithm" label="KEYPAIRS_ALGORITHM_LABEL"/>
+	      <panel span="2" margin="0">
+          <text label="KEYPAIRS_PUBLICKEY_LABEL" field="publicKey" multiline="true" vscroll="true" wrap="true" heightHint="100" widthHint="350" readOnly="true"/>
+	        <panel columns="2" margin="0">
+	          <text label="KEYPAIRS_FINGERPRINT_LABEL" readOnly="true"/>
+	        </panel>
+		      <panel horizontalAlignment="right" margin="0">
+	          <button label="KEYPAIRS_LOAD_PUBLICKEY_LABEL" tooltip="KEYPAIRS_LOAD_PUBLICKEY_TOOLTIP" />
+	          <binding driver="KEYPAIRS_LOAD_PUBLICKEY_LABEL" class="com.vordel.client.manager.filter.cert.PublicKeyLoadBinding" />
+	        </panel>
+		    </panel>
+	      <panel span="2" margin="0">
+	        <text label="KEYPAIRS_PRIVATEKEY_LABEL" field="privateKey" multiline="true" vscroll="true" wrap="true" heightHint="100" widthHint="350" readOnly="true"/>
+	        <panel horizontalAlignment="right" margin="0">
+	          <button label="KEYPAIRS_LOAD_PRIVATEKEY_LABEL" tooltip="KEYPAIRS_LOAD_PRIVATEKEY_TOOLTIP" />
+	          <binding driver="KEYPAIRS_LOAD_PRIVATEKEY_LABEL" class="com.vordel.client.manager.filter.cert.PrivateKeyLoadBinding"/>
+	        </panel>
+	      </panel>
+	    </group>
+    </panel>
+  </scrollpanel>		
+</ui>

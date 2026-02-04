@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KeyInfoFormat" migrator="com.vordel.upgrade.es.EmptyFieldMigrator">
+          <property name="strType" value="1"/>
+          <property name="keyNameType" value="1"/>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

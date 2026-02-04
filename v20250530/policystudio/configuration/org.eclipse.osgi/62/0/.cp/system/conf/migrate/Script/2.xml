@@ -1,0 +1,43 @@
+<project default="default">
+    <!-- Push some entity instance changes in here -->
+    <target name="default">
+       <upgradeEntityStore>
+             <esImport>
+        <![CDATA[
+        <entityStoreData>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ScriptGroup">
+    <fval name="name"><value>Script Group</value></fval>
+</entity>             	
+<addOrReplace>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore" type="Script">
+	<key type="ScriptGroup">
+		<id field="name" value="Script Group"/>
+	</key>
+	<fval name="script">
+		<value>import com.vordel.trace.Trace;
+
+def invoke(msg)        
+{            
+    Trace.error("This trace statement was generated in javascript!");
+    Trace.debug("This trace statement was generated in javascript!");
+    return true;         
+}
+</value>
+        </fval>
+	<fval name="description">
+            <value>Shows how to call the Vordel trace functionality</value>
+        </fval>
+	<fval name="engineName">
+            <value>groovy</value>
+        </fval>
+	<fval name="name">
+            <value>Trace</value>
+        </fval>
+</entity>
+</addOrReplace>          
+        </entityStoreData>
+        ]]>
+      </esImport>
+       </upgradeEntityStore>    
+    </target>
+</project>

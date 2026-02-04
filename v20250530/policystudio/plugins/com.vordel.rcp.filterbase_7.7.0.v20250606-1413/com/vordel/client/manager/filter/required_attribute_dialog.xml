@@ -1,0 +1,8 @@
+<panel>
+  <group label="CONFIGURE_REQUIRED_ATTR_TITLE" columns="2" >
+    <TextAttribute field="description" label="ATTR_TABLE_COLUMN_NAME" required="true" />
+    <TextAttribute field="name" label="ATTR_TABLE_COLUMN_ATTR_NAME" required="true" readOnly="true"/>
+    <TextAttribute field="type" label="ATTR_TABLE_COLUMN_TYPE" required="true" readOnly="true"/>
+    <TextAttribute field="selector" label="ATTR_TABLE_COLUMN_VALUE" required="true" />
+  </group>
+</panel>

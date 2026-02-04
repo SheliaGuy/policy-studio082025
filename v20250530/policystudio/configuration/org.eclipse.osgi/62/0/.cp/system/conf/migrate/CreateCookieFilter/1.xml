@@ -1,0 +1,102 @@
+<project default="default">
+  <target name="default">
+	  <upgradeEntityStore>
+	<esImport>
+		 <![CDATA[
+		 <entityStoreData>
+		     <entityType name="Cookie" extends="Entity" abstract="false">
+		       <constant name="_version" type="integer" value="1"/>
+		         <field name="headerType" type="string" cardinality="1" default="Set-Cookie"/>
+		         <field name="cookieName" type="string" cardinality="1" default="" isKey="true"/>
+		         <field name="cookieValue" type="string" cardinality="1" default=""/>
+		         <field name="cookieDomain" type="string" cardinality="1" default=""/>
+		         <field name="cookiePath" type="string" cardinality="1" default=""/>
+		         <field name="cookieMaxAge" type="string" cardinality="1" default=""/>
+		         <field name="cookieExpires" type="string" cardinality="1" default=""/>
+		         <field name="cookieSecure" type="boolean" cardinality="1" default="false"/>
+		         <field name="cookieHttpOnly" type="boolean" cardinality="1" default="false"/>
+		         <field name="name" type="string" cardinality="1" default="CookieDetails"/>
+		     </entityType>
+
+		     <entityType name="CreateCookieFilter" extends="Filter">
+		       <constant name="class" type="string" value="com.vordel.circuit.cookie.CreateCookieFilter"/>
+		       <constant name="_version" type="integer" value="1"/>
+		       <componentType cardinality="1" name="Cookie"/>
+		 
+		       <field name="headerType" type="string" cardinality="?" default="Set-Cookie"/>
+		       <field name="cookieName" type="string" cardinality="?" default=""/>
+		       <field name="cookieValue" type="string" cardinality="?" default=""/>
+		       <field name="cookieDomain" type="string" cardinality="?" default=""/>
+		       <field name="cookiePath" type="string" cardinality="?" default=""/>
+		       <field name="cookieMaxAge" type="string" cardinality="?" default=""/>
+		       <field name="cookieExpires" type="string" cardinality="?" default=""/>
+		       <field name="cookieSecure" type="boolean" cardinality="?" default="false"/>
+		       <field name="cookieHttpOnly" type="boolean" cardinality="?" default="false"/>
+	             </entityType> 
+	       </entityStoreData>
+			 ]]>
+		 </esImport> 
+		 <migrateEntities>
+        <targetEntity type="CreateCookieFilter">
+          <script>
+         	<![CDATA[
+	
+	importPackage(Packages.org.apache.commons.lang);
+	importPackage(Packages.com.vordel.trace);
+	importPackage(Packages.com.vordel.upgrade.es);
+	importPackage(Packages.com.vordel.es);
+	importPackage(Packages.com.vordel.es.xes);
+	importPackage(Packages.com.vordel.es.util);
+
+	function migrate(es, passphrase, e, destStore) {    
+	 Trace.always("Migrating CreateCookieFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+	 es.addEntity(e.getPK(), createCookieEntity(es, e));
+	 removeOldCookieFields(e);
+	 es.updateEntity(e);
+	 var updatedEntity = es.getEntity(e.getPK());
+	 TraceEntity.trace(updatedEntity, Trace.TRACE_DEBUG);
+	 Trace.always("CreateCookieFilter entity updated");
+	 }
+
+	 function removeOldCookieFields(e) {
+	 //remove cookie entity fields from CreateCookieFilter
+             e.removeField("headerType");
+             e.removeField("cookieName");
+             e.removeField("cookieValue");
+             e.removeField("cookieDomain");
+             e.removeField("cookiePath");
+             e.removeField("cookieMaxAge");
+             e.removeField("cookieExpires");
+             e.removeField("cookieSecure");
+	     e.removeField("cookieHttpOnly");
+	 }
+
+	 function createCookieEntity(es, e) {
+             //Copy values from original and instantiate new Cookie entity
+	     var type = es.getTypeForName("Cookie");
+	     var cookieEntity = new Entity(type);
+             cookieEntity.setStringField("cookieName", e.getStringValue("cookieName"));
+             cookieEntity.setStringField("headerType", e.getStringValue("headerType"));
+             cookieEntity.setStringField("cookieValue", e.getStringValue("cookieValue"));
+             cookieEntity.setStringField("cookieDomain", e.getStringValue("cookieDomain"));
+             cookieEntity.setStringField("cookiePath", e.getStringValue("cookiePath"));
+             cookieEntity.setStringField("cookieMaxAge", e.getStringValue("cookieMaxAge"));
+             cookieEntity.setStringField("cookieExpires", e.getStringValue("cookieExpires"));
+             cookieEntity.setBooleanField("cookieSecure", e.getBooleanValue("cookieSecure"));
+	     cookieEntity.setBooleanField("cookieHttpOnly", e.getBooleanValue("cookieHttpOnly"));
+             cookieEntity.setStringField("name", "Cookie Details");
+	     return cookieEntity;
+	 }
+    
+	 function postEntityMigration(es, type) {
+	    var fieldsForRemoval = ["cookieName", "headerType", "cookieValue", "cookieDomain", "cookiePath", "cookieMaxAge", "cookieExpires", "cookieSecure", "cookieHttpOnly"];
+	    UpgradeUtils.removeFields(es, type, fieldsForRemoval);
+        }
+   ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+	  
+    </upgradeEntityStore>
+  </target>
+</project>

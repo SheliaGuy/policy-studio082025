@@ -1,0 +1,8 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[AuthnRepositoryGroup]**/[AuthnRepositoryPDGroup]**"/>
+      <removeEntityType productcondition="VordelNodeManager,OracleNodeManager" entitytypes="AuthnRepositoryPDGroup"/>
+    </upgradeEntityStore>
+  </target>
+</project>

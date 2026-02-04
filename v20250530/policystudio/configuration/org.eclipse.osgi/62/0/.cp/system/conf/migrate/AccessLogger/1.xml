@@ -1,0 +1,54 @@
+<!--
+Remove 'enabled' field from AccessLogger entity & type.  This field isn't
+needed, as child AccessLoggerFile already has an 'enabled' field.
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AccessLogger">
+          <script>
+            <![CDATA[
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.es);
+    
+    function preEntityMigration(es, type) {
+        Trace.always("Migrating AccessLogger from version 0 to version 1");
+        Trace.always("Downgrading cardinality of 'enabled' field prior to removal");
+        UpgradeUtils.updateField(es, type, "enabled", "string", "?", "false");
+    }
+
+    function migrate(es, passphrase, accessLoggerE, destStore) {
+        // If enabled=false, access logging is currently disabled so
+        // make sure enabled=false for child AccessLoggerFile too
+        var accessLoggerEnabled = accessLoggerE.getBooleanValue("enabled");
+        if (!accessLoggerEnabled) {
+            var accessLoggerFileT = es.getTypeForName("AccessLoggerFile");
+            var accessLoggerFilePks = es.findChildren(accessLoggerE.getPK(), null, accessLoggerFileT).toArray();
+            if (accessLoggerFilePks.length > 0) {
+                var accessLoggerFileE = es.getEntity(accessLoggerFilePks[0]);
+                var accessLoggerFileEnabled = accessLoggerFileE.getBooleanValue("enabled");
+                if (accessLoggerFileEnabled) {
+                    Trace.always("Setting enabled=false for child AccessLoggerFile");
+                    accessLoggerFileE.setBooleanField("enabled", false);
+                    es.updateEntity(accessLoggerFileE);
+                }
+            }
+        }
+        Trace.always("Removing 'enabled' field from AccessLogger entity");
+        accessLoggerE.removeField("enabled");
+        es.updateEntity(accessLoggerE);
+    }
+ 
+    function postEntityMigration(es, type) {
+        Trace.always("Removing 'enabled' field from AccessLogger type");
+        UpgradeUtils.removeField(es, type, "enabled");
+    }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

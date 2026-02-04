@@ -1,0 +1,20 @@
+<ui>
+	<panel columns="3" fill="false">
+		<ReferenceSelector field="tokenStore"
+			selectableTypes="AccessTokenPersist" searches="OAuth2StoresGroup,AccessTokenStoreGroup"
+			label="OAUTH_CACHE_ACCESS_TOKEN" title="OAUTH_CACHE_ACCESS_TOKEN"
+			required="true" />
+
+	</panel>
+
+	<group label="ACCESS_TOKEN_DETAILS" fill="false">
+		<panel columns="6" margin="0,0,0,10" horizontalSpacing="12">
+			<TextAttribute field="accessTokenExpiresInSecs" label="OAUTH_ACCESS_TOKEN_EXPIRES_IN"
+				required="true" />
+			<TextAttribute field="accessTokenlength" label="OAUTH_ACCESS_TOKEN_LENGTH"
+				required="true" />
+			<TextAttribute field="accessTokenType" label="ACCESS_TOKEN_TYPE"
+				required="true" />
+		</panel>
+	</group>
+</ui>

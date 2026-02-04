@@ -1,0 +1,57 @@
+<ui>
+  <panel>
+    <panel margin="0" label="TAB">
+      <tabFolder>     
+        <tab label="STATIC_CONTENT_GENERAL_TAB">
+          <panel columns="3" fill="false">
+             <TextAttribute field="uriprefix" label="STATIC_CONTENT_DIALOG_URI_LABEL" required="true" displayName="STATIC_CONTENT_URI_DISPLAY_NAME" widthHint="300" environmentalize="false"/>
+             <!--  Dummy panel -->
+             <panel fill="false"></panel>
+             
+             <TextAttribute field="fileSystemPath" label="STATIC_CONTENT_DIALOG_FILE_PATH_LABEL" required="true" displayName="STATIC_CONTENT_DIALOG_FILE_PATH_DISPLAY_NAME" widthHint="300"/>
+             <button image="browse" label="STATIC_CONTENT_FOLDER_BROWSE_TIP" tooltip="STATIC_CONTENT_FOLDER_BROWSE_TIP" />
+             <binding driver="STATIC_CONTENT_FOLDER_BROWSE_TIP" class="com.vordel.client.manager.filter.host.StaticContentFolderBinding" />
+             
+             <TextAttribute field="indexfile" label="STATIC_CONTENT_DIALOG_INDEX_LABEL" widthHint="300"/>
+             <panel span="3" margin="5,0,0,0">
+               <ButtonAttribute field="generateIndex" label="STATIC_CONTENT_DIALOG_DIRECTORY_LISTINGS"/>
+             </panel>
+            <panel span="3" fill="false">
+	          <label label="STATIC_CONTENT_HEADERS_LABEL" widthHint="100"></label>
+              <TablePage id="REQ_HEADERS_TABLE" 
+                         type="Property"
+                         dialogClass="com.vordel.client.manager.filter.host.StaticContentHeaderDialog"
+                         columnProperties="name,value" 
+                         sortColumns="name,value"
+                         columnResources="STATIC_CONTENT_HEADER_NAME_COLUMN,STATIC_CONTENT_HEADER_VALUE_COLUMN" 
+                         columnWidths="200,200"
+                         deleteText="STATIC_CONTENT_DELETE_SELECTED_HEADER_CONFIRM"
+                         dialog.setFlavor="static_content_header_dlg.xml"
+                         widthHint="400"
+                         />
+            </panel>
+          </panel>
+        </tab>
+        <tab label="FIREWALL_DIALOG_AUDIT_PAGE">
+          <panel>
+            <ui>
+              <group label="LOG_INCLUDE_IN_TRAFFIC_MONITORING_LOG_GROUP" coluns="2" fill="false">
+                <ButtonAttribute field="trafficMonitoringEnabled" label="LOG_INCLUDE_IN_TRAFFIC_MONITORING_LOG" span="2" />
+              </group>
+            </ui>
+          </panel>
+        </tab>
+        <tab label="HTTPMETHOD_TAB">
+          <panel>
+            <include resource="http_method_tab.xml" />
+          </panel>
+        </tab>
+        <tab label="CORS_TAB">
+			<panel>
+            	<include resource="cors_tab.xml" />
+			</panel>
+        </tab>
+      </tabFolder>
+    </panel>
+  </panel>
+</ui>

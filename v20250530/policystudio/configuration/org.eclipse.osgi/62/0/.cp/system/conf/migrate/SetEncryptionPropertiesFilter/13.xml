@@ -1,0 +1,22 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SetEncryptionPropertiesFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Get the value of the extractNodeListAttributeName field from the entity to be updated 
+  MakeSelectorised.makeSelectorised(es, e, "extractNodeListAttributeName");
+  MakeSelectorised.makeSelectorised(es, e, "symmetricKeyAttribute");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

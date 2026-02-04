@@ -1,0 +1,140 @@
+
+<!--
+    Upgrade OAuth REST API Servlet Application
+-->
+<project default="default">
+<target name="default">
+    <upgradeEntityStore>
+        <esimport>
+        <![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Property">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field name="value" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="URIHandler">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+		<field cardinality="1" default="" isKey="true" name="uriprefix" type="string"/>
+        <field cardinality="1" default="*" isKey="true" name="httpMethod" type="string"/>
+    	<field cardinality="1" default="LONGEST" name="pathMatching" type="string"/> <!-- EXACT, LONGEST -->
+        <field cardinality="?" default="-1" name="corsProfile" type="@CORS"/>
+    	<field cardinality="1" default="HTTP" name="corsUsage" type="string"/> <!-- HTTP, URIHANDLER -->
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="ServletApplication">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Servlet"/>
+		<field default="300" name="sessiontimeoutSeconds" type="integer"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Servlet">
+        <constant name="_version" type="integer" value="0"/>
+    <componentType name="Property"/>
+    <field isKey="true" name="uri" type="string"/>
+    <field name="class" type="string"/>
+    <field default="Anonymous" name="name" type="string"/>
+  </entityType>
+</entityStoreData>
+        ]]>
+        </esimport>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1"/>
+        <migrateEntities>
+          <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services"> 
+            <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+        Trace.info("Adding v1.1 rest interface to '"+PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+"'...");
+        try{
+            var pConfType = es.getTypeForName("PortalConfiguration"); 
+        }catch(err){
+            Trace.info("Portal Not Deployed");
+        }
+
+        var shkf = new ShorthandKeyFinder(es);
+        var ent;
+        var prp2String = "com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory";
+        var prp3String = "com.vordel.common.apiserver.rest";
+        var prp4String = prp3String; //used to create v1.0 servlet if not available
+        if (pConfType) {
+            Trace.info("Portal Deployed");
+            prp2String = "com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory,com.vordel.apiportal.api.filter.LicenseCheckFilterFactory,com.vordel.apiportal.api.filter.AlertingFilterFactory";
+            prp3String = "com.vordel.apiportal.api.portal.vbase,com.vordel.apiportal.api.portal.v1_1,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers";
+            prp4String = "com.vordel.apiportal.api.portal.v1,com.vordel.apiportal.api.discovery.v1";    
+            ent = shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/");
+        }else{
+            ent = shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\\/,httpMethod=*/[ServletApplication]uriprefix=\\/api\\/portal\\/");
+        }
+
+        //if ent is not present it should be added as this may be config from < 7.2
+        if(ent ===  null){
+            Trace.info("OAuth Listener does not have correct Servlet definition, add before continuing");
+            var baseEnt = shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\\/,httpMethod=*");
+            
+            if(baseEnt !== null){
+                
+                //add static content too
+                var type = es.getTypeForName("StaticContent");
+                var st = EntityStoreDelegate.createDefaultedEntity(es, type);
+                st.setStringField("uriprefix", "/");
+                st.setStringField("indexfile", "index.html");
+                st.setStringField("fileSystemPath", "$VDISTDIR/webapps/apiportal/");
+                var contentEnt = es.addEntity(baseEnt.getPK(), st);
+                
+                //add servlet application
+                type = es.getTypeForName("ServletApplication");
+                var st2 = EntityStoreDelegate.createDefaultedEntity(es, type);
+                st2.setStringField("uriprefix", "/api/portal/");
+                ent = es.addEntity(baseEnt.getPK(), st2);
+                es.updateEntity(baseEnt);
+                ent = shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\\/,httpMethod=*/[ServletApplication]uriprefix=\\/api\\/portal\\/");
+                create(es, ent, "v1.0", prp2String, prp3String);
+            }else{
+                Trace.info("Failed to locate OAuth 2.0 Services interface");
+            }
+        }
+        if(ent !== null){
+            create(es, ent, "v1.1", prp2String, prp3String);
+        }else{
+            Trace.debug("OAuth api entity not present for upgrade - skipping");
+        }
+}
+
+function create(es, ent, uri, prp2Value, prp3Value) {
+    var type = es.getTypeForName("Servlet");
+    var st = EntityStoreDelegate.createDefaultedEntity(es, type);
+    st.setStringField("name", "API Server");
+    st.setStringField("uri", uri);
+    st.setStringField("class", "com.sun.jersey.spi.container.servlet.ServletContainer");
+    prpType = es.getTypeForName("Property");
+    var prp1 = EntityStoreDelegate.createDefaultedEntity(es, prpType);
+    prp1.setStringField("name","com.sun.jersey.api.json.POJOMappingFeature");
+    prp1.setStringField("value", "true");
+    var prp2 = EntityStoreDelegate.createDefaultedEntity(es, prpType);
+    prp2.setStringField("name","com.sun.jersey.spi.container.ResourceFilters");
+    prp2.setStringField("value", prp2Value);
+    var prp3 = EntityStoreDelegate.createDefaultedEntity(es, prpType);
+    prp3.setStringField("name","com.sun.jersey.config.property.packages");
+    prp3.setStringField("value", prp3Value);
+    espk = es.addEntity(ent.getPK(), st);
+    es.addEntity(espk, prp1);
+    es.addEntity(espk, prp2);
+    es.addEntity(espk, prp3);
+    //update entity
+    es.updateEntity(ent);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

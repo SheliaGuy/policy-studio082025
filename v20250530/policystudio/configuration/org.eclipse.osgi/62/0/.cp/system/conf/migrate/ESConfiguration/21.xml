@@ -1,0 +1,18 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore productCondition="VordelGateway, OracleGateway">
+         <migrateEntities>
+           <targetEntity type="ESConfiguration">
+             <script>
+               <![CDATA[
+                 importPackage(Packages.com.vordel.trace);
+                 function migrate(es, passphrase, e) {
+                     Trace.always("@UPGRADE(@LABEL(Cassandra settings)@TYPE(CASSANDRA_SETTINGS),@SEVERITY(WARNING),@DESC(Ensure Cassandra connection details are correct)@ESPK(/[CassandraSettings]name=Cassandra Settings))");
+                 }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+    </target>
+</project>

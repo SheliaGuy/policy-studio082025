@@ -1,0 +1,14 @@
+<ui>
+	<panel columns="2">
+   		<label label="CORS_USAGE_LABEL"/>
+		<RadioGroupAttribute field="corsUsage" columns="2">
+		  <choice value="HTTP" label="CORS_USAGE_HTTP_LABEL"/>
+		  <choice value="URIHANDLER" label="CORS_USAGE_OVERRIDE_LABEL" />
+		</RadioGroupAttribute>
+	
+      	<panel label="CORS_PANEL" span="2" margin="0" columns="3">
+			<ReferenceSelector field="corsProfile" selectableTypes="CORS" searches="CORSGroup" label="CORS_PROFILE_LABEL" title="CORS_PROFILE_TITLE"/>
+	    </panel>
+		<binding driver="CORS_USAGE_OVERRIDE_LABEL" driven="CORS_PANEL" class="com.vordel.client.ui.declarative.Enabler"/>                              
+	</panel>
+</ui>

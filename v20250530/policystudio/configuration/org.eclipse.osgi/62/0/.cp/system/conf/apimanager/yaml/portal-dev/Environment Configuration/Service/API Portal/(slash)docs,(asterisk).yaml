@@ -1,0 +1,5 @@
+---
+type: StaticContent
+fields:
+  fileSystemPath: $VORDEL_ROOT/docs/
+  uriprefix: /docs

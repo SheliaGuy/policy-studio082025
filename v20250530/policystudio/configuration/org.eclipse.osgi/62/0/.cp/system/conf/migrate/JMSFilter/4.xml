@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+		<targetEntity type="JMSFilter" migrator="com.vordel.upgrade.es.EmptyFieldMigrator">
+		  <property name="responseTimeoutMs" value="0"/>
+		</targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

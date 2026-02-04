@@ -1,0 +1,19 @@
+<treeNodes>
+
+<treeNode>
+    <type name="CronExpressionGroup"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="CronExpressionGroup"><id field="name" value="Cron Expression Library"/></key>
+	</forEntity>
+	<type name="CronExpressionGroup"/>
+</seedNode>
+
+</treeNodes>

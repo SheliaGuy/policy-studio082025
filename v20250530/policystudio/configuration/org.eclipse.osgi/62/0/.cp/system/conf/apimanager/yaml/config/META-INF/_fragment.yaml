@@ -1,0 +1,11 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /External Connections/SMTP Servers
+- /External Connections/SMTP Servers/Portal SMTP
+- /System/Entity Store Configuration
+addOrReplace:
+- /Server Settings/Portal Config

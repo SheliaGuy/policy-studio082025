@@ -1,0 +1,69 @@
+<ui>
+	<validator class="com.vordel.client.manager.filter.pgp.PGPDecryptVerifyFilterPageValidator" />
+	<panel columns="2">
+		<NameAttribute />
+		<panel span="2" fill="false" margin="0,0,0,7">
+  	  		   	<panel margin="0,0,0,7">
+  	  		   	    <ButtonAttribute field="decrypt" label="DECRYPT_OPTION" span="2"/>
+  	  		   	    <panel label="DEC_KEY_PANEL" margin="0,0,0,7">
+						<group label="DECRYPT_PRIVATE_DESCRIPTION_LABEL">
+							<RadioGroupAttribute field="privateKeyLocation" fill="false" columns="2">
+								<choice value="0" label="DECRYPT_PRIVATE_KEY_STORE_LABEL" columns="2"/>
+								<panel margin="0,0,0,7">
+									<ReferenceSelector field="keyPair" type="PGPKeyPair" title="DECRYPT_PRIVATE_KEY_STORE_LABEL"
+											selectableTypes="PGPKeyPair" searches="PGPKeyPairs" required="false" />        
+								</panel>              
+								<choice value="1" label="DECRYPT_PRIVATE_KEY_ALIAS_ATTRIBUTE_LABEL" columns="2" />
+								<panel margin="0,0,0,7">
+									<TextAttribute field="keyPairAliasAttribute" required="false" />    
+								</panel>
+								<choice value="2" label="DECRYPT_PRIVATE_KEY_ATTRIBUTE_LABEL" columns="2" />
+								<panel margin="0,0,0,7">
+									<TextAttribute field="privateKeyAttribute" required="false"  />      
+								</panel>  
+							</RadioGroupAttribute>
+						</group>
+					</panel>
+					<ButtonAttribute field="verify" label="VERIFY_OPTION" span="2"/>
+					<panel label="SIGN_KEY_PANEL">
+						<group label="VERIFY_PUBLIC_DESCRIPTION_LABEL" fill="false">
+						    <RadioGroupAttribute field="signKeyLocation" fill="false" columns="2">
+								<choice value="0" label="SIGN_PUBLIC_KEY_STORE_LABEL" columns="2"/>
+								<panel margin="0,0,0,7">
+									<ReferenceSelector field="signKeyPair" type="PGPKeyPair" title="SIGN_PUBLIC_KEY_STORE_LABEL"
+												selectableTypes="PGPKeyPair" searches="PGPKeyPairs" required="false" />        
+								</panel>              
+								<choice value="1" label="SIGN_PRIVATE_KEY_ALIAS_ATTRIBUTE_LABEL"  columns="2"/>
+								<panel margin="0,0,0,7">
+									<TextAttribute field="signKeyPairAliasAttribute" required="false" />   
+								</panel>
+								<choice value="2" label="SIGN_PRIVATE_KEY_ATTRIBUTE_LABEL"  columns="2"/>
+								<panel margin="0,0,0,7">
+									<TextAttribute field="signKeyAttribute" required="false" />  
+								</panel>
+							</RadioGroupAttribute>
+						</group>
+					</panel>
+					<panel label="SIGN_METHOD_PANEL">
+						<group label="SIGN_METHOD_DESCRIPTION_LABEL" fill="false" span="2">
+							<RadioGroupAttribute field="signMethod" columns="3">
+								<choice value="0" label="SIGN_FULLSIGN_OUTPUT_LABEL" />
+								<choice value="1" label="SIGN_CLEAR_OUTPUT_LABEL"  />
+								<choice value="2" label="SIGN_DETACHED_OUTPUT_LABEL" />
+							</RadioGroupAttribute>
+						</group>						
+					</panel>
+					<panel label="PASS_PANEL">
+					    <group label="DECRYPT_PASS_DESCRIPTION" fill="false" span="2">
+						 <RadioGroupAttribute field="signMethodTwoPass" columns="3">
+							<choice value="0" label="PGP_OPTION_DECRYPT_SIGN_ONEPASS"  />
+							<choice value="1" label="PGP_OPTION_DECRYPT_SIGN_TWOPASS"  />							
+						 </RadioGroupAttribute>
+						 <ButtonAttribute field="failDecryptNoSignature" label="PGP_FAIL_DECRYPT_NO_SIGNATURE" span="2"/>
+						 </group>
+					</panel>
+			    </panel>
+			    <TextAttribute field="contentType" label="DECRYPT_CONTENT_TYPE_LABEL" required="true" />
+		</panel>
+	</panel>
+</ui>

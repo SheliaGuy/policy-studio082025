@@ -1,0 +1,42 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="OPDbConfig">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Traffic Monitor Configuration from version 9 to version 10");
+    Trace.always("Removing 'maxDbSize', 'maxEntries' and 'maxAge' (long fields) as they are no longer required.");
+    
+    // Downgrade the cardinality so we can remove the field
+    type = UpgradeUtils.updateField(es, type, "maxDbSize", "long", "?", "1073741824");
+    type = UpgradeUtils.updateField(es, type, "maxEntries", "long", "?", "1000000");
+    type = UpgradeUtils.updateField(es, type, "maxAge", "long", "?", "432000000");
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    e.removeField("maxDbSize");
+    e.removeField("maxEntries");
+    e.removeField("maxAge");
+    es.updateEntity(e);
+
+    Trace.always("Traffic Monitor Configuration updated.");
+}
+
+function postEntityMigration(es, type) {
+    var fields = [ "maxDbSize", "maxEntries", "maxAge"];
+    UpgradeUtils.removeFields(es, type, fields);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

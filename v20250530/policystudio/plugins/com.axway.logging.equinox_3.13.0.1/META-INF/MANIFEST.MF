@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ClassPath: com.axway.logging.equinox.jar
+Built-By: root
+Eclipse-BundleShape: dir
+Bundle-Localization: fragment
+Bundle-Name: %Bundle-Name
+Created-By: Apache Maven 3.2.3
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Require-Bundle: org.eclipse.core.runtime,org.eclipse.equinox.cm,org.ec
+ lipse.equinox.ds,org.eclipse.equinox.util,org.eclipse.ui,org.eclipse.
+ ui.console
+Bundle-Vendor: %Bundle-Vendor
+Fragment-Host: com.axway.logging
+Build-Jdk: 1.7.0_85
+Bundle-Version: 3.13.0.1
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: com.axway.logging.equinox;singleton:=true
+Archiver-Version: Plexus Archiver
+

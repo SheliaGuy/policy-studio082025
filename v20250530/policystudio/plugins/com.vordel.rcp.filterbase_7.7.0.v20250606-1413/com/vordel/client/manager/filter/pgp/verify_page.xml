@@ -1,0 +1,34 @@
+
+<ui>
+    <validator class="com.vordel.client.manager.filter.pgp.PGPVerifyFilterPageValidator" />
+	<panel columns="2">
+		<NameAttribute />
+		<panel span="2" fill="false">
+		<group label="VERIFY_PUBLIC_DESCRIPTION_LABEL" fill="false">
+		<RadioGroupAttribute field="publicKeyLocation">
+			<choice value="0" label="VERIFY_PUBLIC_KEY_STORE_LABEL"/>
+			<panel>
+				<ReferenceSelector field="keyPair" type="PGPKeyPair"
+							selectableTypes="PGPKeyPair" searches="PGPKeyPairs" required="false" />        
+			</panel>              
+			<choice value="1" label="VERIFY_PUBLIC_KEY_ALIAS_ATTRIBUTE_LABEL" />
+			<panel>
+				<TextAttribute field="keyPairAliasAttribute" required="false" />   
+			</panel>
+			<choice value="2" label="VERIFY_PUBLIC_KEY_ATTRIBUTE_LABEL" />
+			<panel>
+				<TextAttribute field="publicKeyAttribute" required="false" />  
+			</panel>  
+		</RadioGroupAttribute>
+		</group>
+		</panel>
+		<group label="SIGN_METHOD_DESCRIPTION_LABEL" fill="false" span="2">
+		<RadioGroupAttribute field="signMethod" span="2" >
+			<choice value="0" label="SIGN_FULLSIGN_OUTPUT_LABEL" span="2" />
+			<choice value="1" label="SIGN_CLEAR_OUTPUT_LABEL" span="2" />
+			<choice value="2" label="SIGN_DETACHED_OUTPUT_LABEL" span="2" />
+		</RadioGroupAttribute>
+		</group>
+		<TextAttribute field="contentType" label="DECRYPT_CONTENT_TYPE_LABEL" required="true" span="2" />
+	</panel>
+</ui>

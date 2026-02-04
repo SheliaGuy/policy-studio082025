@@ -1,0 +1,59 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="OAuthAppProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating OAuth App Profile from version 0 to version 1");
+    Trace.always("Removing field names 'overrideTokenRequest' and 'circuitPK'");
+    var newType = type;
+    if (type.getFieldType("overrideTokenRequest") != null) {    
+        // Downgrade the cardinality so we can remove the field
+        newType = UpgradeUtils.updateField(es, type, "overrideTokenRequest", "boolean", "?", null);
+    }
+    if (type.getFieldType("circuitPK") != null) {    
+        UpgradeUtils.updateField(es, newType, "circuitPK", "^FilterCircuit", "?", null);
+    }
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating OAuth App Profile \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    
+    if (e.getField("overrideTokenRequest") != null) {
+        e.removeField("overrideTokenRequest");
+    }
+
+    if (e.getField("circuitPK") != null) {
+        e.removeField("circuitPK");
+    }
+    es.updateEntity(e);
+    Trace.always("OAuth App Profile '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    Trace.always(type.getAllFieldNames());
+    ft = type.getFieldType("overrideTokenRequest");
+    if (ft != null) {    
+        UpgradeUtils.removeField(es, type, "overrideTokenRequest");
+    }
+
+    ft = type.getFieldType("circuitPK");
+    if (ft != null) {    
+        UpgradeUtils.removeField(es, type, "circuitPK");
+    }
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

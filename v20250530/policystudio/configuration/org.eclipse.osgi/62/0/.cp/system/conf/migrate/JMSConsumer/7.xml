@@ -1,0 +1,54 @@
+<!--
+    added the following fields for Portal API Registration
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="JMSConsumer" extends="Entity">
+        <constant name="_version" type="integer" value="6"/>
+        <field cardinality="1" default="1" name="extractMethod" type="integer"/>
+        <field cardinality="1" default="jms.message" name="attributeName" type="string"/>         <field cardinality="1" isKey="true" name="destination" type="string"/>
+        <field cardinality="?" name="selector" type="string"/>
+        <field cardinality="1" name="filterCircuit" type="^FilterCircuit"/>
+        <field cardinality="1" default="true" name="sendReply" type="boolean"/>
+        <field cardinality="1" default="2" name="logMask" type="integer"/>
+        <field cardinality="1" default="0" name="payloadMask" type="integer"/>
+        <!-- new fields -->
+        <field name="destinationType" type="string" cardinality="1" default="QUEUE"/>
+        <field name="isDurableSubscriber" type="boolean" cardinality="1" default="false"/>
+        <field name="subscriberName" type="string" cardinality="?"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="JMSConsumer">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating JMSConsumer entities from version 6 to version 7");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating JMSConsumer \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("destination") + "))\'");
+    e.setStringField("destinationType", "JNDI_LOOKUP");
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

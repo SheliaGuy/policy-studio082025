@@ -1,0 +1,44 @@
+<ui>
+	<panel columns="2">
+        <TextAttribute field="name" label="LABEL_NAME" required="true"/>
+
+		<group label="JMS_READER_SOURCE_GROUP" span="2" columns="2" fill="false">
+            <ReferenceSelector field="connection" selectableTypes="JMSService" searches="JMSServiceGroup" 
+                     label="JMS_CONNECTION_NAME_DISP_NAME" title="JMS_CONNECTION_NAME_DISP_NAME" required="true"/>
+
+            <ComboAttribute field="destinationType" label="JMS_CONSUMER_DESTINATION_TYPE_LABEL"
+                    contentSource="com.vordel.client.manager.filter.jms.JMSReaderPage.destinationTypes"
+                    includeBlank="false" readOnly="true" required="true" stretch="true"/>
+
+            <TextAttribute field="destination" label="JMS_CONSUMER_DESTINATION_LABEL" required="true"/>
+            
+            <TextAttribute field="selector" label="JMS_CONSUMER_SELECTOR_LABEL" required="false"/>
+
+           	<NumberAttribute field="readTimeoutMs" label="JMS_READ_TIMEOUT_LABEL" min="1" max="10000"/>
+		</group>
+        <group label="JMS_CONSUMER_TYPE_GROUP" span="2" columns="2" fill="false">
+            <ButtonAttribute field="isDurableSubscriber" label="JMS_CONSUMER_IS_DURABLE_SUBSCRIBER_LABEL"
+                     span="2" required="true" on="1" off="0" />
+            <TextAttribute field="subscriberName" required="false" label="JMS_CONSUMER_DURABLE_SUBSCRIBER_NAME_LABEL" />
+
+            <binding driver="JMS_CONSUMER_DESTINATION_TYPE_LABEL,JMS_CONSUMER_IS_DURABLE_SUBSCRIBER_LABEL" driven="JMS_CONSUMER_TYPE_GROUP,JMS_CONSUMER_DURABLE_SUBSCRIBER_NAME_LABEL" 
+                     class="com.vordel.client.manager.filter.jms.JMSConsumerDialog" />   
+
+        </group>
+		<group label="JMS_READER_PROCESSING_GROUP" span="2" columns="2" fill="false">
+			<ComboAttribute field="extractMethod" label="JMS_CONSUMER_EXTRACTION_METHOD_LABEL"
+			        contentSource="com.vordel.client.manager.filter.jms.JMSReaderPage.extractMethods"
+			        includeBlank="false" readOnly="true" required="true" stretch="true"/>
+
+            <TextAttribute field="attributeName" label="JMS_MESSAGE_ATTRIBUTE_NAME" required="false" clearValueWhenDisabled="false"/>
+
+            <comboBinding driver="JMS_CONSUMER_EXTRACTION_METHOD_LABEL" 
+                     driven="JMS_MESSAGE_ATTRIBUTE_NAME" 
+                     class="com.vordel.client.manager.filter.jms.ComboSimpleEnabler"  
+                     valueSelected="1" enableDriven="false"/>               
+
+            <ButtonAttribute field="sendReply" span="2" label="JMS_CONSUMER_FILTER_SEND_RESPONSE_LABEL"
+                     required="true" on="1" off="0" />
+		</group>
+    </panel>
+</ui>

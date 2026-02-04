@@ -1,0 +1,34 @@
+<project default="default">
+  <target name="default">
+    <!-- Use the binding descriptor to set the actual port value -->
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AuthnRepositoryOracleEntitlementsServerGroup">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+
+var newName = "Oracle Entitlements Server 10g Repositories";
+
+function migrate(es, passphrase, e, destStore) {
+    var location = "/[AuthnRepositoryGroup]name=Authentication Repositories/[AuthnRepositoryOracleEntitlementsServerGroup]name=Oracle Entitlements Server Repositories";
+    var finder = new ShorthandKeyFinder(es);
+    var entities = finder.getEntities(es.getRootPK(), location);
+    for (var i=0; i<entities.size(); i++) {
+       var e = entities.get(i);
+       var name = e.getStringValue("name");
+       Trace.info("Changing hardcoded OES AuthN repository from '" + name + "' to '"+newName+"'");
+       e.setStringField("name", newName);
+       es.updateEntity(e);        
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

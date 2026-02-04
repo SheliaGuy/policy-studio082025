@@ -1,0 +1,45 @@
+<project default="default">
+    <!--
+      Contivo mapping filter removed with the introduction of TFXSLT(Visual Mapper) filter
+     -->
+    <target name="default">
+       <upgradeEntityStore>
+         <migrateEntities>
+           <targetEntity type="TransformFilter">
+             <script>
+               <![CDATA[
+                 importPackage(Packages.com.vordel.trace);
+                 importPackage(Packages.com.vordel.es);
+                 importPackage(Packages.com.vordel.es.util);
+                 importPackage(Packages.com.vordel.es.xes);
+                 
+                 function preEntityMigration(es, type) {
+
+                   var shkf = new ShorthandKeyFinder(es);
+                   var transformFilters = shkf.getEntities("/[CircuitContainer]**/[FilterCircuit]**/[TransformFilter]");
+                   transformFilters.addAll(shkf.getEntities("/[FilterCircuit]**/[TransformFilter]"));
+                   
+                   for (var i=0; i<transformFilters.size(); i++) {
+                     var filter = transformFilters.get(i);
+                     var name = filter.getStringValue("name");
+                     Trace.always("@UPGRADE(@LABEL(Discarded Contivo Filter '" + name + "')@TYPE(CONTIVO_DISCARDED),@SEVERITY(CRITICAL),@DESC(Recommendation is to replace with an 'Execute Data Map' filter)@ESPK(" + 
+                         PortableESPK.toPortableKey(es, filter.getParentPK()).toShorthandString()+ "))");
+                   }  
+                 }
+                 function migrate(es, passphrase, e) {
+                 }
+
+                 function postEntityMigration(es, type) {
+                 }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+         <cut shk="/[FilterCircuit]**/[TransformFilter]"/> 
+         <cut shk="/[CircuitContainer]**/[FilterCircuit]**/[TransformFilter]"/>         
+         
+         <removeEntityType entitytypes="TransformFilter"/>
+         
+       </upgradeEntityStore>
+    </target>
+</project>

@@ -1,0 +1,12 @@
+<ui>
+    <panel columns="2">
+		<ButtonAttribute field="enabled" label="LOG_ACCESS_FILE_ENABLED" trackChanges="true" span="2"/>
+		<TextAttribute field="directoryName" label="LOG_ACCESS_FILE_DIRECTORY_NAME" trackChanges="true"/>	
+		<TextAttribute field="baseLogFileName" label="LOG_ACCESS_FILE_BASE_LOG_NAME" trackChanges="true"/>	
+		<TextAttribute field="format" label="LOG_ACCESS_FILE_FORMAT" trackChanges="true"/>
+		<TextAttribute field="logFileNameExtension" label="LOG_ACCESS_FILE_LOG_FILE_EXT" trackChanges="true"/>
+		<TextAttribute field="maxFiles" label="LOG_ACCESS_FILE_MAX_FILES" trackChanges="true"/>
+		<TextAttribute field="maxLogFileSize" label="LOG_ACCESS_FILE_MAX_LOG_FILE_SIZE" trackChanges="true"/>
+		<ButtonAttribute field="rollOverDaily" label="LOG_ACCESS_FILE_ROLL_OVER_DAILY" trackChanges="true" span="2"/>
+	</panel>
+</ui>

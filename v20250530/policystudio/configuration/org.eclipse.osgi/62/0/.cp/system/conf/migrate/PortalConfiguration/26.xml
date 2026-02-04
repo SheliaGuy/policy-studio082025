@@ -1,0 +1,104 @@
+<!--
+    Upgrade OAuth Services REST API Servlet Application to Match Portal Configuration
+-->
+<project default="default">
+    <target name="default">
+      <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="URIHandler" extends="Entity" abstract="true">
+        <constant name="_version" type="integer" value="5"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+        <field name="uriprefix" type="string" cardinality="1" default="" isKey="true"/>
+        <field name="httpMethod" type="string" cardinality="1" default="*" isKey="true"/>
+        <field name="pathMatching" type="string" cardinality="1" default="LONGEST"/> <!-- EXACT, LONGEST -->
+        <field name="corsProfile" type="^CORS" cardinality="?" default="-1"/>
+        <field name="corsUsage" type="string" cardinality="1" default="HTTP" /> <!-- HTTP, URIHANDLER -->
+    </entityType>
+    <entityType name="StaticFile" extends="URIHandler">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Property" cardinality="*"/>
+        <field name="file" type="string" cardinality="1"/>
+    </entityType>
+    <entityType name="StaticContent" extends="URIHandler">
+      <constant name="_version" type="integer" value="2"/>
+      <componentType name="Property" cardinality="*"/>
+      <field name="fileSystemPath" type="string" cardinality="1"/>
+      <field name="generateIndex" type="boolean" default="1" cardinality="1"/>
+      <field name="indexfile" type="string" cardinality="1" default="index.html"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+	<migrateEntities>
+	  <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]">
+	    <script>
+              <![CDATA[
+		       /*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+  props =
+  [
+    {name: 'Content-Security-Policy', value: 'frame-ancestors \'none\''},
+    {name: 'X-Frame-Options', value: 'DENY'}
+  ];
+  var propType = es.getTypeForName("Property");
+  for (var j = 0; j < props.length; j++) {
+    var prop = props[j];
+    try {
+      var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+      newProp.setStringField("name", prop.name);
+      newProp.setStringField("value", prop.value);
+      es.addEntity(e.getPK(), newProp);
+    } catch(err) {
+      Trace.always("Adding property " + prop.name + " on " + e + " failed " + err);
+    }
+  }
+}
+	      ]]>
+            </script>
+          </targetEntity>
+	  <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent]">
+	    <script>
+              <![CDATA[
+		       /*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+  props =
+  [
+    {name: 'Content-Security-Policy', value: 'frame-ancestors \'none\''},
+    {name: 'X-Frame-Options', value: 'DENY'}
+  ];
+  var propType = es.getTypeForName("Property");
+  for (var j = 0; j < props.length; j++) {
+    var prop = props[j];
+    try {
+      var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+      newProp.setStringField("name", prop.name);
+      newProp.setStringField("value", prop.value);
+      es.addEntity(e.getPK(), newProp);
+    } catch(err) {
+      Trace.always("Adding property " + prop.name + " on " + e + " failed " + err);
+    }
+  }
+}
+	      ]]>
+            </script>
+          </targetEntity>
+	</migrateEntities>
+      </upgradeEntityStore>
+    </target>
+</project>

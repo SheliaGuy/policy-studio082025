@@ -1,0 +1,129 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="MetricsMetadata">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+
+function migrate(es, passphrase, metricsMetadataE, destStore) { 
+    Trace.always("Updating MetricsMetadata");
+
+    var pksToRemove = [];
+
+    var metricGroupTypesPks = es.findChildren(
+        metricsMetadataE.getPK(), null, es.getTypeForName("MetricGroupTypes"));
+    if (metricGroupTypesPks.size() == 0) {
+        return;
+    }
+    var metricGroupTypesPk = metricGroupTypesPks.iterator().next();
+    var metricGroupTypeT = es.getTypeForName("MetricGroupType");
+    var metricGroupTypePks = es.findChildren(metricGroupTypesPk, null, metricGroupTypeT).toArray();
+    if (metricGroupTypePks.length == 0) {
+        return;
+    }
+    
+    Trace.always("MetricGroupTypes: removing unused references and setting maxNumMetricGroups");
+
+    for (var i = 0; i < metricGroupTypePks.length; i++) {
+        var metricGroupTypePk = metricGroupTypePks[i];
+        var metricGroupTypeE = es.getEntity(metricGroupTypePk);
+        var metricValues = metricGroupTypeE.getField("metric").getValues();
+        var metricGroupTypeName = metricGroupTypeE.getStringValue("name");
+
+        if (metricGroupTypeName == "Clients" || metricGroupTypeName == "Services") {
+            Trace.info("Setting maxNumMetricGroups=1 for " + metricGroupTypeName + " MetricGroupType");
+            metricGroupTypeE.setIntegerField("maxNumMetricGroups", 1);
+            es.updateEntity(metricGroupTypeE);
+
+        } else if (metricGroupTypeName == "Client") {
+            Trace.info("Setting maxNumMetricGroups=10000 for Client MetricGroupType");
+            metricGroupTypeE.setIntegerField("maxNumMetricGroups", 10000);
+            es.updateEntity(metricGroupTypeE);
+
+        } else if (metricGroupTypeName == "SystemOverview") {
+            var metricValsToKeep = [];
+            for (var j = 0; j < metricValues.length; j++) {
+                var metricPk = metricValues[j].getRef();
+                var metricE = es.getEntity(metricPk);
+                if (metricE.getStringValue("name") == "numClients") {
+                    Trace.info("Removing reference to numClients MetricType from SystemOverview MetricGroupType");
+                    pksToRemove.push(metricPk);
+                } else {
+                    metricValsToKeep.push(metricValues[j]);
+                }
+            }
+            var metricArray = java.lang.reflect.Array.newInstance(com.vordel.es.Value, metricValsToKeep.length);
+            for (j = 0; j < metricValsToKeep.length; j++) {
+                metricArray[j] = metricValsToKeep[j];
+            }
+            metricGroupTypeE.setField("metric", metricArray);
+            Trace.info("Setting maxNumMetricGroups=1 for SystemOverview MetricGroupType");
+            metricGroupTypeE.setIntegerField("maxNumMetricGroups", 1);
+            es.updateEntity(metricGroupTypeE);
+
+        } else if (metricGroupTypeName == "TargetServer") {
+            metricValsToKeep = [];
+            for (j = 0; j < metricValues.length; j++) {
+                metricPk = metricValues[j].getRef();
+                metricE = es.getEntity(metricPk);
+                var metricName = metricE.getStringValue("name"); 
+                if (metricName == "numInConnections" || metricName == "numOutConnections") {
+                    Trace.info("Removing reference to " + metricName + " MetricType from TargetServer MetricGroupType");
+                    pksToRemove.push(metricPk);
+                } else {
+                    metricValsToKeep.push(metricValues[j]);
+                }
+            }
+            metricArray = java.lang.reflect.Array.newInstance(com.vordel.es.Value, metricValsToKeep.length);
+            for (j = 0; j < metricValsToKeep.length; j++) {
+                metricArray[j] = metricValsToKeep[j];
+            }
+            metricGroupTypeE.setField("metric", metricArray);
+            Trace.info("Setting maxNumMetricGroups=10000 for TargetServer MetricGroupType");
+            metricGroupTypeE.setIntegerField("maxNumMetricGroups", 10000);
+            es.updateEntity(metricGroupTypeE);
+        
+        } else if (metricGroupTypeName == "Service") {
+            var childPks = es.findChildren(metricGroupTypePk, null, metricGroupTypeT).toArray();
+            for (j = 0; j < childPks.length; j++) {
+                if (es.getEntity(childPks[j]).getStringValue("name") == "ServiceUsagePerClient") {
+                    pksToRemove.push(childPks[j]);
+                    break;
+                }
+            }
+            Trace.info("Setting maxNumMetricGroups=10000 for Service MetricGroupType");
+            metricGroupTypeE.setIntegerField("maxNumMetricGroups", 10000);
+            es.updateEntity(metricGroupTypeE);
+
+        } else if (metricGroupTypeName == "InboundProtocol") {
+            childPks = es.findChildren(metricGroupTypePk, null, metricGroupTypeT).toArray();
+            for (j = 0; j < childPks.length; j++) {
+                if (es.getEntity(childPks[j]).getStringValue("name") == "InboundProtocolUsagePerClient") {
+                    pksToRemove.push(childPks[j]);
+                    break;
+                }
+            }
+            pksToRemove.push(metricGroupTypePk);
+
+        } else if (metricGroupTypeName == "TargetQueue") {
+            pksToRemove.push(metricGroupTypePk);
+        }
+    }
+
+    Trace.always("Removing unused MetricTypes and MetricGroupTypes");
+
+    for (i = 0; i < pksToRemove.length; i++) {
+        Trace.info("Removing entity " + es.getEntity(pksToRemove[i]).getStringValue("name"));
+        es.deleteEntity(pksToRemove[i]);
+    }
+}
+             ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

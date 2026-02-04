@@ -1,0 +1,4 @@
+<panel columns="2">
+	<TextAttribute field="name"	label="SENTINEL_EVENT_NAME_LABEL" required="true"/>
+	<TextAttribute field="value" label="SENTINEL_EVENT_VALUE_LABEL" required="true"/>
+</panel>

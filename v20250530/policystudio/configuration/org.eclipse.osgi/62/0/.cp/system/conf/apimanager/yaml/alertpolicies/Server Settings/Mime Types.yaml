@@ -1,0 +1,14 @@
+---
+type: MimeTypeGroup
+fields:
+  name: Mime Types
+children:
+- type: MimeType
+  fields:
+    mimeType: text/plain
+    extension:
+    - .txt
+    - .c
+    - .cpp
+    - .h
+    - README

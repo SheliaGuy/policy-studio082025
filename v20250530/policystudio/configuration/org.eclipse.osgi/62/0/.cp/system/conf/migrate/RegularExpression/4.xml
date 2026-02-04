@@ -1,0 +1,34 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="RegularExpression">
+                <script>
+                <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.up);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+    if ("<!DOCTYPE".equals(e.getStringValue("expression"))) {
+        Trace.info("Updating '" + e.getStringValue("name") + "' to \"(?i)<!DOCTYPE\"");
+        e.setStringField("expression", "(?i)<!DOCTYPE");
+        es.updateEntity(e);
+    }
+}
+
+function postEntityMigration(es, type) {
+}
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

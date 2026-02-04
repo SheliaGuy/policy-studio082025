@@ -1,0 +1,65 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    <migrateEntities>
+        <targetEntity type="OAuthAppProfile">
+          <script>
+<![CDATA[
+
+    importPackage(Packages.org.apache.commons.lang);
+    importPackage(Packages.com.vordel.common.crypto);
+    importPackage(Packages.com.vordel.common.base64);
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.es.xes);
+    importPackage(Packages.com.vordel.es.util);
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.el);	
+
+    function preEntityMigration(es, type) {
+        Trace.debug("Adding fields resourceOwnerPasswordType and resourceOwnerPasswordPrivate to " + type.getName());
+
+        // Update the type to add the new fields
+        type = UpgradeUtils.addFieldType(es, type, "resourceOwnerPasswordType", "string", "1", "wildcard");
+        UpgradeUtils.addFieldType(es, type, "resourceOwnerPasswordPrivate", "encrypted", "?", null);
+    }
+    
+    function migrate(es, passphrase, e, destStore) {    
+        Trace.always("Migrating OAuthAppProfile from version 2 to version 3");
+        Trace.always("Inspect Resource Owner password to check for wildcard, if no wildcard present encrypt in a new field");
+        var pwdPlain = e.getStringValue("resourceOwnerPassword");
+        selector = Selector(pwdPlain, Packages.java.lang.String);
+        if(selector.containsWildcards()){
+            //set field resourceOwnerPasswordType = wildcard
+
+            Trace.always("OAuthAppProfile Resource Owner password is a selector, no change required");
+            e.setStringField("resourceOwnerPasswordType", "wildcard");
+        }
+        else{
+            //set field resourceOwnerPasswordType = entered
+            //set encrypted
+            //move value to resourceOwnerPasswordPrivate 
+            Trace.always("OAuthAppProfile Resource Owner password is plain text, encrypting it");
+            e.setStringField("resourceOwnerPasswordType", "entered");
+
+            var cipher = new PasswordCipher(passphrase);
+            var encrypted = cipher.encrypt(pwdPlain.getBytes());
+            e.setEncryptedValue("resourceOwnerPasswordPrivate", encrypted);
+            e.setStringField("resourceOwnerPassword", null );
+        }
+
+        es.updateEntity(e);
+
+    Trace.always("OAuthAppProfile entity updated");
+}
+
+function postEntityMigration(es, type) {
+    }
+   ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+
+    </upgradeEntityStore>
+  </target>
+</project>

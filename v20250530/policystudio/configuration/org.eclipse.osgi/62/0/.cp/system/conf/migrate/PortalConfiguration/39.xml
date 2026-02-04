@@ -1,0 +1,86 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+         <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+
+}
+
+function postEntityMigration(es, type) {
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3");
+    
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.2");
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.3");
+    
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4/[Property]name=jersey.config.server.provider.classnames","com.vordel.apiportal.api.filter.RateLimitBindingFeature");
+    addServletProperties(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4");
+}
+
+function migrateServletProperty(es, shk, newValue) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+
+    if (null != e) {
+        var value = e.getStringValue("value");
+        if (!value.contains(newValue)) {
+            value = value + "," + newValue;
+            e.setStringField("value", value);
+            es.updateEntity(e);
+        }
+    }
+}
+
+function addServletProperties(es, shk) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+
+    if (null != e) {
+        props = [
+            {name: 'RateLimitFilter.rateLimitOffset', value: '60000'},
+            {name: 'RateLimitFilter.rateLimitSize', value: '200'}
+        ];
+
+        for (var j = 0; j < props.length; j++) {
+            var p = props[j];
+            var propType = es.getTypeForName("Property");
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", p.name);
+            newProp.setStringField("value", p.value);
+            es.addEntity(e.getPK(), newProp);
+        }
+    }        
+}
+              ]]>
+            </script>
+          </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

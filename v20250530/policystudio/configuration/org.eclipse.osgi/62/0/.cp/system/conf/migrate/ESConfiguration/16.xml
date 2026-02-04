@@ -1,0 +1,62 @@
+<project default="default">
+    <typedef resource="net/sf/antcontrib/antlib.xml"/>
+    <target name="default">
+
+        <!-- Keep mgmt services for known NM products. Delete everywhere else -->
+        <if>
+        <or>
+        <equals arg1="${vordel.destStore.productKey}" arg2="VordelNodeManager" />
+        <equals arg1="${vordel.destStore.productKey}" arg2="OracleNodeManager" />
+        </or>
+        <then>
+            <upgradeEntityStore>
+                <!-- Remove obsolete stuff -->
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[ServletApplication]"/>
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[StaticContent]"/>
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/configuration\/deployments"/>
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[ServletApplication]uriprefix=\/configuration\/,httpMethod=*/[Servlet]uri=policies"/>
+                <!-- Update a ref -->
+                <migrateEntities>
+                    <targetEntity type="HTTP">
+                        <script>
+                        <![CDATA[
+                        importPackage(Packages.com.vordel.es.util);
+                        importPackage(Packages.com.vordel.trace);
+                        importPackage(Packages.com.vordel.es.xes);
+
+                        function preEntityMigration(es, type) {
+                        }
+
+                        function migrate(es, passphrase, e) {
+                        }
+
+                        function postEntityMigration(es, type) {
+                            var shk = new ShorthandKeyFinder(es);
+                            var referrer = shk.getEntity("/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]");
+
+                            // Use a PPK here as the entity being referred to does not exist yet.
+                            // It's in the target template store.
+                            var ppk = new String("<key type='CircuitContainer'><id field='name' value='Management Services'\/><key type='FilterCircuit'><id field='name' value='Protect Management Interfaces'\/><\/key><\/key>");
+                            ref = PortableESPKFactory.newInstance().createPortableESPK(ppk)
+                            referrer.setReferenceField("filterCircuit", ref);
+                            es.updateEntity(referrer);
+                        }
+                        ]]>
+                        </script>
+                    </targetEntity>
+                </migrateEntities>
+            </upgradeEntityStore>
+        </then>
+        <else>
+            <!-- delete everywhere else -->
+            <upgradeEntityStore productCondition="VordelGateway, OracleGateway">
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services"/>
+            </upgradeEntityStore>
+            <upgradeEntityStore productCondition="VordelReporter, OracleReporter">
+                <cut shk="/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/,httpMethod=*"/>
+            </upgradeEntityStore>
+        </else>
+        </if>
+    </target>
+</project>
+

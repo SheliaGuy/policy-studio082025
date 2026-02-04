@@ -1,0 +1,22 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Connect to URL
+  name: Amazon V2 - DescribeInstances - no creds
+  description: ""
+children:
+- type: ConnectToURLFilter
+  fields:
+    url: https://ec2.amazonaws.com/?Action=DescribeInstances
+    caCerts: []
+    ciphers: DEFAULT
+    ssloptions: []
+    name: Connect to URL
+  logging:
+    fatal: 'Error occurred while routing request to endpoint. Error: ${circuit.exception}'
+    failure: Failed to route request to endpoint.
+    success: Successfully routed request to endpoint
+  children:
+  - type: SaveToFileFilter
+    fields:
+      name: Persistence Details

@@ -1,0 +1,67 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.authn.WsUsernameTokenValidator" />
+  
+  <scrollpanel>
+	  <panel columns="2" margin="1">    
+    <NameAttribute />
+	    
+	    <group label="WS_USERNAME_TOKEN_ACTOR_GROUP_LABEL" span="3">
+        <panel span="3" columns="2" margin="0">
+		      <ActorAttribute label="WS_USERNAME_TOKEN_ACTOR_LABEL" field="actor" required="true" />
+ 		      <ComboAttribute label="WS_USERNAME_TOKEN_FORMAT_LABEL" field="credentialFormat"  
+		                        contentSource="com.vordel.client.manager.filter.authn.WsUsernameTokenHelper.credentialFormatTypes"                                                                                                   
+		                        required="true" readOnly="true"/>
+        </panel>
+	    </group>
+	
+	    <group label="WS_USERNAME_TOKEN_VALIDATION_LABEL" span="3">
+	      <panel span="3" columns="3" margin="0">
+	        <SpinAttribute label="WS_USERNAME_TOKEN_DRIFT_TIME_LABEL" unitLabel="WS_USERNAME_TOKEN_DRIFT_SECONDS" field="driftTime" rangeMin="0" rangeMax="5000" required="true" />
+	      </panel>
+	      <panel span="2" columns="3" margin="0">
+	        <LifeTimeAttribute label="WS_USERNAME_TOKEN_VALIDITY_LABEL" field="validityPeriodSecs" required="true" />
+	      </panel>
+	      <panel span="3" margin="0">
+	        <ButtonAttribute label="WS_USERNAME_TOKEN_TIME_REQUIRED_LABEL" field="timestampRequired" />
+	      </panel>
+	    </group>
+	    
+        <group label="WS_USERNAME_TOKEN_NONCE_LABEL" span="3">
+          <panel span="3" margin="0">
+            <ButtonAttribute label="WS_USERNAME_TOKEN_NONCE_REQUIRED_LABEL" field="nonceRequired" />
+          </panel>        
+          <panel margin="0" columns="1">
+            
+              <ReferenceSelector field="cacheToUse" selectableTypes="Cache,DistributedCache" searches="CacheManager" label="WS_USERNAME_TOKEN_NONCE_CACHE_LABEL" title="WS_USERNAME_TOKEN_NONCE_CACHE_LABEL" required="true"/>
+                
+          </panel>
+          
+        </group>	    
+	
+	    <group label="WS_USERNAME_TOKEN_VERIFICATION_LABEL" columns="1" span="3">
+	      <RadioGroupAttribute field="respositoryAction" columns="1">
+	          <choice label="WS_USERNAME_TOKEN_NO_VERIFICATION_LABEL" value="0" /> <!-- onSelect="com.vordel.client.manager.filter.authn.WsUsernameTokenHelper$onNoVerification" -->
+	          <choice label="WS_USERNAME_TOKEN_USERNAME_VERIFICATION_LABEL" value="2" />
+	          <panel margin="1" indent="30">
+	            <ButtonAttribute label="WS_USERNAME_TOKEN_NO_PASSWORD_LABEL" field="noPassword" />
+	          </panel>
+	          <choice label="WS_USERNAME_TOKEN_USERNAME_PASSWORD_VERIFICATION_LABEL" value="1"/>
+	          <panel margin="1" indent="30">
+	            <RadioGroupAttribute field="requiredPasswordType" columns="1">
+			          <choice label="WS_USERNAME_TOKEN_CLEAR_PASSWORD_LABEL" value="1" />
+			          <choice label="WS_USERNAME_TOKEN_DIGEST_PASSWORD_LABEL" value="2" />
+	            </RadioGroupAttribute>
+	          </panel>
+	      </RadioGroupAttribute>
+	      <panel margin="0,0,0,7" columns="2">
+	        <SoftRefListAttribute label="WS_USERNAME_TOKEN_REPOSITORY_NAME_LABEL" field="repository" refName="name" src="/[AuthnRepositoryGroup]name=Authentication Repositories/[AuthnRepositoryBaseGroup]allowedFilter=WsUsernameFilter/[AuthnRepositoryBase]" />        
+	      </panel>
+        <binding driver="WS_USERNAME_TOKEN_NO_VERIFICATION_LABEL,WS_USERNAME_TOKEN_USERNAME_VERIFICATION_LABEL,WS_USERNAME_TOKEN_USERNAME_PASSWORD_VERIFICATION_LABEL,WS_USERNAME_TOKEN_CLEAR_PASSWORD_LABEL,WS_USERNAME_TOKEN_DIGEST_PASSWORD_LABEL" driven="WS_USERNAME_TOKEN_REPOSITORY_NAME_LABEL" class="com.vordel.client.manager.filter.authn.WsUsernameTokenBinding" />
+	    </group>
+	
+	    <group label="WS_USERNAME_TOKEN_ADVANCED_GROUP_LABEL" span="2">
+	      <ButtonAttribute label="WS_USERNAME_TOKEN_REMOVE_WS_SECURITY_ELEMENT_LABEL" field="removeWsSecurity" />
+	    </group>
+	  </panel>
+	</scrollpanel>
+</ui>

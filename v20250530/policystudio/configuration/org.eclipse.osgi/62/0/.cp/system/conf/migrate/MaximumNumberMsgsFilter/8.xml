@@ -1,0 +1,58 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="MaximumNumberMsgsFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating MaximumNumberMsgsFilter from version 7 to version 8");
+    var newType = UpgradeUtils.updateField(es, type, "storageToUse", "^CassandraSettings", "?", "");
+    UpgradeUtils.addFieldType(es, newType, "numberMessagesPerSecond", "string", "1", "1");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating MaximumNumberMsgsFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+    Trace.always("Removing field 'storageToUse'");
+    e.removeField("storageToUse");
+
+    if (e.getStringValue("algorithm").equals("SRL")) {
+        // Throttling rate could be '1000 messages every 5 minutes' - convert to messages/sec 
+        var msgsPerSecond = parseInt(e.getStringValue("numberMessages"));
+        var timeUnit = e.getStringValue("timePeriodUnit");
+        if (timeUnit.equals("minute")) {
+            msgsPerSecond /= 60;
+        } else if (timeUnit.equals("hour")) {
+            msgsPerSecond /= (60 * 60);
+        } else if (timeUnit.equals("day")) {
+            msgsPerSecond /= (60 * 60 * 24);
+        } else if (timeUnit.equals("week")) {
+            msgsPerSecond /= (60 * 60 * 24 * 7);
+        }
+        msgsPerSecond = Math.floor(msgsPerSecond / parseInt(e.getStringValue("timePeriod")));
+        // Set minimum messages/sec to 1, otherwise all traffic is blocked
+        msgsPerSecond = Math.max(msgsPerSecond, 1)
+        Trace.always("Setting numberMessagesPerSecond=" + msgsPerSecond);
+        e.setStringField("numberMessagesPerSecond", msgsPerSecond.toString());
+    }
+    es.updateEntity(e);
+    Trace.always("MaximumNumberMsgsFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    Trace.always("Removing field 'storageToUse' from type");
+    UpgradeUtils.removeField(es, type, "storageToUse");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

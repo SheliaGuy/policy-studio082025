@@ -1,0 +1,31 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <esImport>
+                <![CDATA[
+                    <entityStoreData>
+                        <addOrReplace>
+                        	<entity type="AuthnRepositoryLocalGroup">
+                                <key type="AuthnRepositoryGroup">
+                                    <id field="name" value="Authentication Repositories"/>
+                                </key>
+                                <fval name="name">
+                                    <value>Local Repositories</value>
+                                </fval>
+                                <fval name="allowedFilter">
+                                    <value>HttpBasicFilter</value>
+                                    <value>HttpDigestFilter</value>
+                                    <value>WsBasicFilter</value>
+                                    <value>WsDigestFilter</value>
+                                    <value>WsUsernameFilter</value>
+                                    <value>AttributeAuthnFilter</value>
+                                    <value>FormAuthnFilter</value>
+                                </fval>
+                            </entity>
+                        </addOrReplace>          
+                    </entityStoreData>
+                ]]>
+            </esImport>
+       </upgradeEntityStore>    
+    </target>
+</project>

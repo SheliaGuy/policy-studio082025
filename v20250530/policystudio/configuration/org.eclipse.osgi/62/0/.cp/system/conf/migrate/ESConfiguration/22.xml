@@ -1,0 +1,131 @@
+<project default="default">
+    <typedef resource="net/sf/antcontrib/antlib.xml"/>
+    <target name="default">
+
+        <!-- update mgmt services for known NM products.  -->
+        <if>
+        <or>
+        <equals arg1="${vordel.destStore.productKey}" arg2="VordelNodeManager" />
+        </or>
+        <then>
+            <upgradeEntityStore>
+                <migrateEntities>
+                    <targetEntity type="ESConfiguration">
+                        <script>
+                            <![CDATA[
+                                importPackage(Packages.com.vordel.es.util);
+                                importPackage(Packages.com.vordel.trace);
+                                importPackage(Packages.com.vordel.es.xes);
+
+                                function preEntityMigration(es, type) {
+                                }
+
+                                function migrate(es, passphrase, e) {
+                                }
+
+                                function postEntityMigration(es, type) {
+                                    <!-- Update Mgmt interfaces Servlet api packages -->
+                                    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[ServletApplication]uriprefix=\/,httpMethod=*/[Servlet]uri=api/[Property]name=jersey.config.server.provider.packages", "com.vordel.api.mappers");
+
+                                    <!-- Update Mgmt interfaces Servlet api classnames -->
+                                    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[ServletApplication]uriprefix=\/,httpMethod=*/[Servlet]uri=api/[Property]name=jersey.config.server.provider.classnames", "com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+
+                                    <!-- Update NM Public API classnames -->
+                                    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]httpMethod=GET/[ServletApplication]httpMethod=*/[Servlet]uri=*/[Property]name=jersey.config.server.provider.classnames", "com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+                                }
+
+                                function migrateServletProperty(es, shk, newValue) {
+                                    try {
+                                        var shkf = new ShorthandKeyFinder(es);   
+                                        var e = shkf.getEntity(shk);
+
+                                        if (null != e) {
+                                            var value = e.getStringValue("value");
+                                            if (!value.contains(newValue)) {
+                                                value = value + "," + newValue;
+                                                e.setStringField("value", value);
+                                                es.updateEntity(e);
+                                            }
+                                        }
+                                    } catch (err) {
+                                        // do nothing - problem finding the type in the store
+                                    }
+                                }
+                            ]]>
+                        </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+    </then>
+        <else>
+            <!-- delete everywhere else -->
+            <upgradeEntityStore productCondition="VordelGateway">
+                <migrateEntities>
+                    <targetEntity type="ESConfiguration">
+                        <script>
+                            <![CDATA[
+                                importPackage(Packages.com.vordel.es.util);
+                                importPackage(Packages.com.vordel.trace);
+                                importPackage(Packages.com.vordel.es.xes);
+
+                                function preEntityMigration(es, type) {
+                                }
+
+                                function migrate(es, passphrase, e) {
+                                }
+
+                                function postEntityMigration(es, type) {
+                                    <!-- Update OAuth 2.0 Services Servlet api v1.2 packages -->
+                                    <!-- Package com.vordel.api.mappers is only added if API Manager -->
+                                    <!-- is not installed -->
+                                    migrateOAuthServletPackagesProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.packages", "com.vordel.api.mappers", "com.vordel.apiportal.api.mappers");
+
+                                    <!-- Update OAuth 2.0 Services Servlet api v1.2 classnames -->
+                                    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames", "com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+
+                                    <!-- Update OAuth 2.0 Services Servlet api v1.3 packages -->
+                                    <!-- Package com.vordel.api.mappers is only added if API Manager -->
+                                    <!-- is not installed -->
+                                    migrateOAuthServletPackagesProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.packages", "com.vordel.api.mappers","com.vordel.apiportal.api.mappers");
+
+                                    <!-- Update OAuth 2.0 Services Servlet api v1.3 classnames -->
+                                    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames", "com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider");
+                }
+                                function migrateOAuthServletPackagesProperty(es, shk, newValue, portalValue) {
+                                    var shkf = new ShorthandKeyFinder(es);
+                                    var e = shkf.getEntity(shk);
+
+                                    if (null != e) {
+                                        var value = e.getStringValue("value");
+                                        if (!value.contains(portalValue)) {
+                                            if (!value.contains(newValue)) {
+                                                value = value + "," + newValue;
+                                                e.setStringField("value", value);
+                                                es.updateEntity(e);
+                                            }
+                                        }
+                                    }
+                                }
+
+                                function migrateServletProperty(es, shk, newValue) {
+                                    var shkf = new ShorthandKeyFinder(es);
+                                    var e = shkf.getEntity(shk);
+
+                                    if (null != e) {
+                                        var value = e.getStringValue("value");
+                                        if (!value.contains(newValue)) {
+                                            value = value + "," + newValue;
+                                            e.setStringField("value", value);
+                                            es.updateEntity(e);
+                                        }
+                                    }
+                                }
+                            ]]>
+                        </script>
+                    </targetEntity>
+                </migrateEntities>
+            </upgradeEntityStore>
+        </else>
+        </if>
+    </target>
+</project>

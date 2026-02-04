@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<fragment>
+   <extension
+         point="org.eclipse.ui.preferencePages">
+      <page
+            category="org.eclipse.ui.preferencePages.Workbench"
+            class="com.axway.logging.equinox.preferences.LoggingConfigurationPage"
+            id="com.axway.logging.equinox.configuration"
+            name="%page.name">
+      </page>
+   </extension>
+   <extension
+         point="org.eclipse.ui.themes">
+      <themeElementCategory
+            id="console.colors"
+            label="Console">
+      </themeElementCategory>
+      <colorDefinition
+            categoryId="console.colors"
+            id="console.error.color"
+            isEditable="true"
+            label="%console.error.color.label"
+            value="255, 0, 0">
+         <description>
+            %console.error.color.description
+         </description>
+      </colorDefinition>
+      <colorDefinition
+            categoryId="console.colors"
+            id="console.warning.color"
+            isEditable="true"
+            label="%console.warning.color.label"
+            value="255, 170, 0">
+         <description>
+            %console.warning.color.description
+         </description>
+      </colorDefinition>
+      <colorDefinition
+            categoryId="console.colors"
+            id="console.info.color"
+            isEditable="true"
+            label="%console.info.color.label"
+            value="0, 0, 255">
+         <description>
+            %console.info.color.description
+         </description>
+      </colorDefinition>
+   </extension>
+
+</fragment>

@@ -1,0 +1,6 @@
+---
+type: InetInterface
+fields:
+  name: Portal Traffic HTTP Interface
+  port: ${env.PORT.PORTAL.TRAFFIC}
+  protocol: any

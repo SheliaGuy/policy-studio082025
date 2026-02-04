@@ -1,0 +1,68 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="URIHandler">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    if (type.getFieldType("exactPathMatch") != null) {
+        Trace.always("Migrating URIHandler from version 2 to version 3");
+        Trace.always("Replacing 'Exact Path Match' (boolean field) with 'Path Matching' options: Longest path matching, Exact path matching");
+        
+        // Update the type to add the new fields
+        var newType = UpgradeUtils.addFieldType(es, type, "pathMatching", "string", "1", "LONGEST");
+        
+        // Downgrade the cardinality so we can remove the field
+    	UpgradeUtils.updateField(es, newType, "exactPathMatch", "boolean", "?", null);
+    }
+}
+
+function migrate(es, passphrase, e, destStore) {
+    if (e.getType().getFieldType("exactPathMatch") != null) {
+        Trace.always("Migrating Resolver \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + getAnnotationName(e) + "))\'");
+        
+        if (e.getBooleanValue("exactPathMatch")) {
+	    Trace.always("Field 'pathMatching' being set to 'Exact path matching'");
+	    e.setStringValue("pathMatching", "EXACT");
+	}
+	
+        e.removeField("exactPathMatch");
+        es.updateEntity(e);
+        Trace.always("Resolver '" + getAnnotationName(e) + "' updated.");
+    }
+}
+
+function postEntityMigration(es, type) {
+    if (type.getFieldType("exactPathMatch") != null)
+        UpgradeUtils.removeField(es, type, "exactPathMatch");
+}
+
+function getTypeName(e) {
+    var typeName = e.getType().getName();
+    if (typeName.equals("XMLFirewall"))
+    	return "Relative Path";
+    if (typeName.equals("StaticContent"))
+    	return "Static Content Provider";
+    if (typeName.equals("StaticFile"))
+    	return "Static File Provider";
+    if (typeName.equals("ServletApplication"))
+    	return "Servlet Application";
+    return "";
+}
+
+function getAnnotationName(e) {
+    return getTypeName(e) + ": " + e.getStringValue("httpMethod") + " " + e.getStringValue("uriprefix");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

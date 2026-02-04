@@ -1,0 +1,118 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+         <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+}
+
+function postEntityMigration(es, type) {
+    var feature = "com.vordel.common.apiserver.filter.CacheControlBindingFeature";
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames", feature);
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames", feature);
+
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.classnames", feature);
+    migrateServletProperty(es, "/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]httpMethod=*/[Servlet]uri=v1.3/[Property]name=jersey.config.server.provider.classnames", feature);
+}
+
+function migrateServletProperty(es, shk, newValue) {
+    var shkf = new ShorthandKeyFinder(es);
+    var e = shkf.getEntity(shk);
+    if (null != e) {
+        var value = e.getStringValue("value");
+        if (!value.contains(newValue)) {
+            value = value + "," + newValue;
+            e.setStringField("value", value);
+            es.updateEntity(e);
+        }
+    }
+}
+              ]]>
+            </script>
+          </targetEntity>
+          <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent]">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var headers = [
+        { name: "Expires", value: "0" },
+        { name: "Pragma", value: "no-cache" },
+        { name: "Cache-Control", value: "no-cache, no-store, must-revalidate" }
+    ];
+    
+    var propType = es.getTypeForName("Property");
+    for (var j = 0; j < headers.length; j++) {
+        var h = headers[j];
+    
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", h.name);
+            newProp.setStringField("value", h.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Adding property " + h.name + " on " + e + " failed " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+          <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var headers = [
+        { name: "Expires", value: "0" },
+        { name: "Pragma", value: "no-cache" },
+        { name: "Cache-Control", value: "no-cache, no-store, must-revalidate" }
+    ];
+    
+    var propType = es.getTypeForName("Property");
+    for (var j = 0; j < headers.length; j++) {
+        var h = headers[j];
+    
+        try {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType);
+            newProp.setStringField("name", h.name);
+            newProp.setStringField("value", h.value);
+            es.addEntity(e.getPK(), newProp);
+        } catch(err) {
+            Trace.always("Adding property " + h.name + " on " + e + " failed " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

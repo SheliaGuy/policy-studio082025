@@ -1,0 +1,34 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    <esImport>
+    <![CDATA[
+        <entityStoreData>
+            <entityType name="SystemSettings" extends="NativeModule">
+                <constant name="_version" type="integer" value="3"/>
+                <constant name="class" type="string" value="com.vordel.dwe.SystemSettings"/>
+                <constant name="loadorder" type="integer" value="100"/>
+                <field name="realm" type="string" cardinality="1" default="DefaultRealm"/>
+                <field name="externalDataCacheRefreshIntervalSecs" type="integer" cardinality="1" default="5"/>
+                <field name="dateFormat" type="string" cardinality="1" default="MM.dd.yyyy HH:mm:ss,SSS"/>
+                <field name="ldapServiceProvider" type="string" cardinality="1" default="com.sun.jndi.ldap.LdapCtxFactory"/>
+                <field name="sunLdapConnectTimeout" type="string" cardinality="1" default="20000"/>
+                <field name="tokenDriftTimeSecs" type="integer" cardinality="1" default="300"/>
+                <field name="schemaParserMaxPoolSize" type="integer" cardinality="1" default="0"/>
+                <field name="name" type="string" cardinality="1" isKey="true"/>
+                <field name="serverBrand" type="string" cardinality="*"/>
+                <field name="idletimeout" type="integer" cardinality="?"/>
+                <field name="activetimeout" type="integer" cardinality="?"/>
+                <field name="maxRequestMemory" type="integer" cardinality="?"/>
+                <field name="sessionCacheSize" type="integer" default="32"/>
+                <field name="tracelevel" type="string" cardinality="1" default="INFO"/> <!-- enumeration (of DATA|DEBUG|INFO|ERROR) -->
+                <field name="verifyServerHostname" type="boolean" cardinality="1" default="1"/>
+                <field name="offerTlsServerName" type="boolean" cardinality="1" default="0"/>
+                <field name="xmlSaxParserValidation" type="boolean" cardinality="1" default="0"/>
+            </entityType>
+        </entityStoreData>
+    ]]>
+    </esImport>
+    </upgradeEntityStore>
+    </target>
+</project>

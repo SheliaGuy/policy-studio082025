@@ -1,0 +1,9 @@
+<project default="default">
+  <!-- we want to pick up the latest default circuitry for mgt api, so delete them here -->
+  <target name="default">
+    <upgradeEntityStore>
+	  <cut shk="/[NetService]/[HTTP]name=Management Services/[ServletApplication]uriprefix=\/manager\//[Servlet]uri=webManager"/>
+      <cut shk="/[NetService]/[HTTP]name=Management Services/[ServletApplication]uriprefix=\/admin\/"/>
+    </upgradeEntityStore>    
+  </target>
+</project>

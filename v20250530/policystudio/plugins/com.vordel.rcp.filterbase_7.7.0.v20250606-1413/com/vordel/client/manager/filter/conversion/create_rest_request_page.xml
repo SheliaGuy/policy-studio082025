@@ -1,0 +1,26 @@
+<ui>
+  <panel columns="2">
+    <NameAttribute />
+    <group label="CREATE_REST_STYLE_TITLE" span="2" fill="false">
+     <panel columns="1">
+      <ComboAttribute field="httpMethod" label="CREATE_REST_HTTP_METHOD" required="true"
+                      contentSource="com.vordel.circuit.conversion.CreateRESTRequestFilter.httpMethods"/> 
+     </panel>
+    </group>
+    <group label="CREATE_REST_PARAMS_TITLE" span="2" >
+      <TablePage type="Property"
+          dialogClass="com.vordel.client.manager.filter.conversion.RequestParameterDialog"
+          columnProperties="name,value" 
+          sortColumns="name,value"
+          columnResources="COLUMN_VARIABLE,COLUMN_VALUE" 
+          columnWidths="200,300"
+          deleteText="DELETE_PARAM_CONFIRMATION"
+          dialog.setFlavor="request_parameter.xml" 
+        />
+            
+        <ButtonAttribute field="useAttributeLookupList" 
+          label="USE_ATTR_LOOKUP_LIST_LABEL" span="2" />
+     </group>
+   
+   </panel>
+</ui>

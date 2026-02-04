@@ -1,0 +1,9 @@
+# ProductName=policystudio 7.7.20250530-2025-06-06 rev. 8d76301 (Windows)
+# CurrentDate=Wed, 04 Feb 2026 15:06:28 -0300
+# CurrentDateUTC=1770228388
+# TZ=Hora Padrão da Argentina
+
+INFO    04/Feb/2026:15:06:28.583 [461c:000000000000000000000000] Initialising Security Providers...
+INFO    04/Feb/2026:15:06:28.701 [461c:000000000000000000000000] Security Provider initialization complete.
+INFO    04/Feb/2026:15:06:29.549 [461c:000000000000000000000000] Policy Studio startup sequence complete. FIPS mode is disabled.
+INFO    04/Feb/2026:15:06:38.800 [461c:000000000000000000000000] shutdown

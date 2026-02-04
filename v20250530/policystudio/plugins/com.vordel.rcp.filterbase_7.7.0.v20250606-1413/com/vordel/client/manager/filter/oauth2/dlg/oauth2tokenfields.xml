@@ -1,0 +1,4 @@
+<panel columns="2" margin="0,0,0,7">
+	<TextAttribute field="name" label="NAME" required="true" />
+	<TextAttribute field="value" label="VALUE" required="true" />
+</panel>

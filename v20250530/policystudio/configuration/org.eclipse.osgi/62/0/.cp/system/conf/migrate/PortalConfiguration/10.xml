@@ -1,0 +1,9 @@
+<!--
+    added the following fields for Portal API Registration
+        - apiregRequestPolicies
+        - apiregRoutingPolicies
+        - apiregResponsePolicies
+        - apiregOAuthTokenStores
+        - promotionCircuit
+-->
+<project />

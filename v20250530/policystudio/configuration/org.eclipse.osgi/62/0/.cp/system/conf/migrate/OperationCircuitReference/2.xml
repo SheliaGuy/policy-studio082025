@@ -1,0 +1,4 @@
+<project>
+<!-- Changed the cardinality of the "soapVersion" field to "?" because it will not actually be set when upgrading a 
+WSFilter from 6.1.2 to a later version. -->
+</project>

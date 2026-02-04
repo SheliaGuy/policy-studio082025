@@ -1,0 +1,12 @@
+<!--
+    Add the SOAP Versions (1.1, 1.2) to each Operation intercept hook in each WSFilter
+ -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OperationCircuitReference" migrator="com.vordel.upgrade.es.MigrateWSSOAPVersions"/>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

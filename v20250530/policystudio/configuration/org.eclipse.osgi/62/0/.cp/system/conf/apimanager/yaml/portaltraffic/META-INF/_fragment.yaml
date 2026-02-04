@@ -1,0 +1,13 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_CLOSURE
+- EXPORT_TRUNKS
+addIfAbsent:
+- /Environment Configuration/Service
+- /Environment Configuration/Service/API Manager Traffic
+- /Environment Configuration/Service/API Manager Traffic//,*
+- /Environment Configuration/Service/API Manager Traffic/Portal Traffic HTTPS Interface
+- /Environment Configuration/Certificate Store
+- /Environment Configuration/Certificate Store/CN=Change this for production

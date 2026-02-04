@@ -1,0 +1,24 @@
+---
+type: XMLFirewall
+fields:
+  filterCircuit: /Policies/OAuth Client/Salesforce/Salesforce authorise
+  uriprefix: /client/salesforce/authorise
+children:
+- type: SoftCircuitReference
+  fields:
+    circuitPK: system.policy.response
+    name: GLOBAL_POLICY_RSP
+    priority: 4
+- type: PortableCircuitReference
+  fields:
+    name: CUSTOM_POLICY_REQ
+    priority: 1
+- type: PortableCircuitReference
+  fields:
+    name: CUSTOM_POLICY_RSP
+    priority: 3
+- type: SoftCircuitReference
+  fields:
+    circuitPK: system.policy.request
+    name: GLOBAL_POLICY_REQ
+    priority: 0

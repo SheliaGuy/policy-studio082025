@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+  xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.vordel.rcp</groupId>
+    <artifactId>RCP</artifactId>
+    <version>7.7.0.20250530-1</version>
+  </parent>
+
+  <artifactId>com.vordel.rcp.policystudio.resources</artifactId>
+  <name>Policy Studio Resource Fragment</name>
+  <version>${apigw.eclipse.plugin.version}</version>
+  <packaging>eclipse-plugin</packaging>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>filters</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.vordel.branding</groupId>
+                  <artifactId>branding</artifactId>
+                  <version>${artifact.version}</version>
+                  <overWrite>true</overWrite>
+                  <outputDirectory>${project.basedir}/lib</outputDirectory>
+                </artifactItem>
+              </artifactItems>
+              <stripVersion>true</stripVersion>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

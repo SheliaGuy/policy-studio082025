@@ -1,0 +1,44 @@
+Manifest-Version: 1.0
+Bundle-SymbolicName: com.axway.ms.tfxsl.engine;singleton:=true
+Archiver-Version: Plexus Archiver
+Built-By: root
+Require-Bundle: com.axway.logging;bundle-version="3.1.2",org.eclipse.c
+ ore.runtime,org.eclipse.core.resources,com.axway.ms.core;bundle-versi
+ on="3.5.0"
+Bundle-ManifestVersion: 2
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Bundle-ActivationPolicy: lazy
+Bundle-Vendor: %Bundle-Vendor
+Export-Package: com.axway.ms.tfxsl.engine,com.axway.ms.tfxsl.engine.va
+ lidation,de.axway.converter.xml.actisxslt,de.axway.converter.xml.acti
+ sxslt.api,de.axway.converter.xml.tfxslt.api,de.axway.converter.xml.tf
+ xslt.main,de.axway.converter.xml.tfxslt.tfstep,de.axway.converter.xml
+ .tfxslt.xcf,de.axway.lib.util
+Bundle-Name: %Bundle-Name
+Bundle-Version: 3.8.0.7
+Bundle-Localization: plugin
+Bundle-ClassPath: .,engine/lib/xmleng/common/common-api.jar,engine/lib
+ /xmleng/common/common-license.jar,engine/lib/xmleng/common/commons-lo
+ gging.jar,engine/lib/xmleng/common/jeif.jar,engine/lib/xmleng/common/
+ libutil.jar,engine/lib/xmleng/common/log4j.jar,engine/lib/xmleng/comm
+ on/logprot.jar,engine/lib/xmleng/tfx/antlr.jar,engine/lib/xmleng/tfx/
+ tsim-converter-xml-tfx.jar,engine/lib/xmleng/tfxslt/endorsed/xalan.ja
+ r,engine/lib/xmleng/tfxslt/endorsed/xercesImpl.jar,engine/lib/xmleng/
+ tfxslt/endorsed/xml-apis.jar,engine/lib/xmleng/tfxslt/tsim-converter-
+ xml-actisxslt.jar,engine/lib/xmleng/tfxslt/commonj.sdo.jar,engine/lib
+ /xmleng/tfxslt/commons-beanutils.jar,engine/lib/xmleng/tfxslt/commons
+ -collections.jar,engine/lib/xmleng/tfxslt/commons-digester3.jar,engin
+ e/lib/xmleng/tfxslt/eclipselink.jar,engine/lib/xmleng/tfxslt/javax.js
+ on.jar,engine/lib/xmleng/tfxslt/javax.persistence.jar,engine/lib/xmle
+ ng/tfxslt/json.jar,engine/lib/xmleng/tfxslt/staxon.jar,engine/lib/xml
+ eng/tfxslt/tsim-converter-xml-tfxsltsecurity.jar,engine/lib/xmleng/tf
+ xslt/tsim-converter-xml-tfxsltdigesterfragment.jar,engine/lib/xmleng/
+ tfxslt/tsim-converter-xml-tfxslt.jar,engine/lib/xmleng/tfxslt/validat
+ ion-api.jar,engine/lib/xmleng/tfxslt/tsim-converter-xml-xsltextension
+ s.jar,engine/lib/xmleng/tfxslt/jcommander.jar,engine/lib/xmleng/tfxsl
+ t/saxon.jar
+Bundle-Activator: com.axway.ms.tfxsl.engine.internal.Activator
+Created-By: Apache Maven 3.2.3
+Build-Jdk: 1.8.0_121
+Eclipse-BundleShape: dir
+

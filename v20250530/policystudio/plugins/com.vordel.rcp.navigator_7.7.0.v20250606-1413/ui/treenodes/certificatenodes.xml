@@ -1,0 +1,19 @@
+<treeNodes>
+
+<treeNode>
+    <type name="Certificates"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="Certificates"><id field="name" value="Certificate Store"/></key>
+	</forEntity>
+	<type name="Certificates"/>
+</seedNode>
+
+</treeNodes>

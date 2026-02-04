@@ -1,0 +1,53 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="JMSSession" extends="TransportModule">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.jms.JMSSession"/>
+        <constant name="descriptorClass" type="string" value="com.vordel.client.manager.filter.jms.JMSTransportDescriptor"/>
+        <constant name="loadorder" type="integer" value="1000100"/>
+        <componentType name="JMSConsumer"/>
+        <field name="servicePK" type="^JMSService" cardinality="1"/>
+        <field name="name" type="string" cardinality="1" isKey="true"/>
+        <field name="cloneCount" type="integer" cardinality="1" default="1"/>
+        <!-- old fields -->
+        <field name="duplicatesOK" type="boolean" cardinality="?"/>
+        <!-- new fields -->
+        <field name="messageRemovalPolicy" type="string" cardinality="1"/>
+		<field name="messageRemovalProperty" type="string" cardinality="?" default="jms.message.remove"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="JMSSession">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating JMSSession entities from version 4 to version 5");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating JMSSession \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    e.setStringField("messageRemovalPolicy", e.getBooleanValue("duplicatesOK") ? "LAZY" : "UNLESS_EXCEPTION");
+    e.removeField("duplicatesOK");
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

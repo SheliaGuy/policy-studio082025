@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config date="1749219648315" transient="false">
+	<site updateable="true" url="platform:/base/" enabled="true" policy="USER-EXCLUDE">
+		<feature id="org.eclipse.emf.ecore" version="2.15.0.v20180722-1159" url="features/org.eclipse.emf.ecore_2.15.0.v20180722-1159/">
+		</feature>
+		<feature id="com.vordel.rcp.policystudio.help.feature" version="7.7.0.v20250606-1413" url="features/com.vordel.rcp.policystudio.help.feature_7.7.0.v20250606-1413/">
+		</feature>
+		<feature id="org.eclipse.rcp" version="4.9.0.v20180906-1121" url="features/org.eclipse.rcp_4.9.0.v20180906-1121/">
+		</feature>
+		<feature id="org.eclipse.emf.common" version="2.15.0.v20180723-1316" url="features/org.eclipse.emf.common_2.15.0.v20180723-1316/">
+		</feature>
+		<feature id="com.axway.commons.feature" version="3.13.0.1" url="features/com.axway.commons.feature_3.13.0.1/">
+		</feature>
+		<feature id="com.vordel.rcp.filters.feature" version="7.7.0.v20250606-1413" url="features/com.vordel.rcp.filters.feature_7.7.0.v20250606-1413/">
+		</feature>
+		<feature id="com.axway.ms.tfxsl.base.allIncluded.feature" version="3.5.0.39" url="features/com.axway.ms.tfxsl.base.allIncluded.feature_3.5.0.39/">
+		</feature>
+		<feature id="com.axway.ms.tfxsl.base.feature" version="3.8.0.7" url="features/com.axway.ms.tfxsl.base.feature_3.8.0.7/">
+		</feature>
+		<feature id="com.axway.ms.tfxsl.xsd.feature" version="3.8.0.7" url="features/com.axway.ms.tfxsl.xsd.feature_3.8.0.7/">
+		</feature>
+		<feature id="com.vordel.rcp.policystudio.feature" version="7.7.0.v20250606-1413" url="features/com.vordel.rcp.policystudio.feature_7.7.0.v20250606-1413/">
+		</feature>
+		<feature id="com.axway.ms.json.feature" version="3.8.0.7" url="features/com.axway.ms.json.feature_3.8.0.7/">
+		</feature>
+		<feature id="org.eclipse.e4.rcp" version="1.6.200.v20180906-1121" url="features/org.eclipse.e4.rcp_1.6.200.v20180906-1121/">
+		</feature>
+		<feature id="com.axway.logging.feature" version="3.13.0.1" url="features/com.axway.logging.feature_3.13.0.1/">
+		</feature>
+		<feature id="com.axway.graphicalmapping.feature" version="3.13.0.1" url="features/com.axway.graphicalmapping.feature_3.13.0.1/">
+		</feature>
+		<feature id="com.axway.ms.security.feature" version="3.13.0.1" url="features/com.axway.ms.security.feature_3.13.0.1/">
+		</feature>
+	</site>
+</config>

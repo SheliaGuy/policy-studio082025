@@ -1,0 +1,12 @@
+<ui>
+  <panel columns="2">
+    <NameAttribute />
+
+    <group label="AUTHZ_USER_AUTHZ_GROUP_LABEL" span="2" fill="false">
+      <panel columns="2">
+        <TextAttribute field="user" label="AUTHZ_USER_USER_LABEL" required="true"/>
+        <TextAttribute field="groupName" label="AUTHZ_USER_GROUP_LABEL" required="true"/>
+      </panel>
+    </group>
+  </panel>
+</ui>

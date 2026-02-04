@@ -1,0 +1,83 @@
+<project default="default">
+	<target name="default">
+		<upgradeEntityStore>
+			<esImport>
+				<![CDATA[
+		    <entityStoreData>
+				<entityType name="CassandraSettings" extends="RootChild">
+					<constant name="_version" type="integer" value="6"/>
+					<componentType  name="CassandraServer" cardinality="*"/>
+					<field name="name" type="string" isKey="true"/>
+					<field name="keySpace" type="string" cardinality="?" default="x${DOMAINID}_${GROUPID}"/>
+					<field name="replication" type="string" cardinality="?" default="1"/>
+					<field name="replicationStrategy" type="string" cardinality="?" default="org.apache.cassandra.locator.SimpleStrategy"/>
+					<field name="username" type="string" cardinality="?" default=""/>
+					<field name="password" type="encrypted" cardinality="?" default=""/>
+					<field name="useSSL" type="boolean" cardinality="1" default="false"/>
+					<field name="sslTrustedCerts" type="^Certificate" cardinality="*"/>
+					<field name="sslCipherSuite" type="string" cardinality="?"/>
+					<field name="sslCertificate" type="^Certificate" cardinality="?"/>
+					<field name="sslProtocolOptionsMask" type="integer" cardinality="?" default="1"/>
+					<field name="throttlingKeySpace" type="string" cardinality="?" default="t${DOMAINID}_${GROUPID}"/>
+					<field name="throttlingReplication" type="string" cardinality="?" default="1"/>
+					<field name="throttlingReplicationStrategy" type="string" cardinality="?" default="org.apache.cassandra.locator.SimpleStrategy"/>
+					<field name="throttlingReadConsistencyLevel" type="string" cardinality="?" default="ONE"/>
+					<field name="throttlingWriteConsistencyLevel" type="string" cardinality="?" default="ONE"/>
+				    
+				    <!-- fields to be changed -->
+				    <field name="keySpaceReplicationFactor" type="integer" cardinality="?" default="1"/>
+				</entityType>
+			</entityStoreData>
+	          ]]>
+	        </esImport>
+		<migrateEntities>
+			<targetEntity type="CassandraSettings">
+				<script>
+					<![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating CassandraSettings from version 5 to version 6");
+
+    // Update the entity type to add the new fields
+    type = UpgradeUtils.addFieldType(es, type, "replication", "string", "?", "1");
+    type = UpgradeUtils.addFieldType(es, type, "replicationStrategy", "string", "?", "org.apache.cassandra.locator.SimpleStrategy");
+    type = UpgradeUtils.addFieldType(es, type, "throttlingKeySpace", "string", "?", "t${DOMAINID}_${GROUPID}");
+    type = UpgradeUtils.addFieldType(es, type, "throttlingReplication", "string", "?", "1");
+    type = UpgradeUtils.addFieldType(es, type, "throttlingReplicationStrategy", "string", "?", "org.apache.cassandra.locator.SimpleStrategy");
+    type = UpgradeUtils.addFieldType(es, type, "throttlingReadConsistencyLevel", "string", "?", "ONE");
+    type = UpgradeUtils.addFieldType(es, type, "throttlingWriteConsistencyLevel", "string", "?", "ONE");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating CassandraSettings \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+    e.setStringField("replication", e.getStringValue("keySpaceReplicationFactor"));
+    e.setStringField("replicationStrategy", "org.apache.cassandra.locator.SimpleStrategy");
+    e.setStringField("throttlingKeySpace", "t${DOMAINID}_${GROUPID}");
+    e.setStringField("throttlingReplication", "1");
+    e.setStringField("throttlingReplicationStrategy", "org.apache.cassandra.locator.SimpleStrategy");
+    e.setStringField("throttlingReadConsistencyLevel", "ONE");
+    e.setStringField("throttlingWriteConsistencyLevel", "ONE");
+          	
+    e.removeField("keySpaceReplicationFactor");
+          	
+    es.updateEntity(e);
+    
+    Trace.always("CassandraSettings '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeField(es, type, "keySpaceReplicationFactor");
+}
+            ]]>
+				</script>
+			</targetEntity>
+		</migrateEntities>
+	</upgradeEntityStore>
+</target>
+</project>

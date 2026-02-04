@@ -1,0 +1,93 @@
+<ui>
+	<panel columns="2" span="2">
+		<NameAttribute />
+		<tabFolder span="2">
+			<tab label="COMPARE_LDAP_MAIN_TAB">
+				<panel columns="2">
+					<group label="COMPARE_LDAP_SEARCH_GROUP" columns="2" span="2"
+						fill="false">
+						<ReferenceSelector field="ldapConnection"
+							selectableTypes="LdapDirectory" searches="LdapDirectoryGroup"
+							required="true" label="COMPARE_LDAP_LDAP_CONNECTION" title="COMPARE_LDAP_LDAP_CONNECTION_TITLE" />
+						<TextAttribute field="ldapBase" label="COMPARE_LDAP_SEARCH_BASE"
+							required="true" />
+						<TextAttribute field="ldapSearch" label="COMPARE_LDAP_SEARCH_FILTER"
+							required="true" />
+						<ComboAttribute field="ldapScope" label="COMPARE_LDAP_SEARCH_SCOPE"
+							contentSource="com.vordel.client.manager.filter.ldap.CompareLDAPAttributeFilterPage.scopes"
+							includeBlank="false" readOnly="true" required="true" stretch="false" />
+					</group>
+					<group label="COMPARE_LDAP_ATTRIBUTE_VALIDATE_GROUP" columns="1"
+						span="2">
+						<panel columns="4" span="2">
+							<label label="COMPARE_LDAP_ATTRIBUTE_START_FRAGMENT_LABEL" />
+							<ComboAttribute field="matchingRule"
+								contentSource="com.vordel.client.manager.filter.attribute.CompareAttributeFilterPage.matchingRules"
+								includeBlank="false" readOnly="true" required="true" stretch="false" />
+							<label label="COMPARE_LDAP_ATTRIBUTE_END_FRAGMENT_LABEL"
+								span="2" />
+
+							<TablePage type="AttributeCompare"
+								dialogClass="com.vordel.client.manager.filter.ldap.CompareLDAPAttributeDialog"
+								columnProperties="attrName,matchType,expression" sortColumns="attrName,matchType,expression"
+								columnResources="COLUMN_LDAP_ATTR_NAME,COLUMN_LDAP_MATCH_TYPE,COLUMN_LDAP_EXPRESSION"
+								columnWidths="200,200,200" deleteText="DELETE_ATTRIBUTE_COMPARE_CONFIRMATION"
+								dialog.setFlavor="compare_ldap_attribute_dialog.xml"
+								labelProvider="com.vordel.client.manager.filter.attribute.CompareAttributeTableProvider"
+								span="4" showColumns="true" />
+
+							<ButtonAttribute field="negateOpOnNull" label="COMPARE_LDAP_ATTRIBUTE_NEGATE_OP_ON_NULL_LABEL" span="4"/>
+						</panel>
+					</group>
+				</panel>
+			</tab>
+			<tab label="COMPARE_LDAP_ADVANCED_TAB">
+
+
+
+				<panel columns="2">
+					<group label="COMPARE_LDAP_CACHE_RESULTS_GROUP" columns="2"
+						span="2" fill="false">
+						<ButtonAttribute field="cacheResults"
+							label="COMPARE_LDAP_CACHE_RESULTS_USE_CACHE" span="2" />
+						<ReferenceSelector field="cacheToUse"
+							label="COMPARE_LDAP_CACHE_RESULTS_USE_THIS_CACHE"
+							selectableTypes="Cache,DistributedCache" searches="CacheManager"
+							title="CHOOSE_CACHE_TITLE" />
+						<panel columns="2" span="2" margin="0">
+							<RadioGroupAttribute field="cacheKeyToUse"
+								columns="2" span="2">
+								<choice value="LDAP_FILTER_VALUE"
+									label="COMPARE_LDAP_CACHE_RESULTS_USE_FILTER_VALUE_AS_KEY" />
+								<panel margin="0,0,0,7">
+								</panel>
+								<choice value="CUSTOM"
+									label="COMPARE_LDAP_CACHE_RESULTS_USE_FOLLOWING_KEY" />
+								<panel margin="0,0,0,7">
+									<TextAttribute field="customCacheKey" />
+								</panel>
+							</RadioGroupAttribute>
+						</panel>
+					</group>
+
+
+
+					<group label="COMPARE_LDAP_MULTI_VALUED_ATTRIBUTE_GROUP"
+						columns="2" span="2" fill="false">
+						<RadioGroupAttribute field="mutliValueBehavior"
+							columns="2">
+							<choice value="CONCATENATE" label="COMPARE_LDAP_MULTI_VALUED_CONCATENATE" />
+							<panel margin="0,0,0,7">
+								<TextAttribute field="mutliValueSeperator" />
+							</panel>
+							<choice value="INDEX" label="COMPARE_LDAP_MULTI_VALUED_USE_INDEX" />
+							<panel margin="0,0,0,7">
+								<TextAttribute field="mutliValueIndex" />
+							</panel>
+						</RadioGroupAttribute>
+					</group>
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

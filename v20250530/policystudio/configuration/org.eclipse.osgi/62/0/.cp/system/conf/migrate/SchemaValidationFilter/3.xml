@@ -1,0 +1,15 @@
+<!-- Migration to the Resource Repository is handled by the WebService migrate task v4 -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>    
+      <migrateEntities>
+        <!-- Call this again in case we're upgrading a policy export and the WebService task v4 hasn't run -->
+        <targetEntity type="SchemaValidationFilter" migrator="com.vordel.upgrade.es.MigrateToRR"/>
+      </migrateEntities> 
+
+      <!-- Remove surplus types -->
+      <removeEntityType entitytypes="SchemaCache,SchemaContainer,Schema,WSDL,OriginalWebService"/>
+      
+    </upgradeEntityStore>
+  </target>
+</project>

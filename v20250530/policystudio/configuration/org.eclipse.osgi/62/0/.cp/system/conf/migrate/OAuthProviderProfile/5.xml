@@ -1,0 +1,72 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="OAuthProviderProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating OAuth Provider Profile from version 4 to version 5");
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating OAuth Provider Profile \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    var oldPackage = "com.vordel.circuit.oauth.client";
+    var newPackage = "com.vordel.oauth.client.providers";
+    var implClass = e.getStringValue("class"); 
+    var needsUpdate = true;
+    var newImplClass = null;
+
+    if (implClass) {
+        Trace.debug("OAuth Provider Profile '" + e.getStringValue("name") + "' class field before migrate is:" + implClass);
+        var implClassLength = implClass.length();
+        var oldPackageLength = oldPackage.length;
+	if ( (implClassLength > oldPackageLength) && (implClass.substring(0, oldPackageLength) == oldPackage) ) { 
+	    newImplClass = newPackage;
+	    var providerImplClass = implClass.substr(oldPackageLength +1, implClassLength);
+            Trace.debug("Provider impl class is:" + providerImplClass);
+            if (providerImplClass == "OAuth2Provider") {
+	        newImplClass += ".BaseOAuth2Provider";
+	        Trace.debug("Class field will be updated to value:"+ newImplClass); 
+            } else if (providerImplClass == "OAuth2ProviderSalesForce" || providerImplClass == "OAuth2ProviderGoogle") {
+                newImplClass += implClass.substr(oldPackageLength, implClassLength);
+	        Trace.debug("Class field will be updated to value:"+ newImplClass); 
+            } else { 
+                //a custom provider has been used. Package location will not be updated
+                needsUpdate = false;
+	        Trace.debug("Class field does not require an update"); 
+	      } 
+        } else {
+            //no changes required
+            needsUpdate = false;
+	    Trace.debug("Class field does not require an update"); 
+        }
+    } else {
+        Trace.debug("OAuth Provider Profile '" + e.getStringValue("name") + "' class field not set before migrate step");
+        newImplClass = "com.vordel.oauth.client.providers.BaseOAuth2Provider";
+	Trace.debug("Updating class field setting to use default value:"+ newImplClass); 
+    }
+
+    if (needsUpdate) {
+        Trace.always("OAuth Provider Profile " + e.getStringValue("name") + "' updated with class:" + newImplClass);
+        e.setStringField("class", newImplClass);
+        es.updateEntity(e);
+    } else {
+        Trace.always("OAuth Provider Profile " + e.getStringValue("name") + "' . No update required");
+    }
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

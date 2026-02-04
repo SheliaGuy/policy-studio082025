@@ -1,0 +1,24 @@
+<panel columns="2">
+    <group label="OPERATIONS_MONITORING_SETTINGS_GROUP_LABEL" columns="2" fill="false">
+        <RadioGroupAttribute field="opsSettingsUsage" required="true" span="2">
+            <choice value="SYSTEM" label="USE_SYSTEM_SETTINGS_LABEL" span="2"/>
+            <choice value="OVERRIDE" label="OVERRIDE_SYSTEM_SETTINGS_LABEL" span="2"/>
+            <panel label="OVERRIDE_SETTINGS" columns="1" marginWidth="5">
+                <ButtonAttribute field="recordInboundTxns" span="1" label="RECORD_INBOUND_TRANSACTIONS_LABEL" 
+                        required="true" />
+                <ButtonAttribute field="recordOutboundTxns" span="1" label="RECORD_OUTBOUND_TRANSACTIONS_LABEL" 
+                        required="true"  />
+                <ButtonAttribute field="recordCircuitPath" span="1" label="RECORD_CIRCUIT_PATH_LABEL" 
+                        required="true" />
+                <ButtonAttribute field="recordTrace" span="1" label="RECORD_TRACE_LABEL" 
+                        required="true" />
+                <ButtonAttribute field="recordSent" span="1" label="RECORD_SENT_LABEL" 
+                        required="true" />
+                <ButtonAttribute field="recordReceived" span="1" label="RECORD_RECEIVED_LABEL" 
+                        required="true" />
+            </panel>  
+        </RadioGroupAttribute> 
+    </group>
+</panel>       
+
+ 

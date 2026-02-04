@@ -1,0 +1,33 @@
+<ui>
+
+	<panel columns="2" fill="false" span="2">
+		<NameAttribute />
+	</panel>
+
+	<tabFolder span="2">
+		<tab label="REVOKE_TOKEN_SETTINGS_TAB">
+			<panel>
+				<panel columns="3" fill="false" span="3">
+					<ReferenceSelector field="tokenStore"
+						selectableTypes="AccessTokenPersist" searches="OAuth2StoresGroup,AccessTokenStoreGroup"
+						label="REVOKE_ACCESS_TOKEN_IN_CACHE" title="REVOKE_ACCESS_TOKEN_IN_CACHE"
+						required="true" />
+				</panel>
+				<group span="4" label="OAUTH_FIND_APP" fill="false">
+					<RadioGroupAttribute field="locationOfClientDetails"
+						label="OAUTH_FIND_CREDENTIALS" span="4">
+						<choice value="AuthorizationHeader" label="OAUTH_AUTHORIZATION_HEADER" />
+						<choice value="QueryString" label="OAUTH_FORMBODY" />
+					</RadioGroupAttribute>
+					<label label="OAUTH_CLIENT_CREDENTIALS_REQUIREMENT"/>
+				</group>
+			</panel>
+		</tab>
+		<tab label="OAUTH_MONITORING_SETTINGS">
+			<panel>
+				<include resource="oauthmonitoringtemplate.xml" />
+			</panel>
+		</tab>
+	</tabFolder>
+
+</ui>

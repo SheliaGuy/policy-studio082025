@@ -1,0 +1,50 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="TFXSLTMapping">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.java.lang.reflect);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating TFXSLTMapping from version 1 to version 2");
+
+    try{
+        var newType = UpgradeUtils.updateField(es, type, "sourceRoot", "string", "+", null);
+        newType = UpgradeUtils.updateField(es, newType, "sourceJsonSchemaRef", "string", "*", null);
+        newType = UpgradeUtils.updateField(es, newType, "sourceSchema", "string", "*", null);
+        newType = UpgradeUtils.updateField(es, newType, "externalSourceSchemaFilename", "string", "*", null);
+    }
+    catch(err){
+        Trace.always(err);
+    }
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating filter " + getAnnotationName(es, e, false));
+
+    //Only cardinality change required in preEntityMigration step
+
+    Trace.always("Filter " + getAnnotationName(es, e, true) + " migrated");
+}
+
+
+function getAnnotationName(es, e, shortDesc) {
+    var shortName = e.getStringValue("name");
+    return shortDesc ? shortName : shortName + " with ESPK " + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

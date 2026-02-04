@@ -1,0 +1,14 @@
+---
+type: FilterCircuit
+fields:
+  start: ./True Filter
+  name: Create Route53 DNS
+  description: ""
+children:
+- type: TrueFilter
+  fields:
+    name: True Filter
+  logging:
+    fatal: 'True filter error. Error: ${circuit.exception}'
+    failure: ""
+    success: True filter passed

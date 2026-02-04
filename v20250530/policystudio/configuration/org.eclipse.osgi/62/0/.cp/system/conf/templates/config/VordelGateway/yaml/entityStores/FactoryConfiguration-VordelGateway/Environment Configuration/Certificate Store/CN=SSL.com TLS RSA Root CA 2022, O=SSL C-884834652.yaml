@@ -1,0 +1,5 @@
+---
+type: Certificate
+fields:
+  dname: CN=SSL.com TLS RSA Root CA 2022, O=SSL Corporation, C=US
+  content: '{{file "CN=SSL.com TLS RSA Root CA 2022, O=SSL C-884834652-cert.pem"}}'

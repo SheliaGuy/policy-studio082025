@@ -1,0 +1,137 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.httpclient.XACMLPEPFilterPageValidator" />
+
+	<panel columns="2">
+    <NameAttribute />
+		<tabFolder span="2">
+			<tab label="XACML_TAB">
+			  <scrollpanel>
+					<panel>
+					    <ComboAttribute field="xacmlVersion" label="XACML_VERSION_LABEL" contentSource="com.vordel.circuit.httpclient.XACMLAttributeHelper.xamlVersions" required="true"/>
+					    <label label="XACML_CREATE_REQUEST_ASSERTION_LABEL"/>
+						<tabFolder>
+							<tab label="XACML_SUBJECT_TAB">
+								<panel>
+									<TablePage type="SubjectAttribute"
+										dialogClass="com.vordel.client.manager.filter.httpclient.XACMLAttributeDialog"
+										columnProperties="name,value" sortColumns="name"
+										columnResources="COLUMN_NAME,COLUMN_VALUE" columnWidths="300,200"
+										deleteText="DELETE_SUBJECT_ATTRIBUTE_CONFIRMATION"
+										dialog.setFlavor="dlg-subject.xml" />
+								</panel>
+							</tab>
+							<tab label="XACML_RESOURCE_TAB">
+								<panel>
+									<TablePage type="ResourceAttribute"
+										dialogClass="com.vordel.client.manager.filter.httpclient.XACMLAttributeDialog"
+										columnProperties="name,value" sortColumns="name"
+										columnResources="COLUMN_NAME,COLUMN_VALUE" columnWidths="300,200"
+										deleteText="DELETE_RESOURCE_ATTRIBUTE_CONFIRMATION"
+										dialog.setFlavor="dlg-resource.xml" />
+								</panel>
+							</tab>
+							<tab label="XACML_ACTION_TAB">
+								<panel>
+									<TablePage type="ActionAttribute"
+										dialogClass="com.vordel.client.manager.filter.httpclient.XACMLAttributeDialog"
+										columnProperties="name,value" sortColumns="name"
+										columnResources="COLUMN_NAME,COLUMN_VALUE" columnWidths="300,200"
+										deleteText="DELETE_ACTION_ATTRIBUTE_CONFIRMATION"
+										dialog.setFlavor="dlg-action.xml" />
+								</panel>
+							</tab>
+							<tab label="XACML_ENVIRONMENT_TAB">
+								<panel>
+									<TablePage type="EnvironmentAttribute"
+										dialogClass="com.vordel.client.manager.filter.httpclient.XACMLAttributeDialog"
+										columnProperties="name,value" sortColumns="name"
+										columnResources="COLUMN_NAME,COLUMN_VALUE" columnWidths="300,200"
+										deleteText="DELETE_ENVIRONMENT_ATTRIBUTE_CONFIRMATION"
+										dialog.setFlavor="dlg-env.xml" />
+								</panel>
+							</tab>
+						</tabFolder>
+	
+						<group label="AUTHZ_DECISION_QUERY_SETTINGS_LABEL" fill="false">
+							<panel columns="3">
+								<ButtonAttribute field="inputContextOnly"
+								label="INPUT_CONTEXT_ONLY_LABEL" />
+								<ButtonAttribute field="returnContext"
+								label="RETURN_CONTEXT_LABEL" />
+								<ButtonAttribute field="combinePolicies"
+								label="COMBINE_POLICIES_LABEL" />
+							</panel>
+						</group>
+						
+						<group label="XACML_SECURITY_GROUP_LABEL" fill="false">
+							<panel columns="2">
+								<label label="XACML_MESSAGE_SECURITY_LABEL" span="2" />
+								<ReferenceSelector field="postMessageCreationCircuit"
+									selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="XACML_MESSAGE_SECURITY"
+									title="CHOOSE_XACML_MESSAGE_SECURITY_CIRCUIT" />
+								<label label="XACML_RESPONSE_SECURITY_LABEL" span="2" />
+								<ReferenceSelector field="postRoutingCircuit"
+									selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="XACML_RESPONSE_SECURITY"
+									title="CHOOSE_XACML_RESPONSE_SECURITY_CIRCUIT" />
+							</panel>
+						</group>
+						<group label="XACML_RESPONSE_GROUP_LABEL" fill="false">
+							<panel columns="2">
+								<ComboAttribute field="requiredDecision" label="REQUIRED_RESPONSE_DECISION" contentSource="com.vordel.circuit.httpclient.XACMLAttributeHelper.responseDecisions" required="true"/>
+							</panel>
+						</group>
+					</panel>
+				</scrollpanel>
+			</tab>
+			
+			<tab label="ROUTING_TAB">
+        <scrollpanel>
+					<group label="PDP_GROUP_LABEL">
+						<panel>
+							<group label="URL_GROUP_LABEL"  fill="false">
+								<RadioGroupAttribute field="routingMode">
+									<choice value="direct" label="ROUTING_CHOICE_SPECIFIED" />
+									<panel columns="2">
+										<TextAttribute field="specifiedURL" label="SPECIFIED_URL" />
+									</panel>
+									<choice value="delegate" label="ROUTING_CHOICE_DELEGATE" />
+									<panel columns="2">
+										<ReferenceSelector field="routingCircuit"
+											selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="ROUTING_CIRCUIT" title="CHOOSE_RC" />
+									</panel>
+								</RadioGroupAttribute>
+							</group>
+							<group label="CONNECTION_DETAILS">
+								<page class="com.vordel.client.manager.filter.net.ConnectionPage" resource="connection_page_anonymous.xml"
+									setTableHeight="200" entity="[ConnectionFilter]name=Connection Details" />
+							</group>
+						</panel>
+
+					</group>
+				</scrollpanel>
+			</tab>
+			
+			<tab label="ADVANCED_TAB">
+				<panel>
+					<group label="ADVANCED_SOAP_SETTINGS_LABEL" columns="2" fill="false">
+					    <label label="SOAP_WRAPPER_LABEL" span="2" />
+						<ComboAttribute field="soapVersion" label="SOAP_VERSION_LABEL" contentSource="com.vordel.circuit.httpclient.XACMLAttributeHelper.soapVersions" required="true"/>
+				 		<TextAttribute field="soapOperation" label="SOAP_OPERATION_LABEL" required="false"/>
+				 		<TextAttribute field="soapOperationPrefix" label="SOAP_PREFIX_LABEL" required="false"/>
+				 		<TextAttribute field="soapOperationNamespace" label="SOAP_NAMESPACE_LABEL" required="false"/>
+				 		<TextAttribute field="soapAction" label="SOAP_ACTION_LABEL" required="false"/>
+					</group>
+					<group label="ADVANCED_SETTINGS_LABEL" columns="2" fill="false">
+						<ButtonAttribute field="storeAndRestoreMessage"
+							label="STORE_AND_RESTORE_MESSAGE_LABEL" span="2" />
+							<ButtonAttribute field="splitSubjects"
+							label="SPLIT_SUBJECTS_INTO_INDIVIDUAL_ELEMENTS_LABEL" span="2" />
+							Individual
+							<ButtonAttribute field="splitResources"
+							label="SPLIT_RESOURCES_INTO_INDIVIDUAL_ELEMENTS_LABEL" span="2" />
+					</group>
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

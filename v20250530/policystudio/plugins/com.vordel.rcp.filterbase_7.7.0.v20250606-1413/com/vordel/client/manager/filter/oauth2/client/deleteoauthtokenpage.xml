@@ -1,0 +1,9 @@
+<ui>
+	<scrollpanel>
+		<panel>
+			<panel columns="2" fill="false">
+				<NameAttribute />
+			</panel>
+		</panel>
+	</scrollpanel>
+</ui>

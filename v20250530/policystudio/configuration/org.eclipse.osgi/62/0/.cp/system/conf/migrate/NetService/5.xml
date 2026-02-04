@@ -1,0 +1,78 @@
+<!-- Fixup for SystemSettings in the NetService upgrade task -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <migrateEntities>
+        <targetEntity type="NetService">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+function migrate(es, passphrase, srvc) {
+    var finder = new ShorthandKeyFinder(es);
+    var systemSettingsType = null;
+    try {
+        systemSettingsType = es.getTypeForName("SystemSettings");
+    } catch (e) {
+        Trace.debug("Exception: no SystemSettings entity type found.");
+    }
+    if (systemSettingsType == null) {
+        Trace.debug("Skipping NetService migration step, SystemSettings entity type is not presented in the entity store.");
+        return; // nothing to process
+    }
+    Trace.debug("Found NetService entity " + srvc.getPK());
+    var rootSystemSettings = finder.getEntity("/[SystemSettings]name=Default System Settings");
+    if (rootSystemSettings == null) {
+        Trace.debug("Skipping NetService migration step, Default System Settings entity is not presented in the entity store.");
+        return; // nothing to process
+    }
+    Trace.debug("rootSystemSettings = " + rootSystemSettings.toString());
+    var systemSettingsPks = es.listChildren(srvc.getPK(), systemSettingsType);
+    if (systemSettingsPks.size() != 0) {
+        var netsrvcPK = srvc.getPK();
+        var srvcSystemSettingsPK = systemSettingsPks.iterator().next();
+        var srvcSystemSettings = es.getEntity(srvcSystemSettingsPK);
+        Trace.debug("Found SystemSettings " + srvcSystemSettingsPK + " in NetService " + srvc.getPK());
+        Trace.debug("srvcSystemSettings = " + srvcSystemSettings.toString());
+        var fields = rootSystemSettings.getInstanceFields();
+        var srvcFields = srvcSystemSettings.getInstanceFields();
+        for (i = 0; i < fields.length; i++) {
+            var field = fields[i];
+            var name = field.getName();
+            if (name.equals("name")) {
+                continue;
+            }
+            var srvcField = null;
+            for (j = 0; j < srvcFields.length; j++) {
+                var sf = srvcFields[j];
+                if (sf.getName().equals(name)) {
+                   srvcField = sf;
+                   break;
+                }
+            }
+            if (srvcField != null) {
+                Trace.debug("Copy srvcField=" + srvcField + " to field=" + field);
+                field.setValues(srvcField.getValues());
+                rootSystemSettings.setField(field);
+            }
+        }
+        es.updateEntity(rootSystemSettings);
+        Trace.debug("delete obsolete system settings from NetService " + srvc.getPK());
+        var sysIter = systemSettingsPks.iterator();
+        while (sysIter.hasNext()) {
+            srvcSystemSettingsPK = sysIter.next();
+            Trace.debug("delete system settings " + srvcSystemSettingsPK);
+            es.deleteEntity(srvcSystemSettingsPK);
+        }
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

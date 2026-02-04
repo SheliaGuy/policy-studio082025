@@ -1,0 +1,35 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.contentfiltering.ValidateRestPageValidator" />
+  <panel columns="2" margin="0,0,0,7">
+
+    <NameAttribute/>
+
+    <panel span="2" fill="true" margin="0">
+        <RESTParameterValidationList type="FacetRestriction"
+        				   methodField="httpMethod"
+        				   methodFieldLabel="REST_METHOD_LABEL"
+						   queryStringEnabledField="validateQuerystring"
+						   queryStringEnabledFieldLabel="VALIDATE_QUERYSTRING_LABEL"
+        				   pathEnabledField="validatePath"
+        				   pathEnabledFieldLabel="VALIDATE_PATH_LABEL"
+        				   uriTemplateField="uriTemplate"
+        				   uriTemplateFieldLabel="URI_TEMPLATE_LABEL"
+        				   uriTemplateFieldExplanation="URI_TEMPLATE_EXPLANATION"
+                		   columnResources="REST_COLUMN_VARIABLE,REST_COLUMN_TYPE,REST_COLUMN_VALUE" 
+				           columnWidths="120,100,210"
+				           sortColumns="attribute"
+				           labelProvider="com.vordel.client.manager.filter.contentfiltering.FacetRestrictionLabelProvider"
+                           deleteText="DELETE_PARAM_CONFIRMATION"
+                           dialogClass="com.vordel.client.manager.filter.contentfiltering.FacetRestrictionDialog"
+                           dialog.setFlavor="facet_restriction.xml" 
+				          		/>
+    </panel>
+
+    <ButtonAttribute field="blockUnspecifiedParams" label="BLOCK_UNSPECIFIED_PARAMS_LABEL" span="2" />  
+    <ButtonAttribute field="performExtraction" label="PERFORM_EXTRACTION_LABEL" span="2" />
+    <ButtonAttribute field="saveInvalidParamName" label="SAVE_INVALID_PARAMNAME_LABEL" span="2" />
+    <ButtonAttribute field="useDecodedPath" label="USE_DECODED_PATH_LABEL" span="2" />
+  
+  </panel>
+ 
+</ui>

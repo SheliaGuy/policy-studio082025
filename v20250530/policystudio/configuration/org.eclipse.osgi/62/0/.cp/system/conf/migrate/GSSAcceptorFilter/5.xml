@@ -1,0 +1,14 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="GSSAcceptorFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="sessionContextKeyCache" />
+          <property name="field.2" value="cookieCache" />
+          <property name="field.3" value="contextCache" />
+          <property name="field.4" value="gssAcceptor" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

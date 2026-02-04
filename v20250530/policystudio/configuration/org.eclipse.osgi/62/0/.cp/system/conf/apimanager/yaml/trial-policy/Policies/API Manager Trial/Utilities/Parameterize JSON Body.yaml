@@ -1,0 +1,21 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Scripting Language
+  name: Parameterize JSON Body
+  description: ""
+children:
+- type: JavaScriptFilter
+  fields:
+    engineName: jython
+    requiredProperties:
+    - content.body
+    - destination.attr
+    generatedProperties: []
+    consumedProperties: []
+    name: Scripting Language
+    script: '{{file "Parameterize JSON Body-Files/Scripting Language.py"}}'
+  logging:
+    fatal: 'Error while attempt to run script filter. Error: ${circuit.exception}'
+    failure: Failed script filter
+    success: Passed script filter

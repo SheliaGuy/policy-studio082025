@@ -1,0 +1,17 @@
+<!--
+    added the following fields for Portal API Registration
+		jmsConnStartupAsync
+		jmsReConnectOnConnFailure
+		serviceType
+		SSLTrustedCerts
+		SSLCertificate
+		mq.transporType
+		mq.hostName
+		mq.port
+		mq.queueManager
+		mq.channel
+		mq.useSSL
+		mq.sslCipherSpec
+		mq.sslFipsRequired
+-->
+<project />

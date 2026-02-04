@@ -1,0 +1,24 @@
+---
+type: XMLFirewall
+fields:
+  filterCircuit: /Policies/OAuth Client/Session Management/Get Local User Info
+  uriprefix: /client/local/user_info
+children:
+- type: SoftCircuitReference
+  fields:
+    circuitPK: system.policy.request
+    name: GLOBAL_POLICY_REQ
+    priority: 0
+- type: PortableCircuitReference
+  fields:
+    name: CUSTOM_POLICY_REQ
+    priority: 1
+- type: SoftCircuitReference
+  fields:
+    circuitPK: system.policy.response
+    name: GLOBAL_POLICY_RSP
+    priority: 4
+- type: PortableCircuitReference
+  fields:
+    name: CUSTOM_POLICY_RSP
+    priority: 3

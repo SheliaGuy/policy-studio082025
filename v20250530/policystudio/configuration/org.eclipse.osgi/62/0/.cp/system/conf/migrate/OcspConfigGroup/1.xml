@@ -1,0 +1,13 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <!-- Delete old instances -->
+        <cut shk="/[OcspConfigGroup]name=OCSP Servers"/>
+
+        <!-- Delete old types -->
+        <removeEntityType productcondition="VordelGateway,VordelNodeManager,VordelReporter,OracleGateway,OracleNodeManager,OracleReporter" 
+                entitytypes="OcspConfigGroup,OcspConfig"/>
+    </upgradeEntityStore>
+  </target>
+</project>
+

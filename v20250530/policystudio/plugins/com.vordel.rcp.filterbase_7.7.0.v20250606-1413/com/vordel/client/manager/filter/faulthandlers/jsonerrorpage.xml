@@ -1,0 +1,27 @@
+<ui>
+	<panel columns="1">
+		
+		<panel columns="2" fill="false">
+		  <NameAttribute />
+		</panel>
+		  
+		<panel columns="2" fill="false">
+            <label label="HTTP Response Code status:"/>
+            <TextAttribute  field="httpResponseStatus" required="true"/>
+        </panel>
+		
+		<group columns="2" span="2" fill="false" label="JSON_ERROR_CONTENTS_LABEL">
+        
+            <label label="JSON_ERROR_WARNING_LABEL" span="2"/>
+        
+            <ButtonAttribute label="JSON_ERROR_SHOW_DETAILED_REASON" field="showDetailedReason" required="false" span="1" /> 
+            <TextAttribute  field="faultString" required="true" span="1"/> 
+        
+            <ButtonAttribute label="JSON_ERROR_SHOW_CIRCUIT_PATH" field="showPath" required="false" span="2"/>
+            <ButtonAttribute label="JSON_ERROR_SHOW_EXCEPTION_STACK" field="showStack" required="false" span="2"/>
+            <ButtonAttribute label="JSON_ERROR_SHOW_ATTRIBUTE_LABEL" field="showAttributes" required="false" span="2"/>
+        </group>
+        
+	</panel>
+	
+</ui>

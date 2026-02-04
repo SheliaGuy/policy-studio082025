@@ -1,0 +1,12 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KPSStore" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="type" />
+          <property name="field.2" value="dataSource" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

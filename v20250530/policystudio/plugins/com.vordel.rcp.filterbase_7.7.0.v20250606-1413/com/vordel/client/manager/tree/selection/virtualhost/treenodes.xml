@@ -1,0 +1,46 @@
+<treeNodes>
+	<treeNode>
+		<type name="ROOT_CONTAINER"/>
+		<childTypes>
+			<type name="NetService"/>		
+		</childTypes>
+	</treeNode>
+	
+	<treeNode>
+		<type name="NetService"/>
+		<childTypes>
+			<type name="HTTP"/>	
+		</childTypes>
+	</treeNode>
+	
+	<treeNode>
+		<type name="HTTP"/>
+		<childTypes>
+		    <type name="VirtualHost"/>
+		</childTypes>
+		
+        <actions>
+            <action id="add" class="com.vordel.client.rcp.navigator.actions.AddVirtualHostAction" />
+        </actions>		
+	</treeNode>
+	
+	<treeNode>
+		<type name="VirtualHost"/>
+		<childTypes>	
+		</childTypes>		
+
+        <actions>
+            <action id="edit" class="com.vordel.client.rcp.navigator.actions.EditVirtualHostAction" />
+            <action id="delete" class="com.vordel.client.rcp.navigator.actions.DeleteVirtualHostAction" />
+        </actions>      
+	</treeNode>
+
+	<!--  seed nodes -->
+	<seedNode>
+		<forEntity>
+			<rootKey/>
+		</forEntity>
+		<type name="ROOT_CONTAINER"/>
+	</seedNode>
+
+</treeNodes>

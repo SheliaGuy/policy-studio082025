@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="ConsoleViewLoggingProvider">
+   <implementation class="com.axway.logging.equinox.appender.ConsoleViewAppender"/>
+   <service>
+      <provide interface="org.ops4j.pax.logging.spi.PaxAppender"/>
+   </service>
+   <property name="org.ops4j.pax.logging.appender.name" type="String" value="ConsoleLog"/>
+</scr:component>

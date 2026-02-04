@@ -1,0 +1,5 @@
+<entityStoreData>
+  <cutBranchIfPresent>
+    <key type='ReportStore'><id field='uniqueName' value='Default Report Store'/></key>
+  </cutBranchIfPresent>
+</entityStoreData>

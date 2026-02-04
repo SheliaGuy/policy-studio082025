@@ -1,0 +1,34 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /System/Entity Store Configuration
+- /Environment Configuration/Certificate Store
+- /Environment Configuration/Certificate Store/CN=StartCom Class 2 Primary Intermediate Server CA,OU=Secure Digital Certificate Signing,O=StartCom Ltd.,C=IL
+- /Policies/Sample Policies
+- /Policies/Sample Policies/API Management OAuth Token Info
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract token information
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract token information/$.client_id
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract token information/$.scope
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract token information/$.expires_in
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Successfully retrieved token information
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Cannot retrieve token information
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/API Manager Handler
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Set oauth.token.client_id
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Set oauth.token.valid
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Token Service returned OK
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Token Service returned OK/200,IS,${http.response.status}
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Create REST Request
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Create REST Request/client_secret
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Create REST Request/token
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Create REST Request/client_id
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Create REST Request/grant_type
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Call Token Service
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Call Token Service/Persistence Details
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract error information
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract error information/$.error
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Extract error information/$.error_description
+- /Policies/Sample Policies/API Management OAuth Token Info/PingFederate/Set oauth.token.scopes

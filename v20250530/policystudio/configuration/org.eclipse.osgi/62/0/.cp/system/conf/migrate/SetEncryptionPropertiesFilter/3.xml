@@ -1,0 +1,17 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    
+      <!-- Import the typedoc so we have the KeyInfo -->
+      <importTypedoc typefile="${basedir}/resources/SetEncryptionPropertiesFilter-Temp-To-3.xml"/>
+      
+      <!-- Create a default KeyInfo -->
+      <migrateEntities>
+	      <targetEntity
+	            type="SetEncryptionPropertiesFilter"
+	            migrator="com.vordel.upgrade.es.fivezero.SetEncryptionPropertiesFilterToV3Migrator"/>
+	  </migrateEntities>
+	  
+    </upgradeEntityStore> 
+  </target>
+</project>

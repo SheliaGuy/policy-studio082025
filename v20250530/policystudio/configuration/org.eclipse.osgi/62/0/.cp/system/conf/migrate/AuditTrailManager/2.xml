@@ -1,0 +1,8 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[NetService]**/[AuditTrailManager]**"/>
+      <removeEntityType productcondition="VordelGateway,OracleGateway,VordelReporter" entitytypes="AuditTrailManager"/>    
+    </upgradeEntityStore>
+  </target>
+</project>

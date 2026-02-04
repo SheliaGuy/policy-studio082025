@@ -1,0 +1,162 @@
+<ui>
+
+	<validator
+		class="com.vordel.client.manager.filetransfer.FileTransferServicesValidator" />
+
+  <panel>
+    <tabFolder>
+      <tab label="GENERAL_GENERAL">
+        <scrollpanel>
+		  		<panel>
+  					<group label="GENERAL_GENERAL" columns="2" span="2" fill="false">
+							<panel columns="2" span="2"><NameAttribute /></panel>
+					
+							<panel columns="6" span="6" horizontalSpacing="12">
+								<ComboAttribute field="serviceType" label="GENERAL_SERVICE_TYPE"
+									contentSource="com.vordel.client.manager.filetransfer.ServiceType.SERVICE_TYPES"
+									includeBlank="false" required="true" readOnly="true" />
+						
+									<RadioGroupAttribute columns="3" field="useImplicitFtps" label="FTPS">
+										<choice value="true" label="SECURITY_USE_IMPLICIT_FTPS" />
+										<choice value="false" label="SECURITY_USE_EXPLICIT_FTPS" />
+									</RadioGroupAttribute>
+ 							</panel>
+								
+							<panel columns="4" span="4" horizontalSpacing="12" margin="0,0,0,7">
+								<TextAttribute field="bindingAddress" label="GENERAL_BINDING_ADDRESS" required="true" />
+								<NumberAttribute field="port" label="GENERAL_PORT" required="true" />
+							</panel>
+						</group>
+
+						<group label="FILE_FILE_UPLOAD" fill="false">
+							<panel columns="3" horizontalSpacing="12" margin="0,0,0,7">
+								<TextAttribute field="inDir" label="FILE_REQUEST_DIRECTORY" required="true" />
+								<ButtonAttribute field="deleteFileOnSuccessfulResponse" label="FILE_DELETE_FILE_ON_SUCCESSFUL_RESPONSE" on="1" off="0" />
+							</panel>
+					
+							<panel columns="4" horizontalSpacing="12" margin="0,0,0,7">
+								<TextAttribute field="outDir" label="FILE_RESPONSE_DIRECTORY" required="true" />
+							  <TextAttribute field="responseSuffix" label="FILE_RESPONSE_SUFFIX" required="true" />
+							</panel>
+					
+							<panel columns="4" margin="0,0,0,7">
+								<TextAttribute field="quarantineDir" label="FILE_QUARANTINE_DIRECTORY" required="true" />
+							</panel>
+					
+							<TablePage type="PatternPolicyPair" tableHeight="150"
+									dialogClass="com.vordel.client.manager.filetransfer.PatternPolicyPairDialog"
+									columnProperties="pattern,policy" 
+									columnResources="FILE_PATTERN,FILE_POLICY" columnWidths="300,200" deleteText="FILE_DELETE_POLICY"
+									dialog.setFlavor="pattern-policy-pair.xml" />
+						</group>
+					
+						<tabFolder span="2">
+							<tab label="SECURITY_SECURE_SERVICES">
+								<panel columns="1">
+									<group label="SECURITY_CLIENT_AUTHENTICATION" columns="2" fill="false">
+										<ReferenceSelector field="passwordAuthCircuit"
+												label="SECURITY_PASSWORD_AUTHENTICATION_POLICY" title="SECURITY_CHOOSE_PASSWORD_AUTHENTICATION_POLICY"
+												selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" />
+					
+										<ReferenceSelector field="pubKeyAuthCircuit"
+												label="SECURITY_PUBLIC_KEY_AUTHENTICATION_POLICY" title="SECURITY_CHOOSE_PUBLIC_KEY_AUTHENTICATION_POLICY"
+												selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" />
+									</group>
+									
+									<group label="SECURITY_SERVER_AUTHENTICATION" columns="2" fill="false">
+										<certSelector label="SECURITY_SERVER_CERTIFICATE" field="sslCertificate" required="false" view="privateKey" />
+					
+										<ReferenceSelector field="keyPair" selectableTypes="KeyPair" searches="KeyPairs" 
+												label="SECURITY_SERVER_KEY_PAIR" title="SECURITY_CHOOSE_SERVER_KEY_PAIR" />
+									</group>
+								</panel>
+							</tab>
+							
+							<tab label="COMMAND_COMMANDS">
+								<panel>
+									<TablePage type="FileTransferCommand" tableHeight="150"
+                       dialogClass="com.vordel.client.manager.filetransfer.CommandDialog"
+                       columnProperties="name,type,description,enabled" sortColumns="name,type,description,enabled"
+                       columnResources="COMMAND_NAME,COMMAND_TYPE,COMMAND_DESCRIPTION,COMMAND_ENABLED" columnWidths="100,100,200,100"
+                       deleteText="COMMAND_DELETE_ENTRY" dialog.setFlavor="command.xml" />
+								</panel>
+							</tab>
+							
+							<tab label="IP_ACCESS_CONTROL" span="2">
+								<panel columns="2">
+						       <group label="IP_ALLOW">
+											<TablePage type="AccessControlList1" tableHeight="150"
+												dialogClass="com.vordel.client.manager.filetransfer.AccessControlDialog"
+												columnProperties="ipAddress,mask" sortColumns="ipAddress,mask"
+												columnResources="IP_IPADDRESS,IP_MASK" columnWidths="100,50"
+												deleteText="IP_DELETE_ENTRY" dialog.setFlavor="access-control.xml" />
+                   </group>
+                    
+                   <group label="IP_BLOCK">
+	                    <TablePage type="AccessControlList2" tableHeight="150"
+	                        dialogClass="com.vordel.client.manager.filetransfer.AccessControlDialog"
+	                        columnProperties="ipAddress,mask" sortColumns="ipAddress,mask"
+	                        columnResources="IP_IPADDRESS,IP_MASK" columnWidths="100,50"
+	                        deleteText="IP_DELETE_ENTRY" dialog.setFlavor="access-control.xml" />
+                   </group>
+								</panel>
+							</tab>
+								
+							<tab label="MSG_MESSAGES">
+								<panel margin="0,0,0,7">
+									<TextAttribute field="welcomeMessage" label="MSG_WELCOME_MESSAGE" required="false" />
+									<TextAttribute field="goodbyeMessage" label="MSG_GOODBYE_MESSAGE" required="false" />
+								</panel>
+							</tab>
+								
+							<tab label="DIR_DIRECTORY">
+								<panel>
+									<group label="DIR_DIRECTORY_TYPE" fill="false">
+										<RadioGroupAttribute field="persistent">
+											<choice value="true" label="DIR_PERSISTENT" />
+											<choice value="false" label="DIR_TRANSIENT" />
+										</RadioGroupAttribute>
+									</group>
+					
+									<group label="DIR_DIRECTORY_CLEANUP" fill="false" columns="2">
+										<LifeTimeAttribute label="DIR_DIRECTORY_EXPIRY" field="fileExpiry" allowZeroExpireTime="true" required="true" />
+										<LifeTimeAttribute label="DIR_DIRECTORY_CHECK_PERIOD" field="filePurgerSleepTime" allowZeroExpireTime="true" required="true" />
+									</group>
+								</panel>
+							</tab>
+						</tabFolder>
+					</panel>
+				</scrollpanel>
+			</tab>
+
+      <tab label="OPERATIONS_AUDIT_SETTINGS_LABEL">
+         <panel>  
+            <group label="LOGGING_LEVEL_LABEL" coluns="2" fill="false">
+              <label span="2" label="FTP_LOGGING_LEVEL_HELP_DESCRIPTION"/>
+              <BitMaskAttribute field="logMask" columns="3">
+                <choice value="1" label="LOG_LEVEL_FATAL"/>
+                <choice value="2" label="LOG_LEVEL_FAILURE"/>
+                <choice value="4" label="LOG_LEVEL_SUCCESS"/>
+              </BitMaskAttribute>
+            </group>
+            
+            <group label="LOG_PAYLOAD_LABEL" coluns="2" fill="false">
+               <BitMaskAttribute field="payloadMask" columns="2">
+                 <choice value="1" label="LOG_PAYLOAD_ON_REQUEST"/>
+                 <choice value="2" label="LOG_PAYLOAD_ON_RESPONSE"/>
+                 <choice value="4" label="LOG_PAYLOAD_ON_REMOTE_SEND"/>
+                 <choice value="8" label="LOG_PAYLOAD_ON_REMOTE_RECEIVE"/>
+               </BitMaskAttribute>
+            </group>
+
+            </panel>
+       </tab>
+		      
+       <tab label="OPERATIONS_MONITORING_SETTINGS_LABEL">
+         <panel>  
+             <include resource="AuditSettings-page.xml" class="com.vordel.client.manager.AuditSettingsPage"/>                      
+         </panel>                  
+       </tab>
+	   </tabFolder>
+  </panel>
+</ui>

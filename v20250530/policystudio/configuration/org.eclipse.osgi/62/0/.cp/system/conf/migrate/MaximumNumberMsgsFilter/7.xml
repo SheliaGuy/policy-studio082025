@@ -1,0 +1,83 @@
+<project default="default">
+	<target name="default">
+		<upgradeEntityStore>
+			<esImport>
+				<![CDATA[
+		    <entityStoreData>
+				<entityType name="MaximumNumberMsgsFilter" extends="Filter">
+					<constant name="_version" type="integer" value="7"/>
+					<constant name="class" type="string" value="com.vordel.circuit.throttling.MaximumNumberMsgsFilter"/>
+					<field name="cacheToUse" type="^Cache" cardinality="1">
+						<defaultRef>
+							<key type="CacheManager">
+								<id field="name" value="Cache Manager"/>
+								<key type="Cache">
+									<id field="name" value="Local maximum messages"/>
+								</key>
+							</key>
+						</defaultRef>
+					</field>
+					<field name="storageToUse" type="^CassandraSettings" cardinality="?"/>
+					<!-- common fields -->
+					<field name="numberMessages" type="string" cardinality="1" default="1"/>
+					<field name="timePeriod" type="string" cardinality="1" default="1"/>
+					<field name="timePeriodUnit" type="string" cardinality="1" default="second"/>
+					<field name="trackPerKey" type="boolean" cardinality="1" default="1"/>
+					<field name="key" type="string" cardinality="?" default="${http.request.clientaddr.getAddress()}"/>
+					<field name="insertRateLimitingHeaders" type="boolean" default="0"/>
+					<field name="xRateLimitResponseHeaderStem" type="string"/>
+
+					<field name="algorithm" type="string" cardinality="1" default="SRL"/>
+
+					<!-- fields relevant for FTW (ehCache)  -->
+					<field name="timePeriodStartHour" type="integer" cardinality="1" default="0"/>
+					<field name="timePeriodStartDay" type="integer" cardinality="1" default="1"/>
+
+					<!-- fields relevant for SRL (Cassandra)  -->
+					<field name="strategy" type="string" cardinality="1" default="EVENLY"/>
+					<field name="burstSize" type="integer" cardinality="1" default="0"/>
+				</entityType>
+			</entityStoreData>
+          ]]>
+        </esImport>
+		<migrateEntities>
+			<targetEntity type="MaximumNumberMsgsFilter">
+				<script>
+					<![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating MaximumNumberMsgsFilter from version 6 to version 7");
+
+    // Update the entity type to add the new fields
+    var type = UpgradeUtils.addFieldType(es, type, "storageToUse", "^CassandraSettings", "1", null);
+    type = UpgradeUtils.addFieldType(es, type, "algorithm", "string", "1", "FTW");
+    type = UpgradeUtils.addFieldType(es, type, "strategy", "string", "1", "EVENLY");
+    type = UpgradeUtils.addFieldType(es, type, "burstSize", "integer", "1", "0");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating MaximumNumberMsgsFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+    e.setStringField("algorithm", "FTW");
+    e.setStringField("strategy", "EVENLY");
+    e.setIntegerField("burstSize", 0);
+    es.updateEntity(e);
+    
+    Trace.always("MaximumNumberMsgsFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+
+}
+            ]]>
+				</script>
+			</targetEntity>
+		</migrateEntities>
+	</upgradeEntityStore>
+</target>
+</project>

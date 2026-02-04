@@ -1,0 +1,669 @@
+---
+"-1012215107505596033": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Expires
+"-1028851636363801135": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)createdOn
+"-1033884264722593320": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Content-Security-Policy
+"-1039554144507211951": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Cache-Control
+"-1103282110634970184": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add X-Content-Type-Options
+"-1109156446063318475": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(ChangeMessageFilter)Set Open Redirect Message
+"-118280571561161186": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)X-Frame-Options
+"-1203216134381344495": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)X-Content-Type-Options
+"-1235128920542887099": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)applicationId
+"-1247505869792592461": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*
+"-1265900391499154435": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Content-Security-Policy
+"-1284571637266580257": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Revoke Token Service/(FilterCircuit)Revoke Token
+"-1312179969332172398": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Pragma
+"-1313887136494901303": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001340660962253-0000000023c88300-4
+"-13672678559380222": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET
+"-1379802002186562955": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Code/(CreateIDTokenFilter)Create an Open ID Connect ID Token
+"-1381080264618624150": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET
+"-1413020316688003984": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/tokeninfo,POST/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-1451699535288300896": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)enabled
+"-1494453533349506252": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/tokeninfo,POST/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-1527757511694611218": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/login-failed,GET
+"-1563218326029214773": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/tokeninfo,POST
+"-1569795291856488544": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Expires
+"-1582958369627035237": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/token,*
+"-1614584718937684665": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)applicationId
+"-1631612578496547257": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(SetAttributeFilter)Set User's Email
+"-1659100032471850324": /Environment Configuration/(KPSRoot)Key Property Stores
+"-1666539898972827338": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)locale,en
+"-167375297950790922": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Cache-Control
+"-168319809835160363": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)quotaId
+"-1683230231521826531": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Content-Security-Policy
+"-1693272283743191140": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)image
+"-1717343201937764262": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)email,sampleuser@apigateway.sample
+"-1719697053611684797": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*
+"-1733159916906396263": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Content-Security-Policy
+"-1902262628460481127": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy
+"-1919517231571656006": /Environment Configuration/(NetService)Service
+"-1934415147650486933": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/userdetails,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-1937350074887890699": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)family_name,
+"-1972884846489837516": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/revoke,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-1999417952029504567": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications
+"-2035559547656067567": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Pragma
+"-2047458387760785208": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/userdetails,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-2048577643477976389": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET
+"-2064029410145820021": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Code/(AccessCodeGrantFilter)Exchange AuthZ Code for Access Token
+"-2090163423881240681": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Content-Security-Policy
+"-2129326372807094918": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)X-XSS-Protection
+"-2153340815284993812": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-2155210194105074568": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)X-Content-Type-Options
+"-2165025611679481219": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)X-XSS-Protection
+"-2230613149016951385": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(ProtocolDelegateFilter)Call internal service
+"-2266534904652146635": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/token,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-2284448293988141271": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)gender,
+"-2314428511362539116": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)X-XSS-Protection
+"-2328253927078559799": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)X-Frame-Options
+"-2347544391686657822": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)X-XSS-Protection
+"-2376417632823710681": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET
+"-2397534534177679757": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)X-Frame-Options
+"-2477955435860348279": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/token,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-2481618456336782876": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001386691053525-000000003910f87e-1
+"-2484828396683561303": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)X-Content-Type-Options
+"-2570647376803015810": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)clientId
+"-2571757863940507795": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Cache-Control
+"-2581644080000573706": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)accessToken
+"-2586929331790716041": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)createdOn
+"-261747434812247006": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Pragma
+"-264765559350245317": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use
+"-2740465362684544760": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4
+"-2755868668690263620": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)X-XSS-Protection
+"-2766323457260856451": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-2853666874502734608": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)X-Frame-Options
+"-2921401553090163791": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Content-Security-Policy
+"-2943995501403988280": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)email_verified,true
+"-2958162935830347545": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details
+"-2961175988504293863": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens
+"-2961337939088420339": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/application/image/,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-297331786867781123": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(RemoveHTTPHeaderFilter)Remove HTTP Header
+"-3007810119592360690": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)X-Content-Type-Options
+"-3008622797279816210": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)X-Content-Type-Options
+"-3008940366542005258": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)hd,
+"-3059505390650119930": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Content-Security-Policy
+"-3059618759281521667": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Content-Security-Policy
+"-3061682647051098830": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)id
+"-3081081124016615735": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)X-Frame-Options
+"-3089700598948587922": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers
+"-3093481180886371946": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service/(ChangeMessageFilter)Set Congrats Message
+"-3112879923726556443": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CircuitDelegateFilter)Add Secure Headers
+"-3179008756061380069": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)userName
+"-3181691705261423878": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)Content-Security-Policy
+"-3273296845206321020": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)id
+"-3312513596486865742": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)tokenId
+"-3314462419348799236": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)createdOn
+"-3362241906194981052": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(TraceFilter)Trace Filter
+"-3369490181619292379": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Pragma
+"-3381475001844988992": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)locale,
+"-3397439437235529265": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)X-Content-Type-Options
+"-3494786706512783599": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)SAML
+"-354458261189066589": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)given_name,
+"-3586429835488970934": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)X-XSS-Protection
+"-3643953043328759485": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Pragma
+"-3676278964915989049": '/Policies/(CircuitContainer)Policy Library/(FilterCircuit)Return HTTP Error 401: Unauthorized/(Reflector)Pass the "Unauthorized" message back'
+"-3693680989959295277": /External Connections/(AuthnRepositoryGroup)Authentication Repositories/(AuthnRepositoryLocalGroup)Local Repositories
+"-3695490019690777494": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)ClientAccessTokens
+"-3702512376790918084": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Expires
+"-3704883660249040498": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)X-XSS-Protection
+"-3779861495297553383": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Content-Security-Policy
+"-3785226687133523508": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)logout/(EndSessionFilter)End Session
+"-379640836073208619": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*
+"-3822990831261469328": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)locale,
+"-3833238492290061630": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Cache-Control
+"-3855537943326966600": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Content-Security-Policy
+"-3863509617298950882": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Verify SAML Signature/(IntegrityVerifySignatureFilter)XML Signature Verification
+"-3908995585643556676": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)X-Content-Type-Options
+"-4002124606649989501": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalApplicationStore
+"-403559409365393525": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(RedirectFilter)HTTP Redirect
+"-4064338115710979362": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Cache-Control
+"-4094060810038645486": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(AddHTTPHeaderFilter)Delete AXCLIENTAPPREGSTATIC cookie
+"-4094371055325574682": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET
+"-4114160935796136369": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Content-Security-Policy
+"-4140416069243600075": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)RefreshTokens
+"-4153408754058304969": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)X-Content-Type-Options
+"-4199672478196407708": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)X-Frame-Options
+"-4202796941519725787": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CheckSessionFilter)Check Session
+"-4236823034598879424": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/token,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-4267396694632037217": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)X-Content-Type-Options
+"-4293984841690620494": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)authRequest
+"-4315505365256986790": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Cache-Control
+"-431911954369943444": /Libraries/(CacheManager)Cache Manager/(Cache)OAuth Access Token Cache
+"-435362728225267883": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET
+"-4395803357026409688": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Pragma
+"-4404129948911379908": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Authorization Request/(RemoveHTTPHeaderFilter)Remove Cookie Header
+"-4406821344175054915": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens
+"-4447956082185237145": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Cache-Control
+"-4464585772843786061": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Content-Security-Policy
+"-4496925666200278684": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Pragma
+"-451431282050275458": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(CircuitDelegateFilter)Add Secure Headers
+"-4531328698377001424": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)X-XSS-Protection
+"-4542812707388700475": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser
+"-4580951931290235476": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-458513605539888594": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(VordelAttributeExtractFilter)Retrieve from user store
+"-4591726549134470841": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group
+"-4666336759639923141": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)authentication
+"-4692316243679404855": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)X-Frame-Options
+"-4789720032397463281": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)X-Content-Type-Options
+"-4809049452385663045": /External Connections/(AuthProfilesGroup)Auth Profiles
+"-4819809264501389665": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)X-XSS-Protection
+"-4830029126856581630": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Content-Security-Policy
+"-4858211884063381080": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)X-Content-Type-Options
+"-4876240271734126415": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login
+"-4905003026836629286": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET
+"-4911417141833497964": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Expires
+"-4914331953385915265": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001340660962253-0000000023c88300-1
+"-4921250739707019462": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)secret
+"-4955953323437073275": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/oauth/login,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-4965572323924302085": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)corsOrigins
+"-501667972513102747": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001340660962253-0000000023c88300-2
+"-5081292169823440467": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Cache-Control
+"-5102384324198437522": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Cache-Control
+"-5142824483001923937": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)role,admin
+"-5150928792149847888": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Content-Security-Policy
+"-5152837731485617905": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)X-XSS-Protection
+"-5171244571599972267": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(Reflector)Reflect Message
+"-5250138453193598875": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/revoke,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"-5270038642253111114": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET
+"-5293211944584939844": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)clientId
+"-5327133999364397273": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CompareAttributeFilter)Is this Root (Valid Session)?/(AttributeCompare)${http.request.path},IS,/
+"-5383376346934935838": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Token Info Service
+"-5395765900398411763": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(AccessTokenStoreGroup)Access Token Stores/(AccessTokenPersist)OAuth Access Token Store
+"-5400044414531759586": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/authorize,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-5431180209459765998": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Revoke Token Service/(FilterCircuit)Revoke Token/(RevokeOAuthAccessTokenFilter)Revoke OAuth token
+"-5446507120071280542": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)locale,en
+"-5509928176623748391": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Authorization Request/(OAuthAuthorizationRequestFilter)OAuthAuthZ/(Cookie)VIDTXN
+"-5522025121129047068": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)X-Frame-Options
+"-5535427445739713137": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore
+"-558398157691469585": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Content-Security-Policy
+"-5601325221400647772": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalOAuthStore
+"-5617561127906295287": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Content-Security-Policy
+"-5666011558375940398": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)corsOrigins
+"-5674843491588316808": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)X-Frame-Options
+"-5685188621536480787": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(Reflector)Return 400 Bad Request
+"-5687338950702038913": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET
+"-568781634821288050": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/openid/user_info,*
+"-5699672335525770793": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Expires
+"-576780214891937849": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Cache-Control
+"-5771386835450715049": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(AddHTTPHeaderFilter)Delete CLIENTREGISTRYCOOKIE
+"-5774048619026246576": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service
+"-5776044607366644488": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Verify SAML Signature
+"-5817894986868634505": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)applicationId
+"-5824978033653672153": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Cache-Control
+"-5848232718820319524": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)given_name,Sample
+"-5891790065295273870": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)X-Content-Type-Options
+"-5894571592721494359": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Content-Security-Policy
+"-5977292950894121421": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/protected,*
+"-5983353145689916509": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)X-XSS-Protection
+"-6009126274629206704": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Pragma
+"-6016054402211084095": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)X-Content-Type-Options
+"-6050130154283476593": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)X-Frame-Options
+"-6064932607713105470": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)authzCode
+"-6067327761451321678": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Client Application Logo/(ConnectToURLFilter)Connect to URL
+"-6080696116730064551": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services
+"-6082983782216016289": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(CompareAttributeFilter)Compare Attribute checks for open redirect/(AttributeCompare)${http.client.getCgiArgument("continue")},BEGINS_WITH,/api/oauth/authorize
+"-6089889708440071581": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)X-Frame-Options
+"-6109886016555720694": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)clientId
+"-6147012590323434956": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET
+"-6174732551332033034": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Cache-Control
+"-61851044611738625": /Environment Configuration/(Certificates)Certificate Store
+"-6186513064727906332": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Cache-Control
+"-6203921990891391356": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens
+"-6255985337931810779": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)id
+"-6281089513361990260": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)expiresIn
+"-6329211236424060983": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET
+"-6353438657757624696": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Pragma
+"-6442601931144997869": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-6448567903023668682": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Cache-Control
+"-6489757543562735492": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)X-Frame-Options
+"-6508355835644178711": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)given_name,
+"-6557455567212228215": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)X-Content-Type-Options
+"-656025971249128977": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores
+"-6628405324187115789": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*
+"-6646740602587975918": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Cache-Control
+"-6662561389491607293": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)clientId
+"-6667912168778295595": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/authorize,*
+"-6683357658903179885": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types
+"-670486881471047958": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(CompareAttributeFilter)Compare Attribute checks for open redirect
+"-6722548603615456063": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET
+"-6730174836645124335": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)JWT/(JWTBearerTokenProfileFilter)Access token using JWT
+"-674892643183742145": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET
+"-6759937789522727400": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)X-Frame-Options
+"-6766368722691755645": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(Reflector)Reflect Message
+"-6822887259869415622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Cache-Control
+"-6854748433660377030": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(ChangeMessageFilter)Set Message
+"-6856274433578501423": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)X-Frame-Options
+"-6869112714882509086": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Pragma
+"-6899130388298046142": /Libraries/(OAuth2StoresGroup)OAuth2 Stores
+"-693620259033257701": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Pragma
+"-6937109126501378814": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.packages
+"-6941017115957913781": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)X-Content-Type-Options
+"-6942760684017127027": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CompareAttributeFilter)Is this Root (Valid Session)?
+"-7013629534245875233": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Pragma
+"-7077436102747792758": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Client Credentials
+"-7087747060351190323": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service
+"-7124210217453663536": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)family_name,User
+"-7159543803748090683": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth
+"-7184194409783238651": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(SetAttributeFilter)Set User's Role
+"-7192763984831630119": /External Connections/(AuthProfilesGroup)Auth Profiles/(BasicAuthGroup)HTTP Basic
+"-7194427453889019329": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET
+"-7210813804969682205": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email_verified,
+"-7268811016901957747": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)params
+"-7327946188278445202": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Pragma
+"-7364916938111243572": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Content-Security-Policy
+"-7382881067345699295": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalOAuthResourcesStore
+"-7384246812714264188": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)clientId
+"-7384893006263655845": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)refreshToken
+"-7396114639260072061": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)created
+"-7432201922047811452": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET
+"-7458511188387904944": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Pragma
+"-7470337446687010719": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Expires
+"-7472804009776825337": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(AttributeAuthnFilter)Client Registry Login Authn
+"-7475973134955772005": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)X-Content-Type-Options
+"-74768766734033609": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSDataSourceGroup)Data Sources/(KPSCassandraDataSource)Cassandra Storage
+"-7490502052156994904": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Client Credentials/(ClientCredentialsFilter)Access Token using client credentials
+"-7497493857843418849": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)refreshToken
+"-7506570300125308282": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Client Application Logo/(PathParameterFilter)Extract Path Parameters
+"-7513702295569499844": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)picture,/xlib/images/regadmin.png
+"-7521547337170421157": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)X-Content-Type-Options
+"-7539564351207407477": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Content-Security-Policy
+"-7539822064023603345": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CompareAttributeFilter)Is This Root or Home?/(AttributeCompare)${http.request.path},IS,/home
+"-7595929096249299512": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)hd,apigateway.sample
+"-7612148057816443295": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)applicationId
+"-7622796117724173417": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Authorization Request/(CreateIDTokenFilter)Create an Open ID Connect ID Token
+"-7635682957489781887": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/logout,GET
+"-7668459551215814440": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET
+"-7702409169317282243": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Content-Security-Policy
+"-7716863441530078989": /System/(ClientRegistrySettings)Client Registry Settings
+"-7748590990952738747": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/userdetails,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-7767899689474536970": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)id
+"-7783588297162677208": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Content-Security-Policy
+"-7789183688903637412": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)family_name,
+"-7806885574619754877": /Environment Configuration/(NetService)Service/(RemoteHost)OAuth Server
+"-7812968692813316802": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSDataSourceGroup)DataSources/(KPSCassandraDataSource)Cassandra Storage
+"-7875698970985373378": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)gender,
+"-7889635845374200995": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)id
+"-7896736223697078372": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)role,resourceowner
+"-7900102175679487195": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes/(KPSTypeProperty)code
+"-7934308662581373188": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)deletedOn
+"-8017224395063345956": /Environment Configuration/(Certificates)Certificate Store/(Certificate)CN=Change this for production
+"-8022216471160039319": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)tokenType
+"-8047992420488396991": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)applicationID
+"-8071912283480338479": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Content-Security-Policy
+"-809940649771379636": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)X-Content-Type-Options
+"-8150370917858649694": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Pragma
+"-8153673747877146211": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Content-Security-Policy
+"-8166014447383469550": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Token Info Service/(FilterCircuit)Access Token Info
+"-8200687938941926140": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET
+"-821082677814186112": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)ClientRefreshTokens
+"-8212591958389158210": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)applicationId
+"-8238184426495830025": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Expires
+"-8282302775478873895": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)gender,male
+"-8284631021982621200": /External Connections/(AuthnRepositoryGroup)Authentication Repositories/(AuthnRepositoryLocalGroup)Local Repositories/(AuthnRepositoryLocal)Local User Store
+"-8302038774789631010": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)JWT
+"-8320081287551484794": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(ValidateOAuth2AccessTokenFilter)Validate Access Token/(WithScopes)openid
+"-8341215351664868965": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Pragma
+"-8406010202043386868": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)organizationId
+"-8418527205173870128": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)X-Frame-Options
+"-8484872463740679243": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Expires
+"-8626630820284018180": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/userdetails,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"-8633990464646057633": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Content-Security-Policy
+"-8716508586185115739": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)created
+"-872494848488746040": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Expires
+"-8729150524827505184": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Expires
+"-8775725720955094790": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)logout
+"-8866440652735052312": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)idToken
+"-8879294454179354036": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)X-Content-Type-Options
+"-8901302342551335951": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Content-Security-Policy
+"-8905675503632383629": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)authentication
+"-8961714505100636443": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)subject
+"-8972619553490437984": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Pragma
+"-8984296203187203693": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service/(ValidateOAuth2AccessTokenFilter)Validate Access Token in Message/(WithScopes)resource.WRITE
+"-9001584056387367858": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Pragma
+"-9016784017519009224": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Expires
+"-9024910570337369735": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes/(KPSTypeProperty)auth
+"-9049905207183499883": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(HttpHeaderFilter)HTTP Header
+"-9081756283998161655": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)X-Frame-Options
+"-9109387396245638651": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/token,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"-911900186924404611": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/revoke,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"-9132779636053002092": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Pragma
+"-949527201865679658": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Client Application Logo/(PathParameterFilter)Extract Path Parameters/(OutputPropertyDefinition)clientID
+"-99094972073938122": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Content-Security-Policy
+"-998051502033621582": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add Cache-Control
+"0": /
+"101827737937686631": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/userdetails,*
+"1030025006713191219": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store
+"1040923937728278293": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Expires
+"1061387241332280252": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(SSLInterface)OAuth 2.0 Interface
+"1108362773029212546": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)email
+"1133993086635699963": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(Reflector)Send Login Page
+"1184281875308169430": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(AuthzCodeStoreGroup)Authorization Code Stores
+"1238101222193091170": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service
+"1252340890736748300": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Content-Security-Policy
+"1298936535602506502": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)X-XSS-Protection
+"1302752559916088319": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)X-Content-Type-Options
+"1312969200759608404": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)userName
+"1316609196057573922": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)oauth2RefreshToken
+"1318932707726293949": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET
+"1326220647818501013": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service
+"1344365090311320987": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/protected,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"1374377308291778393": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service/(Reflector)Reflect
+"1389725455557246098": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)X-Content-Type-Options
+"1420195694187603810": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET
+"1447599220552251466": /Policies/(CircuitContainer)Client App Registry Policies
+"147264412260968651": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)X-Content-Type-Options
+"1475874093637303435": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)createdBy
+"1479765881170236082": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)cert
+"1500589507993824373": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)createdBy
+"1612940205545040412": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)redirectUrls
+"1612998901041412860": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Content-Security-Policy
+"1621072882975326980": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/openid/user_info,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"1631362504676447627": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)X-Frame-Options
+"165604210098882979": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)X-XSS-Protection
+"1687554807329875779": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Expires
+"1717736483145333266": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/openid/user_info,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"1758666356279844420": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)X-XSS-Protection
+"1849077686254153517": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(Reflector)Reflect Message
+"1865342727894561390": /Environment Configuration/(UserStore)Default User Store/(User)regadmin
+"1921607251315963264": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)Expires
+"1995156837921963868": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)expiresIn
+"202217951949359622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Expires
+"2046869895080356296": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)X-XSS-Protection
+"2061974058509205596": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Content-Security-Policy
+"2067860897522115841": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Refresh
+"2073876100226566444": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add Pragma
+"208528279278457082": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Cache-Control
+"2089175463568777450": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Pragma
+"2093372175709038819": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)X-XSS-Protection
+"2137911960268840629": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/authorize,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"2153362979090450268": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)X-Content-Type-Options
+"2166177288730051670": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.packages
+"2219441166812890269": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)X-Content-Type-Options
+"2258891068006533305": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ
+"2269435518486484797": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)X-Frame-Options
+"2286882569125719064": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Token Info Service/(FilterCircuit)Access Token Info/(AccessTokenInfoFilter)Access Token Information
+"2361848136596589400": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AuthZCodes
+"2444658283047287624": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/revoke,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"2480106316381460570": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)enabled
+"2504341987198308101": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)enabled
+"2529204712621377405": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Resource Owner Password Credentials/(ResourceOwnerPasswordCredentialsFilter)Resource Owner Password Credentials
+"2549137444402493643": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)secret
+"2571112635872996564": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)picture,/xlib/images/sampleuser.png
+"2591778697592132933": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Expires
+"2594479884062710520": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Pragma
+"2594549579198758499": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Expires
+"2598981968964719052": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001340660962253-0000000023c88300-3
+"261537827315141473": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)X-Content-Type-Options
+"2637776178567072263": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CompareAttributeFilter)Is This Root or Home?/(AttributeCompare)${http.request.path},IS,/
+"2640380936754477102": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)X-Frame-Options
+"2664575701298152252": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Pragma
+"2712087219657245112": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Cache-Control
+"2753113662856133740": /External Connections/(AuthProfilesGroup)Auth Profiles/(BasicAuthGroup)HTTP Basic/(BasicProfile)Get Application Image
+"2825293523087017750": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Expires
+"2838396516679522682": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET
+"2864401006034024706": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)X-Frame-Options
+"2886141668835670366": /System/(ClientRegistrySettings)Client Registry Settings/(Cookie)CLIENTREGISTRYCOOKIE
+"2912439221897896559": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Content-Security-Policy
+"2916838522581049924": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Cache-Control
+"2925259134100814507": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)tags
+"2930153645252542998": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET
+"2946122967370633001": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)X-Frame-Options
+"297906909153715431": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)enabled
+"3003445372908314004": /Resources/(StylesheetGroup)Stylesheet Group
+"3013049148169306277": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add Expires
+"3014877894299207959": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)apiKeyEncrypted
+"3178044907687687110": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)X-Content-Type-Options
+"3178375590542574791": /Environment Configuration/(NetService)Service/(RemoteHost)OAuth Server/(AddressRank)0
+"318401075762905557": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET
+"3212681930324716934": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Pragma
+"3217541529239994833": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)applicationId
+"3217675095276886684": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service/(ValidateOAuth2AccessTokenFilter)Validate Access Token in Message
+"3247309470778707275": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Expires
+"3248429911329629397": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET
+"3278317084818183008": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Expires
+"3282147851006310150": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/revoke,*
+"3307627038444055069": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3
+"3310561768469465606": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET
+"3368133771599910608": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)logout/(RedirectFilter)HTTP Redirect
+"3400331630707211343": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)X-Frame-Options
+"3426312056196910491": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(RemoveHTTPHeaderFilter)Remove Cookie Header
+"3451399428635862177": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)X-Content-Type-Options
+"3473294347033323091": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET
+"3522323891429834252": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)X-XSS-Protection
+"3539162718107324176": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)X-Frame-Options
+"3549764173420211523": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/tokeninfo,POST/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"3561445430616275908": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy
+"3571756401867848716": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email,
+"3575082058651936583": '/Policies/(CircuitContainer)Policy Library/(FilterCircuit)Return HTTP Error 401: Unauthorized'
+"3642493492032189938": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)Authorizations
+"3666469497809703008": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2/(Property)jersey.config.server.provider.classnames
+"372038127528147846": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Pragma
+"37356208133828253": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)X-Content-Type-Options
+"3770165066774188050": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/application/image/,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"379585697856011013": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys
+"3825178714665365564": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Authorization Request/(OAuthAuthorizationRequestFilter)OAuthAuthZ
+"3828797974802880015": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(FormAuthnFilter)Login via HTML Form
+"3835092841740122023": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/oauth/login,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"3896270360574581133": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)created
+"3906174668534677091": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)Cache-Control
+"3923399207581609602": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)X-Frame-Options
+"3932402254253167573": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth
+"3944552767802339463": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)X-Content-Type-Options
+"3995744455262768445": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)email_verified,true
+"400934749362391852": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSDataSourceGroup)DataSources
+"4018961843749404231": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/tokeninfo,POST/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"4052919362060183517": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email,
+"406392105403865841": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Cache-Control
+"4122301924504731964": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations/(KPSTypeProperty)scopes
+"4137429291435460972": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)X-Frame-Options
+"4143848984479505777": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Pragma
+"4169274929738895888": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/oauth/login,*
+"4170297492264393978": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens
+"4181188641982083765": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Client Application Logo
+"4198698347383499093": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service
+"4215264272121645967": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)family_name,Admin
+"4268026378552269228": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Expires
+"4281083069268538211": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.4/(Property)jersey.config.server.provider.classnames
+"4324087177842404235": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)X-Content-Type-Options
+"4324977808377231963": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Cache-Control
+"4325777974268072891": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)X-XSS-Protection
+"4331890476970025053": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)AuthZCodes
+"4338680611243533816": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(ValidateOAuth2AccessTokenFilter)Validate Access Token
+"4350788572252809268": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)X-XSS-Protection
+"4395680879976443568": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)Expires
+"4405436219803001622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/protected,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"4480261155281795614": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)X-Content-Type-Options
+"4481451244882044380": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email_verified,
+"4520921335877245653": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalExternalClientStore
+"4535267174372339084": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.classnames
+"458370934767446856": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET
+"4614688083282300170": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)X-XSS-Protection
+"4632717925997471710": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)X-Content-Type-Options
+"4654084185610661339": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)picture,
+"4662932657096309077": /External Connections/(AuthnRepositoryGroup)Authentication Repositories
+"4714843469097510066": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)createdBy
+"4776770432537460252": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)X-Content-Type-Options
+"4779916428186843677": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Expires
+"4800614019692883123": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)accessToken
+"4831342527395403190": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)hd,
+"4863627849119652477": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/PageableWriteBack.js,GET/(Property)Pragma
+"486436041607191859": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)Expires
+"4884314438828833684": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)uriprefix
+"4904529362600024004": '/Policies/(CircuitContainer)Policy Library/(FilterCircuit)Return HTTP Error 401: Unauthorized/(ChangeMessageFilter)Make the "Unauthorized" Message'
+"4927052976590404370": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/application/image/,*
+"4960301122165754139": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Content-Security-Policy
+"4962479922452680519": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)X-Content-Type-Options
+"498708285109646123": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)type
+"5027072349388463272": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)X-Frame-Options
+"5050930750238994129": /Libraries/(CacheManager)Cache Manager
+"5064722189399456244": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)Expires
+"5098574564041566568": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Cachce-Control
+"5108592907035173741": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource
+"5153040895695906004": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET
+"521354749434758120": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)X-Frame-Options
+"5357922101736739965": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)Content-Security-Policy
+"5382492216125677147": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuthResource/(KPSTypeProperty)id
+"5420336848044805644": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET/(Property)Expires
+"5516734041835909435": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)given_name,Reg
+"5521677458606585557": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)userAuthentication
+"5550319419724706634": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/xlib/,*/(Property)Cache-Control
+"555599149307389261": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Resource Owner Password Credentials
+"5569629300080520419": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)gender,female
+"5614557768198646765": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)X-XSS-Protection
+"5627669206219797238": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)id
+"5631068350621154028": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)createdOn
+"5643167986179160918": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)createdBy
+"5664422087131053948": /Environment Configuration/(NetService)Service/(RemoteHost)OAuth Server/(RoundRobinLbCfg)4be6ffae-b902-4f7a-b16a-ea976f45b447
+"5666680680531156121": /Environment Configuration/(UserStore)Default User Store/(User)regadmin/(IdentityAttribute)email,regadmin@apigateway.sample
+"5666752247584299445": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Pragma
+"567250033926454134": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Content-Security-Policy
+"5680096595251095615": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(Reflector)Send Login Page
+"5681945676768486307": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestStore.js,GET/(Property)X-XSS-Protection
+"5685218533950009786": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Pragma
+"5746525257083900509": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET
+"5782217016913033365": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSStoreGroup)Stores/(KPSReadWriteStore)PortalApiKeyStore
+"5821999404899022608": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)RefreshTokens/(KPSTypeProperty)authRequest
+"5855148297021132061": /Policies/(CircuitContainer)OAuth 2.0
+"5863797302356077261": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)Cache-Control
+"5886216961115389411": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Expires
+"5893329753710719309": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Expires
+"5913806199031369206": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server
+"5914956260411597961": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/object.js,GET/(Property)Pragma
+"5926613483191647917": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Cache-Control
+"5938124976319739497": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(RedirectFilter)Redirect to OAuth Service
+"5943657946438870889": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)name
+"5962009588846295123": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Pragma
+"5974751331035093948": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Pragma
+"5993477687557995081": /System/(ESConfiguration)Entity Store Configuration
+"6015012003704531158": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Token Service/(SwitchFilter)Decide what grant type to use/(SwitchCircuitReference)Id-0001340660819595-0000000038480ba3-1
+"6015028956931308553": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add Content-Security-Policy
+"6016788285524199840": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)Cache-Control
+"6035899992105366629": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)Expires
+"6080848013517978889": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(LoadFileFilter)Load Client App Registry Manager Login Page
+"6085395134442862905": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Expires
+"6108126187128581074": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(CompareAttributeFilter)Query String Exists?/(AttributeCompare)${http.raw.querystring},MATCHES,.*
+"6110668200147597667": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)X-Frame-Options
+"6134901946390087054": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)X-XSS-Protection
+"6191282648235392780": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/oauth/login,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"6239984843633302307": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/userAttrs.js,GET
+"6265603825987419155": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Cache-Control
+"6278583664847548868": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/authorize,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"6339519509404762201": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET
+"6393236140423897090": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(CompareAttributeFilter)Query String Exists?
+"6395616316059212174": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)X-Frame-Options
+"6407380237694244243": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Login/(RedirectFilter)Login Failed
+"6412058484167200365": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)X-Frame-Options
+"6419005725085648632": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Expires
+"6493056541232899838": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)phone
+"6523660268986902384": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)X-XSS-Protection
+"652661860644966314": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)X-XSS-Protection
+"6532491241746371839": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET
+"6534172383724826740": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Pragma
+"6578252557954360795": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/openid/user_info,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"6580383454630567242": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)Expires
+"6604563632917074841": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET
+"6604736913653202356": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/RefreshManager.js,GET/(Property)Cache-Control
+"6606768466573362458": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Content-Security-Policy
+"6617087446115523756": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/CollectionStore.js,GET/(Property)Expires
+"6707022375668138458": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)X-XSS-Protection
+"6715868626749484289": /Resources/(StylesheetGroup)Stylesheet Group/(Stylesheet)#oauth2SAMLAssertion
+"6718721605396455108": /Environment Configuration/(UserStore)Default User Store/(User)sampleuser/(IdentityAttribute)hd,apigateway.sample
+"676482441459029525": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/oauth/login,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"6765553905034668663": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add X-XSS-Protection
+"6776901457854942818": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)Expires
+"6787774032445947866": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(AccessTokenStoreGroup)Access Token Stores
+"6790943661366509732": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Refresh/(RefreshingAccessTokenFilter)Refresh Access token
+"6801065020841848362": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group
+"6855160841274171952": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/util.js,GET/(Property)Cache-Control
+"6860193302878844859": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/application/image/,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"6868117045997229973": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Revoke Token Service
+"6896438350877447514": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)Cache-Control
+"7000762994499058763": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/saferequire.js,GET/(Property)X-Content-Type-Options
+"7023504158187030604": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.2
+"7069411012238848995": /Policies/(CircuitContainer)Policy Library
+"7084811510022607264": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET/(Property)X-Content-Type-Options
+"7104051329689878193": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/resources/blank.gif,GET/(Property)Cache-Control
+"7108915858400430716": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/openid/user_info,*/(PortableCircuitReference)CUSTOM_POLICY_RSP
+"7112073312182373311": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApplications/(KPSTypeProperty)description
+"7134296791514301468": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Resource Service/(FilterCircuit)Resource Service/(ValidateOAuth2AccessTokenFilter)Validate Access Token in Message/(WithScopes)resource.READ
+"7139815861591410973": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)X-Frame-Options
+"7172776987925351037": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(ServletApplication)/api/portal/,*/(Servlet)v1.3/(Property)jersey.config.server.provider.packages
+"7208201687531721910": /Environment Configuration/(UserStore)Default User Store
+"7240535357700057050": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)X-XSS-Protection
+"7244602748150415283": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/highcharts/js/highcharts.js,GET
+"7289694996271375373": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(ChangeMessageFilter)Set Message
+"732395656114079346": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(RedirectFilter)Client App Registry Home Page
+"7329602244517948538": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSStoreGroup)Store Group/(KPSReadWriteStore)AccessTokens
+"7331840144047571821": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalExternalClientStore/(KPSTypeProperty)internalClientId
+"7429753769530607933": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)email,
+"7443768288130239554": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRest.js,GET/(Property)Content-Security-Policy
+"7454592287712988622": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/cache.js,GET/(Property)X-XSS-Protection
+"7461803731720528779": /Libraries/(OAuth2StoresGroup)OAuth2 Stores/(AuthzCodeStoreGroup)Authorization Code Stores/(AuthzCodePersist)Authz Code Store
+"7470614465341805045": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)Pragma
+"7481151339280837680": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonRestObjectStore.js,GET/(Property)X-XSS-Protection
+"7494692794049492014": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/observe.js,GET/(Property)X-XSS-Protection
+"7535953275921911195": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/models.js,GET/(Property)Pragma
+"7543949012301350731": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)id
+"7555909456280425745": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)X-Content-Type-Options
+"7562908816674211497": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Pragma
+"7571967591855725416": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Secure Headers/(AddHTTPHeaderFilter)Add X-Frame-Options
+"7576250083010661934": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/SimpleQueryEngine.js,GET/(Property)Pragma
+"7578012780472566326": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientRefreshTokens/(KPSTypeProperty)id
+"7671651722638463088": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET/(Property)Cache-Control
+"7684833164843938684": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/protected,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"768551298822628738": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)Pragma
+"7725562811449899992": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)X-XSS-Protection
+"772579250030383181": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/appAttrs.js,GET/(Property)Content-Security-Policy
+"7748526905609152693": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)X-XSS-Protection
+"7775473666933132808": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSDataSourceGroup)Data Sources
+"7781014571009341483": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET
+"781367567323599137": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/favicon.ico,GET/(Property)Cache-Control
+"7869080130694077141": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)X-XSS-Protection
+"7896236211179984279": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)X-Frame-Options
+"7944827159005041222": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)Content-Security-Policy
+"795259978783411513": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)Expires
+"8036251099274704285": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/JsonPaginationRestStore.js,GET/(Property)Expires
+"8050780541176685119": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET/(Property)Expires
+"8081079905089463284": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)X-Content-Type-Options
+"8118546396292156033": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)Authorizations
+"8176466565496476796": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalOAuth/(KPSTypeProperty)corsOrigins
+"8183703530784623526": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/cookie.js,GET
+"8210707442120122282": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/api/watch.js,GET/(Property)X-XSS-Protection
+"8215870996892272346": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/common/themes,GET/(Property)Pragma
+"8232812678888534442": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticContent)/,GET/(Property)Cache-Control
+"8260080623149694794": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/authorize,*/(PortableCircuitReference)CUSTOM_POLICY_REQ
+"8296737070990003640": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)Access Code
+"8311847955367726796": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)picture,
+"8319743930482807428": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)ClientAccessTokens/(KPSTypeProperty)refreshToken
+"8351835830620923797": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)OAuth/(KPSTypeGroup)Type Group/(KPSType)AccessTokens/(KPSTypeProperty)oauth2AccessToken
+"8374314416836286109": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Get User Details/(VordelAttributeExtractFilter)Retrieve from user store
+"8396334808239794782": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/JsonRest.js,GET/(Property)X-Frame-Options
+"8406334924442878716": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)X-XSS-Protection
+"842417255141553393": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service
+"8521240556746458774": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)Cache-Control
+"8550893430801695842": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Client Application Logo/(ConnectToURLFilter)Connect to URL/(SaveToFileFilter)Persistence Details
+"8574996687983384162": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/,*/(StaticFile)/home,GET/(Property)X-Frame-Options
+"8612225882690608119": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Observable.js,GET/(Property)X-Frame-Options
+"8623477570731051550": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/protected,*/(SoftCircuitReference)GLOBAL_POLICY_RSP
+"8635361980849792147": /Environment Configuration/(KPSRoot)Key Property Stores/(KPSPackage)API Server/(KPSTypeGroup)Types/(KPSType)PortalApiKeys/(KPSTypeProperty)enabled
+"864414536925421870": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/apiAttrs.js,GET/(Property)X-Content-Type-Options
+"8657612127216342980": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET/(Property)Cache-Control
+"8666678247967081115": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/WriteBack.js,GET/(Property)X-Frame-Options
+"8668810104200178437": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)User Info Service/(FilterCircuit)Server user info
+"8679714867216982236": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Authorization Service/(FilterCircuit)Authorization Request
+"8681164173604551537": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Access Token Service/(FilterCircuit)SAML/(SAMLBearerAssertionGrantFilter)Access token using SAML Assertion
+"8714416109803763301": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/lib/jquery-3.5.1.min.js,GET/(Property)X-Frame-Options
+"8788116029650276732": '/Policies/(CircuitContainer)Policy Library/(FilterCircuit)Return HTTP Error 401: Unauthorized/(SetResponseStatusFilter)Flag as blocked message'
+"8817896981275673816": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/util/QueryResults.js,GET
+"8826551197870209568": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(XMLFirewall)/api/oauth/application/image/,*/(SoftCircuitReference)GLOBAL_POLICY_REQ
+"8842629847475225804": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/dojo.js,GET/(Property)Content-Security-Policy
+"8901740427709465831": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/store/Memory.js,GET/(Property)X-Frame-Options
+"8904491506405188103": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojo/store/Memory.js,GET/(Property)X-Frame-Options
+"8921613398377491108": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/vordel/apiportal/registry-login,GET/(Property)Pragma
+"8951072288265375190": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Protection Policy/(CompareAttributeFilter)Is This Root or Home?
+"8953335899893914013": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services
+"8998323769665330073": /Policies/(CircuitContainer)OAuth 2.0/(CircuitContainer)Management Services/(FilterCircuit)Client Registry AuthN-AuthZ/(VordelAttributeExtractFilter)Retrieve from user store/(LookupAttribute)role,
+"9032491621193561086": /Policies/(CircuitContainer)Client App Registry Policies/(FilterCircuit)Client App Registry Static Content Protection Policy/(LoadFileFilter)Load Client App Registry Manager Login Page
+"9120130660269756907": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Cache-Control
+"9148730524612096712": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/data/ModelManager.js,GET/(Property)Expires
+"9168815032759956260": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticContent)/docs,*/(Property)Cache-Control
+"945052170497979748": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/dojox/lang/functional/lambda.js,GET/(Property)Expires
+"973597189296647646": /Environment Configuration/(NetService)Service/(HTTP)OAuth 2.0 Services/(StaticFile)/common/components/apiportal/orgAttrs.js,GET

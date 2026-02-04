@@ -1,0 +1,145 @@
+<!--
+    Upgrade OAuth 2.0 Services REST API Servlet Application to Match Portal Configuration
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <!--
+                    Remove OAuth 2.0 Services v1.4 API disabled property
+                -->
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.4/[Property]name=com.axway.portal.servlet.disabled">
+                    <script>
+                        <![CDATA[
+/*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var pk = e.getPK();
+    var entitySHK = PortableESPK.toPortableKey(es, pk).toShorthandString();
+
+    Trace.always("Removing \"" + entitySHK + "\" property...");
+
+    try {
+        new BranchPruner(es).prune(pk);
+        Trace.always("Removed \"" + entitySHK + "\" property");
+    } catch (err) {
+        Trace.always("Remove \"" + entitySHK + "\" property failed " + err);
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <!--
+                    Add OAuth 2.0 Services v1.4 API
+                -->
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*">
+                    <script>
+                        <![CDATA[
+/*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var oauthMigrator = new OAuthMigrator(es);
+    oauthMigrator.addAPIVersion("v1.4");
+}
+
+function OAuthMigrator(es) {
+    var migrator = {
+        es : es,
+        shkf: new ShorthandKeyFinder(es),
+
+        addAPIVersion : function(version) {
+            if (this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*/[Servlet]uri=v1.4") != null) {
+                Trace.always("OAuth 2.0 Services Listener for API " + version + " Version already exists");
+                return;
+            }
+
+            Trace.always("Adding OAuth 2.0 Services Listener for API " + version + " Version...");
+
+            servletClass = 'org.glassfish.jersey.servlet.ServletContainer';
+            props = [
+                {name: 'jersey.config.server.provider.packages', value: 'com.vordel.common.apiserver.rest'},
+                {name: 'jersey.config.server.provider.classnames', value: 'org.glassfish.jersey.media.multipart.MultiPartFeature,com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.common.apiserver.filter.CacheControlBindingFeature,com.vordel.common.apiserver.filter.SecureHeadersBindingFeature'}
+            ];
+
+            var type = this.es.getTypeForName("Servlet");
+            var prpType = this.es.getTypeForName("Property");
+            var espk;
+            try {
+                var servletAppEnt = this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*");
+                st = EntityStoreDelegate.createDefaultedEntity(this.es, type);
+                st.setStringField("name", "API Server");
+                st.setStringField("uri", version);
+                st.setStringField("class", servletClass);
+                espk = this.es.addEntity(servletAppEnt.getPK(), st);
+                for (var j = 0; j < props.length; j++) {
+                    this.addEntityProperty(espk, prpType, props[j]);
+                }
+                this.es.updateEntity(servletAppEnt);
+                Trace.always("Added OAuth 2.0 Services servlet " + version + " to Servlet Application");
+            } catch (err) {
+                Trace.always("Adding OAuth 2.0 Services servlet " + version + " failed " + err);
+            }
+        },
+
+        addEntityProperty : function (typePK, propType,  prop) {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(this.es, propType);
+            newProp.setStringField("name", prop.name);
+            if (prop.type) {
+                newProp.setStringField("type", prop.type);
+            }
+            if (prop.value) {
+                newProp.setStringField("value", prop.value);
+            }
+            this.es.addEntity(typePK, newProp);
+        }
+    }
+    return migrator;
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+                <!--
+                    Update OAuth 2.0 policy URL to v1.4 API
+                -->
+                <targetEntity instance="/[CircuitContainer]name=OAuth 2.0/[CircuitContainer]name=Authorization Service/[FilterCircuit]name=Client Application Logo/[ConnectToURLFilter]name=Connect to URL">
+                    <script>
+                        <![CDATA[
+/*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var entitySHK = PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+
+    Trace.always("Updating \"" + entitySHK + "\" filter URL for API v1.4 Version...");
+
+    try {
+        e.setStringField("url", "https://${env.OAUTH.SERVER}:${env.PORT.OAUTH2.SERVICES}/api/portal/v1.4/applications/${client.app.id}/image");
+        es.updateEntity(e);
+        Trace.always("Updated \"" + entitySHK + "\" filter URL for API v1.4 Version");
+    } catch (err) {
+        Trace.always("Update \"" + entitySHK + "\" filter URL for API v1.4 Version failed " + err);
+    }
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

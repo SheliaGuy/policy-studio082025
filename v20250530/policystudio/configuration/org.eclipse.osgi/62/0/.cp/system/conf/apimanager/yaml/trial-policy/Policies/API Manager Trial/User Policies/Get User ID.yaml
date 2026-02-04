@@ -1,0 +1,37 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Set Destination Attribute
+  name: Get User ID
+  description: ""
+children:
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: destination.attr
+    attributeValue: response.params.body
+    name: Set Destination Attribute
+  routing:
+    success: ../Parameterize JSON Body
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/Parameterize JSON Body
+    name: Parameterize JSON Body
+  routing:
+    success: ../Set User ID
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: user.id
+    attributeValue: ${response.params.body.id}
+    name: Set User ID
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value

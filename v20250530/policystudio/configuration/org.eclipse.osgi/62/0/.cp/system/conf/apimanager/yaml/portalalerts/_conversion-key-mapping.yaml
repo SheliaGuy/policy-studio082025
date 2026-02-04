@@ -1,0 +1,54 @@
+---
+"-1742823301813282807": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration/(PortalCallback)API Proxy Undeprecated
+"-1952850955532009335": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Disable Application API Access
+"-232676977061879128": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Disable Organization API Access
+"-2518118590096200747": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Catalog/(PortalCallback)Enable API
+"-2788816213678048467": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration/(PortalCallback)API Proxy Unpublished
+"-3028042121733200935": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Application Developer Approved
+"-3153800912717215030": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials/(PortalCallback)Delete Application Credential
+"-320302377681293592": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)Application Default Quota Changed
+"-4014767323504640859": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials/(PortalCallback)Update Application Credential
+"-4187538727008973744": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Approve Application Registration
+"-4397192402916360550": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration/(PortalCallback)API Proxy Retired
+"-4776302249587792328": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Application Approved
+"-5044675738348071710": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Approve Application API Access
+"-5098895980160046046": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Delete Organization
+"-6040059143692918251": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota
+"-6263295033423678445": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Delete Application
+"-6835165064667062689": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)System Quota Warning Exceeded
+"-6855633909441211249": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Add Organization API Access
+"-7186167643565504779": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration
+"-7519266327427646291": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration/(PortalCallback)API Proxy Deprecated
+"-7528946404290574977": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)Application Quota Exceeded
+"-7663314624078524385": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials/(PortalCallback)Disable Application Credential
+"-7948786439101935571": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Enable Organization
+"-8102604623574843573": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Enable Organization API Access
+"-8776410162160928653": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application
+"-9079290714476085376": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials
+"-9217108651067622906": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Catalog/(PortalCallback)Disable API
+"0": /
+"2069396005016286237": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Catalog
+"2444300699013701175": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Disable Organization
+"2546315722150442563": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)Application Quota Warning Exceeded
+"2587499011557118691": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Enable Application Developer
+"2684249153963656743": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials/(PortalCallback)Create Application Credential
+"3111286882770337002": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Approve Application API Access Request
+"3285949120017564378": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Reset Application Developer Password
+"3337867927535298015": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Enable Application API Access
+"3472493628153348556": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)System Quota Exceeded
+"418845789265329907": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Remove Organization API Access
+"4538909901299274833": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Enable Application
+"4625724266248283143": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Disable Application
+"4955258492527317920": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application/(PortalCallback)Remove Application API Access
+"5310809933026212461": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Approve Application Developer Registration
+"562970550944234442": /Server Settings/(PortalCallbackGroup)Portal Alerts
+"6469419425388426821": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization
+"6994082309207032085": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Credentials/(PortalCallback)Enable Application Credential
+"7030015805931927071": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)System Quota Changed
+"7226529845546594876": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)API Registration/(PortalCallback)API Proxy Published
+"7281996382025936684": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Organization/(PortalCallback)Create Organization
+"748782538218471536": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)Application Specific Quota Changed
+"8556431319324406463": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer
+"8629609152617651674": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Quota/(PortalCallback)Application Specific Quota Deleted
+"8846970787384999222": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Disable Application Developer
+"8939048264795374154": /Server Settings/(PortalCallbackGroup)Portal Alerts/(PortalCallbackGroup)Application Developer/(PortalCallback)Delete Application Developer

@@ -1,0 +1,5 @@
+<entityStoreData>
+  <cutBranchIfPresent>
+    <key type='ReportCategoryGroup'><id field='name' value='Reporting Categories'/></key>
+  </cutBranchIfPresent>
+</entityStoreData>

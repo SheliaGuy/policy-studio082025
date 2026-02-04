@@ -1,0 +1,12 @@
+<ui>
+  <panel columns="2">
+    <NameAttribute />
+    <group label="EXTRACT_REST_ATTRIBUTES_FROM" span="2">
+      <panel columns="1">
+        <ButtonAttribute label="EXTRACT_REST_ATTRIBUTES_FROM_QS" field="useQueryString" />
+        <ButtonAttribute label="EXTRACT_REST_ATTRIBUTES_FROM_HEADERS" field="useHeaders" />
+        <ButtonAttribute label="EXTRACT_REST_ATTRIBUTES_DECODE" field="decode" />
+      </panel>
+    </group>
+  </panel>
+</ui>

@@ -1,0 +1,34 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+
+        <!-- Update packages v1.1 to v1.2 -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1/[Property]name=com.sun.jersey.config.property.packages" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.apiportal.api.portal.v1_2,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers"/>
+		</targetEntity>
+
+        <!-- Update servlet v1.1 to v1.2 -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="name" value="API Portal v1.2"/>
+          <property name="uri" value="v1.2"/>
+		</targetEntity>
+
+        <!-- Update packages v1.0 to v1.1 -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0/[Property]name=com.sun.jersey.config.property.packages" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="value" value="com.vordel.apiportal.api.portal.v1_1,com.vordel.apiportal.api.discovery.v1,com.vordel.apiportal.api.inject,com.vordel.apiportal.api.mappers"/>
+		</targetEntity>
+
+        <!-- Update servlet v1.0 to v1.1 -->
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0" migrator="com.vordel.upgrade.es.FieldMigrator">
+          <property name="name" value="API Portal v1.1"/>
+          <property name="uri" value="v1.1"/>
+		</targetEntity>
+        
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

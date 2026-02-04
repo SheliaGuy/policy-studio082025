@@ -1,0 +1,66 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    <migrateEntities>
+    <targetEntity type="MimeType">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.text);
+
+var problemJsonFound = false;
+var problemXmlFound = false;
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating MimeType from version 5 to version 6 to add 'application/problem+json' and 'application/problem+xml' Mime Types.");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.info("Migrating MimeType from version 5 to version 6.");
+    var mimeType = e.getStringValue("mimeType");
+    if (mimeType.equals("application/problem+json")) {
+        problemJsonFound = true;
+        Trace.always("MimeType entity 'applications/problem+json' already present in configuration.");
+    } else if (mimeType.equals("application/problem+xml")) {
+        problemXmlFound = true;
+        Trace.always("MimeType entity 'applications/problem+xml' already present in configuration.");
+    }
+}
+
+function addMimeType(mt, ext, bf, es) {
+    var mimeEntity = EntityStoreDelegate.createDefaultedEntity(es, "MimeType");
+    mimeEntity.setStringField("mimeType", mt);
+    mimeEntity.setStringField("extension", ext);
+    mimeEntity.setStringField("bodyFactory", bf);
+    return mimeEntity;
+}
+
+function postEntityMigration(es, type) {
+    var shkf = new ShorthandKeyFinder(es);
+    var grp = shkf.getEntity("/[MimeTypeGroup]");
+    if (grp != null) {
+        if (! problemJsonFound) {
+            Trace.info("Adding MimeType 'application/problem+json'.");
+            var problemJsonEntity = addMimeType("application/problem+json", ".json", "com.vordel.mime.JSONBody$Factory", es);
+            es.addEntity(grp.getPK(), problemJsonEntity);
+        }
+        if (! problemXmlFound) {
+            Trace.info("Adding MimeType 'application/problem+xml'.");
+            var problemXmlEntity = addMimeType("application/problem+xml", ".xml", "com.vordel.mime.XMLBody$Factory", es);
+            es.addEntity(grp.getPK(), problemXmlEntity);
+        }
+    }
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

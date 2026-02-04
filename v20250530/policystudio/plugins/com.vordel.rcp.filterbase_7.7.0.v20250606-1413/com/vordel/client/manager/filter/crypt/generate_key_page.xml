@@ -1,0 +1,10 @@
+<ui>
+  <panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+    <ComboAttribute field="keyType" label="GENERATE_KEY_TYPE" readOnly="true" contentSource="com.vordel.client.manager.filter.crypt.GenerateKeyAttributeHelper.keyTypes" required="true" />
+	<NumberAttribute field="keySize" label="GENERATE_KEY_SIZE" required="true" />
+  </panel>
+</ui>
+    
+    
+   

@@ -1,0 +1,24 @@
+Log started 09/02/2025 at 10:56:39
+Preferred installation mode : win32
+Trying to init installer in mode win32
+Error loading image wmImage. Incorrect format?
+Mode win32 successfully initialized
+Preparing to Install
+Preparing to Install
+Unpacking files
+Creating Uninstaller
+Creating uninstaller 25%
+Creating uninstaller 50%
+Creating uninstaller 75%
+Creating uninstaller 100%
+Installation completed
+Log finished 09/02/2025 at 10:58:31
+Executing C:\Axway\v20250530/policystudio/policystudio.exe &
+Script exit code: 0
+
+Script output:
+ 
+
+Script stderr:
+ 
+

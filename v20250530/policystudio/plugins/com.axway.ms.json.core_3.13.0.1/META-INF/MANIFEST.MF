@@ -1,0 +1,43 @@
+Manifest-Version: 1.0
+Export-Package: com.axway.ms.json.core,com.axway.ms.json.core.model,co
+ m.axway.ms.json.core.model.schema,com.axway.ms.json.core.model.valida
+ tion,com.fasterxml.jackson.annotation,com.fasterxml.jackson.core,com.
+ fasterxml.jackson.core.async,com.fasterxml.jackson.core.base,com.fast
+ erxml.jackson.core.filter,com.fasterxml.jackson.core.format,com.faste
+ rxml.jackson.core.io,com.fasterxml.jackson.core.json,com.fasterxml.ja
+ ckson.core.json.async,com.fasterxml.jackson.core.sym,com.fasterxml.ja
+ ckson.core.type,com.fasterxml.jackson.core.util,com.fasterxml.jackson
+ .databind,com.fasterxml.jackson.databind.annotation,com.fasterxml.jac
+ kson.databind.cfg,com.fasterxml.jackson.databind.deser,com.fasterxml.
+ jackson.databind.deser.impl,com.fasterxml.jackson.databind.deser.std,
+ com.fasterxml.jackson.databind.exc,com.fasterxml.jackson.databind.ext
+ ,com.fasterxml.jackson.databind.introspect,com.fasterxml.jackson.data
+ bind.jsonFormatVisitors,com.fasterxml.jackson.databind.jsonschema,com
+ .fasterxml.jackson.databind.jsontype,com.fasterxml.jackson.databind.j
+ sontype.impl,com.fasterxml.jackson.databind.module,com.fasterxml.jack
+ son.databind.node,com.fasterxml.jackson.databind.ser,com.fasterxml.ja
+ ckson.databind.ser.impl,com.fasterxml.jackson.databind.ser.std,com.fa
+ sterxml.jackson.databind.type,com.fasterxml.jackson.databind.util
+Bundle-ActivationPolicy: lazy
+Bundle-ClassPath: com.axway.ms.json.core.jar,lib/btf-1.2.jar,lib/guava
+ -30.0-jre.jar,lib/jackson-coreutils-1.8.jar,lib/joda-time-2.9.4.jar,l
+ ib/jopt-simple-5.0.3.jar,lib/json-schema-core-1.2.5.jar,lib/libphonen
+ umber-7.7.0.jar,lib/mailapi-1.4.3.jar,lib/msg-simple-1.1.jar,lib/jack
+ son-annotations.jar,lib/jackson-core.jar,lib/jackson-databind.jar,lib
+ /json-schema-validator-2.2.11.jar
+Built-By: root
+Eclipse-BundleShape: dir
+Bundle-Name: %Bundle-Name
+Bundle-Localization: plugin
+Created-By: Apache Maven 3.2.3
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Require-Bundle: org.eclipse.core.runtime,com.axway.ms.core,org.eclipse
+ .core.resources;bundle-version="3.8.1",com.axway.logging
+Bundle-Vendor: %Bundle-Vendor
+Bundle-Version: 3.13.0.1
+Build-Jdk: 1.7.0_85
+Bundle-ManifestVersion: 2
+Bundle-Activator: com.axway.ms.json.core.Activator
+Bundle-SymbolicName: com.axway.ms.json.core;singleton:=true
+Archiver-Version: Plexus Archiver
+

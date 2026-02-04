@@ -1,0 +1,24 @@
+<ui>
+	<panel columns="3">
+	
+	<panel columns="2" fill="false">
+		<NameAttribute />
+    </panel>
+
+		<group label="STORES" span="3" fill="false">
+
+			<panel columns="3" fill="false" indent="30">
+				<ReferenceSelector field="authzStoreRef"
+					selectableTypes="AuthzCodePersist" searches="OAuth2StoresGroup,AuthzCodeStoreGroup"
+					label="SELECT_AUTHZ_CODE_STORE" title="SELECT_AUTHZ_CODE_STORE" required="true"/>
+					
+			</panel>
+            <panel columns="3" fill="false" indent="30">
+				<ReferenceSelector field="accessTokenStoreRef"
+                    selectableTypes="AccessTokenPersist" searches="OAuth2StoresGroup,AccessTokenStoreGroup"
+                    label="SELECT_ACCESS_TOKEN_STORE" title="SELECT_ACCESS_TOKEN_STORE" required="true"/>
+			</panel>
+		</group>
+
+	</panel>
+</ui>

@@ -1,0 +1,3 @@
+<panel columns="2">
+	<TextAttribute field="name" label="NAME" required="true" environmentalize="false"/>
+</panel>

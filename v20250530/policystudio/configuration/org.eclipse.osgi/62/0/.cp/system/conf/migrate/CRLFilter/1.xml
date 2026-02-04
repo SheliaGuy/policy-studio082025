@@ -1,0 +1,81 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+        <entityStoreData>
+          <entityType name="CRLFilter" extends="Filter" abstract="true">
+            <constant name="_version" type="integer" value="1"/>
+            <field name="crlLocation" type="string"/>
+            <field name="updateType" type="integer" default="0"/>
+            <field name="updateBeforeDays" type="integer" default="0"/>
+            <field name="updateBeforeHours" type="integer" default="0"/>
+            <field name="updateBeforeMinutes" type="integer" default="0"/>
+            <field name="updateEveryDays" type="integer" default="0"/>
+            <!-- old field -->
+            <field name="cronExpression" type="string" cardinality="?"/>
+            <!-- new field -->
+            <field name="cronExpressionRef" type="@CronExpression" cardinality="1"/>
+          </entityType>
+
+          <entityType extends="Entity" name="CronExpression">
+            <constant name="_version" type="integer" value="0"/>
+            <field isKey="true" name="name" type="string"/>
+            <field cardinality="1" name="expression" type="string"/>
+          </entityType>
+          <entityType extends="NamedTopLevelGroup" name="CronExpressionGroup">
+            <constant name="_version" type="integer" value="0"/>
+            <componentType cardinality="*" name="CronExpression"/>
+          </entityType>
+
+          <entity type="CronExpressionGroup">
+           <fval name="name">
+           <value>Cron Expression Library</value>
+           </fval>
+          </entity>
+ 
+        </entityStoreData>
+        ]]>
+      </esImport>
+      
+      <migrateEntities>
+        <targetEntity type="CRLFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+
+   //Get the value of the cronExpression field from the to be updated entity
+   expression  = e.getStringValue("cronExpression");
+   //An auto generated name for this new upgraded entity
+   d = new Date();
+   name = "Cron expression from filter: " + e.getStringValue("name") + ", upgraded " + d + " (msecs)" + d.getTime();
+   Trace.info("Value is:" +name);
+  
+   //Create a new Entity and set the field values name and expression to the old entity values 
+   refcron = EntityStoreDelegate.createDefaultedEntity(es, "CronExpression");
+   refcron.setStringField("name", name);
+   refcron.setStringField("expression", expression);
+
+   shkf = new ShorthandKeyFinder(es);
+   grp = shkf.getEntity("/[CronExpressionGroup]");
+   
+   //add the entity to its parent group pk (CronExpressionGroup) in this case 
+   espk = es.addEntity(grp.getPK(), refcron);
+   e.setReferenceField("cronExpressionRef", espk);
+   e.removeField("cronExpression");
+   es.updateEntity(e);
+   TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

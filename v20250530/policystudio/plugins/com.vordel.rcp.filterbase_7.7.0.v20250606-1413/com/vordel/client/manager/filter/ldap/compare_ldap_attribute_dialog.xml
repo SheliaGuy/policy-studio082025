@@ -1,0 +1,8 @@
+<panel columns="4">
+	<TextAttribute field="attrName"
+		label="COMPARE_LDAP_ATTRIBUTE_ATTRIBUTE_NAME_LABEL" required="true" widthHint="150"/>
+	<ComboAttribute field="matchType"
+		contentSource="com.vordel.client.manager.filter.attribute.CompareAttributeFilterPage.matchTypes"
+		includeBlank="false" readOnly="true" required="true" stretch="false"/>
+	<TextAttribute field="expression" required="true" widthHint="150"/>
+</panel>

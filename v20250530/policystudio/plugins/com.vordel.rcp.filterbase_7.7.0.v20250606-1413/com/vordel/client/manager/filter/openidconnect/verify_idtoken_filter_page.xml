@@ -1,0 +1,23 @@
+<ui>
+	<validator
+		class="com.vordel.client.manager.filter.openidconnect.VerifyIDTokenValidator" />
+
+<panel columns="2" span="2">
+    <NameAttribute />
+    <NumberAttribute field="clockSkew" label="JWT_CLOCK_SKEW"
+                required="false" />
+    <TextAttribute field="issuer" label="OPENID_ISSUER" required="true"/>
+    <group indent="10" span="2" label="VERIFY_TOKEN" fill="false">
+        <RadioGroupAttribute field="verifyWith">
+            <choice value="KEYSET" label="VERIFY_WITH_KEYSET"
+                 span="4" />
+            <choice value="CERT" label="VERIFY_WITH_CERT" />
+                 <panel>
+                     <certSelector field="jwtVerifier" required="false"
+                         view="publicKey" />
+                 </panel>
+            <choice value="SECRET" label="VERIFY_WITH_SECRET" />
+        </RadioGroupAttribute>
+     </group>
+</panel>
+</ui>

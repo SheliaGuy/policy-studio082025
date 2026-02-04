@@ -1,0 +1,42 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+        <entityStoreData>
+          <entityType name="McAfeeVirusCheck" extends="Filter">
+            <constant name="_version" type="integer" value="1"/>
+            <constant name="class" type="string" value="com.vordel.circuit.virus.McAfeeFilter"/>
+            <!-- Decompress archives when scanning -->
+            <field name="decompArchives" type="boolean" default="1"/>
+            <field name="decompExes" type="boolean" default="1"/>
+            <field name="failAnyMacros" type="boolean" default="0"/>
+            <field name="heuristicProgramAnalysis" type="boolean" default="1"/>
+            <field name="heusristicMacroAnalysis" type="boolean" default="0"/>
+            <field name="signatureDetection" type="boolean" default="1"/>
+            <field name="scanEmbedded" type="boolean" default="1"/>
+            <field name="scanTests" type="boolean" default="1"/>
+            <field name="scanType" type="integer" default="1"/>
+            <field name="cleanType" type="integer" default="0"/>
+            <field name="category" type="@Category" cardinality="1">
+            <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="content-filtering"/>
+              </key>
+            </key>
+            </defaultRef>
+            </field>
+          </entityType>
+		</entityStoreData>
+        ]]>
+      </esImport>
+	  <migrateEntities>
+	    <targetEntity type="McAfeeVirusCheck" migrator="com.vordel.upgrade.es.FieldMigrator">
+	  	  <property name="scanType" value="3"/>
+	    </targetEntity>
+	  </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,13 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>    
+        <!-- Delete old instances -->
+        <cut shk="/[RealtimeMonitoringDemo]name=Monitoring Demo Configuration"/>
+
+        <!-- Delete old types -->
+        <removeEntityType productcondition="VordelGateway,VordelNodeManager,VordelReporter,OracleGateway,OracleNodeManager,OracleReporter" 
+            entitytypes="RealtimeMonitoringDemo"/>
+
+    </upgradeEntityStore>
+  </target>
+</project>

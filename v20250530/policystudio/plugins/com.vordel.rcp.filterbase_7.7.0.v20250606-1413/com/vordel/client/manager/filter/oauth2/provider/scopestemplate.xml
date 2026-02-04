@@ -1,0 +1,36 @@
+<ui>
+	<group label="SCOPES" span="2" fill="true">
+
+		<!-- <RadioGroupAttribute field="validateScopesWith" columns="4"> 
+		  	<choice value="List" label="USING_LIST"/> 
+			<panel indent="30" columns="3" span="4" margin="1">-->
+			<panel columns="3" span="4" margin="1">
+				<ComboAttribute field="scopesMustMatch" label="SCOPES_MATCH"
+					contentSource="com.vordel.client.manager.filter.oauth2.provider.ScopesMatch.VALUES"
+					includeBlank="false" required="true" readOnly="true" />
+				<label label="FOLLOWING" />
+			</panel>
+				
+			<panel indent="25" columns="2" span="4" fill="false" margin="1">
+					<TablePage type="WithScopes" tableHeight="150"
+						dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2ScopesDialog"
+						columnProperties="name" fill="true" columnResources="NAME"
+						columnWidths="300" deleteText="DELETE_SCOPE_TEXT"
+						dialog.setFlavor="oauth2scopes.xml">
+					</TablePage>
+			</panel>
+			 
+			<!-- <choice value="Circuit" label="USING_POLICY"/>
+			<panel indent="30" columns="2" fill="true" span="2" margin="1">
+				<ReferenceSelector field="circuitPK"
+					selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+					title="GET_SCOPES_USING_CIRCUIT" />
+
+			</panel>
+		<panel indent="30" columns="2" span="2" fill="true" margin="1">
+			<TextAttribute field="scopesRequired" label="SCOPES_REQUIRED" readOnly="false" />
+		</panel>
+			 
+		</RadioGroupAttribute> -->
+	</group>
+</ui>

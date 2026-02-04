@@ -1,0 +1,11 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore>
+		  <migrateEntities>
+		      <targetEntity type="DatabaseLogger" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+                  <property name="field.1" value="connection"/>
+              </targetEntity>    
+		  </migrateEntities>
+       </upgradeEntityStore>    
+    </target>
+</project>

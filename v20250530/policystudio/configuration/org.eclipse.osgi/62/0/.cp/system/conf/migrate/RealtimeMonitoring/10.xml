@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="RealtimeMonitoring">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+    if (e.getStringValue("storingTimeWindowLength") == "5") {
+        e.setStringField("storingTimeWindowLength", "300");
+        es.updateEntity(e);
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

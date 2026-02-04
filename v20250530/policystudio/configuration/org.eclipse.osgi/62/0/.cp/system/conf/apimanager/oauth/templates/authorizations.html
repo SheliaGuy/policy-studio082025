@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC"-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>OAuth Authorizations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="/authorizations/dist/bootstrap/css/bootstrap.css">
+  </head>
+ <body>
+     <div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <p class="navbar-brand" href="#">OAuth Authorizations</p>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="/server/logout">Logout</a></li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- Main jumbotron for a primary marketing message or call to action -->
+    <div class="jumbotron">
+      <div class="container"> 
+        <h1 align="center" >OAuth Authorizations</h1>
+        <p>This page shows the OAuth Authorizations a resource owner has given to an API Gateway registered client application. The resource owner can revoke a single authorization or all authorizations.
+      </div> 
+    </div>
+
+    <div class="container">
+        <div class="row">
+          <div id="userPanel" class="panel panel-default">
+              <div class="panel-heading">
+                <h3 class="panel-title" align="center" id="userName"> Resource Owner Details </h3>
+              </div>
+              <div id="userContentHolder" class="panel-body">
+              </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row"> 
+           <div  class="panel panel-default">
+          <div class="panel-heading">
+        <h3 class="panel-title" align="center">Authorizations</h3>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="authzTable">
+        <thead>
+            <tr>
+                <th>Action</th>
+                <th>Application</th>
+                <th>Scopes Authorized</th>
+                <th>Date Authorized</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    </div>
+    </div>
+    </div>
+
+    <div class="container">
+    <div class="row">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+        <h3 class="panel-title" align="center">Remove All Authorizations</h3>
+    </div>
+    <div class="panel-body" id="revokeAll"><p>Note: Removing all authorizations will also remove all OAuth access/refresh tokens associated with the authorization.</p></div>
+
+</div>
+</div>
+    </div>
+    </div>
+
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->   
+  
+    <script src="/authorizations/dist/jquery-3.5.1.min.js"></script>
+    <script src="/authorizations/dist/popper.min.js"></script>
+    <script src="/authorizations/dist/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/authorizations/dist/lightbox/bootstrap-lightbox.js"></script>
+    
+    <script type="text/javascript">
+ 
+        $.ajaxSetup();   
+
+
+        var loadUser = function(){
+            $.ajax({ 
+            type: "GET",
+            contentType: "application/json",
+            dataType: "json",
+            url: "/api/oauth/userdetails",
+            success: function(data){
+                var userd = $("#userContentHolder");
+                userd.empty();
+                var imgUrl = data.picture;
+                if(imgUrl.substring(0,11)=="https:http:"){ 
+                    imgUrl = data.picture.substring(6);}
+                userd.html("<span style='float:right;'><img height='100px' src='"+imgUrl+"'/></span><span >" +data.given_name + " " + data.family_name +"<br>"+
+                  "<br>gender: " + data.gender +
+                  "<br>sub: " + data.sub +
+                  "<br>email: "+ data.email +
+                  "<br>email verified: " + data.email_verified +
+                  "<br>hd: " + data.hd +
+                  "</span>");
+
+                showAuthorizations(data.sub);
+            },
+            error: function(){
+                alert("here error");
+                console.log("Error fetching user info");
+            }
+          });
+        };
+
+        var showAuthorizations = function(loggedInUser){
+            $.ajax({ 
+            type: "GET",
+            contentType: "application/json",
+            dataType: "json",
+            url: "/api/portal/v1.4/authorizations/owner/" + loggedInUser,
+            success: function(data){
+                $('#revokeAll').append('<div class="span7 text-center"><button type="button" id="revokeAllButton" class="btn btn-danger" align="center" data-toggle="confirmation">Revoke All Authorizations</button></div>');
+                
+                    $( "#revokeAllButton" ).on("click", function() {deleteAllAuthorizations(loggedInUser);});
+ 		for(var i = 0; i < data.length; i++){
+                    var applicationVal = data[i].applicationID;
+                    var rowID = 'tr_' +data[i].id;
+                    var row = $('<tr id="'+rowID+'">'+
+      '<td><button type="button" class="btn btn-primary btn-block" id="theButton">Revoke</button></td>'+
+      '<td>'+data[i].applicationID+'</td>'+
+      '<td>'+data[i].scopes+'</td>'+
+      '<td>'+new Date(data[i].created)+'</td>'+
+      '</tr>');    
+       $('#authzTable tbody:last').append(row);
+             
+                    $( "#theButton" ).on("click", function() {deleteAuthorization(loggedInUser,applicationVal, rowID);});
+                }
+            },
+            error: function(){
+              console.log("Error fetching user info");
+            }
+          });
+        };
+
+        var deleteAllAuthorizations = function(user){
+            $.ajax({ 
+            type: "DELETE",
+            contentType: "application/json",
+            dataType: "json",
+            url: "/api/portal/v1.4/authorizations/owner/" + user,
+            success: function(){
+                $('#authzTable tbody').remove(); 
+            },
+            error: function(jqXHR, textStatus, errorThrown){
+                if (jqXHR.status == 204) {
+                $('#authzTable tbody').remove(); 
+                }
+            }
+          });
+        };
+
+        var deleteAuthorization = function(user, application, rowID){
+            $.ajax({ 
+            type: "DELETE",
+            contentType: "application/json",
+            dataType: "json",
+            url: "/api/portal/v1.4/authorizations/owner/" + user + "/application/" + application,
+            success: function(data){
+            },
+            error: function(jqXHR, textStatus, errorThrown){
+                if (jqXHR.status == 204) {
+                $('#'+rowID).remove(); 
+                }
+            }
+          });
+        };
+        loadUser();
+    </script>
+    
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+    <label label="TRACE_MESSAGE_LABEL" span="2"/>
+    <TextAttribute field="traceMsg" widthHint="300" heightHint="40" multiline="true" vscroll="true" span="2" />
+
+		<group label="TRACE_SETTINGS_LABEL" columns="2" span="2" fill="false">
+			<ComboAttribute field="traceLevel" label="TRACE_LEVEL_LABEL" required="true" readOnly="true"
+			                contentSource="com.vordel.client.manager.filter.util.TraceHelper.logLevels" />
+			<panel margin="2" span="2">
+				<ButtonAttribute field="traceAttributes" label="TRACE_INCLUDE_VORDEL_ATTRIBUTES_LABEL" on="1" off="0" />
+	      <ButtonAttribute field="traceBody" label="TRACE_INCLUDE_BODY_LABEL" on="1" off="0" />
+	      <ButtonAttribute field="doIndent" label="TRACE_INDENT_BODY_LABEL" on="1" off="0" />
+	    </panel>
+	  </group>
+	</panel>
+</ui>

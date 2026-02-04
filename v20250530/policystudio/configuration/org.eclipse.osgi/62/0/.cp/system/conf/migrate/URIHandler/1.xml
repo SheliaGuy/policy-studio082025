@@ -1,0 +1,34 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+<entityStoreData>
+	<entityType name="URIHandler" extends="Entity" abstract="true">
+        <constant name="_version" type="integer" value="1"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+	<field name="uriprefix" type="string" cardinality="1" default="" isKey="true"/>
+        <field name="httpMethod" type="string" cardinality="1" default="*" isKey="true"/>
+	</entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="URIHandler">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+  es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>    

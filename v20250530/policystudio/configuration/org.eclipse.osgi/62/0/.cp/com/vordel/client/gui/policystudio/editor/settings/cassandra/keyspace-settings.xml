@@ -1,0 +1,23 @@
+<ui>
+	<validator
+		class="com.vordel.client.gui.policystudio.editor.settings.cassandra.ReplicationSettingsValidator" />
+	<panel fill="false">
+		<panel columns="2" margin="0,0,0,7">
+			<TextAttribute field="keySpace" label="KEYSPACE_LABEL"
+				required="true" displayName="KEYSPACE_DISPLAY_NAME" widthHint="200"
+				trackChanges="true" />
+		</panel>
+		<panel span="2" margin="0,0,0,7">
+			<label label="REPLICATION_WARNING_LABEL" span="2" wrap="true"
+				widthHint="200"></label>
+		</panel>
+		<panel columns="2" margin="0,0,0,7">
+			<ComboAttribute field="replicationStrategy" label="REPLICATION_STRATEGY_LABEL"
+				contentSource="com.vordel.client.gui.policystudio.editor.settings.cassandra.ReplicationSettingsValidator.replicationStrategies"
+				includeBlank="false" readOnly="true" required="true" trackChanges="true" />
+			<TextAttribute field="replication" label="REPLICATION_LABEL"
+				required="true" displayName="REPLICATION_DISPLAY_NAME" widthHint="200"
+				trackChanges="true" />
+		</panel>
+	</panel>
+</ui>

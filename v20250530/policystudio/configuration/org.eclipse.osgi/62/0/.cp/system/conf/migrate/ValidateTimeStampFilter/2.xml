@@ -1,0 +1,46 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <migrateEntities>
+        <targetEntity type="ValidateTimeStampFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.util);
+
+var valCreatedTsShk = "/[CircuitContainer]name=Policy Library/[CircuitContainer]name=WS-Policy/[FilterCircuit]name=Test Timestamp is Present and Valid/[ValidateTimeStampFilter]name=Validate 'Created' timestamp"
+var valExpiresTsShk = "/[CircuitContainer]name=Policy Library/[CircuitContainer]name=WS-Policy/[FilterCircuit]name=Test Timestamp is Present and Valid/[ValidateTimeStampFilter]name=Validate 'Expires' timestamp"
+
+function migrate(es, passphrase, e) {
+
+  var finder = new ShorthandKeyFinder(es);
+  var createdTsEntity = finder.getEntity(valCreatedTsShk);
+  if (createdTsEntity != null) 
+    doUpgrade(es, createdTsEntity, "Created");
+    
+  var expiresTsEntity = finder.getEntity(valExpiresTsShk);
+  if (expiresTsEntity != null)
+    doUpgrade(es, expiresTsEntity, "Expires");
+
+}
+
+function doUpgrade(es, entity, type) {
+  
+  var tsAttribute = entity.getStringValue("timestampAttributeName");
+  if (tsAttribute.startsWith("wss.")) {
+    Trace.info("Validate Timestamp Filter - upgrading 'timestampAttributeName' field from: " + tsAttribute);
+    var newSelector = "${wss.timestamp." + type + "}";
+    entity.setStringField("timestampAttributeName", newSelector);
+    Trace.info("Validate Timestamp Filter - upgraded 'timestampAttributeName' field to: " + newSelector);
+    es.updateEntity(entity);
+  }
+  
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

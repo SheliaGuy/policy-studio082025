@@ -1,0 +1,12 @@
+<panel columns="2">
+
+    <validator class="com.vordel.client.manager.filetransfer.PatternPolicyPairValidator" />
+    
+    <ComboAttribute field="pattern" label="FILE_PATTERN"
+        contentSource="com.vordel.client.manager.filetransfer.ServiceType.PATTERNS"
+        includeBlank="false" required="true" readOnly="false" environmentalize="false"/>
+        
+	<ReferenceSelector field="policy" label="FILE_POLICY"
+		title="FILE_CHOOSE_POLICY" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" required="true" />
+
+</panel>

@@ -1,0 +1,51 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="CreateOAuth2AccessTokenFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   importPackage(Packages.com.vordel.es.util);
+   importPackage(Packages.com.vordel.es.xes);
+   importPackage(Packages.java.lang);
+   importPackage(Packages.java.util);
+
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating CreateOAuth2AccessTokenFilter from version 4 to version 5");
+       //Add new field refreshChoice to the type
+       var newType = UpgradeUtils.addFieldType(es, type, "refreshChoice", "string", "1", "NewRefresh");
+       //Downgrade the cardinality of createRefreshToken so we can remove the field
+       UpgradeUtils.updateField(es, newType, "createRefreshToken", "boolean", "?", null);
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       Trace.always("Migrating CreateOAuth2AccessTokenFilter  \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+       if (e.getType().getFieldType("createRefreshToken") != null) {
+           if (e.getBooleanValue("createRefreshToken")) {
+               e.setStringField("refreshChoice", "NewRefresh");
+           } else {
+               e.setStringField("refreshChoice", "NoRefresh");
+           }
+
+           Trace.always("About to remove field createRefreshToken");
+           e.removeField("createRefreshToken");
+           es.updateEntity(e);
+       }
+       Trace.always("CreateOAuth2AccessTokenFilter '" + e.getStringValue("name") + "' updated.");
+   }
+
+   function postEntityMigration(es, type) {
+       if (type.getFieldType("createRefreshToken") != null) {
+           UpgradeUtils.removeField(es, type, "createRefreshToken");
+       }
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

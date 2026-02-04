@@ -1,0 +1,19 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_CLOSURE
+- EXPORT_TRUNKS
+addIfAbsent:
+- /Policies/Sample Policies
+- '/Policies/Sample Policies/API Management URL Rewriting '
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting
+- /System/Policy Categories
+- /System/Policy Categories/miscellaneous
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting/Copy message contents to temp variable
+- /System/Filter Categories
+- /System/Filter Categories/miscellaneous
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting/Trace message contents before URL rewriting
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting/Re-write URLs in message contents
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting/Trace message contents after URL rewriting
+- /Policies/Sample Policies/API Management URL Rewriting /Salesforce API URL Rewriting/Update message contents post-transformation

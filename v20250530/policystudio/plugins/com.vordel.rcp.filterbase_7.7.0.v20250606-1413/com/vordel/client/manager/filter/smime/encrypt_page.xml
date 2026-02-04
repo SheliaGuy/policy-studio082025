@@ -1,0 +1,32 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+		<tabFolder span="2">
+			<tab label="ENCRYPTION_RECIPIENTS_TAB_LABEL">
+				<panel columns="2">
+					<RadioGroupAttribute field="certLocation" columns="1">
+						<choice value="userSelected" label="ENCRYPTION_RECIPIENTS_USE_FOLLOWING_CERTIFICATES_LABEL" />
+						<panel indent="10">
+						  <CertTreeAttribute field="recipients" required="false" tableHeight="270" />
+						</panel>
+						<choice value="fromMessage" label="ENCRYPTION_RECIPIENTS_USE_CERTIFICATE_FROM_ATTRIBUTE" />
+						<panel indent="10" columns="2">
+							<TextAttribute field="certAttribute"  label="ENCRYPTION_RECIPIENTS_ATTRIBUTE_CONTAINING_CERTIFICATE"/>
+						</panel>
+					</RadioGroupAttribute>
+				</panel>
+			</tab>
+			<tab label="ENCRYPTION_ADVANCED_TAB_LABEL">
+				<panel columns="2">
+					<TextAttribute field="cipher" label="ENCRYPTION_CIPHER_LABEL"
+						required="true" />
+					<TextAttribute field="contentType" label="ENCRYPTION_CONTENT_TYPE_LABEL"
+						required="true" />
+					<ButtonAttribute field="transferEncoding"
+						label="ENCRYPTION_TRANSFER_ENCODING_LABEL" on="base64" off="raw"
+						span="2" />
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

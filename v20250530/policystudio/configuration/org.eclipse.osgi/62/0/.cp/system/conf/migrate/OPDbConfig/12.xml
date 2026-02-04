@@ -1,0 +1,39 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OPDbConfig">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Traffic Monitor Configuration from version 11 to version 12");
+    if (type.getFieldType("correlationsPerFile") !== null) {
+         Trace.always("Removing 'correlationsPerFile' (long field) as it is no longer used.");
+         UpgradeUtils.updateField(es, type, "correlationsPerFile", "long", "?", "100000");
+    }
+}
+
+function migrate(es, passphrase, e, destStore) {
+    if (e.containsKey("correlationsPerFile")) {
+        e.removeField("correlationsPerFile");
+        es.updateEntity(e);
+    }
+}
+
+function postEntityMigration(es, type) {
+    if (type.getFieldType("correlationsPerFile") !== null)
+        UpgradeUtils.removeField(es, type, "correlationsPerFile");
+    Trace.always("Traffic Monitor Configuration updated.");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

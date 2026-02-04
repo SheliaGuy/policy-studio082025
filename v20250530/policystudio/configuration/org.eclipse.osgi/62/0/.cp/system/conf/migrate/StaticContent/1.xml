@@ -1,0 +1,19 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+        <entityStoreData>
+          <cutBranchIfPresent>  
+              <key type='NetService'><id field='name' value='Service'/><key type='HTTP'><id field='name' value='OAuth 2.0 Services'/><key type='XMLFirewall'><id field='uriprefix' value='/'/><id field='httpMethod' value='*'/><key type='StaticContent'><id field='uriprefix' value='/'/><id field='httpMethod' value='*'/></key></key></key></key>
+
+          </cutBranchIfPresent>
+          <cutBranchIfPresent>
+              <key type='NetService'><id field='name' value='Service'/><key type='HTTP'><id field='name' value='OAuth 2.0 Services'/><key type='StaticContent'><id field='uriprefix' value='/lib'/><id field='httpMethod' value='*'/></key></key></key>
+          </cutBranchIfPresent>
+        </entityStoreData>
+        ]]>
+      </esImport>
+    </upgradeEntityStore>
+  </target>
+</project>

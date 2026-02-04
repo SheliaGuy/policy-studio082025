@@ -1,0 +1,38 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="ValidateOAuth2AccessTokenFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating ValidateOAuth2AccessTokenFilter from version 3 to version 4");
+       if (type.getFieldType("kpsAlias") != null) {
+           UpgradeUtils.updateField(es, type, "kpsAlias", "string", "?", "ClientApplicationRegistry");
+       }
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       if (e.containsKey("kpsAlias")) {
+           Trace.info("About to remove field kpsAlias");
+           e.removeField("kpsAlias");
+           es.updateEntity(e);
+           Trace.info("Entity updated");
+       }
+    }
+   function postEntityMigration(es, type) {
+       if (type.getFieldType("kpsAlias") != null) {
+           UpgradeUtils.removeField(es, type, "kpsAlias");
+       }
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

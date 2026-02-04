@@ -1,0 +1,18 @@
+{
+    "storeId" : "PortalApiQuotaDetailsStore",
+    "typeId" : "PortalApiQuotaDetails",
+    "objects" : [{
+            "ID" : "00000000-0000-0000-0000-000000000001",
+            "type" : "APPLICATION",
+            "name" : "Application",
+            "description" : "Default application quota",
+            "methodQuotaIDs" : ["91b2dc6b-cdd3-42f1-8d48-2b56ac440631"]
+        }, {
+            "ID" : "00000000-0000-0000-0000-000000000000",
+            "type" : "API",
+            "name" : "System",
+            "description" : "System API quota",
+            "methodQuotaIDs" : ["440455c6-c171-4fcc-be9f-0afbe1d6a094"]
+        }
+    ]
+}

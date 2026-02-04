@@ -1,0 +1,30 @@
+<ui>
+	<panel columns="1">
+	
+	    <panel columns="2" fill="false">
+		<NameAttribute />
+		</panel>
+		
+		<group columns="2" span="2" fill="false"
+			label="CLEARTRUST_CONN_DETAILS_BORDER">
+			<RadioGroupAttribute field="serverType" columns="2">
+				<choice value="0" label="CLEARTRUST_AUTHZ_SERVER" />
+				<choice value="1" label="CLEARTRUST_DISPATCHER_SERVER"  />
+			</RadioGroupAttribute>
+
+            <panel columns="2" fill="true" span="2">
+			<ReferenceSelector field="connSet" selectableTypes="ConnectionSet"
+				searches="ConnectionSetGroup,ConnectionSetClearTrustGroup" label="CLEARTRUST_CONNECTION_GROUP_NAME"
+				title="CLEARTRUST_CONNECTION_GROUP_NAME" />
+			</panel>
+		</group>
+		
+		<group columns="2" span="2" fill="false"
+			label="CLEARTRUST_AUTHZ_DETAILS_BORDER">
+			<TextAttribute field="serverResource"
+				label="CLEARTRUST_AUTHZ_SERVER_DISPLAY_NAME" required="true" />
+			<TextAttribute field="resourcePath"
+				label="CLEARTRUST_AUTHZ_RESOURCE_DISPLAY_NAME" required="true" />
+		</group>
+	</panel>
+</ui>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.ms.json.feature"
+      label="JSON Feature"
+      version="3.8.0.7"
+      provider-name="AXWAY">
+
+   <description url="http://www.example.com/description">
+      [Enter Feature Description here.]
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      [Enter Copyright Description here.]
+   </copyright>
+
+   <license url="http://www.example.com/license">
+      [Enter License Description here.]
+   </license>
+
+   <plugin
+         id="com.axway.ms.json.ui"
+         download-size="29"
+         install-size="43"
+         version="3.8.0.7"
+         unpack="false"/>
+
+</feature>

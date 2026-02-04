@@ -1,0 +1,27 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[NetService]/[HTTP]name=Reporter Services"/>
+      <cut shk="/[CircuitContainer]name=Reporter Services"/>
+      <cut shk="/[UrlSetGroup]name=URL Sets/[UrlSetGetAccessGroup]name=Entrust GetAccess URL Sets"/>
+      <cut shk="/[ConnectionSetGroup]name=Connection Sets/[ConnectionSetClearTrustGroup]name=RSA ClearTrust Connection Sets"/>
+      <convert>
+          <![CDATA[
+          <stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" version="1.0" 
+          	xmlns:es="http://www.vordel.com/2005/06/24/entityStore">
+            <template match="comment()|processing-instruction()">
+              <copy />
+            </template>
+  	      <template match="@*|node()">
+              <copy>
+                <apply-templates select="@*|node()"/>
+              </copy>
+  	      </template>
+            <template match="/es:entityStoreData/es:entityType[@name='UrlSetGetAccessGroup']"/>
+            <template match="/es:entityStoreData/es:entityType[@name='ConnectionSetClearTrustGroup']"/>      	
+          </stylesheet>
+          ]]>
+      </convert>    	
+    </upgradeEntityStore>
+  </target>
+</project>

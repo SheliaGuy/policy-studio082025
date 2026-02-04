@@ -1,0 +1,5 @@
+---
+type: JSONSchema
+fields:
+  URL: U:\Public\Cloud\Trial\CloudTrialSchema.json
+  contents: '{{file "U(colon)(bslash)Public(bslash)Cloud(bsla-1097925439.json"}}'

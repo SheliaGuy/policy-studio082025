@@ -1,0 +1,36 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[SSLInterface]name=OAuth 2.0 Interface">
+                <script>
+                <![CDATA[
+                    /*jslint white: true */
+                    importPackage(Packages.com.vordel.es);
+                    importPackage(Packages.com.vordel.trace);
+                    
+                    function migrate(es, passphrase, e) {
+                       try {
+                          var opsSettingsUsage = e.getStringValue("opsSettingsUsage");
+                          if( "SYSTEM".equals(opsSettingsUsage) ) {
+                              Trace.info("Disabling traffic monitoring for OAuth 2.0 Interface");
+                              e.setStringField("opsSettingsUsage", "PORT");
+                              e.setBooleanField("recordCircuitPath", false);
+                              e.setBooleanField("recordInboundTxns", false);
+                              e.setBooleanField("recordOutboundTxns", false);
+                              e.setBooleanField("recordReceived", false);
+                              e.setBooleanField("recordSent", false);
+                              e.setBooleanField("recordTrace", false);
+                              es.updateEntity(e);
+                          }
+                       } catch(err) {
+                         Trace.error("Failed to update OAuth 2.0 Interface opsSettingsUsage. " + err);
+                       }
+                    }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

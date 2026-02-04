@@ -1,0 +1,20 @@
+<ui>
+	<group label="REFRESH_TOKEN_DETAILS" columns="6" fill="false">
+
+		<RadioGroupAttribute field="refreshChoice">
+
+			<choice value="NewRefresh" label="GENERATE_NEW_REFRESH" span="2" />
+			<panel span="4" indent="25" columns="4" margin="1" fill="false"
+				label="REFRESH_TOKEN_PANEL">
+				<TextAttribute field="refreshTokenExpiresInSecs"
+					label="OAUTH_REFRESH_TOKEN_EXPIRES_IN" required="true" />
+
+				<TextAttribute field="refreshTokenlength" label="OAUTH_REFRESH_TOKEN_LENGTH"
+					required="true" />
+			</panel>
+
+			<choice value="NoRefresh" label="DONT_GENERATE_REFRESH" span="2" />
+		</RadioGroupAttribute>
+
+	</group>
+</ui>

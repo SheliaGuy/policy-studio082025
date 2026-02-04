@@ -1,0 +1,44 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="RefreshTokenFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating RefreshTokenFilter from version 0 to version 1");
+    Trace.always("Removing 'useExplicitProfile' (boolean field");
+    
+    // Downgrade the cardinality so we can remove the field
+    UpgradeUtils.updateField(es, type, "useExplicitProfile", "boolean", "?", "true");
+}
+                        
+function migrate(es, passphrase, e, destStore) {        
+    Trace.always("Migrating RefreshTokenFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    if (e.getType().getFieldType("useExplicitProfile") != null) {
+        e.removeField("useExplicitProfile");
+        Trace.always("Field useExplicitProfile removed so updating entity");
+        es.updateEntity(e);
+    }
+    Trace.always("Entity updated");
+}
+
+function postEntityMigration(es, type) {
+	if(type.getFieldType("useExplicitProfile") != null){
+            UpgradeUtils.removeField(es, type, "useExplicitProfile");
+            Trace.always("Finished migration of entity RefreshTokenFilter");
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

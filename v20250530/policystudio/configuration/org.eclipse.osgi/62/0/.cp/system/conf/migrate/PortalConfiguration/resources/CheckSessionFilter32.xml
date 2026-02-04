@@ -1,0 +1,17 @@
+<entityStoreData>
+  <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CheckSessionFilter">
+        <constant name="_version" type="integer" value="0"/>
+  <constant name="class" type="string" value="com.vordel.circuit.authn.CheckSessionFilter"/>      
+  <field cardinality="1" name="category" type="@Category">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="authentication"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+        <field cardinality="1" default="VIDUSR" name="cookie" type="string"/>
+  </entityType>
+</entityStoreData>

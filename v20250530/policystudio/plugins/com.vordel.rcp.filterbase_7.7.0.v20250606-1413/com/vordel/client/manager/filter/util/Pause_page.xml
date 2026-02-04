@@ -1,0 +1,6 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+    <NameAttribute />
+		<NumberAttribute field="pause" label="PAUSE_FOR_LABEL" required="true" />
+	</panel>
+</ui>

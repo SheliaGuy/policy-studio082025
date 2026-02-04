@@ -1,0 +1,1040 @@
+<resources>
+  <type name='ROOT_CONTAINER'>
+    <instanceName>Processes</instanceName>
+    <description>Processes</description>
+    <image>http_service</image>
+  </type>
+  <type name='ROOT_CIRCUIT_CONTAINER'>
+    <instanceName>Policies</instanceName>
+    <description>Policies</description>
+    <image>filter_tab</image>
+  </type>
+  <type name='EXT_LIBRARY_CONTAINER'>
+    <instanceName>External</instanceName>
+    <description>External Libraries</description>
+    <image>folder</image>
+  </type>
+  <type name='RadiusClients'>
+    <instanceName>RADIUS clients</instanceName>
+    <description>RADIUS clients</description>
+    <image>hosts</image>
+  </type>
+  <type name='RadiusClient'>
+    <instanceName>${clientName}</instanceName>
+    <description>RADIUS client: ${clientName}</description>
+    <image>hosts</image>
+  </type>  
+  <type name='JSONSchemaContainer'>
+    <instanceName>${name}</instanceName>
+    <description>A container for json schemas</description>
+    <image>folder</image>
+    <view>schemaViewer</view>
+  </type>
+  <type name='EXTERNAL_CONNECTIONS'>
+    <instanceName>External Connections</instanceName>
+    <description>Collections of external services to which the processes attach</description>
+    <image>connect</image>
+  </type>
+  <type name='JMSServiceGroup'>
+    <instanceName>JMS Services</instanceName>
+    <description>JMS Services</description>
+    <image>jms</image>
+  </type>
+  <type name='JMSService'>
+    <instanceName>${name}</instanceName>
+    <description>JMS Service Provider URL: ${providerURL}</description>
+    <image>jms</image>
+  </type>
+  <type name='AuthnRepositoryGroup'>
+    <instanceName>Authentication Repositories</instanceName>
+    <description>Connection profiles to various authentication resources</description>
+    <image>hosts</image>
+  </type>
+
+  
+  <type name='AuthnRepositoryOracleAccessManagerGroup'>
+    <instanceName>Oracle Access Manager Repositories</instanceName>
+    <description>Connection Profiles for Oracle Access Manager Repositories</description>
+    <image>filter_small</image>
+  </type>
+  <type name='AuthnRepositoryOracleAccessManager'>
+    <instanceName>${name}</instanceName>
+    <description>Oracle Access Manager Profile '${name}'</description>
+    <image>filter_small</image>
+  </type>
+  <type name='AuthnRepositoryOracleEntitlementsServerGroup'>
+    <instanceName>Oracle Entitlements Server 10g Repositories</instanceName>
+    <description>Connection Profiles for Oracle Entitlements Server 10g Repositories</description>
+    <image>filter_small</image>
+  </type>
+  <type name='AuthnRepositoryOracleEntitlementsServer'>
+    <instanceName>${name}</instanceName>
+    <description>Oracle Entitlements Server Profile '${name}'</description>
+    <image>filter_small</image>
+  </type>
+  <type name='AuthnRepositorySunAccessManagerGroup'>
+    <instanceName>Sun Access Manager Repositories</instanceName>
+    <description>Connection Profiles for Sun Access Manager Repositories</description>
+    <image>sun_logo</image>
+  </type>
+  <type name='AuthnRepositorySunAccessManager'>
+    <instanceName>${name}</instanceName>
+    <description>Oracle Access Manager Profile '${name}'</description>
+    <image>sun_logo</image>
+  </type>
+  <type name='AuthnRepositoryClearTrustGroup'>
+    <instanceName>RSA Access Manager Repositories</instanceName>
+    <description>Connection Profiles for RSA Access Manager Repositories</description>
+    <image>cleartrust_tab</image>
+  </type>
+  <type name='AuthnRepositoryClearTrust'>
+    <instanceName>${name}</instanceName>
+    <description>RSA Access Manager Profile '${name}'</description>
+    <image>cleartrust_tab</image>
+  </type>
+  <type name='AuthnRepositoryDbGroup'>
+    <instanceName>Database Repositories</instanceName>
+    <description>Connection Profiles for Database Repositories</description>
+    <image>folder</image>
+  </type>
+  <type name='AuthnRepositoryDb'>
+    <instanceName>${name}</instanceName>
+    <description>Database Profile '${name}'</description>
+    <image>folder</image>
+  </type>
+  <type name='AuthnRepositoryGetAccessGroup'>
+    <instanceName>Entrust GetAccess Repositories</instanceName>
+    <description>Connection Profiles for Entrust GetAccess Repositories</description>
+    <image>getaccess_tab</image>
+  </type>
+  <type name='AuthnRepositoryGetAccess'>
+    <instanceName>${name}</instanceName>
+    <description>GetAccess Profile '${name}'</description>
+    <image>getaccess_tab</image>
+  </type>
+  <type name='AuthnRepositoryLdapGroup'>
+    <instanceName>LDAP Repositories</instanceName>
+    <description>Connection Profiles for LDAP Repositories</description>
+    <image>xpath</image>
+  </type>
+  <type name='AuthnRepositoryLdap'>
+    <instanceName>${name}</instanceName>
+    <description>LDAP Profile '${name}'</description>
+    <image>xpath</image>
+  </type>
+  <type name='AuthnRepositoryLocalGroup'>
+    <instanceName>Local Repositories</instanceName>
+    <description>Profiles for the local User Store</description>
+    <image>user_tab</image>
+  </type>
+  <type name='AuthnRepositoryLocal'>
+    <instanceName>${name}</instanceName>
+    <description>Local Repository Authentication Profile '${name}'</description>
+    <image>user_tab</image>
+  </type>
+  <type name='AuthnRepositoryKPSGroup'>
+    <instanceName>KPS Repositories</instanceName>
+    <description>Profiles for the KPS backed authentication repositories</description>
+    <image>user_tab</image>
+  </type>
+  <type name='AuthnRepositoryKPS'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Authentication Repository '${name}'</description>
+    <image>user_tab</image>
+  </type>
+  <type name='AuthnRepositorySiteMinderGroup'>
+    <instanceName>CA SiteMinder Repositories</instanceName>
+    <description>Connection Profiles for SiteMinder Repositories</description>
+    <image>ca</image>
+  </type>
+  <type name='AuthnRepositorySiteMinder'>
+    <instanceName>${name}</instanceName>
+    <description>SiteMinder Profile '${name}'</description>
+    <image>ca</image>
+  </type>
+  <type name='AuthnRepositoryTivoliGroup'>
+    <instanceName>Tivoli Repositories</instanceName>
+    <description>Profiles for Tivoli Repositories</description>
+    <image>ibm</image>
+  </type>
+  <type name='AuthnRepositoryTivoli'>
+    <instanceName>${name}</instanceName>
+    <description>Tivoli Profile '${name}'</description>
+    <image>ibm</image>
+  </type>
+  <type name='ConnectionSetGroup'>
+    <instanceName>Connection Sets</instanceName>
+    <description>Sets of connection details to remote hosts</description>
+    <image>connect</image>
+  </type>
+  <type name='ConnectionSetClearTrustGroup'>
+    <instanceName>RSA Access Manager Connection Sets</instanceName>
+    <description>Sets of connection details to RSA Access Manager servers</description>
+    <image>cleartrust_tab</image>
+  </type>
+  <type name='ConnectionSet'>
+    <instanceName>Connection set '${name}'</instanceName>
+    <description>A set of prioritized connections</description>
+    <image>folder</image>
+  </type>
+  <type name='ConnectionSetMember'>
+    <instanceName>${server}:${port}</instanceName>
+    <description>A connection to '${server}' on port '${port}'</description>
+    <image>connect</image>
+  </type>
+  <type name='AuthnRepositoryRadiusGroup'>
+    <instanceName>RADIUS Repositories</instanceName>
+    <description>Profiles for RADIUS repositories</description>
+    <image>hosts</image>
+  </type>
+  <type name='AuthnRepositoryRadius'>
+    <instanceName>${name}</instanceName>
+    <description>RADIUS Authentication repository</description>
+    <image>hosts</image>
+  </type>
+  <type name='DbConnectionGroup'>
+    <instanceName>Database Connections</instanceName>
+    <description>A pool of database connection details</description>
+    <image>folder</image>
+  </type>
+  <type name='DbConnection'>
+    <instanceName>${name}</instanceName>
+    <description>A database connection to '${url}' by '${username}'</description>
+    <image>folder</image>
+  </type>
+  <type name='LdapDirectoryGroup'>
+    <instanceName>LDAP Connections</instanceName>
+    <description>A pool of LDAP connection details</description>
+    <image>xpath</image>
+  </type>
+  <type name='LdapDirectory'>
+    <instanceName>${name}</instanceName>
+    <description>An LDAP connection to '${url}' by '${userName}'</description>
+    <image>xpath</image>
+  </type>
+  <type name='AuthProfilesGroup'> 
+    <instanceName>Client Credentials</instanceName>
+    <description>Grouping of Client Credential Profiles to allow authentication with Service Providers who support different authentication mechanisms.</description>
+    <image>authn_group_img</image>
+  </type>
+    <type name='ApiKeyGroup'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>apikeys_img</image>
+  </type>
+    <type name='BasicAuthGroup'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>basicauth_img</image>
+  </type>
+  
+  <type name='BasicProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>basicauth_img</image>
+  </type>
+  
+    <type name='KerberosGroup'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>kerberos</image>
+  </type>
+  <type name='KerberosProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>kerberos</image>
+  </type>
+  
+  <type name='OAuthGroup'>
+    <instanceName>${name}</instanceName>
+    <description>OAuth2 Client Credentials</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='SAMLGroup'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='OAuthProviderProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='ApiKeyProviderProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>apikeys_img</image>
+  </type>
+  <type name='ApiKeyProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>apikeys_img</image>
+  </type>
+  <type name='OAuthAppProfile'>
+    <instanceName>${name}</instanceName>
+    <description>'${name}'</description>
+    <image>oauth2_img</image>
+  </type>
+  <!-- <type name='OcspConfigGroup'>
+    <instanceName>OCSP Connections</instanceName>
+    <description>A pool of OCSP connection details</description>
+     <image>cert_tab</image>
+   </type>
+  <type name='OcspConfig'>
+    <instanceName>${name}</instanceName>
+    <description>OCSP connection '${name}'</description>
+    <image>cert_tab</image>
+  </type>
+   -->
+  <type name='SiteMinderConnectionSet'>
+    <instanceName>SiteMinder/SOA Security Manager Connections</instanceName>
+    <description>A pool of SiteMinder/SOA Security Manager Connection details</description>
+    <image>ca</image>
+  </type>
+  <type name='SiteMinderConnection'>
+    <instanceName>${agentName}</instanceName>
+    <description>SiteMinder Connection '${agentName}'</description>
+    <image>ca</image>
+  </type>
+  <type name='TransactionMinderConnection'>
+    <instanceName>${agentName}</instanceName>
+    <description>SOA Security Manager Connection '${agentName}'</description>
+    <image>ca</image>
+  </type>
+  <type name='UrlSetGroup'>
+    <instanceName>URL Connection Sets</instanceName>
+    <description>Sets of prioritized URLs for connecting to various repositories</description>
+    <image>firewall</image>
+  </type>
+  <type name='UrlSetGetAccessGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Entrust 'GetAccess' URL sets</description>
+    <image>getaccess_tab</image>
+  </type>
+  <!--  <type name='UrlSetOcspGroup'>
+     <instanceName>${name}</instanceName>
+     <description>Online Certificate Status Protocol Responder (OCSP) URL sets</description>
+     <image>cert_tab</image>
+  </type>
+  -->
+  <type name='UrlSetSamlPdpGroup'>
+    <instanceName>${name}</instanceName>
+    <description>SAML PDP URL sets</description>
+    <image>samlpdp</image>
+  </type>
+  <type name='UrlSetXkmsGroup'>
+    <instanceName>${name}</instanceName>
+    <description>XML Key Management Service Responder (XKMS) URL sets</description>
+    <image>cert_tab</image>
+  </type>
+  <type name='UrlSet'>
+    <instanceName>${name}</instanceName>
+    <description>A prioritized list of URL Connections</description>
+    <image>firewall</image>
+  </type>
+  <type name='UrlSetMember'>
+    <instanceName>${URL}</instanceName>
+    <description>A URL Connection to location '${URL}'</description>
+    <image>firewall</image>
+  </type>
+  <type name='XkmsConfigGroup'>
+    <instanceName>XKMS Connections</instanceName>
+    <description>A pool of XKMS connection details</description>
+    <image>cert_tab</image>
+  </type>
+  <type name='XkmsConfig'>
+    <instanceName>${name}</instanceName>
+    <description>XKMS connection '${name}'</description>
+    <image>cert_tab</image>
+  </type>
+  <type name='TivoliSettingsGroup'>
+    <instanceName>Tivoli Connections</instanceName>
+    <description>Tivoli connection settings</description>
+    <image>ibm</image>
+  </type>
+  <type name='TivoliSettings'>
+    <instanceName>${name}</instanceName>
+    <description>Tivoli Connection '${name}'</description>
+    <image>ibm</image>
+  </type>
+  <type name='GSSPrincipals'>
+    <instanceName>Kerberos Principals</instanceName>
+    <description>Kerberos Principals</description>
+    <image>kerberos</image>
+  </type>
+  <type name='GSSPrincipal'>
+    <instanceName>${name}</instanceName>
+    <description>Name Identifier for a Kerberos Client or Service</description>
+    <image>kerberos</image>
+  </type>
+  <type name='GSSInitiators'>
+    <instanceName>Kerberos Clients</instanceName>
+    <description>Kerberos Clients</description>
+    <image>kerberos</image>
+  </type>
+  <type name='GSSInitiator'>
+    <instanceName>${name}</instanceName>
+    <description>A Kerberos Client that initiates connections to Kerberos Services and authenticates using Kerberos tickets</description>
+    <image>class=com.vordel.client.manager.filter.gss.GssTreeNodeImageRetriever</image>
+  </type>
+  <type name='GSSAcceptors'>
+    <instanceName>Kerberos Services</instanceName>
+    <description>Kerberos Services</description>
+    <image>kerberos</image>
+  </type>
+  <type name='GSSAcceptor'>
+    <instanceName>${name}</instanceName>
+    <description>A Kerberos Service that accepts connections from Kerberos Clients and authenticates them using Kerberos tickets</description>
+    <image>class=com.vordel.client.manager.filter.gss.GssTreeNodeImageRetriever</image>
+  </type>
+  <type name='RendezvousDaemonGroup'>
+    <instanceName>TIBCO Rendezvous Daemons</instanceName>
+    <description>TIBCO Rendezvous Daemons</description>
+    <image>tibco</image>
+  </type>
+  <type name='RendezvousDaemon'>
+    <instanceName>${name}</instanceName>
+    <description>TIBCO Rendezvous Daemon: ${name}</description>
+    <image>tibco</image>
+  </type>
+  <type name='EMSClientGroup'>
+    <instanceName>TIBCO Enterprise Messaging Service connections</instanceName>
+    <description>TIBCO Enterprise Messaging Service connections</description>
+    <image>tibco</image>
+  </type>
+  <type name='EMSClient'>
+    <instanceName>${name}</instanceName>
+    <description>TIBCO Enterprise Messaging Service: ${name}</description>
+    <image>tibco</image>
+  </type>
+  <type name='JSONSchemaGroup'>
+    <instanceName>JSON Schemas</instanceName>
+    <description>Known JSON schemas</description>
+    <image>json</image>
+    <view>schemaViewer</view>
+  </type>
+  <type name='BlackList'>
+    <instanceName>Black list</instanceName>
+    <description>Lists the regular expression patterns which will be blocked if found in message</description>
+    <image>blacklist</image>
+    <view>BlackListView</view>
+  </type>
+  <type name='WhiteList'>
+    <instanceName>White list</instanceName>
+    <description>Lists the regular expression patterns which are white listed</description>
+    <image>whitelist</image>
+    <view>WhiteListView</view>
+  </type>
+  <type name='CORSGroup'>
+    <instanceName>CORS Profiles</instanceName>
+    <description>CORS Profiles</description>
+    <image>cors</image>
+  </type>
+  <type name='CORS'>
+    <instanceName>${name}</instanceName>
+    <description>CORS Profile</description>
+    <image>cors</image>
+  </type>
+  <type name='HSTSProfileGroup'>
+    <instanceName>HSTS Profiles</instanceName>
+    <description>HSTS Profiles</description>
+    <image>hsts</image>
+  </type>
+  <type name='HSTSProfile'>
+    <instanceName>${name}</instanceName>
+    <description>HSTS Profile</description>
+    <image>hsts</image>
+  </type>
+  <type name='WAFProfileGroup'>
+    <instanceName>Threat Protection Profiles</instanceName>
+    <description>Threat Protection Profiles</description>
+    <image>waf</image>
+  </type>
+  <type name='WAFProfile'>
+    <instanceName>${name}</instanceName>
+    <description>Threat Protection Profile</description>
+    <image>waf</image>
+  </type>
+  <type name='CacheManager'>
+    <instanceName>Caches</instanceName>
+    <description>Lists the configured caches</description>
+    <image>cache_add_to_cache</image>
+    <view>CacheView</view>
+  </type>
+  <type name='SMTPServerGroup'>
+    <instanceName>SMTP Servers</instanceName>
+    <description>A pool of SMTP Server connection details</description>
+    <image>mail</image>
+  </type>
+  <type name='SMTPServer'>
+    <instanceName>${name}</instanceName>
+    <description>SMTP Server</description>
+    <image>mail</image>
+  </type>
+  <type name='ProxyServerGroup'>
+    <instanceName>Proxy Servers</instanceName>
+    <description>A pool of Proxy Server connection details</description>
+    <image>proxy</image>
+  </type>
+  <type name='ProxyServer'>
+    <instanceName>${name}</instanceName>
+    <description>Proxy Server</description>
+    <image>proxy</image>
+  </type>
+  <type name='ICAPServerGroup'>
+    <instanceName>ICAP Servers</instanceName>
+    <description>A pool of ICAP Server connection details</description>
+    <image>hosts</image>
+  </type>
+  <type name='ICAPServer'>
+    <instanceName>${name}</instanceName>
+    <description>ICAP Server</description>
+    <image>hosts</image>
+  </type>
+  <type name='SentinelServerGroup'>
+    <instanceName>Sentinel Servers</instanceName>
+    <description>Sentinel Server connection details</description>
+    <image>passport</image>
+  </type>
+  <type name='SentinelServer'>
+    <instanceName>${name}</instanceName>
+    <description>Sentinel Server</description>
+    <image>passport</image>
+  </type>
+  <type name='TrackedObjects'>
+    <instanceName>Sentinel Tracked Objects</instanceName>
+    <description>Sentinel Server Tracked Objects</description>
+    <image>passport</image>
+  </type>
+  <type name='TrackedObject'>
+    <instanceName>${name} - ${version}</instanceName>
+    <description>Sentinel Tracked Object</description>
+    <image>passport</image>
+  </type>
+  <type name='AWSCredentials'>
+    <instanceName>AWS Credentials</instanceName>
+    <description>Credentials for connecting to Amazon Web Services</description>
+    <image>amazon</image>
+  </type>
+  <type name='AWSCredential'>
+    <instanceName>${name}</instanceName>
+    <description>AWS Credential</description>
+    <image>amazon</image>
+  </type>
+  <type name='AWSSettings'>
+    <instanceName>AWS Client Settings</instanceName>
+    <description>Settings for AWS client connection from Gateway</description>
+    <image>amazon</image>
+  </type>
+  <type name='AWSClientConfiguration'>
+    <instanceName>${name}</instanceName>
+    <description>AWS Client Configuration</description>
+    <image>amazon</image>
+  </type>
+  <type name='SyslogServerGroup'>
+    <instanceName>Syslog Servers</instanceName>
+    <description>A pool of Syslog server connection details</description>
+    <image>cogs</image>
+  </type>
+  <type name='SyslogServer'>
+    <instanceName>${name} : ${host}</instanceName>
+    <description>Syslog Server</description>
+    <image>cog</image>
+  </type>
+  <type name='Engine'>
+    <instanceName>Cryptographic Engine: ${name}</instanceName>
+    <description>Cryptographic Engine: ${name}</description>
+    <image>open_ssl_engine</image>
+  </type>
+  <type name='EngineConversation'>
+    <instanceName>Engine Conversation: ${name}</instanceName>
+    <description>Engine Conversation: ${name}</description>
+    <image>open_ssl_engine_conversation</image>
+  </type>
+  <type name='RegexChallengeResponse'>
+    <instanceName>Challenge: ${challenge} </instanceName>
+    <description>Challenge: ${challenge}</description>
+    <image>open_ssl_engine_request_response</image>
+  </type>
+  <type name='WebServicePlugin'>
+    <instanceName>Web Service '${uriprefix}'</instanceName>
+    <image>web_service</image>
+  </type>
+  <type name='DistributedCache'>
+    <instanceName>${name}</instanceName>
+    <description>${name}</description>
+    <image>distibuted_cache</image>
+  </type>
+  <type name='Cache'>
+    <instanceName>${name}</instanceName>
+    <description>${name}</description>
+    <image>local_cache</image>
+  </type>
+  <type name='NetService'>
+    <instanceName>${name}</instanceName>
+    <description>Policy ${name}</description>
+    <image>filter_small</image>
+  </type>
+  <type name='HTTP'>
+    <instanceName>${name}</instanceName>
+    <description>${name}</description>
+    <image>http_world</image>
+  </type>
+  <type name='InetInterface'>
+    <instanceName>${address} : ${port}</instanceName>
+    <description>${address} : ${port}</description>
+    <image>http</image>
+  </type>
+  <type name='SSLInterface'>
+    <instanceName>${address} : ${port}</instanceName>
+    <description>${address} : ${port}</description>
+    <image>https</image>
+  </type>
+  <type name='XMLFirewall'>
+    <typeName>Relative Path</typeName>
+    <instanceName>${uriprefix}</instanceName>
+    <description>${uriprefix}</description>
+    <image>firewall</image>
+  </type>
+  <type name='JMSSession'>
+    <instanceName>JMS Session: Duplicates {0}</instanceName>
+    <description>JMS Session: Duplicates {0}</description>
+    <image>jms</image>
+  </type>
+  <type name='JMSConsumer'>
+    <instanceName>JMS Consumer: ${destination}</instanceName>
+    <description>JMS Consumer: ${destination}</description>
+    <image>jms</image>
+  </type>
+  <type name='DirectoryScanner'>
+    <instanceName>Scan ${inDir}</instanceName>
+    <description>Scan the directory: ${inDir}</description>
+    <image>dir_scan</image>
+  </type>
+  <type name='CircuitContainer'>
+    <instanceName>${name}</instanceName>
+    <description>Policy Container ${name}</description>
+    <image>folder_circuit</image>
+  </type>
+  <type name='FilterCircuit'>
+    <instanceName>${name}</instanceName>
+    <description>Policy ${name}</description>
+    <image>circuit</image>
+  </type>
+  <type name='WebServiceRepository'>
+    <instanceName>Web Service Repository</instanceName>
+    <description>WebServiceRepository</description>
+    <image>web_service_repository</image>
+    <view>webServiceRepositoryView</view>
+  </type>
+  <type name='WebServiceGroup'>
+    <instanceName>${name}</instanceName>
+    <description>WebServiceGroup</description>
+    <image>web_service_repository</image>
+    <view>treeitem</view>
+  </type>
+  <type name='WebService'>
+    <typeName>Web Service</typeName>
+    <instanceName>${name}</instanceName>
+    <description>WebService</description>
+    <image>web_service</image>
+    <view>webServiceView</view>
+  </type>
+  <type name='JSONSchema'>
+    <instanceName>${URL}</instanceName>
+    <description>JSON Schema</description>
+    <tooltip>Schema content</tooltip>
+    <image>json</image>
+    <view>schemaView</view>
+  </type>
+  <type name='User'>
+    <image>single_user</image>
+  </type>
+  <type name='Certificates'>
+    <image>cert_parent</image>
+    <instanceName>Certificates</instanceName>
+    <description>Certificates in the local Certificate Store</description>
+  </type>
+  <type name='XPathWSAddressingGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='EncryptionRecipients'>
+    <image>crypt</image>
+  </type>
+  <type name='RegistryIdentificationScheme'>
+    <image>identifier_search_criterion</image>
+  </type>
+  <type name='XPathAttributeLocationGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='RegistryIdentificationSchemeGroup'>
+    <image>identifier_search_criterion</image>
+  </type>
+  <type name='RegistryCategorizationScheme'>
+    <image>category_search_criterion</image>
+  </type>
+  <type name='XPathPredicateSignGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='XPathSignatureLocationGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='XPathSchemaValidationGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='RegistryCategorizationSchemeGroup'>
+    <image>category_search_criterion</image>
+  </type>
+  <type name='RequiredContentRegularExpressionGroup'>
+    <image>reg_expression_lib</image>
+  </type>
+  <type name='Certificate'>
+    <instanceName>${dname}</instanceName>
+    <description>Certificate ${name}</description>
+    <image>cert_tab</image>
+  </type>
+  <type name='EncryptionRecipient'>
+    <image>crypt</image>
+  </type>
+  <type name='RegularExpression'>
+    <image>reg_expression</image>
+  </type>
+  <type name='XPathNamespace'>
+    <image>xpath</image>
+  </type>
+  <type name='StaticContent'>
+    <image>folder</image>
+  </type>
+  <type name='StaticFile'>
+    <image>file</image>
+  </type>
+  <type name='UserStore'>
+    <image>user_tab</image>
+  </type>
+  <type name='Script'>
+    <image>javascript</image>
+    <instanceName>${name} (${engineName})</instanceName>
+  </type>
+  <type name='TivoliActionGroup'>
+    <image>ibm</image>
+  </type>
+  <type name='XPath'>
+    <image>xpath</image>
+  </type>
+  <type name='XPathAssertionLocationGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='SophosNameValue'>
+    <image>sophos</image>
+  </type>
+  <type name='Servlet'>
+    <image>servlet</image>
+  </type>
+  <type name='XPathDecryptionGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='XPathSignatureInsertionLocationGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='ScriptGroup'>
+    <image>javascript</image>
+    <instanceName>Scripts</instanceName>
+  </type>
+  <type name='XPathContentCheckGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='AlertManager'>
+    <image>alert_icon</image>
+    <instanceName>Alerts</instanceName>
+  </type>
+  <type name='ServletApplication'>
+    <image>servlet_application</image>
+  </type>
+  <type name='RegularExpressionGroup'>
+    <image>reg_expression_lib</image>
+  </type>
+  <type name='InternationalizationFilter'>
+    <image>http_world</image>
+  </type>
+  <type name='RegistryConnectionGroup'>
+    <image>connect</image>
+  </type>
+  <type name='ThreatContentRegularExpressionGroup'>
+    <image>reg_expression_lib</image>
+  </type>
+  <type name='Internationalization'>
+    <image>http_world</image>
+  </type>
+  <type name='SophosDefaultSettings'>
+    <image>sophos</image>
+  </type>
+  <type name='TivoliAction'>
+    <image>ibm</image>
+  </type>
+  <type name='TivoliActionGroupGroup'>
+    <image>ibm</image>
+  </type>
+  <type name='CategoryGroup'>
+    <image>category_search_criterion</image>
+  </type>
+  <type name='XPathGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='XPathSignGroup'>
+    <image>xpath</image>
+  </type>
+  <type name='Category'>
+    <image>category_search_criterion</image>
+  </type>
+  <type name='Root'>
+    <image>config_server</image>
+  </type>
+  <type name='SophosConfigSet'>
+    <image>sophos</image>
+  </type>  
+  <type name='RemoteHost'>
+    <typeName>Remote Host</typeName>
+    <instanceName>${name} : ${port}</instanceName>
+    <description>Remote host settings</description>
+    <image>host</image>
+  </type>
+  <type name="AlertSystem">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+  <type name="LocalSyslogAlertSystem">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+  <type name="OpsecAlertSystem">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+  <type name="SnmpAlertSystem">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+  <type name="SyslogAlertSystem">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+  <type name='EmailAlertSystem'>
+    <instanceName>${name}</instanceName>
+    <image>alert_email</image>
+  </type>
+  <type name='TwitterAlertSystem'>
+    <instanceName>${name} </instanceName>
+    <image>alert_twitter</image>
+  </type>
+    <type name='NTAlertSystem'>
+    <instanceName>${name} </instanceName>
+    <image>alert_ntevent</image>
+  </type>
+   <type name='CronExpressionGroup'>
+    <image>scheduler</image>
+    <instanceName>Schedules</instanceName>
+    <description>${name}</description>
+  </type>
+   <type name='CronExpression'>
+    <image>scheduler</image>
+    <instanceName>${name}</instanceName>
+    <description>CRON expression: ${expression}</description>
+  </type>
+   <type name='StylesheetGroup'>
+    <image>stylesheet</image>
+    <instanceName>Stylesheets</instanceName>
+    <description>Stylesheet Group</description>
+  </type>   
+     <type name='Stylesheet'>
+    <image>stylesheet</image>
+    <instanceName>${URL}</instanceName>
+    <description>Stylesheet</description>
+  </type>  
+    <type name='KeyPairs'>
+    <instanceName>Key Pairs</instanceName>
+    <description>Public and private key pair</description>
+    <image>key_tab</image>
+  </type>
+  <type name='KeyPair'>
+    <instanceName>${alias}</instanceName>
+    <description>Public and private key pair</description>
+    <image>key_tab</image>
+  </type>
+    <type name='PGPKeyPairs'>
+    <instanceName>PGP Key Pairs</instanceName>
+    <description>Public and private key pair</description>
+    <image>pgp_key_tab</image>
+  </type>
+  <type name='PGPKeyPair'>
+    <instanceName>${alias}</instanceName>
+    <description>Public and private key pair</description>
+    <image>pgp_key_tab</image>
+  </type>
+  <type name='KPSRoot'>
+    <instanceName>Key Property Stores</instanceName>
+    <description>Key Property Stores</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSPackage'>
+    <instanceName>${name}</instanceName>
+    <description>Key Property Store Package: ${name}</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSTypeGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Key Property Store Type Group: ${name}</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSType'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Type</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSDataSourceGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Key Property Data Source Group: ${name}</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSFileDataSource'>
+    <instanceName>${name}</instanceName>
+    <description>KPS File Data Source</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSCassandraDataSource'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Cassandra Data Source</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSDatabaseDataSource'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Database Data Source</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSStoreGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Key Property Store Group: ${name}</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSStore'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Store</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSReadWriteStore'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Read Write Store</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSDatabaseReadStore'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Database Read Only Store</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='KPSCertStore'>
+    <instanceName>${name}</instanceName>
+    <description>KPS Cert Store Wrapper</description>
+    <image>kds_root</image>
+  </type> 
+  <type name='OAuth2StoresGroup'>
+    <instanceName>OAuth2 Stores</instanceName>
+    <description>Persistent stores for OAuth2 authorization codes and access tokens</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='AuthzCodeStoreGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Authorization Code Stores</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='AccessTokenStoreGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Access Token Stores</description>
+    <image>oauth2_img</image>
+  </type>
+  
+  <type name='ClientAccessTokenStoreGroup'>
+    <instanceName>${name}</instanceName>
+    <description>Client Access Token Stores</description>
+    <image>oauth2_img</image>
+  </type>
+  
+  <type name='AccessTokenPersist'>
+    <instanceName>${name}</instanceName>
+    <description>OAuth2 Access Token</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='ClientAccessTokenPersist'>
+    <instanceName>${name}</instanceName>
+    <description>OAuth2 Client Access Token</description>
+    <image>oauth2_img</image>
+  </type>
+  <type name='AuthzCodePersist'>
+    <instanceName>${name}</instanceName>
+    <description>OAuth2 Authorization Code</description>
+    <image>oauth2_img</image>
+  </type>
+
+  <type name='APISecurityProfileGroup'>
+    <instanceName>${name}</instanceName>
+    <description>REST API Security Profiles</description>
+    <image>rest_security</image>
+  </type>
+
+  <type name='APISecurityProfile'>
+    <instanceName>${name}</instanceName>
+    <description>Security Profile</description>
+    <image>rest_security</image>
+  </type>
+  
+  <type name='EnvironmentalizedEntities'>
+    <instanceName>Environment Settings</instanceName>
+    <description>Environment Settings</description>
+    <image>env_settings</image>
+  </type>  
+  
+  <type name='EnvironmentalizedEntity'>
+    <instanceName>Environmentalized fields</instanceName>
+    <description>Environment Setting</description>
+    <image>env_settings</image>
+  </type>    
+  <type name="PortalCallbackGroup">
+    <instanceName>${name}</instanceName>
+    <image>alert_icon</image>
+  </type>
+
+  <type name="PortalCallback">
+    <instanceName>${name}</instanceName>
+    <image>bullet_orange</image>
+  </type>
+  <type name="VirtualHost">
+    <instanceName>${name}</instanceName>
+    <image>vhost_http</image>
+  </type>
+  
+  <type name="TFXSLTMappingGroup">
+    <instanceName>Data Maps</instanceName>
+    <image>tfxslt_maps</image>
+  </type>  
+  
+    <type name="TFXSLTMapping">
+    <instanceName>${name}</instanceName>
+    <image>tfxslt_map</image>
+  </type> 
+
+  <type name="SystemSettings">
+    <instanceName>Server Settings</instanceName>
+    <image>server_settings</image>
+  </type>  
+  
+  <actionGroup id="wspolicy"><name>WS-Policy</name></actionGroup>
+  
+  <type name="CassandraSettings">
+    <instanceName>${name}</instanceName>
+    <image>cassandra_eye</image>
+  </type>  
+  
+  <type name="CassandraServer">
+    <instanceName>${name}</instanceName>
+    <image>cassandra_eye</image>
+  </type>
+  
+</resources>

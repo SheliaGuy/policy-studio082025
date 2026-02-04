@@ -1,0 +1,9 @@
+<ui>
+	<panel columns="2">
+		<NameAttribute />
+		<ReferenceSelector field="crlCheck" selectableTypes="LdapDirectory"
+			searches="LdapDirectoryGroup" required="true" label="LDAP_CONNECTION"
+			title="LDAP_CONNECTION" />
+	</panel>
+</ui>
+

@@ -1,0 +1,39 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="TivoliSettings">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   importPackage(Packages.com.vordel.es.xes);
+   
+   function preEntityMigration(es, type) {
+      Trace.always("Migrating TivoliSettings from version 0 to version 1");
+      Trace.always("Downgrade the cardinality on version field so we can remove it later");
+      UpgradeUtils.updateField(es, type, "version", "string", "?", "");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       // Version 5 of Tivoli Access Manager is no longer supported. Output a warning if a Tivoli connection setting is setup for version 5
+       if (e.getStringValue("version") != "6.0") {
+        var settingName = e.getStringValue("name");
+        Trace.always("@UPGRADE(@LABEL(Tivoli Settings)@TYPE(TIVOLI_SETTINGS_OPTION),@SEVERITY(WARNING),@DESC(Tivoli Access Manager Version 5 is no longer supported. This setting will now use Version 6)@ESPK(" +PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+       }
+       Trace.info("About to remove field version from TivoliSettings");
+       e.removeField("version");
+       es.updateEntity(e);
+       Trace.info("TivoliSettings Entity updated");
+   }
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "version");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

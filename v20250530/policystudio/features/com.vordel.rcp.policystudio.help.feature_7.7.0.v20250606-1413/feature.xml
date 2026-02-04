@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.vordel.rcp.policystudio.help.feature"
+      label="Policy Studio Help Feature"
+      version="7.7.0.v20250606-1413"
+      provider-name="Axway">
+
+   <description>
+      Axway PolicyStudio Help Feature
+   </description>
+
+   <copyright>
+      Copyright © Axway Limited 2015
+   </copyright>
+
+   <plugin
+         id="com.vordel.rcp.policystudio.oauth.help"
+         download-size="1894"
+         install-size="3060"
+         version="7.7.0"/>
+
+   <plugin
+         id="com.vordel.rcp.policystudio.mgmt.help"
+         download-size="11103"
+         install-size="12933"
+         version="7.7.0"/>
+
+   <plugin
+         id="com.vordel.rcp.policystudio.admin.help"
+         download-size="4873"
+         install-size="7161"
+         version="7.7.0"/>
+
+   <plugin
+         id="com.vordel.rcp.policystudio.gateway.help"
+         download-size="3191"
+         install-size="5407"
+         version="7.7.0"/>
+
+   <plugin
+         id="com.vordel.rcp.policystudio.filter.help"
+         download-size="2536"
+         install-size="5020"
+         version="7.7.0"/>
+
+</feature>

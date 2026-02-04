@@ -1,0 +1,39 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalIdentityStore">
+                <script>
+                <![CDATA[
+                /*jslint white: true */
+                importPackage(Packages.java.util);
+                importPackage(Packages.java.lang);
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.es.util);
+                importPackage(Packages.com.vordel.trace);
+
+                function migrate(es, passphrase, e) {
+                    var TEMPORARYPASSWORDEXPIRY_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalIdentityStore/[KPSTypeProperty]name=temporaryPasswordExpiry";
+                    try {
+                        var shkf = new ShorthandKeyFinder(es);
+                        var temporaryPasswordExpiry = shkf.getEntity(TEMPORARYPASSWORDEXPIRY_SHK);
+                        if(!temporaryPasswordExpiry) {
+                            Trace.always("Adding 'temporaryPasswordExpiry' property to PortalIdentityStore");
+                            temporaryPasswordExpiry = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+                            temporaryPasswordExpiry.setStringField("name", "temporaryPasswordExpiry");
+                            temporaryPasswordExpiry.setStringField("type", "java.lang.Long");
+                            temporaryPasswordExpiry.setStringField("key", "");
+                            temporaryPasswordExpiry.setStringField("value", "");
+                            es.addEntity(e.getPK(), temporaryPasswordExpiry);
+                        }
+                    } catch(err) {
+                        Trace.always("Failed to update PortalIdentityStore with new KPSTypeProperty, temporaryPasswordExpiry. " + err);
+                    }
+                }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

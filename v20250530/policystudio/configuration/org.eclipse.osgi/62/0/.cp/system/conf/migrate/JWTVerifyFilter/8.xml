@@ -1,0 +1,41 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="JWTVerifyFilter">
+            <script>
+                <![CDATA[
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.es.util);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.es.xes);
+    importPackage(Packages.com.vordel.trace);
+
+    function preEntityMigration(es, type) {
+        Trace.always("Migrating JWTVerifyFilter from version 7 to version 8");
+        var type = UpgradeUtils.addFieldType(es, type, "setPayloadAsContentBody", "boolean", "1", "true");
+        type = UpgradeUtils.addFieldType(es, type, "useCtyHeaderContentType", "boolean", "1", "true");
+        type = UpgradeUtils.addFieldType(es, type, "setPayloadMsgAttribute", "boolean", "1", "false");
+    }
+    function migrate(es, passphrase, e) {
+        Trace.info("Setting default fields for migrated JWT Verify Filter");
+        e.setBooleanField("setPayloadAsContentBody", false);
+        e.setBooleanField("useCtyHeaderContentType", false);
+        if (e.containsKey("isDetachedSignatureEnabled") && e.getBooleanValue("isDetachedSignatureEnabled")) {
+            e.setBooleanField("setPayloadMsgAttribute", false);
+        } else {
+            e.setBooleanField("setPayloadMsgAttribute", true);
+        }
+        es.updateEntity(e);
+    }
+
+    function postEntityMigration(es, type) {
+        Trace.always("JWTVerifyFilter migrated");
+    }
+         ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

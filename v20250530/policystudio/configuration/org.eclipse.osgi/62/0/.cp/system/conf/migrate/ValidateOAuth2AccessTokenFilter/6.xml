@@ -1,0 +1,40 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="ValidateOAuth2AccessTokenFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating ValidateOAuth2AccessTokenFilter from version 5 to version 6");
+   } 
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       if (e.getField("accessTokenLocationForm") != null) {
+           var location = e.getStringValue("accessTokenLocation");
+           if (location.equals("FORM")) {
+               var formVal = e.getStringValue("accessTokenLocationForm");
+               e.setStringField("accessTokenLocationQueryString", formVal); 
+               e.setStringField("accessTokenLocation", "QUERYSTRING");
+           }
+           Trace.info("About to remove field accessTokenLocationForm");
+           e.removeField("accessTokenLocationForm");
+           Trace.info("field accessTokenLocationForm removed");
+           es.updateEntity(e);
+       }
+   }
+
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "accessTokenLocationForm");
+   } 
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

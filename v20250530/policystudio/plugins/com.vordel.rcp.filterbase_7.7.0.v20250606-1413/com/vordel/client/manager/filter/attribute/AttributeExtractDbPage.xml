@@ -1,0 +1,72 @@
+
+<ui>
+	<!-- <validator
+		class="com.vordel.client.manager.filter.attribute.AttributeExtractDBPageValidator" />  -->
+
+	<panel columns="2">
+		<NameAttribute />
+		<tabFolder span="2">
+
+			<tab label="EXTRACT_ATTRIBUTE_DB_TAB">
+				<panel columns="3">
+					<label label="DB_CONN_LABEL" span="1" />
+					<ReferenceSelector field="dbConn" title="DB_CONN_DISPLAY_NAME"
+						selectableTypes="DbConnection" searches="DbConnectionGroup" widthHint="500" required="true" span="2" />
+
+					<panel span="2">
+						  <TablePage type="Query"
+							dialogClass="com.vordel.client.manager.filter.db.QueryDialog"
+							columnProperties="name" sortColumns="name" columnResources="DB_QUERY_LABEL"
+							columnWidths="100" deleteText="CONFIRM_REMOVE_QUERY"
+							dialog.setFlavor="dlg-db-query.xml" span="2" /> 
+					</panel>
+				</panel>
+			</tab>
+
+			<tab label="EXTRACT_ATTRIBUTE_DB_ADVANCED_TAB">
+				<panel columns="2">
+					<group span="2" columns="2" fill="false"
+						label="EXTRACT_ATTRIBUTE_DB_ATTR_GROUP_NAME">
+						<ButtonAttribute field="placeDbResultsIntoUserAttributeList"
+							label="EXTRACT_ATTRIBUTE_DB_PLACE_RETRIEVED_ATTRS_IN_USER_ATTR_LIST"
+							trackChanges="true" span="2" />
+						<MsgAttrAttribute label="DB_USER_ID_LABEL" field="messageAttribute" />
+						
+						<binding driver="EXTRACT_ATTRIBUTE_DB_PLACE_RETRIEVED_ATTRS_IN_USER_ATTR_LIST" 
+						         driven="DB_USER_ID_LABEL" class="com.vordel.client.ui.declarative.Enabler" />
+					</group>
+
+					<group span="2" columns="2" fill="false" label="EXTRACT_ATTRIBUTE_ATTR_NAME_GROUP_NAME">
+						<ButtonAttribute field="enablyLegacyAttrNaming"
+							label="EXTRACT_ATTRIBUTE_LEGACY_NAMING"
+							span="2" />
+						<TextAttribute label="USER_TO_MESSAGE_ATTR_STEM_LABEL"
+							field="messageAttrPrefix" required="true" widthHint="300" />
+						<TextAttribute label="OUT_PARAM_NAME_LABEL" field="outParamName"
+							required="true" widthHint="300" />
+
+						<label label="ATTR_NAME_CASE_LABEL" />
+						<RadioGroupAttribute field="attributeNameCase"
+							columns="2">
+							<choice value="lower" label="ATTRIBUTE_NAME_CASE_LOWER" />
+							<choice value="upper" label="ATTRIBUTE_NAME_CASE_UPPER" />
+						</RadioGroupAttribute>
+					</group>
+					
+					<group span="2" columns="2" fill="false" label="RESULT_SET_GROUP_NAME">
+						<ButtonAttribute field="failOnEmptyAttributeSet"
+							label="DB_FAIL_ON_EMPTY_RESULTSET"
+							span="2" />
+						<TextAttribute label="RESULT_COUNT_PARAM_LABEL"
+							field="resultCountAttribute" required="true" widthHint="300" />
+
+					</group>
+				</panel>
+
+			</tab>
+
+		</tabFolder>
+
+
+	</panel>
+</ui>

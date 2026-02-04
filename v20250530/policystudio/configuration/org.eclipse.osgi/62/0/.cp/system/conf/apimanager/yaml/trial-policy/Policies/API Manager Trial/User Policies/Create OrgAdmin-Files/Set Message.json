@@ -1,0 +1,9 @@
+{
+	"organizationId": "${organization.id}",
+	"enabled": true,
+	"name": "${orgAdmin.name}",
+	"loginName": "${orgAdmin.email}",
+	"email": "${orgAdmin.email}",
+	"role": "oadmin",
+	"type": "internal"
+}

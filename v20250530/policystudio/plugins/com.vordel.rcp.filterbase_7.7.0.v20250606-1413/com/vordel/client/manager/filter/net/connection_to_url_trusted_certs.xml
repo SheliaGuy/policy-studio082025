@@ -1,0 +1,37 @@
+<ui>
+	<tabFolder>
+		<tab label="TRUSTED_CERTS_LABEL">
+			<panel>
+				<ButtonAttribute field="useRootCerts" label="ROUTE_TO_URL_USE_ROOT_CERTS" />
+			</panel>
+			<panel label="CA_CERTS_PANEL">
+				<CertTreeAttribute label="CERT_LABEL" field="caCerts"
+					required="false" columns="1" tableHeight="200" />
+			</panel>
+			<binding driver="ROUTE_TO_URL_USE_ROOT_CERTS" driven="CA_CERTS_PANEL"
+				uncheckOverride="enabled" class="com.vordel.client.ui.declarative.Enabler" />
+		</tab>
+		<tab label="CLIENT_CERTIFICATES_LABEL">
+			<panel>
+				<CertTreeAttribute label="SSL_CERTIFICATES_LABEL" field="sslUsers" 
+						required="false" multiSelect="false" keysOnly="true" tableHeight="200" />  
+			</panel>
+		</tab>
+        <tab label="ADVANCED_SSL_LABEL">
+            <panel>
+                <group label="SSL_PROTOCOL_LABEL"  indent="20" margin="0"  fill="false" span="2">
+                    <CheckboxGroupAttribute field="ssloptions" label="SSL_PROTOCOL_LABEL" required="false">
+                        <choice value="nosslv3" label="SSL_PROTOCOL_NO_SSLV3"/>
+                        <choice value="notlsv1" label="SSL_PROTOCOL_NO_TLSV1"/>
+                        <choice value="notlsv1_1" label="SSL_PROTOCOL_NO_TLSV1_1"/>
+                        <choice value="notlsv1_2" label="SSL_PROTOCOL_NO_TLSV1_2"/>
+                        <choice value="notlsv1_3" label="SSL_PROTOCOL_NO_TLSV1_3"/>
+                        <choice value="noSslRenegotiation" label="SSL_PROTOCOL_NO_RENEGOTIATION"/>
+                        <choice value="sslEnableLegacyRenegotiation" label="SSL_PROTOCOL_LEGACY_RENEGOTIATION"/>
+                    </CheckboxGroupAttribute>
+                </group>
+                <TextAttribute field="ciphers" label="CONNECTION_USE_CIPHER_LABEL" />
+            </panel>
+        </tab>
+	</tabFolder>
+</ui>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.ms.tfxsl.xsd.feature"
+      label="TFXSL XSD Feature"
+      version="3.8.0.7"
+      provider-name="AXWAY">
+
+   <description url="http://www.example.com/description">
+      [Enter Feature Description here.]
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      [Enter Copyright Description here.]
+   </copyright>
+
+   <license url="http://www.example.com/license">
+      [Enter License Description here.]
+   </license>
+
+   <plugin
+         id="com.axway.ms.tfxsl.xsd.core"
+         download-size="490"
+         install-size="535"
+         version="3.8.0.7"/>
+
+   <plugin
+         id="com.axway.ms.tfxsl.xsd.ui"
+         download-size="26"
+         install-size="36"
+         version="3.8.0.7"
+         unpack="false"/>
+
+   <plugin
+         id="com.axway.org.relaxng.datatype"
+         download-size="13"
+         install-size="29"
+         version="3.6.0.5"/>
+
+</feature>

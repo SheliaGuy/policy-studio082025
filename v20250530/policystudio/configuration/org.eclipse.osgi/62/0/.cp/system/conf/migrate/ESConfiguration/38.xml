@@ -1,0 +1,53 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="RegularExpression">
+                <script>
+                <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.up);
+
+var EVIL_REGEX = [
+    "^[-+]?([0-9]*\\.)?[0-9]+([eE][-+]?[0-9]+)?$",
+    "^[a-z0-9!#$%'*+/=?^_`{|}~-]+(\\.[a-z0-9!#$%'*+/=?^_`{|}~-]+)*@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$",
+    "^(25[0-5]|2[0-4]\\d|[0-1]?\\d?\\d)(\\.(25[0-5]|2[0-4]\\d|[0-1]?\\d?\\d)){3}$",
+    "^([a-zA-Z\\s]+=[a-zA-Z0-9\\s]+)(,([a-zA-Z\\s]+=[a-zA-Z0-9\\s]+))*$",
+    "%(\\d+\\$)?[ -+0#]*(\\*\\d+\\$|\\d+)?(\\.(\\*\\d+\\$|\\d+))?([hlLqjzt]|ll|hh)?[diouxXeEfFgGaAcspnm]"
+];
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+    Trace.info("Check references for '" + e.getStringValue("name") + " ::" + e.getStringValue("expression") + ":: " + EVIL_REGEX.indexOf(e.getStringValue("expression")) );
+    Trace.always(isRemoved(e.getStringValue("expression")));
+    if (isRemoved(e.getStringValue("expression"))) {
+        Trace.always("@UPGRADE(@LABEL(Regular Expression "+ e.getStringValue("name") + ": "+ e.getStringValue("expression") +
+                " is vulnerable to reDoS attack)@TYPE(REGULAR_EXPRESSION),@SEVERITY(WARNING)," +
+                "@DESC(Consider modifying the regular expression or removing any references to it)@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+    }
+}
+
+function postEntityMigration(es, type) {
+}
+
+function isRemoved(regex) {
+    for ( var i = 0; i < EVIL_REGEX.length; i++ ) {
+        if (EVIL_REGEX[i] == regex) {
+            return true;
+        }
+    }
+    return false;
+}
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

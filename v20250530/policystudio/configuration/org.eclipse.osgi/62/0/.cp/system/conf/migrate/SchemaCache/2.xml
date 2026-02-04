@@ -1,0 +1,10 @@
+<!-- Remove Schemas if the SchemaValidationFilter or WSFilter steps haven't run -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[SchemaCache]"/> 
+      <!-- Remove surplus types -->
+      <removeEntityType entitytypes="SchemaCache,SchemaContainer,Schema"/>    
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,35 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <!-- Import the JMSService holding group type and instance, update the JMSSession -->
+      <esImport>
+        <![CDATA[
+        <entityStoreData>
+          <entityType name="JMSServiceGroup" extends="NamedLoadableModule">
+            <constant name="_version" type="integer" value="0"/>
+            <constant name="class" type="string" value="com.vordel.dwe.jms.JMSServiceGroup"/>
+            <componentType name="JMSService"/>
+          </entityType>
+          <entity type="JMSServiceGroup">
+            <fval name="name"><value>JMS Services</value></fval>
+          </entity>
+          <entityType name="JMSSession" extends="LoadableModule">
+            <constant name="_version" type="integer" value="1"/>
+            <constant name="class" type="string" value="com.vordel.dwe.jms.JMSSession"/>
+            <constant name="loadorder" type="integer" value="1000100"/>
+            <componentType name="JMSConsumer"/>
+            <field name="servicePK" type="^JMSService" cardinality="1"/>
+            <field name="duplicatesOK" type="boolean" cardinality="1" default="false"/>
+            <!-- "name" exists only to provide the ES implementation with a key -->
+            <field name="name" type="string" cardinality="1" isKey="true"/>
+          </entityType>
+        </entityStoreData>
+        ]]>
+      </esImport>
+      <!-- Find current instances of JMSService and move them to the holding group -->
+	  <migrateEntities>
+	    <targetEntity type="JMSService" migrator="com.vordel.upgrade.es.ExternalizeJMSService"/>
+	  </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

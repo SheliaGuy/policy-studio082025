@@ -1,0 +1,43 @@
+<ui>
+	<scrollpanel>
+		<panel margin="0,0,0,0">
+			<panel columns="2" fill="true" margin="0,0,0,7">
+				<NameAttribute />
+				<TextAttribute field="tokenKey" label="OAUTH_TOKEN_ID"/>
+				<TextAttribute field="scopeOverrides" label="OVERRIDE_SCOPES"
+					required="false" />
+
+
+			</panel>
+
+			<group label="CHOOSE_PROFILE">
+				<panel margin="0,0,0,7" horizontalSpacing="12">
+					<ReferenceSelector required="false" field="profile" title="CHOOSE_PROFILE_TITLE"
+						selectableTypes="OAuthAppProfile"
+						searches="AuthProfilesGroup, NamedAuthnProfile,OAuthGroup, OAuthProviderProfile" />
+				</panel>
+			</group>
+
+			<group label="OAUTH_STATE_MAP_CONFIG_GROUP" fill="false">
+				<RadioGroupAttribute field="getStateFrom" label="GET_STATE_FROM"
+					columns="3">
+					<choice value="Config" label="RETRIEVE_FROM_CONFIG" span="3" />
+					<group columns="2" span="3" fill="false">
+						<TablePage type="Property" tableHeight="150"
+							dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2TokenFieldsDialog"
+							columnProperties="name,value" columnResources="NAME,VALUE"
+							columnWidths="300,200" deleteText="DELETE_PROPERTY_TEXT"
+							dialog.setFlavor="oauth2tokenfields.xml" />
+					</group>
+
+					<choice value="Selector" label="RETRIEVE_PROPS_FROM_SELECTOR" />
+					<panel>
+						<TextAttribute field="state" />
+					</panel>
+				</RadioGroupAttribute>
+			</group>
+
+
+		</panel>
+	</scrollpanel>
+</ui>

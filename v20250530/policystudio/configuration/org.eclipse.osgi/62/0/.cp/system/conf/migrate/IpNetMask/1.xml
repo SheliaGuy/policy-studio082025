@@ -1,0 +1,63 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="IpNetMask" extends="Entity">
+        <constant name="_version" type="integer" value="0"/>
+        <!-- old fields -->
+		<field name="address1" type="integer" cardinality="?" />	
+		<field name="address2" type="integer" cardinality="?" />	
+		<field name="address3" type="integer" cardinality="?" />	
+		<field name="address4" type="integer" cardinality="?" />	
+		<field name="netmask1" type="integer" cardinality="?" />	
+		<field name="netmask2" type="integer" cardinality="?" />	
+		<field name="netmask3" type="integer" cardinality="?" />	
+		<field name="netmask4" type="integer" cardinality="?" />	
+        <!-- new fields -->
+        <field name="address" type="string" isKey="true"/>	
+        <field name="netmask" type="string" default="255.255.255.255" isKey="true"/>	
+	</entityType>
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="IpNetMask">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+   	var address1 = e.getStringValue("address1");
+    var address2 = e.getStringValue("address2");
+    var address3 = e.getStringValue("address3");
+    var address4 = e.getStringValue("address4");
+    e.setStringField("address", address1 + "." + address2 + "." + address3 + "." + address4);
+    var netmask1 = e.getStringValue("netmask1");
+    var netmask2 = e.getStringValue("netmask2");
+    var netmask3 = e.getStringValue("netmask3");
+    var netmask4 = e.getStringValue("netmask4");
+    e.setStringField("netmask", netmask1 + "." + netmask2 + "." + netmask3 + "." + netmask4);
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+    e.removeField("address1");
+    e.removeField("address2");
+    e.removeField("address3");
+    e.removeField("address4");
+    e.removeField("netmask1");
+    e.removeField("netmask2");
+    e.removeField("netmask3");
+    e.removeField("netmask4");
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

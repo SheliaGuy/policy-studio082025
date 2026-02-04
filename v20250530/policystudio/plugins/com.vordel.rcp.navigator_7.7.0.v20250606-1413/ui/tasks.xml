@@ -1,0 +1,12 @@
+<tasks>
+	<task id="com.vordel.client.gui.policystudio.actions.DeployAction"/>
+	<task id="com.vordel.client.gui.policystudio.actions.CompareStoreAction"/>
+	<task id="com.vordel.client.ext.coreapireg.actions.AddRestApiAction"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.RegisterWebServiceTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageListenersTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageExternalConnectionsTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageLibrariesTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageCertsTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageUsersGroupsTask"/>
+	<task id="com.vordel.client.gui.policystudio.tasks.ManageSettingsTask"/>
+</tasks>

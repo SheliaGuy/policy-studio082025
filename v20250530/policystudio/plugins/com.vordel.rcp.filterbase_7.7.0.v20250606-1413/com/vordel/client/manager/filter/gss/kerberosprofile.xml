@@ -1,0 +1,32 @@
+<ui>
+	<panel>
+		<panel columns="2" span="2" margin="0,0,0,7">
+			<TextAttribute field="name" label="KERBEROS_PROFILE_NAME"
+				required="true" environmentalize="false" />
+		</panel>
+		<panel columns="2" fill="false">
+			<ReferenceSelector label="GSS_INITIATOR_LABEL"
+				field="gssInitiator" selectableTypes="GSSInitiator" searches="GSSInitiators"
+				title="GSS_INITIATOR_LABEL" required="true" />
+
+			<ReferenceSelector label="GSS_SERVICE_PRINCIPAL_LABEL"
+				field="servicePrincipal" selectableTypes="GSSPrincipal" searches="GSSPrincipals"
+				title="GSS_SERVICE_PRINCIPAL_LABEL" required="true" />
+
+
+		</panel>
+			<group label="SPNEGO_AUTHN_ADVANCED_SETTINGS_GROUP_NAME"
+				columns="1" fill="false" margin="0,0,0,7">
+				<ButtonAttribute field="pushTokenWithoutPrompt"
+					label="SPNEGO_AUTHN_PUSH_TOKEN_WITHOUT_PROMPT" span="2" />
+				<ButtonAttribute field="sendBodyAfterEstablishContext"
+					label="SPNEGO_AUTHN_SEND_BODY_AFTER_ESTABLISH_CONTEXT" span="2" />
+				<ButtonAttribute field="negotiatePassOnServiceOK"
+					label="SPNEGO_AUTHN_PASS_ON_SERVICE_OK" span="2" />
+			</group>
+	</panel>
+</ui>
+
+
+
+        

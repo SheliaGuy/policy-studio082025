@@ -1,0 +1,67 @@
+<!--
+Upgrade PortalUserStoreLDAP to include an encrypted userPasswordHistory property
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalUserStoreLDAP">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+
+    var USERPASSWORDHISTORY_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalUserStoreLDAP/[KPSTypeProperty]name=userPasswordHistory"
+
+    try {
+        var shkf = new ShorthandKeyFinder(es);
+        var userPasswordHistory = shkf.getEntity(USERPASSWORDHISTORY_SHK);
+        if(!userPasswordHistory) {
+            Trace.always("Adding 'userPasswordHistory' property to PortalIdentityStore");
+            userPasswordHistory = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+            userPasswordHistory.setStringField("name", "userPasswordHistory");
+            userPasswordHistory.setStringField("type", "java.lang.String");
+            es.addEntity(e.getPK(), userPasswordHistory);
+        }
+    } catch(err) {
+        Trace.always("Failed to update PortalUserStoreLDAP with new KPSTypeProperty, userPasswordHistory. " + err);
+    }
+}
+
+]]>
+                    </script>
+                </targetEntity>
+                <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSStoreGroup]name=Stores/[KPSReadWriteStore]name=PortalUserStoreLDAP">
+                    <script>
+<![CDATA[
+
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.lang);
+
+function migrate(es, passphrase, e) {
+    var vals = e.getField("encrypted").getValueList();
+    vals.add(new Value("userPasswordHistory"));
+    			
+    array = java.lang.reflect.Array.newInstance(com.vordel.es.Value, vals.size());
+    for (var i =0; i < vals.size(); i++) {
+        array[i] = vals.get(i);
+    }
+
+    e.setField("encrypted", array);
+    es.updateEntity(e);
+}
+
+]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

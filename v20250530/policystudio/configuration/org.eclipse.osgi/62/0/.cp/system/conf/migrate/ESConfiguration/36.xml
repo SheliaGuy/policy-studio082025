@@ -1,0 +1,36 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="ESConfiguration">
+            <script>
+                <![CDATA[
+                    importPackage(Packages.com.vordel.es);
+                    importPackage(Packages.com.vordel.upgrade.es);
+                    importPackage(Packages.com.vordel.trace);
+                    importPackage(Packages.com.vordel.version);
+                    importPackage(Packages.com.vordel.common.base64);
+                    importPackage(Packages.com.vordel.store.util);
+
+                    function migrate(es, passphrase, e) {
+                        try {
+                            if (passphrase != null && passphrase != "") {
+                                var cef = new ChangeEncryptedFields(es);
+                                cef.execute(passphrase, passphrase);
+
+                                Trace.always("ES updated with new encryption.");
+                            } else {
+                                Trace.always("Encryption disabled. Skipping migration.");
+                            }
+                        } catch (err) {
+                            Trace.error("Failed to migrate ESConfiguration " + err);
+                        }
+                    }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

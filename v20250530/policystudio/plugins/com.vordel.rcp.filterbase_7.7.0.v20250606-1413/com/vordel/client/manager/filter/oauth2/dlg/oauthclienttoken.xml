@@ -1,0 +1,63 @@
+
+<ui>
+	<panel columns="3">
+		<NameAttribute />
+
+		<group label="SELECT_PERSISTENCE_TYPE" span="3" fill="true">
+			<RadioGroupAttribute field="type">
+
+				<choice value="1" label="USE_CACHE" />
+				<panel columns="2" fill="false" indent="30">
+					<ReferenceSelector field="cache" selectableTypes="Cache,DistributedCache"
+						searches="CacheManager" title="CHOOSE_CACHE_TITLE" required="false" />
+				</panel>
+
+				<choice value="2" label="USE_DB" />
+				<panel columns="2" fill="false" indent="30">
+					<ReferenceSelector field="database"
+						selectableTypes="DbConnection" searches="DbConnectionGroup" title="CHOOSE_DB_TITLE"
+						required="false" span="3" />
+				</panel>
+				<panel columns="5" fill="false" indent="30">
+					<NumberAttribute field="purgeBatchSize" label="PURGE_TIME_1"
+						required="true" trackChanges="true" />
+					<LifeTimeAttribute field="purge" label="PURGE_TIME_2"
+						required="true" trackChanges="true" />
+				</panel>
+
+				<choice value="3" label="USE_CASSANDRA" />
+				<panel columns="2" fill="false" indent="30">
+					<ComboAttribute field="readConsistencyLevel" label="READ_CONSISTENCY_LEVEL"
+						contentSource="com.vordel.client.manager.filter.oauth2.dlg.CassandraConsistencyLevels.READ_CONSISTENCY_LEVEL"
+						includeBlank="false" required="true" readOnly="true" />
+				</panel>
+				<panel columns="2" fill="false" indent="30">
+					<ComboAttribute field="writeConsistencyLevel" label="WRITE_CONSISTENCY_LEVEL"
+						contentSource="com.vordel.client.manager.filter.oauth2.dlg.CassandraConsistencyLevels.WRITE_CONSISTENCY_LEVEL"
+						includeBlank="false" required="true" readOnly="true" />
+				</panel>
+				<panel columns="2" fill="false" indent="30">
+					<NumberAttribute field="pageSize" label="PAGE_SIZE" min="100" max="5000" 
+						required="true" trackChanges="true" />
+				</panel>
+			</RadioGroupAttribute>
+		</group>
+		<group label="TOKEN_CLEANUP_SETTINGS" span="3" fill="true">
+			<panel columns="3" fill="false">
+				<NumberAttribute field="clientAccessTokenExpiresInSecs"
+					label="CLIENT_ACCESS_TOKEN_EXPIRY" required="true" trackChanges="true" />
+				<label label="SECS" />
+				<LifeTimeAttribute label="REFRESH_DELETE_TIME"
+									field="refreshTokenExpiresInSecs" required="true" />
+				
+			</panel>
+
+
+
+
+
+		</group>
+
+
+	</panel>
+</ui>

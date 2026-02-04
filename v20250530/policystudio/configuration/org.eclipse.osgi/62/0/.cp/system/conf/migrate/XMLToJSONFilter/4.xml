@@ -1,0 +1,32 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="XMLToJSONFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating XMLToJSONFilter from version 3 to version 4");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) { 
+       Trace.info("Setting autoPrimitive to false for existing filters");  
+       e.setBooleanField("autoPrimitive", false);
+       Trace.info("Setting namespaces to true for existing filters"); 
+       e.setBooleanField("namespaces", true);
+       es.updateEntity(e);    
+   }
+   
+   function postEntityMigration(es, type) {
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+   </target>
+</project>

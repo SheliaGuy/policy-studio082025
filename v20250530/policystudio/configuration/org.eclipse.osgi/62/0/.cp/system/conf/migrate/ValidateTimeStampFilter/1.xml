@@ -1,0 +1,22 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="ValidateTimeStampFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Get the value of the timestampAttributeName field from the entity to be updated 
+  MakeSelectorised.makeSelectorised(es, e, "timestampAttributeName");
+
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,66 @@
+<ui>
+	<panel columns="2">
+
+		<NameAttribute />
+
+		<ReferenceSelector field="sentinelClient"
+			selectableTypes="SentinelServer" label="CHOOSE_SENTINEL_SERVER_LABEL"
+			title="CHOOSE_SENTINEL_SERVER_DIALOG_TITLE" searches="SentinelServerGroup" 
+			displayName="CHOOSE_SENTINEL_SERVER_LABEL" required="true"/>
+		<!-- parent -->
+		<group label="PARENT_SETTINGS" fill="false" span="2" columns="2">
+
+			<TextAttribute field="parentCycleId"
+				label="SENTINEL_CYCLE_LINK_PARENT_CYCLE_ID_LABEL" />
+				<panel span="2" fill="false">
+			<RadioGroupAttribute field="whereToGetTrackedObject">
+				<choice value="Configuration"
+					label="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL" />
+				<panel indent="30" columns="2">
+					<ReferenceSelector field="trackedObject"
+						selectableTypes="TrackedObject" title="CHOOSE_SENTINEL_TRACKED_OBJECT_DIALOG_TITLE"
+						searches="TrackedObjects" referenceFormat="${name} ${version}"
+						displayName="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL" required="true"/>
+				</panel>
+				<choice value="Message"
+					label="CHOOSE_SENTINEL_TRACKED_OBJECT_OR_USE_THE_FOLLOWING_LABEL" />
+				<panel indent="30" columns="2">
+					<TextAttribute field="trackedObjectNameInMessage"
+						required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_NAME_LABEL" />
+					<TextAttribute field="trackedObjectIdentityInMessage"
+						required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_VERSION_LABEL" />
+				</panel>
+			</RadioGroupAttribute>
+			</panel>
+
+		</group>
+		<!-- child -->
+		<group label="CHILD_SETTINGS" fill="false" span="2" columns="2">
+
+			<TextAttribute field="childCycleId"
+				label="SENTINEL_CYCLE_LINK_CHILD_CYCLE_ID_LABEL" />
+				<panel span="2" fill="false">
+			<RadioGroupAttribute field="whereToGetTrackedObjectChild">
+				<choice value="Configuration"
+					label="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL" />
+				<panel indent="30" columns="2">
+					<ReferenceSelector field="trackedObjectChild"
+						selectableTypes="TrackedObject" title="CHOOSE_SENTINEL_TRACKED_OBJECT_DIALOG_TITLE"
+						searches="TrackedObjects" referenceFormat="${name} ${version}"
+						displayName="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL"
+						required="true"/>
+				</panel>
+				<choice value="Message"
+					label="CHOOSE_SENTINEL_TRACKED_OBJECT_OR_USE_THE_FOLLOWING_LABEL" />
+				<panel indent="30" columns="2">
+					<TextAttribute field="trackedObjectNameInMessageChild"
+						required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_NAME_LABEL" />
+					<TextAttribute field="trackedObjectIdentityInMessageChild"
+						required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_VERSION_LABEL" />
+				</panel>
+			</RadioGroupAttribute>
+			</panel>
+		</group>
+
+	</panel>
+</ui>

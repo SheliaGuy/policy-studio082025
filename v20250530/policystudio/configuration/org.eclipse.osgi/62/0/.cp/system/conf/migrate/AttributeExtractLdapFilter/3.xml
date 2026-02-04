@@ -1,0 +1,31 @@
+<project default="default">
+	<target name="default">
+		<upgradeEntityStore>
+			<migrateEntities>
+				<targetEntity type="AttributeExtractLdapFilter">
+					<script>
+						<![CDATA[
+						importPackage(Packages.com.vordel.upgrade.es);
+						importPackage(Packages.com.vordel.trace);
+
+						function preEntityMigration(es, type) {
+						    // Update the type to add the new fields
+						    type = UpgradeUtils.addFieldType(es, type, "enablyLegacyAttrNaming", "boolean", "1", "0");
+						    UpgradeUtils.addFieldType(es, type, "messageAttrPrefix", "string", "?", "user");
+						}
+
+						function migrate(es, passphrase, e) {
+                                                    // Get the value of the userIdentityAttribName field from the entity to be updated 
+                                                    MakeSelectorised.makeSelectorised(es, e, "userIdentityAttribName");
+                                                    // Set a specific value for the new field
+                                                    Trace.info("Turning on 'enablyLegacyAttrNaming' flag.");
+                                                    e.setBooleanField("enablyLegacyAttrNaming", true);
+                                                    es.updateEntity(e);
+						}
+						]]>
+					</script>
+				</targetEntity>
+			</migrateEntities>
+		</upgradeEntityStore>
+	</target>
+</project>

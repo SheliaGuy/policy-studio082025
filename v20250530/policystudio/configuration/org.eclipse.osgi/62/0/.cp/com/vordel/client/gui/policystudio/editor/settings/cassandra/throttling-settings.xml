@@ -1,0 +1,35 @@
+<ui>
+	<validator
+		class="com.vordel.client.gui.policystudio.editor.settings.cassandra.ReplicationSettingsValidator" />
+	<panel fill="false">
+		<panel columns="2" margin="0,0,0,7">
+			<TextAttribute field="throttlingKeySpace" label="KEYSPACE_LABEL"
+				required="true" displayName="KEYSPACE_DISPLAY_NAME" widthHint="200"
+				trackChanges="true" />
+		</panel>
+		<panel span="2" margin="0,0,0,7">
+			<label label="REPLICATION_WARNING_LABEL" span="2" wrap="true"
+				widthHint="200"></label>
+		</panel>
+		<panel columns="2" margin="0,0,0,7">
+			<ComboAttribute field="throttlingReplicationStrategy"
+				label="REPLICATION_STRATEGY_LABEL"
+				contentSource="com.vordel.client.gui.policystudio.editor.settings.cassandra.ReplicationSettingsValidator.replicationStrategies"
+				includeBlank="false" readOnly="true" required="true" trackChanges="true" />
+			<TextAttribute field="throttlingReplication" label="REPLICATION_LABEL"
+				required="true" displayName="REPLICATION_DISPLAY_NAME" widthHint="200"
+				trackChanges="true" />
+			<ComboAttribute field="throttlingReadConsistencyLevel"
+				label="READ_CONSISTENCY_LABEL"
+				contentSource="com.vordel.kps.storeImpl.cassandra.CassandraConsistencyLevels.READ"
+				includeBlank="false" readOnly="true" required="true" trackChanges="true" />
+			<ComboAttribute field="throttlingWriteConsistencyLevel"
+				label="WRITE_CONSISTENCY_LABEL"
+				contentSource="com.vordel.kps.storeImpl.cassandra.CassandraConsistencyLevels.WRITE"
+				includeBlank="false" readOnly="true" required="true" trackChanges="true" />
+			<NumberAttribute field="throttlingPageSize" label="PAGE_SIZE_LABEL"
+				required="true" displayName="PAGE_SIZE_DISPLAY_NAME" widthHint="200"
+				min="100" max="5000" trackChanges="true" />
+		</panel>
+	</panel>
+</ui>

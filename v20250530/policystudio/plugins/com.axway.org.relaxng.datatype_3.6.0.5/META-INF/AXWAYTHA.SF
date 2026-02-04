@@ -1,0 +1,17 @@
+Signature-Version: 1.0
+SHA-256-Digest-Manifest-Main-Attributes: f/h14eSL3b3tUMLLPKG3+yxziHSe9
+ LMo7W3kjSaimtA=
+SHA-256-Digest-Manifest: jpzUQ/8kUNFhUG4fjivdU2x5BZsTsv2RgWFbB8isU5s=
+Created-By: 1.7.0_75 (Oracle Corporation)
+
+Name: relaxngDatatype.jar
+SHA-256-Digest: ZQ0UH97Bs37K/y1zAdaf5hYcMZLZuhFTAmJ3YFILZEg=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/com.axway.
+ org.relaxng.datatype/pom.properties
+SHA-256-Digest: EzxS6F3LP8a0nGWdCHRJrt2HPBdkIBAGJpY6fb56DNk=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/com.axway.
+ org.relaxng.datatype/pom.xml
+SHA-256-Digest: +2XFgjC97S0Oi5NAaHYp5R8KsONYG8N8os5DblgABPs=
+

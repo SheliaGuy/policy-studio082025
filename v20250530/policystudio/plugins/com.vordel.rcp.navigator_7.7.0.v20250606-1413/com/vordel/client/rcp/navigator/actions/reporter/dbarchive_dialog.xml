@@ -1,0 +1,53 @@
+<ui>
+  <validator class="com.vordel.client.rcp.navigator.actions.reporter.ReporterSettingsPageValidator" />
+    
+  <panel columns="2">
+        <ReferenceSelector field="dbConn" title="REPORTER_DATABASE_CONNECTION_LABEL" selectableTypes="DbConnection" searches="DbConnectionGroup" widthHint="500" required="true" span="2" />
+       
+        <group label="SCHEDULED_REPORTS" columns="1" span="2" >
+            <ButtonAttribute field="runScheduledReport" label="WKLY_SCHEDULED_REPORT_ENABLED" trackChanges="true" on="true" off="false"/>
+            
+            <panel label="INTERNAL_SCHEDULED_RPTS_PANEL" columns="1">
+                <tabFolder>
+                    <tab label="REPORT_SCHEDULE_TAB_LABEL">
+                        <panel columns="1">
+                            <group label="GENERATE_PROCESS_USER_LABEL" columns="2" span="2">
+                                <TextAttribute field="generateProcessUser" label="LABEL_USER_NAME" trackChanges="true" />
+                                <PasswordAttribute field="generateProcessPassword" label="LABEL_PASSWORD" trackChanges="true" />
+                            </group>
+                            <group label="GENERATE_PROCESS_TEMP_LABEL" columns="2" span="2">
+                                <label label="GENERATE_PROCESS_TEMP_DIR_LABEL" />
+                                <DirectoryChooser field="generateProcessTemp" displayName="GENERATE_PROCESS_TEMP_DIR_NAME" span="1" />
+                            </group>
+                        </panel>
+                    </tab>
+                    <tab label="EMAIL_TITLE">
+                        <panel>
+                            <ButtonAttribute field="emailReports" label="EMAIL_ENABLE" on="true" off="false" trackChanges="true" span="1"/>
+                            <panel label="INTERNAL_EMAIL_PANEL" columns="2">
+	                            <panel span="2">
+	                                <ButtonAttribute field="dontDeleteIntermediaryFiles" label="REPORT_DONT_DELETE_INTERMED_FILES" on="true" off="false"/>
+	                            </panel>
+                                <TextAttribute field="emailTo" label="EMAIL_TO_LABEL" trackChanges="true" />
+                                <TextAttribute field="emailFrom" label="EMAIL_FROM_LABEL" trackChanges="true" />
+                                <group label="EMAIL_SMTP_SETTINGS_LABEL" columns="2" span="2">
+                                    <TextAttribute field="smtpHost" label="EMAIL_SMTP_LABEL" trackChanges="true" />
+                                    <TextAttribute field="smtpPort" label="EMAIL_SMTP_PORT_LABEL" trackChanges="true" />
+                                    <ComboAttribute field="smtpConnectionType" label="EMAIL_SMTP_CONNECTION_LABEL" 
+                                        contentSource="com.vordel.client.rcp.navigator.actions.reporter.ReporterSettingsPage.connectionTypes"
+                                        includeBlank="false" readOnly="true" trackChanges="true" />
+                                </group>
+                                <group label="EMAIL_LOG_ON_LABEL" columns="2" span="2">
+                                    <TextAttribute field="smtpUsername" label="LABEL_USER_NAME" trackChanges="true" />
+                                    <PasswordAttribute field="smtpPassword" label="LABEL_PASSWORD" trackChanges="true" />
+                                </group>
+                            </panel>
+                        </panel>
+                    </tab>
+                </tabFolder>
+            </panel>
+        </group>
+        <binding driver="EMAIL_ENABLE" driven="INTERNAL_EMAIL_PANEL" class="com.vordel.client.ui.declarative.Enabler" />
+        <binding driver="WKLY_SCHEDULED_REPORT_ENABLED" driven="INTERNAL_SCHEDULED_RPTS_PANEL" class="com.vordel.client.ui.declarative.Enabler" />
+  </panel>
+</ui>

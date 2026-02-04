@@ -1,0 +1,5 @@
+---
+type: StaticContent
+fields:
+  fileSystemPath: $VORDEL_ROOT/src/webapps/emc/src/lib/
+  uriprefix: /lib

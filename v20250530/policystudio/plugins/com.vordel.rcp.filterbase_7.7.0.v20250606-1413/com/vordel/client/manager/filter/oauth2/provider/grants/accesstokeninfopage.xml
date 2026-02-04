@@ -1,0 +1,61 @@
+<ui>
+	<panel columns="2" fill="false">
+		<NameAttribute />
+	</panel>
+
+	<tabFolder span="2">
+		<tab label="TOKEN_INFO_SETTINGS_TAB">
+			<scrollpanel>
+				<panel>
+					<panel columns="3" fill="false" span="3">
+						<ReferenceSelector field="tokenStore"
+							selectableTypes="AccessTokenPersist" searches="OAuth2StoresGroup,AccessTokenStoreGroup"
+							label="VERIFY_ACCESS_TOKEN_IN_CACHE" title="SELECT_ACCESS_TOKEN_STORE"
+							required="true" />
+					</panel>
+
+					<group span="3" columns="3" label="OAUTH_ACCESS_TOKEN_LOCATION"
+						fill="false">
+						<RadioGroupAttribute field="accessTokenLocation"
+							columns="3">
+
+							<choice value="QUERYSTRING" label="OAUTH_QUERYSTRING"
+								span="2" />
+							<panel columns="3" fill="true">
+								<TextAttribute field="accessTokenLocationQueryString"
+									required="false" />
+							</panel>
+
+							<choice value="SELECTOR" label="OAUTH_SELECTOR" span="2" />
+							<panel columns="3" fill="true">
+								<TextAttribute field="accessTokenLocationSelector"
+									required="false" />
+							</panel>
+
+						</RadioGroupAttribute>
+					</group>
+				</panel>
+			</scrollpanel>
+		</tab>
+		<tab label="OAUTH_MONITORING_SETTINGS">
+			<panel>
+				<include resource="oauthmonitoringtemplate.xml" />
+			</panel>
+		</tab>
+				<tab label="OAUTH_ADVANCED_SETTINGS">
+			<panel fill="false">
+									<group label="ACCESS_TOKEN_INFO_ADDITIONAL_FIELDS" columns="2"
+						span="2">
+						<TablePage type="Property" tableHeight="150"
+							dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2TokenFieldsDialog"
+							columnProperties="name,value" columnResources="NAME,VALUE"
+							columnWidths="300,200" deleteText="DELETE_PROPERTY_TEXT"
+							dialog.setFlavor="oauth2tokenfields.xml" />
+					</group>
+
+			</panel>
+		</tab>
+		
+	</tabFolder>
+
+</ui>

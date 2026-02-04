@@ -1,0 +1,56 @@
+<entityStoreData>
+	<entityType name="GenerateSignatureFilter" extends="Filter">
+        <constant name="_version" type="integer" value="5"/>
+		<componentType name="KeyInfoFormat" cardinality="1"/>
+		<constant name="class" type="string" value="com.vordel.circuit.sig.GenerateSignatureFilter"/>
+		
+		<!-- Where to place signature -->		
+		<field name="actor" type="string" cardinality="1" default="##current##" /> 
+		<field name="appendToRootOrSoapHeader" type="string" cardinality="1" default="0"/> 
+		<field name="sigLocationXPath" type="@XPath" cardinality="?"/> 
+		<field name="sigLocationType" type="integer" cardinality="1" default="1"/> 
+		
+		<!-- What to sign -->		
+		<field name="xpathPredicateWhatSign" type="@XPath" cardinality="?"/> 
+		<field name="nodesToSignSpecifier" type="integer" cardinality="1" default="2"/> 
+		<field name="wsuIdHow" type="string" cardinality="?" default="xpath"/> <!-- Enumeration of "xpath|elementSpecification|xpathLegacy" -->
+        <!-- One of wsuIdLocations or wsuIdXPath should be set, chosen from wsuIdHow" -->
+		<field name="wsuIdElementSpecification" type="@ElementSpecifier" cardinality="*"/> 		
+		<field name="wsuIdXPath" type="@XPath" cardinality="?"/>
+		
+        <!-- Signing key type -->	
+        <field name="keyType" type="string" cardinality="1" default="asymmetric"/> 		
+
+        <!-- Asymmetric -->	
+		<field name="signingKeyType" type="string" cardinality="1" default="certificateInStore" />	
+        <field name="signingCert" type="@Certificate" cardinality="?"/>	
+        <field name="signingCertAttribute" type="string" cardinality="?" default="certificate"/>	
+
+        <!-- Symmetric -->	
+               
+		<field name="symmetricSigningKeyType" type="string" cardinality="1" default="generated" />	
+        <field name="symmetricKeyAttribute" type="string" cardinality="?" default="symmetric.key" />	
+		<field name="includeSymmetricKeyInMessage" type="boolean" cardinality="1" default="1"/> 
+		<field name="symmetricKeyEncryptionKeyType" type="string" cardinality="1" default="certificateInStore" />		
+        <field name="symmetricKeyEncryptionCert" type="@Certificate" cardinality="?"/>	
+        <field name="symmetricKeyEncryptionCertAttribute" type="string" cardinality="?" default="certificate" />								
+		<field name="useDerivedKey" type="boolean" cardinality="1" default="0"/> 						
+        <field name="hmacSymmetricKeyLen" type="integer" cardinality="1" default="256"/>
+        	
+		<!-- Algorithms -->		        	
+		<field name="signatureMethod" type="string" cardinality="1" default="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+        <field name="digestAlgorithm" type="string" cardinality="1" default="http://www.w3.org/2000/09/xmldsig#sha1"/> 		        	
+        <field name="keyWrapAlgorithm" type="string" cardinality="1" default="http://www.w3.org/2001/04/xmlenc#rsa-1_5"/>
+          
+		<!-- Advanced -->		          
+        <field name="signatureConfirmationType" type="string" cardinality="1" default="none"/>  
+        <field name="specifyInclusiveNamespaces" type="boolean" cardinality="1" default="0"/> 
+		<field name="readableFormat" type="boolean" cardinality="1" default="0"/> 
+		<field name="attachmentTransform" type="string" cardinality="?"/> 
+		<field name="envelopedSignature" type="boolean" cardinality="1" default="0"/>
+		<field name="timestampType" type="integer" cardinality="1" default="0"/> 
+        <field name="timestampLifeTimeSecs" type="long" cardinality="1" default="0"/>  
+		<field name="additionalItemsToSign" type="integer" cardinality="1" default="0"/> 
+		
+	</entityType>
+</entityStoreData>

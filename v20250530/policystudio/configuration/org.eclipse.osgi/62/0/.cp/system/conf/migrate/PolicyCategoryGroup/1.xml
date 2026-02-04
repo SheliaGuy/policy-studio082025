@@ -1,0 +1,14 @@
+<project default="default">
+  <target name="default">
+    <!-- Version 0->1 change means changing componentType from "Category"
+         to "PolicyCategory".
+         Run stylesheet to remove the field from type and instances.     
+     -->
+    <upgradeEntityStore>
+      <!-- Remove entity instance of PolicyCategoryGroup -->
+      <importTypedoc typefile="${basedir}/resources/RemoveInstances-0.xml"/>    	
+      <!-- Remove componentType field -->
+      <convert stylesheet="${basedir}/resources/PolicyCategoryGroup-Update-To-1.xsl"/>     
+    </upgradeEntityStore> 
+  </target>
+</project>

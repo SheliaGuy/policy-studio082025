@@ -1,0 +1,28 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="VordelAttributeExtractFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.trace);
+   
+function preEntityMigration(es, type) {
+        // Update the type to add the new field
+        type = UpgradeUtils.addFieldType(es, type, "failOnEmptyAttributeSet", "boolean", "1", "0");
+}
+
+function migrate(es, passphrase, e) {
+
+    Trace.debug("Turning on 'enableLegacyAttrNaming' flag.");    
+    e.setBooleanField("enablyLegacyAttrNaming", true);
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,63 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+
+    <entityType name="JMSFilter" extends="Filter">
+        <constant name="_version" type="integer" value="7"/>
+        <constant name="class" type="string" value="com.vordel.circuit.jms.JMSFilter"/>
+        <componentType name="Property"/>
+        <field name="connection" type="^JMSService" cardinality="1"/>
+        <field name="requestDestination" type="string" cardinality="1"/>
+        <field name="replyTo" type="string" cardinality="1"/>
+        <field name="responseTimeoutMs" type="integer" cardinality="1" default="0"/>
+
+        <field name="blockForResponse" type="boolean" cardinality="1" default="false"/>
+        <field name="responseType" type="integer" cardinality="1" default="2"/>
+                <!-- enum 0 = none, 1 = external destination, 2 = temp queue -->
+
+        <field name="deliveryMode" type="integer" cardinality="1" default="0"/>
+                <!-- enum 0 = persistent, 1 = non-persistent -->
+        <field name="responseMessageSelector" type="string" cardinality="1"/>
+
+        <field name="priorityLevel" type="integer" cardinality="1" default="4"/>
+        <field name="timeToLiveMs" type="integer" cardinality="1" default="0"/>
+        <field name="messageType" type="integer" cardinality="1" default="5"/>
+        <field name="attributeName" type="string" cardinality="1"/>
+        <field name="msgId" type="string" cardinality="1" default="${id}"/>
+        <field name="correlationId" type="string" cardinality="1"/>
+        <field name="singleSession" type="boolean" cardinality="1" default="false"/>
+
+      <!-- inteception hook so some customization of JMS request can take place-->
+      <field name="postMessageCreationCircuit" type="@FilterCircuit" cardinality="1"/>
+
+    </entityType>
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="JMSFilter">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+   	var responseType = e.getIntegerValue("responseType");
+    if (responseType != 0) // waiting on temp or named queue
+        e.setBooleanField("blockForResponse", true);
+    else 
+        e.setBooleanField("blockForResponse", false);
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,425 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="206">
+	<exportRoots>
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+				</key>
+			</key>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="Category" version="4"/>
+		<type name="CategoryGroup" version="0"/>
+		<type name="ChangeMessageFilter" version="0"/>
+		<type name="CircuitContainer" version="3"/>
+		<type name="ConversionFilter" version="0"/>
+		<type name="Entity" version="0"/>
+		<type name="Filter" version="5"/>
+		<type name="FilterCircuit" version="4"/>
+		<type name="NamedTopLevelGroup" version="0"/>
+		<type name="PolicyCategory" version="1"/>
+		<type name="PolicyCategoryGroup" version="1"/>
+		<type name="RootChild" version="0"/>
+		<type name="SetAttributeFilter" version="0"/>
+		<type name="StringReplaceFilter" version="2"/>
+		<type name="TraceFilter" version="3"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Category">
+        <constant name="_version" type="integer" value="4"/>
+        <field isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Category" name="PolicyCategory">
+        <constant name="_version" type="integer" value="1"/>
+        <!-- If "hide" is true, the GWT app will not show policies in this category
+             by default. Config switch may be set to show them. -->
+        <field default="0" name="hide" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="CircuitContainer">
+    <constant name="_version" type="integer" value="3"/>
+    <componentType cardinality="*" name="FilterCircuit"/>
+    <componentType cardinality="*" name="CircuitContainer"/>
+    <componentType cardinality="*" name="MVProperty"/>
+    <field isKey="true" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="FilterCircuit">
+        <constant name="_version" type="integer" value="4"/>
+		<componentType cardinality="*" name="Filter"/>
+		<componentType cardinality="1" name="BoundCircuit"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="start" type="@Filter"/>
+		<field cardinality="?" name="fault" type="@Filter"/>
+		<field isKey="true" name="name" type="string"/>
+		<field cardinality="1" default="3" name="logMask" type="integer"/>
+
+		<field cardinality="?" name="description" type="string"/>		
+		<field cardinality="1" name="category" type="@PolicyCategory">
+            <defaultRef>
+                <key type="PolicyCategoryGroup">
+                  <id field="name" value="Policy Categories"/>
+                  <key type="PolicyCategory">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="NamedTopLevelGroup">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="PolicyCategoryGroup">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType cardinality="*" name="PolicyCategory"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="CategoryGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="Category"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="Filter">
+        <constant name="_version" type="integer" value="5"/>
+        <field cardinality="?" name="successNode" type="@Filter"/>
+        <field cardinality="?" name="failureNode" type="@Filter"/>
+        <field isKey="true" name="name" type="string"/>
+        <field cardinality="1" default="2" name="logMask" type="integer"/>
+        <field cardinality="1" default="Filter aborted due to exception" name="logFatal" type="string"/>
+        <field cardinality="1" default="Filter failed" name="logFailure" type="string"/>
+        <field cardinality="1" default="Filter passed" name="logSuccess" type="string"/>
+        <field cardinality="1" name="category" type="@Category">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+      <field cardinality="1" default="0" name="abortProcessingOnLogError" type="boolean"/>
+      <field cardinality="1" default="SERVICE" name="logMaskType" type="string"/>
+      <field cardinality="*" name="classloader" type="^ClassLoader"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="SetAttributeFilter">
+        <constant name="_version" type="integer" value="0"/>
+  
+    <!-- Name of the Filter class that encapsulates this configuration entity -->
+    <constant name="class" type="string" value="com.vordel.circuit.attribute.SetAttributeFilter"/>
+    
+    <!-- List of the configuration parameters, their types, and their default values -->
+    <field cardinality="1" default="" name="messageAttribute" type="string"/>	
+    <field cardinality="1" default="" name="attributeValue" type="string"/>	
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="TraceFilter">
+        <constant name="_version" type="integer" value="3"/>
+		    <constant name="class" type="string" value="com.vordel.circuit.basic.TraceFilter"/>
+        <field cardinality="?" name="traceMsg" type="string"/>
+        <field cardinality="1" default="5" name="traceLevel" type="integer"/>
+        <field cardinality="1" default="1" name="traceAttributes" type="boolean"/>
+        <field cardinality="1" default="0" name="traceBody" type="boolean"/>
+        <field cardinality="1" default="0" name="doIndent" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="StringReplaceFilter">
+    <constant name="_version" type="integer" value="2"/>
+    <constant name="class" type="string" value="com.vordel.circuit.string.StringReplaceFilter"/>
+    
+    <field cardinality="1" default="" name="sourceAttribute" type="string"/>
+    <field cardinality="1" default="" name="destAttribute" type="string"/>
+    <field cardinality="1" default="false" name="destAttributeOverride" type="boolean"/>
+	<field cardinality="1" default="" name="replacementString" type="string"/>
+    
+	<field cardinality="1" default="STRAIGHT_REPLACE" name="matchMode" type="string"/>
+		
+    <field cardinality="1" default="" name="straightMatchString" type="string"/>
+	<field cardinality="1" default="" name="regexMatchString" type="string"/>	
+
+	<field cardinality="1" default="MATCH_FIRST" name="matchBehaviour" type="string"/>
+    
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Filter" name="ConversionFilter">
+        <constant name="_version" type="integer" value="0"/>
+		<field cardinality="?" name="outputContentType" type="string"/> 
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="ConversionFilter" name="ChangeMessageFilter">
+        <constant name="_version" type="integer" value="0"/>
+		<constant name="class" type="string" value="com.vordel.circuit.conversion.ChangeMessageFilter"/>
+		<field cardinality="1" default="" name="body" type="string"/>	
+         </entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="FilterCircuit">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+		</key>
+	</key>
+	<fval name="category"><value contentType="reference">
+		<key type='PolicyCategoryGroup'>
+			<id field='name' value='Policy Categories'/>
+			<key type='PolicyCategory'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="description"><value></value></fval>
+	<fval name="logMask"><value>3</value></fval>
+	<fval name="name"><value>Salesforce API URL Rewriting</value></fval>
+	<fval name="start"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+					<key type='SetAttributeFilter'>
+						<id field='name' value='Copy message contents to temp variable'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategory">
+	<key type='PolicyCategoryGroup'>
+		<id field='name' value='Policy Categories'/>
+	</key>
+	<fval name="hide"><value>0</value></fval>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategoryGroup">
+	<fval name="name"><value>Policy Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="SetAttributeFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Salesforce API URL Rewriting'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="attributeValue"><value>${content.body}</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logFailure"><value>Failed to set the attribute value</value></fval>
+	<fval name="logFatal"><value>Error while setting the attribute value. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Set the attribute value</value></fval>
+	<fval name="messageAttribute"><value>message.with.urls.to.be.rewritten</value></fval>
+	<fval name="name"><value>Copy message contents to temp variable</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+					<key type='TraceFilter'>
+						<id field='name' value='Trace message contents before URL rewriting'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Category">
+	<key type='CategoryGroup'>
+		<id field='name' value='Filter Categories'/>
+	</key>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CategoryGroup">
+	<fval name="name"><value>Filter Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="TraceFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Salesforce API URL Rewriting'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="doIndent"><value>0</value></fval>
+	<fval name="logFailure"><value>Failed to trace the message properties</value></fval>
+	<fval name="logFatal"><value>Error while tracing the message properties. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Traced the message properties</value></fval>
+	<fval name="name"><value>Trace message contents before URL rewriting</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+					<key type='StringReplaceFilter'>
+						<id field='name' value='Re-write URLs in message contents'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="traceAttributes"><value>0</value></fval>
+	<fval name="traceBody"><value>0</value></fval>
+	<fval name="traceLevel"><value>5</value></fval>
+	<fval name="traceMsg"><value>Content-type: ${content.body.contentType}&#xD;&#xA;Content body: ${message.with.urls.to.be.rewritten}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StringReplaceFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Salesforce API URL Rewriting'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="destAttribute"><value></value></fval>
+	<fval name="destAttributeOverride"><value>0</value></fval>
+	<fval name="logFailure"><value>Filter failed</value></fval>
+	<fval name="logFatal"><value>Filter aborted due to exception</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Filter passed</value></fval>
+	<fval name="matchBehaviour"><value>MATCH_ALL</value></fval>
+	<fval name="matchMode"><value>STRAIGHT_REPLACE</value></fval>
+	<fval name="name"><value>Re-write URLs in message contents</value></fval>
+	<fval name="regexMatchString"><value></value></fval>
+	<fval name="replacementString"><value>${api.path}</value></fval>
+	<fval name="sourceAttribute"><value>message.with.urls.to.be.rewritten</value></fval>
+	<fval name="straightMatchString"><value>/services/data/v33.0</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+					<key type='TraceFilter'>
+						<id field='name' value='Trace message contents after URL rewriting'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="TraceFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Salesforce API URL Rewriting'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="doIndent"><value>0</value></fval>
+	<fval name="logFailure"><value>Failed to trace the message properties</value></fval>
+	<fval name="logFatal"><value>Error while tracing the message properties. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Traced the message properties</value></fval>
+	<fval name="name"><value>Trace message contents after URL rewriting</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='Sample Policies'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='API Management URL Rewriting '/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Salesforce API URL Rewriting'/>
+					<key type='ChangeMessageFilter'>
+						<id field='name' value='Update message contents post-transformation'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="traceAttributes"><value>0</value></fval>
+	<fval name="traceBody"><value>0</value></fval>
+	<fval name="traceLevel"><value>5</value></fval>
+	<fval name="traceMsg"><value>Content-type: ${content.body.contentType}&#xD;&#xA;Content body: ${message.with.urls.to.be.rewritten}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ChangeMessageFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='API Management URL Rewriting '/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Salesforce API URL Rewriting'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="body"><value>${message.with.urls.to.be.rewritten}</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logFailure"><value>Failed in setting the message</value></fval>
+	<fval name="logFatal"><value>Error in setting the message. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Success in setting the message</value></fval>
+	<fval name="name"><value>Update message contents post-transformation</value></fval>
+	<fval name="outputContentType"><value>${content.body.contentType}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<key type='CircuitContainer'>
+		<id field='name' value='Sample Policies'/>
+	</key>
+	<fval name="name"><value>API Management URL Rewriting </value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<fval name="name"><value>Sample Policies</value></fval>
+</entity>
+</entityStoreData>

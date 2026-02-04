@@ -1,0 +1,9 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+      <removeEntityType productcondition="VordelGateway,OracleGateway,VordelReporter" entitytypes="AuditTrail"/>
+      
+    </upgradeEntityStore>
+  </target>
+</project>

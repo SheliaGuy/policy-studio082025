@@ -1,0 +1,608 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    <esImport>
+            <![CDATA[
+        <entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NativeModule">
+        <constant name="_version" type="integer" value="0"/>
+                <constant name="class" type="string" value="com.vordel.dwe.NativeModule"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="NativeModule" name="SocketProtocol">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Interface"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="SocketProtocol" name="HTTP">
+        <constant name="_version" type="integer" value="5"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.HTTP"/>
+        <componentType name="URIHandler"/>
+        <componentType name="VirtualHost"/>
+        <field cardinality="1" default="" isKey="true" name="name" type="string"/> <!--  ES needs name -->
+        <field cardinality="?" default="-1" name="corsProfile" type="^CORS"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="NativeModule" name="Interface">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.dwe.Interface"/>
+        <componentType cardinality="*" name="InterfaceInvariant"/>    
+        <field default="INHERIT" name="tracelevel" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Interface" name="InetInterface">
+        <constant name="_version" type="integer" value="14"/>
+        <!-- Load these late, so we don't listen until we've started most 
+             things -->
+        <constant name="loadorder" type="integer" value="1500000"/>
+
+        <field isKey="true" name="name" type="string"/>
+        
+        <!-- Note: port is a "string", not "integer from 0 to 65535" -->
+        <field name="port" type="string"/>
+
+        <!-- Address: specific interface to listen on, or "*" for wildcard -->
+        <field default="*" name="address" type="string"/>
+
+        <!-- Enable / disable listening port -->
+        <field default="true" name="enabled" type="boolean"/>
+        
+        <!-- Enable / disable domain audit for a connection -->
+        <field cardinality="1" default="false" name="auditConn" type="boolean"/>
+
+        <!-- Socket backlog, see socket(2) (or (3)) -->
+        <field default="64" name="backlog" type="integer"/>
+
+        <!-- Timeout for an idle connection -->
+        <field default="60000" name="idletimeout" type="integer"/>
+
+        <!-- Timeout for a connection that is involved in a transaction -->
+        <field default="60000" name="activetimeout" type="integer"/>
+
+        <!-- ipv6, ipv4, or any -->
+        <field default="ipv4" name="protocol" type="string"/>
+
+        <!-- Max memory per-request on this interface -->
+        <field default="27262976" name="maxRequestMemory" type="string"/>
+
+        <!-- Allow listening on non-local address for transparent proxy support. -->
+        <field default="false" isKey="false" name="transparentProxy" type="boolean"/>
+        <field default="false" isKey="false" name="reuseAddress" type="boolean"/>
+
+        <field cardinality="1" default="SYSTEM" name="opsSettingsUsage" type="string"/>
+        <field cardinality="1" default="true" name="recordInboundTxns" type="boolean"/>
+        <field cardinality="1" default="true" name="recordOutboundTxns" type="boolean"/>
+        <field cardinality="1" default="true" name="recordCircuitPath" type="boolean"/>
+        <field cardinality="1" default="true" name="recordTrace" type="boolean"/>
+        <field cardinality="1" default="true" name="recordSent" type="boolean"/>
+        <field cardinality="1" default="true" name="recordReceived" type="boolean"/>
+
+        <field cardinality="1" default="true" name="exportCorrelationId" type="boolean"/>
+
+        <!--
+            The list of content-encodings that we will receive or send
+            We cannot distinguish between an empty list, and an absent property,
+            so we use the magic single value ".inherit" to mean "derive settings
+            from parent context
+        -->
+        <field cardinality="*" default=".inherit" name="inputEncodings" type="string"/>
+        <field cardinality="*" default=".inherit" name="outputEncodings" type="string"/>
+
+        <field cardinality="?" name="wafProfile" type="^WAFProfile"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="InetInterface" name="NegotiableSSLInterface">
+        <constant name="_version" type="integer" value="6"/>
+        <constant name="class" type="string" value="com.vordel.dwe.NegotiableSSLInterface"/>
+        <componentType name="SSLIdentity"/>
+            <!-- provide an alternative certificate for different hostnames presented by the client -->
+
+        <field cardinality="1" name="serverCert" type="^Certificate"/>
+            <!-- cert and key to use to identify the server (when the server name indication from the client isn't matched by an SSLId -->
+
+        <field cardinality="*" name="caCert" type="^Certificate"/>
+            <!-- certificates that can be used by client for mutual authN -->
+
+        <field default="none" name="clientAuth" type="string"/>
+            <!-- Flag to indicate if mutual SSL authN is to be enforced, options are: "optional", "required", "none" -->
+
+        <field default="FIPS:!SSLv3:!aNULL" name="ciphers" type="string"/>
+            <!-- See OpenSSL "ciphers" manpage -->
+
+        <field default="1" name="depth" type="integer"/>
+            <!-- Maximum allowable depth of client certificate chain for client authentication -->
+
+        <field default="32" name="sessionCacheSize" type="integer"/>
+            <!-- Number of sessions to cache for this interface. -->
+ 
+        <!-- size of dynamically generated params, or base-64 encoded -->
+        <field default="" name="dhParams" type="string"/>
+
+        <!-- set of tokens for advanced SSL options: nosslv2, nosslv3, etc. -->
+        <field cardinality="*" name="ssloptions" type="string">
+            <defaultValue>nosslv2</defaultValue>
+            <defaultValue>nosslv3</defaultValue>
+            <defaultValue>notlsv1</defaultValue>
+            <defaultValue>notlsv1_1</defaultValue>
+        </field>
+
+        <!-- Should certificate's subject CN be resolved to network address -->
+        <field default="true" name="resolveSubjectCNtoNetAddr" type="boolean"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NegotiableSSLInterface" name="SSLInterface">
+        <constant name="_version" type="integer" value="3"/>
+        <constant name="class" type="string" value="com.vordel.dwe.SSLInterface"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NamedLoadableModule">
+        <constant name="_version" type="integer" value="0"/>
+		<field cardinality="1" isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedLoadableModule" name="Certificates">
+        <constant name="_version" type="integer" value="1"/>
+		<constant name="class" type="string" value="com.vordel.store.cert.CertStore"/>
+        <constant name="loadorder" type="integer" value="150"/>
+        <componentType cardinality="*" name="Certificate"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="Process">
+        <constant name="_version" type="integer" value="0"/> <!-- Common features to all processes created by Vordel software. -->
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Process" name="JavaProcess">
+        <constant name="_version" type="integer" value="0"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="JavaProcess" name="NetService">
+    <constant name="_version" type="integer" value="5"/>
+    <!-- Static type-field. -->
+    <constant name="executableImage" type="string" value="vshell"/>
+    <componentType name="LoadableModule"/>
+    <componentType name="ClassLoader"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="CircuitContainer">
+    <constant name="_version" type="integer" value="1"/>
+    <componentType cardinality="*" name="FilterCircuit"/>
+    <componentType cardinality="*" name="CircuitContainer"/>
+    <componentType cardinality="*" name="MVProperty"/>
+    <field isKey="true" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="FilterCircuit">
+        <constant name="_version" type="integer" value="4"/>
+		<componentType cardinality="*" name="Filter"/>
+		<componentType cardinality="1" name="BoundCircuit"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="start" type="@Filter"/>
+		<field cardinality="?" name="fault" type="@Filter"/>
+		<field isKey="true" name="name" type="string"/>
+		<field cardinality="1" default="3" name="logMask" type="integer"/>
+
+		<field cardinality="?" name="description" type="string"/>		
+		<field cardinality="1" name="category" type="@PolicyCategory">
+            <defaultRef>
+                <key type="PolicyCategoryGroup">
+                  <id field="name" value="Policy Categories"/>
+                  <key type="PolicyCategory">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="NamedTopLevelGroup">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="PolicyCategoryGroup">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType cardinality="*" name="PolicyCategory"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="CategoryGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="Category"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="URIHandler">
+        <constant name="_version" type="integer" value="5"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+		<field cardinality="1" default="" isKey="true" name="uriprefix" type="string"/>
+        <field cardinality="1" default="*" isKey="true" name="httpMethod" type="string"/>
+    	<field cardinality="1" default="LONGEST" name="pathMatching" type="string"/> <!-- EXACT, LONGEST -->
+        <field cardinality="?" default="-1" name="corsProfile" type="^CORS"/>
+    	<field cardinality="1" default="HTTP" name="corsUsage" type="string"/> <!-- HTTP, URIHANDLER -->
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="StaticFile">
+    <constant name="_version" type="integer" value="1"/>
+    <componentType cardinality="*" name="Property"/>
+    <field cardinality="1" name="file" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="XMLFirewall">
+    <constant name="_version" type="integer" value="9"/>
+    <constant name="class" type="string" value="com.vordel.dwe.http.HTTPPlugin"/>
+    <constant name="loadorder" type="integer" value="2000000"/>
+    <componentType cardinality="*" name="CircuitReference"/>
+    <componentType cardinality="*" name="URIHandler"/>
+    <field default="1" name="evaluate" type="boolean"/>
+    <field cardinality="1" name="filterCircuit" type="^FilterCircuit"/>
+    <field cardinality="1" default="2" name="logMask" type="integer"/>
+    <field cardinality="1" default="0" name="payloadMask" type="integer"/>
+    <field cardinality="1" default="1" name="enabled" type="boolean"/>
+    <field cardinality="1" default="0" name="enableAccessLogging" type="boolean"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="StaticContent">
+        <constant name="_version" type="integer" value="2"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="fileSystemPath" type="string"/>
+		<field cardinality="1" default="1" name="generateIndex" type="boolean"/>
+		<field cardinality="1" default="index.html" name="indexfile" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="ServletApplication">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Servlet"/>
+		<field default="300" name="sessiontimeoutSeconds" type="integer"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Servlet">
+        <constant name="_version" type="integer" value="0"/>
+    <componentType name="Property"/>
+    <field isKey="true" name="uri" type="string"/>
+    <field name="class" type="string"/>
+    <field default="Anonymous" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Property">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field name="value" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="CircuitReference">
+    <constant name="_version" type="integer" value="2"/>
+    <componentType cardinality="*" name="Property"/>
+    <field isKey="true" name="name" type="string"/>
+    <field cardinality="1" name="priority" type="integer"/>
+    <field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+    <!-- The evaluation of the referenced circuit is conditional. By default evaluation is enabled. -->
+    <field cardinality="1" default="true" name="evaluate" type="boolean"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="CircuitReference" name="SoftCircuitReference">
+    <constant name="_version" type="integer" value="0"/>
+    <!-- 
+      Override the circuitPK reference, making it a string value which can be interpreted as a reference 
+      at run time.
+    -->
+    <field cardinality="?" name="circuitPK" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="CircuitReference" name="PortableCircuitReference">
+    <constant name="_version" type="integer" value="0"/>
+    <field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Certificate">
+        <constant name="_version" type="integer" value="5"/>
+	<field isKey="true" name="dname" type="string"/>
+	<field cardinality="?" name="issuer" type="^Certificate"/>
+	<field cardinality="1" name="content" type="binary"/>
+
+        <!--
+		    One of key or keyId should be specified: if
+		    "engine" is "RAW" (or absent), then "key"
+		    contains the encrypted base64 encoded PKCS8
+		    key. Otherwise, keyId specifies an ID for a key
+		    as stored on a HSM engine identified by "engine".
+		    The meaning and interpretation of keyId is
+		    completely at the discretion of the engine: it will
+                    be loaded via ENGINE_load_private_key()
+        -->
+
+	<field cardinality="?" name="key" type="encrypted"/>
+	<field cardinality="?" name="engine" type="string"/>
+	<field cardinality="?" name="keyId" type="string"/>
+	<field cardinality="?" name="certificateRealm" type="string"/>
+	<field cardinality="1" default="LOCAL" name="storeType" type="string"/>
+
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Category">
+        <constant name="_version" type="integer" value="4"/>
+        <field isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Category" name="PolicyCategory">
+        <constant name="_version" type="integer" value="1"/>
+        <!-- If "hide" is true, the GWT app will not show policies in this category
+             by default. Config switch may be set to show them. -->
+        <field default="0" name="hide" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="AttributeCompare">
+      <constant name="_version" type="integer" value="1"/>
+      <field isKey="true" name="attrName" type="string"/>
+      <field default="CONTAINS" isKey="true" name="matchType" type="string"/>
+      <field isKey="true" name="expression" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="Filter">
+        <constant name="_version" type="integer" value="5"/>
+        <field cardinality="?" name="successNode" type="@Filter"/>
+        <field cardinality="?" name="failureNode" type="@Filter"/>
+        <field isKey="true" name="name" type="string"/>
+        <field cardinality="1" default="2" name="logMask" type="integer"/>
+        <field cardinality="1" default="Filter aborted due to exception" name="logFatal" type="string"/>
+        <field cardinality="1" default="Filter failed" name="logFailure" type="string"/>
+        <field cardinality="1" default="Filter passed" name="logSuccess" type="string"/>
+        <field cardinality="1" name="category" type="@Category">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+      <field cardinality="1" default="0" name="abortProcessingOnLogError" type="boolean"/>
+      <field cardinality="1" default="SERVICE" name="logMaskType" type="string"/>
+      <field cardinality="*" name="classloader" type="^ClassLoader"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CheckSessionFilter">
+        <constant name="_version" type="integer" value="0"/>
+	<constant name="class" type="string" value="com.vordel.circuit.authn.CheckSessionFilter"/>			
+	<field cardinality="1" name="category" type="@Category">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="authentication"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+        <field cardinality="1" default="VIDUSR" name="cookie" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="LoadFileFilter">
+    <constant name="_version" type="integer" value="2"/>
+    <constant name="class" type="string" value="com.vordel.circuit.file.LoadFileFilter"/>
+
+    <field cardinality="1" name="fileIn" type="string"/>
+    
+    <field cardinality="1" default="RAWFILE" name="treatFileAs" type="string"/> <!-- RAWFILE, HTTPMESSAGE, EXTENSION, CONTENTTYPE -->
+    <field name="inFileContentType" type="string"/>
+    <field cardinality="1" name="filterCircuit" type="^FilterCircuit"/>
+    <field cardinality="1" name="workDir" type="string"/>
+    <field cardinality="1" name="outDir" type="string"/>
+    
+    <field cardinality="1" default="NOTHING" name="onComplete" type="string"/> <!-- NOTHING, DELETE, MOVE -->
+    <field cardinality="?" name="completeDir" type="string"/>
+    <field name="outPrefix" type="string"/>
+    <field name="outSuffix" type="string"/>
+   </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="AddHTTPHeaderFilter">
+        <constant name="_version" type="integer" value="5"/>
+		<constant name="class" type="string" value="com.vordel.circuit.conversion.AddHTTPHeaderFilter"/>
+		<field cardinality="1" name="headerName" type="string"/>	
+        <field cardinality="1" name="headerValue" type="string"/>	
+        <field cardinality="1" default="0" name="base64Encode" type="boolean"/>
+        <field cardinality="1" default="1" name="overwriteExistingHeader" type="boolean"/>
+        <field cardinality="1" default="httpheaders" name="addWhere" type="string"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="ProtocolDelegateFilter">
+        <constant name="_version" type="integer" value="1"/>
+		<constant name="class" type="string" value="com.vordel.circuit.net.ProtocolDelegateFilter"/>
+	    <componentType cardinality="*" name="TransferAttribute"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CircuitDelegateFilter">
+        <constant name="_version" type="integer" value="1"/>
+		<constant name="class" type="string" value="com.vordel.circuit.CircuitDelegateFilter"/>
+		<field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="CompareAttributeFilter">
+        <constant name="_version" type="integer" value="0"/>
+        <constant name="class" type="string" value="com.vordel.circuit.attribute.CompareAttributeFilter"/>
+        <componentType name="AttributeCompare"/>
+        <field default="MATCH_ALL" name="matchingRule" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="SetHTTPStatusCode">
+        <constant name="_version" type="integer" value="0"/>
+		<constant name="class" type="string" value="com.vordel.circuit.net.SetHTTPStatusFilter"/>
+        <field cardinality="1" default="200" name="httpResponseStatus" type="integer"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="SetHTTPStatusCode" name="Reflector">
+        <constant name="_version" type="integer" value="0"/>
+		<constant name="class" type="string" value="com.vordel.circuit.net.ReflectFilter"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="RedirectFilter">
+        <constant name="_version" type="integer" value="0"/>
+		    <constant name="class" type="string" value="com.vordel.circuit.net.RedirectFilter"/>
+          <field cardinality="1" default="301" name="httpResponseStatus" type="integer"/>
+          <field cardinality="1" name="url" type="string"/>
+          <field cardinality="?" name="outputContentType" type="string"/>
+          <field cardinality="?" name="content" type="string"/>	
+         </entityType>
+		</entityStoreData>
+        ]]>
+        </esImport>  
+    <migrateEntities>
+         <targetEntity type="PortalConfiguration">
+            <script>
+              <![CDATA[
+/*jslint white: true */
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.up);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.util);
+importPackage(Packages.java.io);
+
+
+function preEntityMigration(es, type) {
+    this.es = es;
+
+    this.shkf = new ShorthandKeyFinder(es);
+
+    this.migrateDir = ImportUpgrader.getVDistMigrateDir();
+
+    if (this.migrateDir != null) {
+        updateInetInterfaceEntity ();
+        addCheckSessionFilterIfAbsent();
+
+        if (isCARInstalled()) {
+            Trace.always ("Client Application Registry is installed");
+
+            removeClientAppRegistryEntities(); 
+            importTypeDocFile (this.migrateDir.getPath() + "/PortalConfiguration/resources/updateCARV32.xml");
+        } else if (isAPIManagerInstall()) {
+            Trace.always ("Standard API Manager is installed");
+
+            removeAPIManagerEntities();
+            removeClientAppRegistryEntities(); 
+            importTypeDocFile (this.migrateDir.getPath() + "/PortalConfiguration/resources/portalV32.xml");
+            importTypeDocFile (this.migrateDir.getPath() + "/PortalConfiguration/resources/updateOAuthV32.xml");
+        } else {
+            Trace.always ("Neither API Manager nor Client Application Registry is installed");
+        }
+    }
+}
+
+function migrate(es, passphrase, e) {
+}
+
+function postEntityMigration(es, type) {
+}
+
+function removeAPIManagerEntities() {
+    Trace.info ("Removing API Manager Entities");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent]uriprefix=\\/,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/home,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/login-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/logout,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/password-reset,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/registration-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/registration-success,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/request-forgotten-pw-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/request-forgotten-pw-success,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/reset-forgotten-pw-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/reset-forgotten-pw-success,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/validation-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\\/validation-success,httpMethod=*");
+    removeEntity("/[CircuitContainer]name=API Manager Policies/[FilterCircuit]name=Secure Headers");
+
+    cutReferringEntities("/[CircuitContainer]name=API Manager Policies/[FilterCircuit]name=API Manager Protection Policy");
+}
+
+function removeClientAppRegistryEntities() {
+    Trace.info ("Removing OAuth 2.0 Services Entities");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]uriprefix=\\/,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]uriprefix=\\/home,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]uriprefix=\\/favicon.ico,httpMethod=GET");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]uriprefix=\\/login-failed,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]uriprefix=\\/logout,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]uriprefix=\\/docs,httpMethod=*");
+    removeEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]uriprefix=\\/xlib\\/,httpMethod=*");
+}
+
+
+function removeEntity (shkName) {
+    try {
+        var entity = this.shkf.getEntity(shkName);
+        if (entity != null) {
+            var pk = entity.getPK();
+            new BranchPruner(this.es).prune(pk);
+        } else {
+            Trace.info ("Did not remove entity " + shkName);
+        }
+    } catch(err) {
+        Trace.info ("Did not remove entity " + shkName);
+    }   
+}
+
+function cutReferringEntities(shkName) {
+    try {
+        var entity = this.shkf.getEntity(shkName);
+        if (entity != null) {
+            refs = this.es.findReferringEntities(entity.getPK());
+            if (refs.size() > 0) {
+                for (var i=0; i<refs.size(); i++) {
+                    var ref = this.es.getEntity(refs.iterator().next());
+                    if (ref != null) {
+                        ref.setReferenceField("filterCircuit", EntityStore.ES_NULL_PK);
+                        var pk1 = ref.getPK();
+                        new BranchPruner(this.es).prune(pk1);            
+                    }
+                }        
+            }
+            var pk = entity.getPK();
+            new BranchPruner(this.es).prune(pk);
+        }
+    } catch(err) {
+        Trace.info ("Failed to cut referring entity " + shkName);
+    }
+}
+
+function importTypeDocFile (fullFileName) {
+    try {
+        Trace.info ("Importing file " + fullFileName);
+        inStream = new FileInputStream(fullFileName);
+        this.es.importData(inStream);        
+    } catch(err) {
+        Trace.error ("Failed to import typedoc file " + fullFileName);
+        Trace.error("Exception : " + err);
+    }
+}
+
+function isCARInstalled () {
+    try {
+        return (!isAPIManagerInstall() && isCARUserPolicyConfigured());
+    } catch(err) {
+        return false;
+    }
+}
+
+function isAPIManagerInstall () {
+    try {
+        return (this.es.getTypeForName("PortalConfiguration") && this.shkf.getEntity("/[PortalConfiguration]"));
+    } catch(err) {
+        return false;
+    }    
+}
+
+function isCARUserPolicyConfigured () {
+    //check if CAR AuthN details are properly configured
+    //catch edge case of config >= 7.4.0 that contains badly configured Client Registry Settings
+    var clientRegistrySettings = this.shkf.getEntity('/[ClientRegistrySettings]name=Client Registry Settings');
+    return (clientRegistrySettings != null) && (clientRegistrySettings.getReferenceValue("circuitPK") != EntityStore.ES_NULL_PK);
+}
+
+function addCheckSessionFilterIfAbsent () {
+    var isImportCheckSessionFilter = false;
+    try {
+        if (!this.es.getTypeForName("CheckSessionFilter")) {
+            isImportCheckSessionFilter = true;
+        }
+    } catch(err) {
+        isImportCheckSessionFilter = true;
+    }
+    if (isImportCheckSessionFilter) {
+        Trace.info ("Adding entity type CheckSessionFilter");
+        importTypeDocFile (this.migrateDir.getPath() + "/PortalConfiguration/resources/CheckSessionFilter32.xml");
+    }
+}
+
+function updateInetInterfaceEntity () {
+	try {
+		var entityTypeInetInterface = this.es.getTypeForName("InetInterface");
+
+		if (entityTypeInetInterface != null) {
+			if (entityTypeInetInterface.getFieldType("auditConn") == null) {
+				Trace.info ("Adding auditConn to InetInterface");
+				type = UpgradeUtils.addFieldType(this.es, entityTypeInetInterface, "auditConn", "boolean", "1", "false");
+			}
+		} 
+	}  catch(err) {
+        Trace.info ("InetInterface was not updated");
+    }
+    
+}
+              ]]>
+            </script>
+          </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

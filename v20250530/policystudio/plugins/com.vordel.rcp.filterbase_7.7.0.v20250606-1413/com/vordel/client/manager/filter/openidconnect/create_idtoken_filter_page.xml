@@ -1,0 +1,38 @@
+<ui>
+	<validator
+		class="com.vordel.client.manager.filter.openidconnect.CreateIDTokenValidator" />
+
+<panel columns="2" span="2">
+        <NameAttribute />
+</panel>
+<panel label="BASIC_CLAIMS" columns="2" span="2">
+    <TextAttribute field="subject" label="OPENID_SUBJECT" required="true"/>
+    <TextAttribute field="issuer" label="OPENID_ISSUER" required="true"/>
+    <NumberAttribute field="jwtExpiresIn" label="JWT_TOKEN_EXPIRES_IN"
+                required="true" />
+</panel>
+<panel label="SIGNING_PANEL">
+    <group indent="10" span="2" label="OAUTH_SIGN_JWT" fill="false">
+        <panel columns="4" fill="false">
+            <RadioGroupAttribute field="signatureAlg">
+                <choice value="RS256" label="OAUTH_SIGN_USING_PRIVATE_KEY" />
+                <panel>
+                    <certSelector field="jwtSigner" required="false"
+                        view="privateKey" />
+                </panel>
+                <choice value="HS256" label="OAUTH_SIGN_USING_CLIENT_SECRET"
+                    span="4" />
+            </RadioGroupAttribute>
+        </panel>
+        
+    </group>
+    <group label="JWT_ADDITIONAL_CLAIMS" fill="false" columns="2"
+        span="2">
+        <TablePage type="AdditionalClaims" tableHeight="150"
+            dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2JWTClaimFieldsDialog"
+            columnProperties="name,value" columnResources="NAME_LABEL,VALUE_LABEL"
+            columnWidths="200,100" deleteText="DELETE_PROPERTY_TEXT"
+            dialog.setFlavor="oauth2tokenfields.xml" />
+    </group>
+</panel>
+</ui>

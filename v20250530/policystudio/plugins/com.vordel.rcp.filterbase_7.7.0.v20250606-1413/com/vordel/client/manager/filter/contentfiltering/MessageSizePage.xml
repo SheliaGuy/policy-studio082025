@@ -1,0 +1,16 @@
+<ui>
+<validator class="com.vordel.client.manager.filter.contentfiltering.MessageSizeValidator" />
+	<panel columns="2" margin="0,0,0,7">
+		<NameAttribute />
+		<TextAttribute field="atLeastSize" label="MESSAGE_SIZE_AT_LEAST_LABEL" required="true" />
+		<TextAttribute field="atMostSize" label="MESSAGE_SIZE_AT_MOST_LABEL" required="true"/>
+
+		<group span="2" label="MESSAGE_SIZE_CALCULATION_LABEL" fill="false">
+			<RadioGroupAttribute columns="3" field="useInCalculation">
+				<choice value="0" 	label="MESSAGE_SIZE_CALCULATION_BODY_LABEL" />
+				<choice value="1" 	label="MESSAGE_SIZE_CALCULATION_ATTACHMENTS_LABEL" />
+				<choice value="2"	label="MESSAGE_SIZE_CALCULATION_BODY_AND_ATTACHMENTS_LABEL" />
+			</RadioGroupAttribute>	
+		</group>
+	</panel>
+</ui>

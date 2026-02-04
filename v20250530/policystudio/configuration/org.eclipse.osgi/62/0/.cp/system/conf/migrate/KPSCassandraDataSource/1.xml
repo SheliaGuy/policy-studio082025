@@ -1,0 +1,95 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KPSCassandraDataSource">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(com.vordel.upgrade.es);
+
+var TYPE_CASSANDRA_DATA_SOURCE = "KPSCassandraDataSource";
+
+function preEntityMigration(es, type) {
+  Trace.always("Migrating KPSCassandraDataSource entities to version 1");
+}
+
+function migrate(es, passphrase, e) {
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+    // Get a list of all KPSPackage's
+    var kpsPackages = new ShorthandKeyFinder(es).getEntities("/[KPSRoot]**/[KPSPackage]");
+    var it = kpsPackages.iterator();
+
+    while (it.hasNext()) {
+        var kpsPackage = it.next();
+        var dataSourcePK = kpsPackage.getReferenceValue("dataSource");
+        var dataSourceEntity = null;
+        try {
+            dataSourceEntity = es.getEntity(dataSourcePK);
+        } catch (err) {
+            Trace.always("Failed to retrieve dataSource entity: " + err);
+        }
+        if (isEmbeddedDataSource(dataSourceEntity)) {
+            // check to see if the "Cassandra Storage" data source already exists
+            var cassandraStorageEntity = getCassandraStorageEntity(es, kpsPackage);
+            if (cassandraStorageEntity == null) {
+                cassandraStorageEntity = EntityStoreDelegate.create(es, dataSourceEntity.getParentPK(), TYPE_CASSANDRA_DATA_SOURCE,
+                   [[ "name", "Cassandra Storage" ],
+                    [ "description", "Cassandra Storage" ],
+                    [ "impl", dataSourceEntity.getStringValue("impl") ],
+                    [ "readConsistencyLevel", dataSourceEntity.getStringValue("readConsistencyLevel") ],
+                    [ "writeConsistencyLevel", dataSourceEntity.getStringValue("writeConsistencyLevel") ]]);
+                es.updateEntity(cassandraStorageEntity);    
+            }
+            kpsPackage.setReferenceField("dataSource", cassandraStorageEntity.getPK());
+            es.updateEntity(kpsPackage);
+
+            try {
+                // Need to find any tables that override the default datasource and update references accordingly
+                var dsRefs = es.findReferringEntities(dataSourcePK);
+                var dsRefsIt = dsRefs.iterator();
+                while (dsRefsIt.hasNext()) {
+                    var refEntity = es.getEntity(dsRefsIt.next());
+                    if (refEntity.getType().getName().equals("KPSReadWriteStore")) {
+                        Trace.debug("Updating data source for: " + refEntity.toString());
+                        refEntity.setReferenceField("dataSource", cassandraStorageEntity.getPK());
+                        es.updateEntity(refEntity);
+                    }
+                }
+
+                es.deleteEntity(dataSourcePK);
+            } catch (err) {
+                Trace.error("Failure updating data source:" + err);
+            }
+        }
+    }
+}
+
+function isEmbeddedDataSource(dataSourceEntity) {
+    if (null == dataSourceEntity) {
+        return false;
+    }
+
+    var name = dataSourceEntity.getStringValue("name");
+    var type = dataSourceEntity.getType().getName();
+    return TYPE_CASSANDRA_DATA_SOURCE.equals(type) && (name.equals("Embedded Storage") || name.equals("Default Embedded Data Source"));
+}
+
+function getCassandraStorageEntity(es, kpsPackage) {
+    return new ShorthandKeyFinder(es).getEntity("/[KPSRoot]**/[KPSPackage]name=" + kpsPackage.getStringValue("name") + "/[KPSDataSourceGroup]name=DataSources/[KPSCassandraDataSource]name=Cassandra Storage");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

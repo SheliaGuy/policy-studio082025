@@ -1,0 +1,20 @@
+<treeNodes>
+
+<treeNode>
+    <type name="PGPKeyPairs"/>
+    <actions>
+        <action id="export"/>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.pgp.PGPKeyAddAction" />
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="PGPKeyPairs"><id field="name" value="PGP Key Pairs"/></key>
+	</forEntity>
+	<type name="PGPKeyPairs"/>
+</seedNode>
+
+</treeNodes>

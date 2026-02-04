@@ -1,0 +1,10 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+
+      <cut shk="/[NetService]**/[AuditTrailManager]**/[XMLFileAuditTrail]**"/>
+      <removeEntityType productcondition="VordelNodeManager,OracleNodeManager" entitytypes="XMLFileAuditTrail"/>
+      
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,44 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="ConnectToURLFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.client.manager.actions.services);
+
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Connect to URL Filter from version 3 to version 4");
+	if(type.getFieldType("qsParams") != null){
+		UpgradeUtils.updateField(es, type, "qsParams", "string", "?", "");
+	}
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating Connect to URL Filter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    if (e.getType().getFieldType("qsParams") != null) {
+        Trace.always("Removing Field 'qsParams'");
+        e.removeField("qsParams");
+		es.updateEntity(e);
+    }
+    Trace.always("Migrating Connect to URL Filter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+	if(type.getFieldType("qsParams") != null){
+		UpgradeUtils.removeField(es, type, "qsParams");
+	}
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

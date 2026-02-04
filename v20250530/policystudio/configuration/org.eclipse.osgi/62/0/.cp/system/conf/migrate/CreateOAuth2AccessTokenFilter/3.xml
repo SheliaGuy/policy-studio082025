@@ -1,0 +1,62 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="CreateOAuth2AccessTokenFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   importPackage(Packages.com.vordel.es.util);
+   importPackage(Packages.com.vordel.es.xes);
+   importPackage(Packages.java.lang);
+   importPackage(Packages.java.util);
+
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating CreateOAuth2AccessTokenFilter from version 2 to version 3");
+       if (type.getFieldType("messageScopes") != null) {
+           UpgradeUtils.updateField(es, type, "messageScopes", "string", "?", "WithScopes");
+       }
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       if (e.containsKey("messageScopes")) {
+           Trace.always("About to remove field messageScopes");
+           e.removeField("messageScopes");
+       }
+       pruneType(es, e, "WithScopes");
+       es.updateEntity(e);
+       Trace.always("Entity Update Complete");
+   }
+
+   function postEntityMigration(es, type) {
+       if (type.getFieldType("messageScopes") != null) {
+           UpgradeUtils.removeField(es, type, "messageScopes");
+       }
+   }
+
+   function pruneType(es, e, componentType) {
+       try {
+           var pks = es.listChildren(e.getPK(), es.getTypeForName(componentType))
+           var iter = pks.iterator();
+           while (iter.hasNext()) {
+               new BranchPruner(es).prune(iter.next());
+           }
+       } catch (err) {
+           //do nothing - problem finding the type in the store
+       }
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+
+          <cut shk="/[FilterCircuit]/[CreateOAuth2AccessTokenFilter]**/[WithoutScopes]**"/>
+          <cut shk="/[CircuitContainer]**/[FilterCircuit]/[CreateOAuth2AccessTokenFilter]**/[WithoutScopes]**"/> 
+          <removeEntityType entitytypes="WithoutScopes"/>
+
+       </upgradeEntityStore>
+     </target>
+   </project>

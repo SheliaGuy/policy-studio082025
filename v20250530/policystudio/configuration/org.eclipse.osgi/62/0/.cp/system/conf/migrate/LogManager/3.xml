@@ -1,0 +1,67 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="LogManager">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.io);
+importPackage(Packages.java.util);
+
+var candidate = null;
+
+function migrate(es, passphrase, e) {
+    if (!e.getParentPK().equals(es.getRootPK())) {
+        candidate = e;
+        e.setStringField("name", "Logging Configuration");
+        es.updateEntity(e);
+    }
+}
+
+function postEntityMigration(es, type) {
+    if (candidate != null) {
+        Trace.info("Moving custom logging settings to default logging settings");
+        var bp = new BranchPruner(es);
+        var shkf = new ShorthandKeyFinder(es);
+        var lm = shkf.getEntity("/[LogManager]");
+        if (lm !== null) {
+            bp.prune(lm.getPK());
+        }
+        
+        var branch = new EntityBranch(es, candidate.getPK());
+        var newLogManagerPK = branch.graftTo(es, es.getRootPK(), new HashSet(), null);
+         
+        // If we're upgrading in the context of a policy upgrade (rather than full store), point the original 
+        // export of the LogManager to instead export the new location for LogManager
+        
+        refs = es.findReferringEntities(candidate.getPK());
+        if (refs.size() > 0) {
+            ref = es.getEntity(refs.iterator().next());
+            if (ref.getType().getName().equals("MetaRef")) {
+                Trace.debug("Detected Policy upgrade - rewiring export nodes in meta to use LogManager");
+                oldpk = candidate.getPK();
+                vals = ref.getField("refs").getValues();
+                for (i=0; i<vals.length; i++) {
+                    if (oldpk.equals(vals[i].getRef()))
+                        vals[i] = new Value(newLogManagerPK);
+                }
+                ref.setField("refs", vals);
+                es.updateEntity(ref);
+            }
+        }
+        new BranchPruner(es).prune(candidate.getPK());
+    }
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+
+</project>

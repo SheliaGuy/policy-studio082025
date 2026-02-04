@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AuthnRepositoryPassPortGroup">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+        Trace.always("@UPGRADE(@TYPE(AUTHN_REPOSITORY_PASSPORT_GROUP),@SEVERITY(CRITICAL),@DESC(Passport Repository has been retired.)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+    }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

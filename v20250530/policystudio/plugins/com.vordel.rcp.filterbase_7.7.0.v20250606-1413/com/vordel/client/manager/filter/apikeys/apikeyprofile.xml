@@ -1,0 +1,9 @@
+<ui>
+	<panel>
+		<panel columns="2" span="2" margin="0,0,0,7">
+			<NameAttribute />
+			<TextAttribute field="apikey" label="API_KEY_ID" required="true" />
+			<PasswordAttribute field="apisecret" label="API_KEY_SECRET" trackChanges="true" />
+		</panel>
+	</panel>
+</ui>

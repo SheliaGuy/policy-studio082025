@@ -1,0 +1,76 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AuthZUserFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.java.io);
+importPackage(Packages.java.util);
+importPackage(Packages.javax.xml.parsers);
+importPackage(Packages.org.w3c.dom);
+
+var cache;
+
+function migrate(es, passphrase, e) {
+    if (null == cache) {
+        cache = new HashMap();
+    }
+    
+    var groupName = e.getStringValue("group");
+    var shkf = new ShorthandKeyFinder(es);
+    var groupEntity = shkf.getEntity("/[UserStore]/[Group]name=" + shkf.escapeFieldValue(groupName));
+    if (groupEntity != null) {
+        cache.put(e.getPK(), PortableESPK.toPortableKey(es, groupEntity.getPK()));
+    } else {
+        cache.put(e.getPK(), EntityStore.ES_NULL_PK);
+    }
+}
+
+function postEntityMigration(es, type) {
+    // Update the type to ^Group
+    var bosType = new ByteArrayOutputStream();
+    type.write(bosType);
+    var bis = new ByteArrayInputStream(bosType.toByteArray());
+    var b = type.getBuilder();
+    var doc = b.parse(bis);
+    var l = doc.getDocumentElement().getElementsByTagName("field");
+    var i = 0;
+
+    for (i=0; i<l.getLength(); i++) {
+        elem = l.item(i);
+        if (elem.getAttribute("name").equals("group")) {
+            elem.setAttribute("type", "^Group");
+            break;
+        }
+    }
+  
+    var bos = new ByteArrayOutputStream();
+    EntityTypeImpl.write(bos, null, doc);
+    es.updateType(new ByteArrayInputStream(bos.toByteArray()));
+    
+    // Next, update the reference value
+    if (cache != null) {
+      var espks = cache.keySet();
+      var it = espks.iterator();
+      while (it.hasNext()) {
+          var pk = it.next();
+          var e = es.getEntity(pk);
+          e.setReferenceField("group", cache.get(pk));
+          es.updateEntity(e);
+      }
+          
+      cache.clear();
+  }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

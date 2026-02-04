@@ -1,0 +1,41 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SystemSettings">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating SystemSettings from version 14 to version 15");
+    
+    fieldName = "maxInputLen";
+    fieldType = type.getFieldType(fieldName);
+    if (fieldType != null) {
+    	Trace.always("Change type of '" + fieldName + "' from integer to long");
+    	UpgradeUtils.updateField(es, type, fieldName, "long", fieldType.getCardinality().toString(), fieldType.getDefault());
+    }
+    fieldName = "maxOutputLen";
+    fieldType = type.getFieldType(fieldName);
+    if (fieldType != null) {
+    	Trace.always("Change type of '" + fieldName + "' from integer to long");
+    	UpgradeUtils.updateField(es, type, fieldName, "long", fieldType.getCardinality().toString(), fieldType.getDefault());
+    }
+}
+                        
+function migrate(es, passphrase, e, destStore) {        
+}
+
+function postEntityMigration(es, type) {
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

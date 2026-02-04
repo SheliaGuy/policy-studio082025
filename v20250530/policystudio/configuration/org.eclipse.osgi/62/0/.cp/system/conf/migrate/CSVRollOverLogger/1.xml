@@ -1,0 +1,8 @@
+<!-- test -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <convert stylesheet="${basedir}/resources/RemoveCSVRollOverLogger.xsl"/>
+    </upgradeEntityStore>
+  </target>
+</project>

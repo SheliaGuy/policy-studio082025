@@ -1,0 +1,34 @@
+{
+    "storeId" : "PortalApiQuotaConstraintStore",
+    "typeId" : "PortalApiQuotaConstraint",
+    "objects" : [{
+            "ID" : "c96663c7-9522-40b9-be44-789a3f66ebdb",
+            "className" : "com.vordel.dwe.http.api.quota.constraint.FixedPeriodConstraint",
+            "properties" : {
+                "startTime" : "1360040400000",
+                "endTime" : "1391576400000"
+            }
+        }, {
+            "ID" : "e1e46007-689a-429a-946c-7afb44cbc886",
+            "className" : "com.vordel.dwe.http.api.quota.constraint.FixedPeriodConstraint",
+            "properties" : {
+                "startTime" : "1360040400000",
+                "endTime" : "1391576400000"
+            }
+        }, {
+            "ID" : "c30de73f-265c-4263-b34e-dc20a9ba22c5",
+            "className" : "com.vordel.dwe.http.api.quota.constraint.FixedPeriodConstraint",
+            "properties" : {
+                "startTime" : "1360040400000",
+                "endTime" : "1391576400000"
+            }
+        }, {
+            "ID" : "fe667aff-e489-446b-95ca-db3fce5039aa",
+            "className" : "com.vordel.dwe.http.api.quota.constraint.FixedPeriodConstraint",
+            "properties" : {
+                "startTime" : "1360040400000",
+                "endTime" : "1391576400000"
+            }
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+
+    <entityType name="JMSFilter" extends="Filter">
+        <constant name="_version" type="integer" value="9"/>
+        <constant name="class" type="string" value="com.vordel.circuit.jms.JMSFilter"/>
+        <componentType name="Property"/>
+        <field name="connection" type="^JMSService" cardinality="1"/>
+/>
+        <field name="requestDestination" type="string" cardinality="1"/>
+        <field name="replyTo" type="string" cardinality="1"/>
+        <field name="blockForResponse" type="boolean" cardinality="1" default="false"/>
+        <field name="responseType" type="integer" cardinality="1" default="2"/>
+        <field name="deliveryMode" type="integer" cardinality="1" default="0"/>
+        <field name="responseMessageSelector" type="string" cardinality="1"/>
+        <field name="priorityLevel" type="integer" cardinality="1" default="4"/>
+        <field name="timeToLiveMs" type="integer" cardinality="1" default="0"/>
+        <field name="messageType" type="integer" cardinality="1" default="5"/>
+        <field name="attributeName" type="string" cardinality="1"/>
+        <field name="msgId" type="string" cardinality="1" default="${id}"/>
+        <field name="correlationId" type="string" cardinality="1"/>
+        <field name="singleSession" type="boolean" cardinality="1" default="false"/>
+        <!-- inteception hook so some customization of JMS request can take place-->
+        <field name="postMessageCreationCircuit" type="@FilterCircuit" cardinality="?"/>
+
+		<!-- new default value -->
+        <field name="responseTimeoutMs" type="integer" cardinality="1" default="10000"/>
+		<!-- new field: requestDestinationType: QUEUE, TOPIC, JNDI_LOOKUP -->
+        <field name="requestDestinationType" type="string" cardinality="1" default="QUEUE"/>
+
+    </entityType>
+
+</entityStoreData>
+        ]]>
+  </esImport>
+  <migrateEntities>
+    <targetEntity type="JMSFilter">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.lang);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating JMSFilter entities from version 8 to version 9");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating JMSFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    e.setStringField("requestDestinationType", "JNDI_LOOKUP");
+    try {
+        if (e.getIntegerValue("responseTimeoutMs") == 0) {
+            e.setIntegerField("responseTimeoutMs", 20000);
+        }
+    } catch (err) {
+        //this err can happen if a selector field has been used for timeout
+        //responseTimeoutMs will be resolved at runtime
+    }
+    es.updateEntity(e);
+    TraceEntity.trace(e, Trace.TRACE_DEBUG);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

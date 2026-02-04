@@ -1,0 +1,71 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    <migrateEntities>
+    <targetEntity type="MimeType">
+      <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.text);
+
+var icoMimeTypeFound = false;
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating MimeType from version 4 to version 5 to add support fo extensions '.ico' and '.config'");
+}
+
+function migrate(es, passphrase, e) {
+  var mimeType = e.getStringValue("mimeType");
+  if (mimeType.equals("application/javascript")) {
+    var extensions = e.getField("extension").getValueList();
+    var configValue = new Value(".config");
+    if (extensions != null && ! extensions.contains(configValue)) {
+      Trace.always("MimeType entity 'applications/javascript' modified: added extension '.config'.");
+      extensions.add(configValue);
+      var arr = java.lang.reflect.Array.newInstance(com.vordel.es.Value, 0);
+      e.setField("extension", extensions.toArray(arr));
+      es.updateEntity(e);
+      TraceEntity.trace(es.getEntity(e.getPK()), Trace.TRACE_DEBUG);
+    }
+  } else if (mimeType.equals("image/x-icon")) {
+    icoMimeTypeFound = true;
+    var extensions = e.getField("extension").getValueList();
+    var icoValue = new Value(".ico");
+    if (extensions != null && ! extensions.contains(icoValue)) {
+      Trace.always("MimeType entity 'image/x-icon' modified: added extension '.ico'.");
+      extensions.add(icoValue);
+      var arr = java.lang.reflect.Array.newInstance(com.vordel.es.Value, 0);
+      e.setField("extension", extensions.toArray(arr));
+      es.updateEntity(e);
+      TraceEntity.trace(es.getEntity(e.getPK()), Trace.TRACE_DEBUG);
+    }
+  }
+}
+
+function postEntityMigration(es, type) {
+  if (! icoMimeTypeFound) {
+    var shkf = new ShorthandKeyFinder(es);
+    var grp = shkf.getEntity("/[MimeTypeGroup]");
+    if (grp != null) {
+        Trace.info("Adding MimeType 'image/x-icon' for extension '.ico'.");
+        var icoEntity = EntityStoreDelegate.createDefaultedEntity(es, "MimeType");
+        icoEntity.setStringField("mimeType", "image/x-icon");
+        icoEntity.setStringField("extension", ".ico");
+
+        es.addEntity(grp.getPK(), icoEntity);
+    }
+  }
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

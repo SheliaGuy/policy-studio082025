@@ -1,0 +1,30 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="ConnectionFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e, destStore) {
+    // Add upgrade warnings for the Upgrade Analysis Tool
+    var currentCiphers = e.getStringValue("ciphers");
+    var newDefaultCiphers = destStore.getTypeForName("ConnectionFilter").getFieldType("ciphers").getDefault();
+    if (currentCiphers != newDefaultCiphers &&
+        (currentCiphers.equals("FIPS:!SSLv3:!aNULL") || currentCiphers.equals("DEFAULT"))) {
+        // The new default is FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA, but this may change in the future
+        Trace.always("@UPGRADE(@LABEL(Default SSL Ciphers.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL settings to have the recommended Advanced SSL Ciphers setting of '" + newDefaultCiphers + "'.)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

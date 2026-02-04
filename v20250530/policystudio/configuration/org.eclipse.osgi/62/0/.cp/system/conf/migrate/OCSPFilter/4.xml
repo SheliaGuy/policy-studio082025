@@ -1,0 +1,70 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <esImport>
+                <![CDATA[
+<entityStoreData>
+    <entityType name="OCSPFilter" extends="HTTPClientFilter">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.circuit.cert.ocsp.OCSPFilter"/>
+        <field name="certMessageAttribute" type="string" cardinality="1" default="${certificate}"/>
+        <field name="signingKey" type="^Certificate" cardinality="?"/>
+        <field name="validateResponse" type="boolean" cardinality="1" default="1" />
+        <field name="validateResponseCertificate" type="^Certificate" cardinality="?"/>
+        <field name="useNonce" type="boolean" cardinality="1" default="false" />
+        <field name="cacheToUse" type="^Cache" cardinality="?"  default="-1" />
+        <field name="recordOutboundTxns" type="boolean" cardinality="1" default="false" />
+        <field name="validateWithResponse" type="boolean" cardinality="1" default="true" />
+        <field name="validateWithCert" type="boolean" cardinality="1" default="false" />
+        <field name="validateWithReqCert" type="boolean" cardinality="1" default="true" />
+        <field name="clockSkew" type="string" cardinality="1" default="300" />
+        <field name="clockSkew" type="long" cardinality="1" default="3000" />
+        <field name="validUntilExpiration" type="boolean" cardinality="1" default="true" />
+        <field name="validUntil" type="long" cardinality="?" />
+        <field name="validUntilUnits" type="string" cardinality="?" default="days" />
+        <field name="validFor" type="long" cardinality="1" default="6" />
+        <field name="validForUnits" type="string" cardinality="1" default="hours" />
+    </entityType>
+</entityStoreData>
+                ]]>
+            </esImport>
+            <migrateEntities>
+                <targetEntity type="OCSPFilter">
+                    <script>
+                        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+importPackage(Packages.java.lang);
+
+function preEntityMigration(es, type, destStore) {
+    Trace.always("Migrating " + type.getName() + " from version 3 to version 4");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating OCSPFilter '@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ")'");
+
+    Trace.info("Updating clockSkew from seconds to ms");
+    var clockSkewStr = e.getStringValue("clockSkew");
+    try {
+        var clockSkew = Long.parseUnsignedLong(clockSkewStr) * 1000;
+        e.setLongField("clockSkew", clockSkew);
+        es.updateEntity(e);
+    }
+    catch (error) {
+        Trace.always("Make sure " + clockSkewStr + " is in ms");
+    }
+
+    Trace.always("OCSPFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+}
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

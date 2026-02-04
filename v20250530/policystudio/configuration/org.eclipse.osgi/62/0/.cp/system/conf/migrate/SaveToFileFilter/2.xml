@@ -1,0 +1,46 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+	<entityType name="SaveToFileFilter" extends="Filter">
+		<constant name="_version" type="integer" value="2" />
+		<constant name="class" type="string"
+			value="com.vordel.circuit.file.SaveToFileFilter" />
+		<field name="fileName" type="string" cardinality="1" default="${id}.out" />
+		<field name="directory" type="string" cardinality="1"
+			default="${environment.VINSTDIR}/message-archive" />
+		<field name="maxFileSize" type="integer" cardinality="1"
+			default="1000" />
+		<field name="maxNumberFiles" type="integer" cardinality="1"
+			default="500" />
+		<field name="includeHeaders" type="boolean" cardinality="1"
+			default="0" />
+		<field name="includeRequestLine" type="boolean" cardinality="1"
+			default="0" />
+	</entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="SaveToFileFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var dir = e.getStringValue("directory");
+    
+    if (null != dir && dir.indexOf("${VINSTDIR}") != -1) {
+	e.setStringField("directory", dir.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+        es.updateEntity(e);           
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

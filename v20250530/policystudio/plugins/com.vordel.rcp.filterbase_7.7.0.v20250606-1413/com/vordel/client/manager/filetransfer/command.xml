@@ -1,0 +1,14 @@
+<panel columns="2" span="2">
+
+	<NameAttribute />
+
+	<ComboAttribute field="type" label="COMMAND_TYPE"
+		contentSource="com.vordel.client.manager.filetransfer.ServiceType.COMMAND_TYPES"
+		includeBlank="false" required="true" readOnly="true" />
+
+	<TextAttribute field="description" label="COMMAND_DESCRIPTION"
+		required="true" />
+	
+    <ButtonAttribute field="enabled" label="COMMAND_ENABLED" required="true" />
+    
+</panel>

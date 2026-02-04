@@ -1,0 +1,22 @@
+---
+type: SSLInterface
+fields:
+  serverCert: /Environment Configuration/Certificate Store/CN=Change this for production
+  caCert: []
+  ciphers: FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA:!SHA1:!SHA256:!SHA384
+  ssloptions:
+  - nosslv3
+  - nosslv2
+  resolveSubjectCNtoNetAddr: false
+  name: API Portal Port
+  port: ${env.PORT.APIPORTAL}
+  opsSettingsUsage: PORT
+  recordInboundTxns: false
+  recordOutboundTxns: false
+  recordCircuitPath: false
+  recordTrace: false
+  recordSent: false
+  recordReceived: false
+  outputEncodings:
+  - deflate
+  - gzip

@@ -1,0 +1,49 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="JWTVerifyFilter">
+            <script>
+                <![CDATA[
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.es.util);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.es.xes);
+    importPackage(Packages.com.vordel.trace);
+                    
+    function preEntityMigration(es, type) {
+        Trace.always("Migrating JWTVerifyFilter from version 6 to version 7");
+        var type = UpgradeUtils.addFieldType(es, type, "keyDiscoverySelection", "integer", "1", "0");
+        type = UpgradeUtils.addFieldType(es, type, "useSharedKey", "boolean", "1", "true");
+        Trace.always("Added fields 'keyDiscoverySelection' and 'useSharedKey' to type " + type.getName());
+    }
+    
+    function updateEntityIntegerField(es, e, field, fieldValue) {
+        try {
+            Trace.info("Set field '"+ field + "' to '" + fieldValue.toString() + "' for existing filters");
+            e.setIntegerField(field, fieldValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to migrate JWTVerifyFilter: " + err);
+        }
+    }
+    
+    function migrate(es, passphrase, e) {
+        var sharedKeySelection = e.getIntegerValue("sharedKeySelection");
+        if (sharedKeySelection == 0) {
+            Trace.info("Setting field 'useSharedKey' to 'false' for filter with Shared secret as 'None'");
+            e.setBooleanField("useSharedKey", false);
+        }
+        updateEntityIntegerField(es, e, "keyDiscoverySelection", 1);
+    }
+    
+    function postEntityMigration(es, type) {
+        Trace.always("JWTVerifyFilter migrated");
+    }
+         ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

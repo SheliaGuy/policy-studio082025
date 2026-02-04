@@ -1,0 +1,61 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="APIBroker">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating APIBroker from version 6 to version 7");
+    Trace.always("Adding 'Markdown File' and 'Description Location' fields");
+        
+    // Update the type to add the new fields
+    var newType = UpgradeUtils.addFieldType(es, type, "markdownFile", "string", "1", "");
+    UpgradeUtils.addFieldType(es, newType, "descriptionLocation", "string", "1", "INTERNAL");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + getAnnotationName(e) + "))\'");
+    var description = e.getStringValue("description");
+    var MD_PREFIX = "markdown:///";
+        
+    if (description != null) {
+        var isMarkdown = description.startsWith("markdown:///");
+        e.setStringField("descriptionLocation", isMarkdown ? "MARKDOWN_FILE" : "INTERNAL");
+        e.setStringField("markdownFile", isMarkdown ? description.substring(MD_PREFIX.length) : "");
+        e.setStringField("description", isMarkdown ? "" : description);
+
+	Trace.always("Field 'descriptionLocation' being set to " + (isMarkdown ? "MARKDOWN_FILE" : "INTERNAL"));
+	Trace.always("Field 'markdownFile' being set to " + (isMarkdown ? description.substring(MD_PREFIX.length) : ""));
+	Trace.always("Field 'description' being set to " + (isMarkdown ? "" : description));
+        es.updateEntity(e);
+    }
+	
+    Trace.always("'" + getAnnotationName(e) + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+}
+
+function getTypeName(e) {
+    var typeName = e.getType().getName();
+    if (typeName.equals("APIBroker"))
+    	return "REST API";
+    return "";
+}
+
+function getAnnotationName(e) {
+    return getTypeName(e) + ": " + e.getStringValue("httpMethod") + " " + e.getStringValue("uriprefix");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

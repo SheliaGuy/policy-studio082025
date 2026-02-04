@@ -1,0 +1,31 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="ExtractRESTAttributesFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating ExtractRESTAttributesFilter from version 1 to version 2");
+       UpgradeUtils.addFieldType(es, type, "decode", "boolean", "1", "0");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) { 
+       Trace.info("Setting decode to 1 for existing filters");  
+       e.setBooleanField("decode", true);
+       es.updateEntity(e);    
+   }
+   
+   function postEntityMigration(es, type) {
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+   </target>
+</project>

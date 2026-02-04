@@ -1,0 +1,15 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+          <!-- Step 1 - Copy any referred XPaths in group and delete ones not referred to -->
+		  <migrateEntities>
+		      <targetEntity
+		            type="XPathEncryptionGroup"
+		            migrator="com.vordel.upgrade.es.fivezero.XPathGroupMigrator"/>
+		  </migrateEntities>
+		  
+          <!-- Step 2 - Remove the group type -->
+		  <convert stylesheet="${basedir}/resources/RemoveXPathEncryptionGroup.xsl"/>	  
+    </upgradeEntityStore> 
+  </target>
+</project>

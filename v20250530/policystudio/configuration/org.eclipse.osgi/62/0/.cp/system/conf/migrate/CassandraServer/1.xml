@@ -1,0 +1,45 @@
+<project default="default">
+  <!-- Renaming 'Host' and 'Port' fields to 'host' and 'port' -->
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+	<entityType name="CassandraServer" extends="Entity">
+        <constant name="_version" type="integer" value="1"/>
+		<field name="host" type="string" isKey="true" cardinality="1" default="localhost"/>
+		<field name="port" type="integer" isKey="true" cardinality="1" default="9160"/>
+		<field name="Host" type="string" cardinality="?" default="localhost"/>
+		<field name="Port" type="integer" cardinality="?" default="9160"/>
+	</entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="CassandraServer">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.debug("Migrating CassandraServer entities to version 1");
+}
+
+function migrate(es, passphrase, e) {
+    e.setStringField("host", e.getStringValue("Host"));
+    e.setStringField("port", e.getStringValue("Port"));
+    e.removeField("Host");
+    e.removeField("Port");
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension-point id="conversionFilter" name="%extension-point.name" schema="schema/conversionFilter.exsd"/>
+   <extension-point id="mappingExtentions" name="%extension-point.name.0" schema="schema/mappingExtentions.exsd"/>
+   <extension-point id="editorPart" name="editorPart" schema="schema/editorPart.exsd"/>
+     <extension point="org.eclipse.ui.editors">
+      <editor id="de.axway.bom.mapping.ui.abstractEditor"
+      		  name="%editor.abstractMapping"
+              extensions="acd"
+              icon="icons/obj16/acd_obj.gif"
+              default="true"
+              class="com.axway.ms.mapping.ui.editors.MappingEditor"
+              contributorClass="com.axway.ms.mapping.ui.editors.MappingEditorContributor">
+      </editor>
+   </extension>
+     <extension
+         point="org.eclipse.core.runtime.preferences">
+      <initializer class="com.axway.ms.mapping.ui.preferences.MappingPreferenceInitializer"/>
+   </extension>
+     <extension
+           point="com.axway.ms.mapping.ui.conversionFilter">
+        <filter
+              id="de.axway.bom.mapping.ui.filter.commented"
+              class="com.axway.ms.mapping.ui.editors.parts.filters.CommentedFilter"
+              user="true"/>
+        <filter
+              id="de.axway.bom.mapping.ui.filter.selection"
+              class="com.axway.ms.mapping.ui.editors.parts.filters.SelectionFilter"
+              user="true"/>
+        <filter
+              id="de.axway.bom.mapping.ui.filter.selectionWithChildren"
+              class="com.axway.ms.mapping.ui.editors.parts.filters.SelectionChildFilter"
+              user="true"/>
+        <filter
+              id="de.axway.bom.mapping.ui.filter.no"
+              class="com.axway.ms.mapping.ui.editors.parts.filters.NonFilter"
+              user="false"/>
+     </extension>
+   <extension point="org.eclipse.ui.bindings">
+	  <!--  win32:  M1=CTRL,    M2=SHIFT, M3=ALT, M4=-
+            carbon: M1=COMMAND, M2=SHIFT, M3=ALT, M4=CTRL -->
+     <key
+        commandId="de.axway.mapping.ui.insert"
+        schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+        sequence="M1+M2+I"/>
+	 <key
+        commandId="de.axway.mapping.ui.append"
+        schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+        sequence="M1+M2+A"/>
+	<key
+       commandId="de.axway.mapping.ui.createConversion"
+       schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+       sequence="M1+M2+N"/>
+   </extension>
+   <extension
+         point="org.eclipse.ui.commands">
+		<command
+			name="%command.name"
+			description="%action.insert.name"
+			categoryId="org.eclipse.ui.category.edit"
+			id="de.axway.mapping.ui.insert">
+      	</command>
+      	<command
+			name="%command.name.0"
+			description="%action.append.name"
+			categoryId="org.eclipse.ui.category.edit"
+			id="de.axway.mapping.ui.append">
+      	</command>
+      	<command
+			name="%command.name.1"
+			description="%action.createConversion.name"
+			categoryId="org.eclipse.ui.category.edit"
+			id="de.axway.mapping.ui.createConversion">
+      	</command>
+	</extension>
+    <extension
+         point="com.axway.ms.mapping.ui.mappingExtentions">
+      <editor editorId="de.axway.bom.mapping.ui.abstractEditor">
+         <variable class="com.axway.ms.mapping.ui.wizards.variable.VariableWizard"/>
+         <paletteDrawer class="com.axway.ms.mapping.ui.editors.palette.MappingPatternPaletteDrawer"/>
+      </editor>
+   </extension>
+   <extension
+          point="org.eclipse.core.contenttype.contentTypes">
+       <content-type
+             base-type="org.eclipse.core.runtime.xml"
+             default-charset="UTF-8"
+             file-extensions="acd"
+             id="de.axway.bom.mapping.ui.content-type1"
+             name="%content-type.name"
+             priority="high">
+          <describer class="org.eclipse.core.internal.content.XMLContentDescriber"/>
+       </content-type>
+   </extension>
+ 
+    <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertyContributor">
+      <propertyContributor
+            contributorId="de.axway.bom.mapping.ui.abstractEditor"
+            labelProvider="com.axway.ms.mapping.ui.views.properties.ElementLabelProvider"
+            typeMapper="com.axway.ms.mapping.ui.views.properties.ElementTypeMapper">
+         <propertyCategory category="element"/>
+         <propertyCategory category="conversion"/>
+      </propertyContributor>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertyTabs">
+      <propertyTabs contributorId="de.axway.bom.mapping.ui.abstractEditor">
+         <propertyTab
+               id="mapping.tab.general"
+               category="element"
+               label="%lbl.tabbed.general">
+         </propertyTab>
+         <propertyTab
+               id="mapping.tab.conversion"
+               category="conversion"
+               label="%lbl.tabbed.conversion"
+               afterTab="mapping.tab.general">
+         </propertyTab>
+         <propertyTab
+               id="mapping.tab.element"
+               category="element"
+               label="%lbl.tabbed.element"
+               afterTab="mapping.tab.general">
+         </propertyTab>
+		 <propertyTab
+               id="mapping.tab.variable"
+               category="element"
+               label="%lbl.tabbed.variable"
+               afterTab="mapping.tab.general">
+         </propertyTab>
+      </propertyTabs>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertySections">
+      <propertySections
+            contributorId="de.axway.bom.mapping.ui.abstractEditor">
+          <propertySection
+               id="mapping.section.general"
+               tab="mapping.tab.general"
+               class="com.axway.ms.mapping.ui.views.properties.GeneralSection">
+            <input
+                  type="java.lang.Object">
+            </input>
+         </propertySection>
+         <propertySection
+               id="mapping.section.conversion"
+               tab="mapping.tab.conversion"
+               class="com.axway.ms.mapping.ui.views.properties.ConversionSection">
+            <input
+                  type="com.axway.ms.core.model.interfaces.IConversion">
+            </input>
+         </propertySection>  
+         <propertySection
+               id="mapping.section.element"
+               tab="mapping.tab.element"
+               class="com.axway.ms.mapping.ui.views.properties.ItemSection">
+            <input
+                  type="com.axway.ms.core.model.interfaces.IElement">
+            </input>
+         </propertySection>
+         <propertySection
+               id="mapping.section.variable"
+               tab="mapping.tab.variable"
+               class="com.axway.ms.mapping.ui.views.properties.VariableSection">
+            <input
+                  type="com.axway.ms.core.model.interfaces.IVariable">
+            </input>
+         </propertySection>
+      </propertySections>
+   </extension>
+</plugin>

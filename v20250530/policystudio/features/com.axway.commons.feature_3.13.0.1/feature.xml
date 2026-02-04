@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.commons.feature"
+      label="Commons Feature"
+      version="3.13.0.1"
+      provider-name="Axway">
+
+   <includes
+         id="com.axway.logging.feature"
+         version="3.13.0.1"/>
+
+   <plugin
+         id="com.axway.commons.ui"
+         download-size="377"
+         install-size="699"
+         version="3.13.0.1"
+         unpack="false"/>
+
+   <plugin
+         id="com.axway.ms.json.core"
+         download-size="5607"
+         install-size="6377"
+         version="3.13.0.1"/>
+
+   <plugin
+         id="nu.xom"
+         download-size="272"
+         install-size="318"
+         version="3.6.0.5"
+         unpack="false"/>
+
+   <plugin
+         id="com.axway.commons.core"
+         download-size="755"
+         install-size="803"
+         version="3.13.0.1"/>
+
+   <plugin
+         id="org.eclipse.jdt.annotation"
+         download-size="14"
+         install-size="21"
+         version="1.0.1.v20130111-135246"
+         unpack="false"/>
+
+</feature>

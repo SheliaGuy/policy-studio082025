@@ -1,0 +1,11 @@
+<ui>
+	<panel columns="2">
+    <NameAttribute />
+    <group label="RS_STATUS_LABEL" columns="2" span="2" fill="false">
+			<RadioGroupAttribute field="responseStatus" required="true">
+			  <choice value="2" label="RS_VAL_PASS"/>
+			  <choice value="3" label="RS_VAL_FAIL" />
+			</RadioGroupAttribute>
+    </group>
+	</panel>
+</ui>

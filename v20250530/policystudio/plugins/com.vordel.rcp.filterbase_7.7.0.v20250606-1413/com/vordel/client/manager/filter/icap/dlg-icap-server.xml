@@ -1,0 +1,72 @@
+<panel columns="2">
+  <NameAttribute/>
+
+    <tabFolder span="2">
+      <tab label="ICAP_SERVER_LABEL">
+        <panel columns="2">
+          <group label="ICAP_SERVER_LABEL" span="2" columns="2" fill="false" margin="0,0,0,7">
+            <TextAttribute field="icapHost" label="ICAP_HOST_LABEL" required="true" />
+            <NumberAttribute field="icapPort" label="ICAP_PORT_LABEL" required="true" min="1" max="65535" />
+          </group>
+
+          <group label="ICAP_SERVICES_LABEL" span="2" columns="2" fill="false" margin="0,0,0,7">
+            <TextAttribute field="icapRequestService" label="ICAP_REQUEST_SERVICE_LABEL" required="true" />
+            <TextAttribute field="icapResponseService" label="ICAP_RESPONSE_SERVICE_LABEL" required="true" />
+            <TextAttribute field="icapOptionsService" label="ICAP_OPTIONS_SERVICE_LABEL" required="true" />
+          </group>
+        </panel>
+      </tab>
+
+      <tab label="ICAP_SECURITY_LABEL">
+        <panel columns="2">
+          <label label="ICAP_SSL_MESSAGE_LABEL"/>
+          <tabFolder span="2">
+            <tab label="ICAP_SECURITY_TRUSTED_CERTIFICATES_LABEL">
+              <panel>
+                <CertTreeAttribute label="CA_CERTS_LABEL" field="caCerts" required="false" tableHeight="300" />
+              </panel>
+            </tab>
+
+            <tab label="ICAP_SECURITY_CLIENT_SSL_AUTH_LABEL">
+              <panel>
+                <CertTreeAttribute label="SSL_CERTIFICATES_LABEL" field="sslUsers" required="false" multiSelect="false" keysOnly="true" tableHeight="300" />
+              </panel>
+            </tab>
+
+            <tab label="ICAP_SECURITY_ADVANCED_LABEL">
+              <panel>
+                <group label="ADVANCED_SETTINGS_GROUP_NAME" columns="2" fill="false">
+                  <TextAttribute field="ciphers" label="CIPHER_LABEL" />
+                </group>
+              </panel>
+            </tab>
+          </tabFolder>
+        </panel>
+      </tab>
+
+      <tab label="ICAP_ADVANCED_LABEL">
+        <panel columns="2">
+          <group label="ICAP_ADVANCED_SETTINGS_LABEL" span="2" fill="false">
+            <group label="ICAP_MODE_LABEL" span="2" fill="false">
+              <RadioGroupAttribute field="icapMode" columns="2">
+                <choice value="REQMOD" label="ICAP_REQMOD_LABEL"/>
+                <choice value="RESPMOD" label="ICAP_RESPMOD_LABEL" />
+              </RadioGroupAttribute>
+              <panel span="2">
+                <panel span="2" margin="0,20,0,0">
+                    <label label="ICAP_HEADERS_LABEL"/>
+                </panel>
+                <TablePage type="Property"
+                           dialogClass="com.vordel.client.manager.filter.icap.ICAPHeaderDialog"
+                           columnProperties="name,value" sortColumns="name,value"
+                           columnResources="ICAP_HEADER_NAME_COLUMN,ICAP_HEADER_VALUE_COLUMN" columnWidths="300,150"
+                           deleteText="ICAP_DELETE_SELECTED_HEADER_CONFIRM"
+                           dialog.setFlavor="icap_header_dialog.xml"/>
+              </panel>
+            </group>
+          </group>
+        </panel>
+      </tab>
+
+    </tabFolder>
+</panel>

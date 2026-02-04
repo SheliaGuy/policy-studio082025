@@ -1,0 +1,25 @@
+<project default="default">
+    <target name="default">
+       <upgradeEntityStore>
+         <migrateEntities>
+           <targetEntity type="AmaModule">
+             <script>
+               <![CDATA[
+                 importPackage(Packages.com.vordel.trace);
+                 importPackage(Packages.com.vordel.es);
+                 importPackage(Packages.com.vordel.es.xes);
+            
+                 function migrate(es, passphrase, e) {
+                     var jmsEnabled = e.getBooleanValue("enabled");
+                     if(jmsEnabled == true){
+                     	Trace.always("@UPGRADE(@LABEL(ActiveMQ path update)@TYPE(ACTIVEMQ_CHECK_PATH),@SEVERITY(WARNING),@DESC(If ActiveMQ shared directory is a path shared by an old version of the API Gateway, please update it to a new directory)@ESPK(" + 
+                         	PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                     }	
+                 }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+    </target>
+</project>

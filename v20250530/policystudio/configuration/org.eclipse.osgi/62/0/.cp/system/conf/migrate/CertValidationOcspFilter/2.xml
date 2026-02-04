@@ -1,0 +1,407 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+
+    <!-- Include new type info for old es data that does not have this information 
+         - used when config is imported using Policy Studio
+    -->
+
+    <esImport>
+        <![CDATA[
+
+<entityStoreData>
+    <entityType name="LoadableModule" extends="RootChild" abstract="true">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field name="classloader" type="^ClassLoader" cardinality="?"/>
+    </entityType>
+
+	<entityType abstract="true" extends="LoadableModule" name="NamedLoadableModule">
+		<field cardinality="1" isKey="true" name="name" type="string"/>
+	</entityType>
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedLoadableModule" name="ProxyServerGroup">
+        <constant name="_version" type="integer" value="1"/>
+        <constant name="class" type="string" value="com.vordel.circuit.proxy.ProxyServerGroup"/>
+        <constant name="loadorder" type="integer" value="500"/>
+
+        <componentType cardinality="*" name="ProxyServer"/>
+    </entityType>
+
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="ProxyServer">
+        <constant name="_version" type="integer" value="1"/>
+
+        <field cardinality="1" isKey="true" name="name" type="string"/>
+        <field cardinality="1" name="host" type="string"/>
+        <field cardinality="1" name="port" type="string"/>
+        <field cardinality="?" name="username" type="string"/>
+        <field cardinality="?" name="password" type="encrypted"/>
+        <field cardinality="1" default="HTTP" name="scheme" type="string"/>
+    </entityType>
+
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="SaveToFileFilter">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.circuit.file.SaveToFileFilter"/>
+        <field cardinality="1" default="${id}.out" name="fileName" type="string"/>
+        <field cardinality="1" default="${environment.VINSTDIR}/message-archive" name="directory" type="string"/>
+        <field cardinality="1" default="1000" name="maxFileSize" type="integer"/>
+        <field cardinality="1" default="500" name="maxNumberFiles" type="integer"/>
+        <field cardinality="1" default="0" name="includeHeaders" type="boolean"/>
+        <field cardinality="1" default="0" name="includeRequestLine" type="boolean"/>
+    </entityType>
+
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="ConnectionFilter">
+        <constant name="_version" type="integer" value="15"/>
+        <constant name="class" type="string" value="com.vordel.circuit.net.ConnectionFilter"/>
+        <componentType cardinality="1" name="SaveToFileFilter"/>
+        <field cardinality="?" name="profile" type="^NamedAuthnProfile"/>
+
+        <!-- SSL Specific -->
+        <field cardinality="*" name="caCerts" type="^Certificate"/>
+        <field cardinality="*" name="sslUsers" type="^Certificate"/>
+        <field cardinality="1" default="true" name="useRootCerts" type="boolean"/>
+        <field default="DEFAULT" name="ciphers" type="string"/> <!-- See OpenSSL "ciphers" manpage -->
+
+        <field cardinality="?" default="0" name="sendProxyMode" type="boolean"/>	
+        <field cardinality="?" default="0" name="forwardClientHostHeader" type="boolean"/>
+
+
+        <field cardinality="1" default="false" name="transparentProxy" type="boolean"/>
+        <field cardinality="1" default="false" name="sendReceivedContentHeaders" type="boolean"/>
+        <field cardinality="1" default="true" name="handleRedirects" type="boolean"/>
+        <field cardinality="1" default="false" name="performRetries" type="boolean"/>
+        <field cardinality="*" name="retryHTTPRanges" type="@HTTPStatusClass"/>
+        <field cardinality="1" default="5" name="retryCount" type="string"/>
+        <field cardinality="1" default="500" name="retryLatency" type="string"/>
+        <field cardinality="1" default="false" name="slaBreachAsFailure" type="boolean"/>
+        <field cardinality="1" default="false" name="saveTransactionOnFailure" type="boolean"/>
+        <field cardinality="1" default="false" name="runPolicyOnConnectionFailure" type="boolean"/>
+        <field cardinality="?" name="connectionFailurePolicy" type="@FilterCircuit"/>
+        <field cardinality="?" name="proxyServer" type="^ProxyServer"/>
+        <field cardinality="?" default="0" name="stickyness" type="integer"/>
+        <field cardinality="?" default="unnamed" name="stickyCookieName" type="string"/>
+        <field cardinality="?" default="600000" name="stickyCookieExpiry" type="long"/>
+        <field cardinality="?" default="" name="stickyCookiePath" type="string"/>
+        <field cardinality="?" default="" name="stickyCookieDomain" type="string"/>
+    </entityType>
+
+	<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" name="ConnectToURLFilter" extends="ConnectionFilter">
+        <constant name="_version" type="integer" value="3"/>
+		<constant name="class" type="string" value="com.vordel.circuit.net.ConnectToURLFilter"/>
+		<field name="url" type="string" cardinality="1" default="${http.request.uri}"/>	
+		<field name="method" type="string" cardinality="1" default='${http.request.verb}'/>	
+		<field name="body" type="string" cardinality="1" default='${content.body}'/>	
+		<field name="protoHeaders" type="string" cardinality="1" default='${http.headers}'/>	
+		<field name="qsParams" type="string" cardinality="1" default=""/> 	
+	</entityType>
+
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Filter" name="HTTPClientFilter">
+        <constant name="_version" type="integer" value="2"/>
+        <!-- The following filters are used implicitly, e.g. configured thru this filter -->
+        <componentType cardinality="1" name="ConnectionFilter"/> <!-- Routing -->
+
+        <field cardinality="1" default="true" name="storeAndRestoreMessage" type="boolean"/>
+
+        <!-- Routing -->
+        <!-- 'direct' options -->
+        <field default="direct" name="routingMode" type="string"/> <!-- 'direct' or 'delegate' -->
+        <field cardinality="?" name="specifiedURL" type="string"/>
+        <!-- Also uses component 'ConnectionFilter' to customize connection -->
+        <!-- 'delegate' options -->
+        <field cardinality="1" name="routingCircuit" type="@FilterCircuit"/>
+
+        <!-- Interception Hooks -->
+        <!-- Common Hooks -->
+        <field cardinality="1" name="preMessageCreationCircuit" type="@FilterCircuit"/>
+        <field cardinality="1" name="postMessageCreationCircuit" type="@FilterCircuit"/>
+        <field cardinality="1" name="postRoutingCircuit" type="@FilterCircuit"/>
+    </entityType>
+
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="HTTPClientFilter" name="OCSPFilter">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.circuit.cert.ocsp.OCSPFilter"/>
+        <field name="certMessageAttribute" type="string" cardinality="1" default="${certificate}"/>
+        <field name="signingKey" type="^Certificate" cardinality="?"/>
+        <field name="validateResponse" type="boolean" cardinality="1" default="false" />	
+        <field name="validateResponseCertificate" type="^Certificate" cardinality="?"/>	
+        <field name="useNonce" type="boolean" cardinality="1" default="false" />   
+        <field name="cacheToUse" type="^Cache" cardinality="?"  default="-1" />   
+        <field name="recordOutboundTxns" type="boolean" cardinality="1" default="false" /> 
+		<field name="validateWithResponse" type="boolean" cardinality="1" default="false" />  
+		<field name="validateWithCert" type="boolean" cardinality="1" default="false" />  
+		<field name="validateWithReqCert" type="boolean" cardinality="1" default="false" />  
+    </entityType>
+</entityStoreData>
+
+        ]]>
+    </esImport>
+
+      <migrateEntities>
+        <targetEntity type="CertValidationOcspFilter">
+          <script>
+            <![CDATA[
+
+importPackage(Packages.org.apache.commons.lang);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+// Replace Old OCSP config with with new OCSP config.
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, oldFilter) {
+    
+    var newFilterRef = createNewFilter(es, oldFilter);
+
+    updateCircuitRefs(es, oldFilter, newFilterRef);
+
+    es.deleteEntity(oldFilter.getPK());
+}
+
+function postEntityMigration(es, type) {
+}
+
+function createNewFilter(es, oldFilter) {
+
+    Trace.info("Processing old OCSP filter (CertValidationOcspFilter). Name: " + oldFilter.getStringValue("name"));
+
+    var newFilter = new Entity(es.getTypeForName("OCSPFilter"));
+
+    newFilter.setReferenceField("successNode", oldFilter.getReferenceValue("successNode"));
+    newFilter.setReferenceField("failureNode", oldFilter.getReferenceValue("failureNode"));
+    newFilter.setStringField("name", oldFilter.getStringValue("name"));
+    newFilter.setReferenceField("classloader", oldFilter.getReferenceValue("classloader"));
+    newFilter.setStringField("certMessageAttribute", "${certificate}");
+
+    var result = es.addEntity(oldFilter.getParentPK(), newFilter);
+
+    newFilter = es.getEntity(result);
+
+    // Need to update the entity to set values which have defaults.
+    newFilter.setIntegerField("logMask", oldFilter.getIntegerValue("logMask"));
+    newFilter.setStringField("logFatal", oldFilter.getStringValue("logFatal"));
+    newFilter.setStringField("logFailure", oldFilter.getStringValue("logFailure"));
+    newFilter.setStringField("logSuccess", oldFilter.getStringValue("logSuccess"));
+    newFilter.setReferenceField("category", oldFilter.getReferenceValue("category"));
+    newFilter.setBooleanField("abortProcessingOnLogError", oldFilter.getBooleanValue("abortProcessingOnLogError"));
+    newFilter.setStringField("logMaskType", oldFilter.getStringValue("logMaskType"));
+    
+    var oldOcspConfig = getOldOcspConfig(es, oldFilter);
+
+    if (oldOcspConfig !== null) {
+        setOCSPFilterConfig(es, oldOcspConfig, newFilter);
+        setHTTPClientFilterConfig(es, oldOcspConfig, newFilter);
+    } else {
+        Trace.info("No OCSP config found for this filter.");
+    }
+
+    es.updateEntity(newFilter);
+    var parentEntity = es.getEntity(oldFilter.getParentPK());
+	if(parentEntity.getReferenceValue("start") != EntityStore.ES_NULL_PK && parentEntity.getReferenceValue("start").equals(oldFilter.getPK())){
+		parentEntity.setReferenceField("start", result);
+		es.updateEntity(parentEntity);
+	}
+	
+    return result;
+}
+
+function getOldOcspConfig(es, oldFilter) {
+
+    var oldOcspConfigRef = oldFilter.getReferenceValue("ocspCheck");
+
+    if (!oldOcspConfigRef.equals(EntityStore.ES_NULL_PK)) {
+
+        oldOcspConfigRef = PortableESPK.toPortableKey(es, oldOcspConfigRef).toShorthandString();
+
+        var shkf = new ShorthandKeyFinder(es);
+
+        return shkf.getEntity(oldOcspConfigRef);
+    } else {
+        return null;
+    }
+}
+
+function setOCSPFilterConfig(es, oldOcspConfig, newFilter) {
+
+    newFilter.setReferenceField("signingKey", oldOcspConfig.getReferenceValue("signerCertificate"));
+
+    if (oldOcspConfig.getBooleanValue("validateResponse")) {  
+        newFilter.setBooleanField("validateResponse", true);
+		newFilter.setBooleanField("validateWithResponse", true);
+		newFilter.setBooleanField("validateWithReqCert", true);
+		newFilter.setBooleanField("validateWithCert", false);
+    } else {
+        newFilter.setBooleanField("validateResponse", false);
+    }
+
+    var type = oldOcspConfig.getType();
+
+    if (type.getFieldType("useNonce") !== null) {
+        newFilter.setBooleanField("useNonce", oldOcspConfig.getBooleanValue("useNonce"));
+    }
+
+    if (type.getFieldType("cacheToUse") !== null) {
+        newFilter.setReferenceField("cacheToUse", oldOcspConfig.getReferenceValue("cacheToUse"));
+    }
+}
+
+function setHTTPClientFilterConfig(es, oldOcspConfig, newFilter) {
+
+    var urlSetRef = oldOcspConfig.getReferenceValue("URLSet");
+    if (urlSetRef.equals(EntityStore.ES_NULL_PK)) {
+        Trace.info("Bad source config: No URL Group (Set) config found for this filter.");
+    }
+
+    var membersRefs = es.listChildren(urlSetRef, es.getTypeForName("UrlSetMember"));
+    var it = membersRefs.iterator();
+
+    if (!it.hasNext()) {
+        Trace.info("Bad source config: No URL config found for this filter.");
+    }
+
+    var memberRef = it.next();
+    var member = es.getEntity(memberRef);
+
+    newFilter.setStringField("specifiedURL", member.getStringValue("URL"));
+
+    setConnectionFilterConfig(es, member, newFilter);
+
+}
+
+function setConnectionFilterConfig(es, urlSetMember, newFilter) {
+
+    var connectionFilter = new Entity(es.getTypeForName("ConnectionFilter"));
+    connectionFilter.setStringField("name", "Connection Details");
+
+    var sslCertificate = urlSetMember.getReferenceValue("sslCertificate");
+    if (!sslCertificate.equals(EntityStore.ES_NULL_PK)) {
+        var portableSslRef = PortableESPK.toPorableKey(es, sslCertificate);
+        connectionFilter.setReferenceField("sslUsers", portableSslRef);
+    }
+
+    var connectionFilterRef = es.addEntity(newFilter.getPK(), connectionFilter);
+    connectionFilter = es.getEntity(connectionFilterRef);
+
+    var saveToFileFilter = new Entity(es.getTypeForName("SaveToFileFilter"));
+    saveToFileFilter.setStringField("name", "Persistence Details");
+    es.addEntity(connectionFilterRef, saveToFileFilter);
+
+    // Note: OLD OCSP processor invokes http post with 0 retries. Therefore not migrating retry.
+    var proxyName = PortableESPK.toPortableKey(es, newFilter.getPK()).terse();
+
+    var proxy = createProxy(es, urlSetMember.getStringValue("proxyHost"), 
+        urlSetMember.getStringValue("proxyPort"), proxyName);
+
+    if (proxy !== null) {
+        proxy = PortableESPK.toPortableKey(es, proxy);
+        connectionFilter.setReferenceField("proxyServer", proxy);
+        connectionFilter.setBooleanField("sendProxyMode", true);
+    }
+
+    es.updateEntity(connectionFilter);
+}
+
+function createProxy(es, host, port, newFilterName) {
+    
+    var result = null;
+
+    if (StringUtils.isBlank(host)) {
+        return result;
+    }
+
+    var proxyServersRef = getProxyServersRef(es);
+
+    var newProxy = new Entity(es.getTypeForName("ProxyServer"));
+    newProxy.setStringField("name", "Proxy for OCSP Filter '" + newFilterName + "'");
+    if (port !== null) {
+        newProxy.setStringField("port", port);
+    }
+
+    result = es.addEntity(proxyServersRef, newProxy);
+
+    return result;
+}
+
+function getProxyServersRef(es) {
+
+    var shkf = new ShorthandKeyFinder(es);
+    var proxyServersRoot = shkf.getEntity("/[ProxyServerGroup]name=Proxy Servers");
+    var result = null;
+
+    if (proxyServersRoot !== null) {
+        result = proxyServersRoot.getPK();
+    } else {
+        Trace.info("Cannot find a Proxy Servers group in config. Creating one...");
+        var group = new Entity(es.getTypeForName("ProxyServerGroup"));
+        group.setStringField("name", "Proxy Servers");
+        result = es.addEntity(es.getRootPK(), group);
+
+        handlePartialImport(es, result);
+    }
+
+    return result;
+}
+
+function updateCircuitRefs(es, oldFilter, newFilterRef) {
+
+    var filters = es.listChildren(oldFilter.getParentPK(), es.getTypeForName("Filter"));
+
+    var it = filters.iterator();
+
+    while (it.hasNext()) {
+    
+        var filter = es.getEntity(it.next());
+
+        var modified = false;
+
+        var successRef = filter.getReferenceValue("successNode");
+        if (successRef.equals(oldFilter.getPK())) {
+            filter.setReferenceField("successNode", newFilterRef);
+            modified = true;
+        }
+
+        var failureRef = filter.getReferenceValue("failureNode");
+        if (failureRef.equals(oldFilter.getPK())) {
+            filter.setReferenceField("failureNode", newFilterRef);
+            modified = true;
+        }
+
+        if (modified) {
+            es.updateEntity(filter);
+        }
+    }
+}
+
+function handlePartialImport(es, proxyServerGroupRef) {
+
+    var shkf = new ShorthandKeyFinder(es);
+    var metaRefs = shkf.getEntity("/[MetaRef]");
+    var vals = metaRefs.getField("refs").getValueList();
+    vals.add(new Value(proxyServerGroupRef));
+
+    var a = java.lang.reflect.Array.newInstance(com.vordel.es.Value, 0);
+
+    metaRefs.setField("refs", vals.toArray(a));
+
+    es.updateEntity(metaRefs);
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+
+        <!-- Delete old instances -->
+        <cut shk="/[OcspConfigGroup]name=OCSP Servers"/>
+
+        <!-- Delete old types -->
+        <removeEntityType productcondition="VordelGateway,VordelNodeManager,VordelReporter,OracleGateway,OracleNodeManager,OracleReporter" 
+                entitytypes="CertValidationOcspFilter,OcspConfigGroup,OcspConfig"/>
+
+    </upgradeEntityStore>
+  </target>
+</project>
+

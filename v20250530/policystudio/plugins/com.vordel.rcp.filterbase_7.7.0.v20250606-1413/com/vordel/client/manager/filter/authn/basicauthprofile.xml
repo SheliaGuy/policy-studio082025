@@ -1,0 +1,30 @@
+<ui>
+	<panel>
+		<panel columns="2" span="2" margin="0,0,0,7">
+			<TextAttribute field="name" label="BASIC_PROFILE_NAME"
+				required="true" environmentalize="false"/>
+		</panel>
+
+		<group label="AUTHN_CHOICE" span="2" fill="false" indent="10" columns="2">
+				<RadioGroupAttribute field="httpAuthType"
+					columns="2">
+					<choice value="basic" label="BASIC_LABEL" />
+					<choice value="digest" label="DIGEST_LABEL" />
+				</RadioGroupAttribute>
+
+			 <panel columns="2" fill="false" span="2" indent="10">
+				<TextAttribute field="httpAuthUser" label="ATTRIBUTE_AUTHN_USERNAME_LABEL"
+					required="true" />
+				<PasswordAttribute field="httpAuthPass"
+					label="ATTRIBUTE_AUTHN_PASSWORD_LABEL" trackChanges="true" required="true"/>
+			</panel> 
+		</group>
+		<panel columns="2" span="2" margin="0,0,0,7">
+		<ButtonAttribute field="httpSendCredsWithoutPrompt"
+			label="AUTO_SEND_CREDENTIALS" span="2" trackChanges="true" />
+		</panel>
+	</panel>
+</ui>
+
+
+

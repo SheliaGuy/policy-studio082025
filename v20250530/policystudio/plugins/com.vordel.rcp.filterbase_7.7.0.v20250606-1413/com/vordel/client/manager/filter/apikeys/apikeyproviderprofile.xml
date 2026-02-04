@@ -1,0 +1,15 @@
+<ui>
+	<panel>
+				<panel columns="2" >
+					<NameAttribute/>
+					<ApiKeySigningAttribute field="apiKeySigner" label="SIGN_REQUEST_USING" readOnly="true" stretch="true" />		
+				</panel>	
+				<panel columns="4" span="4" horizontalSpacing="12">
+					<ComboAttribute field="apiKeyWhere" label="API_KEY_WHERE" readOnly="true" contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.httpLocationTypes" includeBlank="true" />
+					<TextAttribute field="apiKeyName" label="NAMED"  widthHint="50" />	
+				</panel>	
+				
+				
+				
+	</panel>
+</ui>

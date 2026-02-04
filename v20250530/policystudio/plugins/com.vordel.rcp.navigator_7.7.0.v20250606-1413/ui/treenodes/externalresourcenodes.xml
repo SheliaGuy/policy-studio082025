@@ -1,0 +1,105 @@
+<treeNodes>
+<treeNode>
+<type name="JSONSchemaGroup"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+    <actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddJSONSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddJSONSchemaAction"/>
+        <action id="paste"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="JSONSchema"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+        <actions>
+            <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteJSONSchemaAction"/>
+            <action id="copy"/>
+            <action id="paste"/>
+            <action id="export"/>
+        </actions>
+</treeNode>
+
+
+<treeNode>
+    <type name="JSONSchemaContainer"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+    <actions>
+        <action id="edit" class="com.vordel.client.manager.filter.schema.EditJSONSchemaContainerAction"/>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddJSONSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddJSONSchemaAction"/>
+        <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteJSONSchemaContainerAction"/>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ScriptGroup"/>
+    <childTypes>
+        <type name="Script"/>
+	</childTypes>
+	<actions>    
+        <action id="addScript" class="com.vordel.client.manager.filter.script.AddScriptAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="Script"/>
+	<actions>    
+		<action id="rename" class="com.vordel.client.manager.filter.script.RenameScriptAction"/> 
+        <action id="delete" class="com.vordel.client.manager.filter.script.DeleteScriptAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="StylesheetGroup"/>
+    <childTypes>
+        <type name="Stylesheet"/>
+	</childTypes>
+	<actions>    
+        <action id="addStylesheet" class="com.vordel.client.manager.filter.conversion.AddXSLTAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="Stylesheet"/>
+    <actions>    
+        <action id="removeStylesheet" class="com.vordel.client.manager.filter.conversion.RemoveXSLTAction"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="JSONSchemaGroup"><id field="name" value="JSON Schemas"/></key>
+    </forEntity>
+    <type name="JSONSchemaGroup"/>
+</seedNode>
+
+<seedNode>
+	<forEntity>
+		<key type="ScriptGroup"><id field="name" value="Script Group"/></key>
+	</forEntity>
+	<type name="ScriptGroup"/>
+</seedNode>
+
+<seedNode>
+	<forEntity>
+		<key type="StylesheetGroup"><id field="name" value="Stylesheet Group"/></key>
+	</forEntity>
+	<type name="StylesheetGroup"/>
+</seedNode>
+
+</treeNodes>

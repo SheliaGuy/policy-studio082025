@@ -1,0 +1,40 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="OPDbConfig">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Traffic Monitor Configuration from version 8 to version 9");
+    Trace.always("Removing 'sizeType' and 'ageType' (string fields) as they are no longer required.");
+    
+    // Downgrade the cardinality so we can remove the field
+    var newType = UpgradeUtils.updateField(es, type, "sizeType", "string", "?", "Gb");
+    UpgradeUtils.updateField(es, newType, "ageType", "string", "?", "Days");
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    e.removeField("sizeType");
+    e.removeField("ageType");
+    es.updateEntity(e);
+
+    Trace.always("Traffic Monitor Configuration updated.");
+}
+
+function postEntityMigration(es, type) {
+    var fields = [ "sizeType", "ageType"];
+    UpgradeUtils.removeFields(es, type, fields);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

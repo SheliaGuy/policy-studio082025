@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- test -->
+<project default="default">
+  <target name="default">
+  <!-- Removing deprecated LogAccessFilter -->		
+  <upgradeEntityStore>     
+      <migrateEntities>
+        <targetEntity type="LogAccessFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.fivezero);
+   
+function migrate(es, passphrase, e, destStore) {            
+    var circuitPK = e.getParentPK();
+    var oldFilterName = e.getStringValue("name");
+    var trueFilter = EntityStoreDelegate.create(es, "[TrueFilter]name=No-op replacement for LogAccessFilter '"+oldFilterName+"'");
+    var pk = es.addEntity(e.getParentPK(),  trueFilter);
+    Trace.always("Replacing deprecated LogAccessFilter with a no-op True Filter");
+    Util.wireInReplace(es, e, es.getEntity(pk));     
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+      
+      <cut shk="/[FilterCircuit]/[LogAccessFilter]**"/>
+      <cut shk="/[CircuitContainer]**/[FilterCircuit]/[LogAccessFilter]**"/>
+      <removeEntityType entitytypes="LogAccessFilter"/>
+      
+    </upgradeEntityStore>
+  </target>
+</project>

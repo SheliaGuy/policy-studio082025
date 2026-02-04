@@ -1,0 +1,43 @@
+<ui>
+	<panel columns="2">
+		<NameAttribute />
+		<group label="QUERY_LABEL" columns="1" span="2">
+			<TextAttribute field="sqlStatement" required="true"
+				span="2" multi="true" vscroll="true" multiline="true" widthHint="400" heightHint="200" />
+
+
+			<group label="STATEMENT_TYPE_LABEL" columns="2" span="2" fill="true">
+
+				<RadioGroupAttribute field="statementType" columns="3">
+					<choice value="1" label="DB_QUERY_QUERY_LABEL" />
+					<choice value="2" label="DB_QUERY_STORED_PROC_LABEL" />
+					<choice value="3" label="DB_INS_UPD_DEL_LABEL" />
+				</RadioGroupAttribute>
+				
+			</group>
+
+			<group label="QUERY_RESULTS_GROUP_LABEL" columns="2" span="3" fill="false">
+
+				<label label="EXPECT_NUM_ROWS_START" span="1" />
+				<NumberAttribute field="expectNumRows" span="1" />
+				<label label="EXPECT_NUM_ROWS_END" span="1" />
+
+				<group label="TABLE_STRUCTURE_LABEL" columns="2" span="3" fill="false">
+
+				<!-- 	<RadioGroupAttribute field="resultSetType" columns="1">
+						<choice value="2" label="DB_TYPE_COLS_LABEL" />
+						<choice value="1" label="DB_TYPE_ROWS_LABEL" />
+					</RadioGroupAttribute>  -->
+
+				</group>
+				
+			</group>
+			<binding driver="DB_QUERY_STORED_PROC_LABEL" driven="QUERY_RESULTS_GROUP_LABEL" class="com.vordel.client.ui.declarative.Enabler" /> 
+			   <binding driver="DB_QUERY_QUERY_LABEL" driven="QUERY_RESULTS_GROUP_LABEL" class="com.vordel.client.ui.declarative.Enabler" /> 
+                
+            
+		</group>
+
+
+	</panel>
+</ui>

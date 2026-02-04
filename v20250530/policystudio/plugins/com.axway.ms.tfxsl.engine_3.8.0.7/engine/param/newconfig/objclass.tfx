@@ -1,0 +1,7 @@
+
+# ========================= object classes for TFX test ===========================
+
+OBJECT_CLASS_NAME=tfx_edislave
+  COMMENT=Test TFX with EdiSlave.
+
+# ========================= End: object classes for TFX test ======================

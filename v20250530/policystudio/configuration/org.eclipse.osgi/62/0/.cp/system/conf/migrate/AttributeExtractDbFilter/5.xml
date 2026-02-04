@@ -1,0 +1,29 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AttributeExtractDbFilter">
+          <script>
+			<![CDATA[
+          	importPackage(Packages.com.vordel.upgrade.es);
+          	importPackage(Packages.com.vordel.trace);
+            
+            function migrate(es, passphrase, e) {
+
+                Trace.debug("Turning off 'failOnEmptyAttributeSet' flag.");    
+                e.setBooleanField("failOnEmptyAttributeSet", false);
+                es.updateEntity(e);           
+            }
+
+          	function preEntityMigration(es, type) {
+                    // Update the type to add the new field
+                    type = UpgradeUtils.addFieldType(es, type, "failOnEmptyAttributeSet", "boolean", "1", "0");
+                    UpgradeUtils.addFieldType(es, type, "resultCountAttributeName", "string", "?", "db.result.count");
+          	}
+			]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,29 @@
+<treeNodes>
+
+<treeNode>
+	<type name="CORSGroup" />
+	<childTypes>
+		<type name="CORS" />
+	</childTypes>
+	<actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.AddCORSAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="CORS"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.EditCORSAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="CORSGroup"><id field="name" value="CORS Profiles"/></key>
+	</forEntity>
+	<type name="CORSGroup"/>
+</seedNode>
+
+</treeNodes>

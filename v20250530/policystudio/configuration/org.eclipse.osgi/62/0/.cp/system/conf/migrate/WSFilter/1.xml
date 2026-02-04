@@ -1,0 +1,15 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="WSFilter" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="routingCircuit" />
+          <property name="field.2" value="reqChainIntermediary" />
+          <property name="field.3" value="rspChainIntermediary" />
+          <property name="field.4" value="beforeWSDLResponse" />
+          <property name="field.5" value="validationCircuit" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

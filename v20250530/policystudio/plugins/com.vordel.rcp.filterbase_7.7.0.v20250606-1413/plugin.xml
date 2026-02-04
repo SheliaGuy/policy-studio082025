@@ -1,0 +1,842 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<plugin>
+   <extension-point id="com.vordel.rcp.filterbase.filterGUI" name="Filter GUI" schema="schema/com.vordel.ui.filter.exsd"/>
+   <extension-point id="com.vordel.rcp.filterbase.filterCategory" name="Filter UI Categories" schema="schema/com.vordel.ui.filter.category.exsd"/>
+   <extension-point id="com.vordel.rcp.filterbase.filterModel" name="Filter Model" schema="schema/com.vordel.rcp.filterbase.filterModel.exsd"/>
+   <extension-point id="com.vordel.rcp.filterbase.tracker" name="Tracker" schema="schema/com.vordel.rcp.filterbase.tracker.exsd"/>
+
+   <extension point="com.vordel.rcp.filterbase.filterCategory" id="com.vordel.ui.filters.categories.base" name="Base Categories">
+      <category id="com.vordel.ui.filter.category.monitoring" name="%monitoring.category.name" />
+      <category id="com.vordel.ui.filter.category.authorization" name="%authorization.category.name" />
+      <category id="com.vordel.ui.filter.category.utility" name="%utility.category.name" />
+      <category id="com.vordel.ui.filter.category.conversion" name="%conversion.category.name" />
+      <category id="com.vordel.ui.filter.category.oracleAccessManager" name="%oracleAccessManager.category.name" />
+      <category id="com.vordel.ui.filter.category.authentication" name="%authentication.category.name" />
+      <category id="com.vordel.ui.filter.category.attributes" name="%attributes.category.name" />
+      <category id="com.vordel.ui.filter.category.cache" name="%cache.category.name" />
+      <category id="com.vordel.ui.filter.category.certificate" name="%certificate.category.name" />
+      <category id="com.vordel.ui.filter.category.encryption" name="%encryption.category.name" />
+      <category id="com.vordel.ui.filter.category.content_filtering" name="%content_filtering.category.name" />
+      <category id="com.vordel.ui.filter.category.security_services" name="%security_services.category.name" />
+      <category id="com.vordel.ui.filter.category.routing" name="%routing.category.name" />
+      <category id="com.vordel.ui.filter.category.trust" name="%trust.category.name" />
+      <category id="com.vordel.ui.filter.category.oracle_entitlements_server" name="%oracle_entitlements_server.category.name" />
+      <category id="com.vordel.ui.filter.category.fault_handlers" name="%fault_handlers.category.name" />
+      <category id="com.vordel.ui.filter.category.open_id_connect" name="%open_id_connect.category.name" />
+      <category id="com.vordel.ui.filter.category.circuit_activation" name="%circuit_activation.category.name" />
+      <category id="com.vordel.ui.filter.category.integrity" name="%integrity.category.name" />
+      <category id="com.vordel.ui.filter.category.web_service" name="%web_service.category.name" />
+      <category id="com.vordel.ui.filter.category.oauth2" name="%oauth2.category.name" />
+      <category id="com.vordel.ui.filter.category.resolver" name="%resolver.category.name" />
+      <category id="com.vordel.ui.filter.category.oauth2_client" name="%oauth2_client.category.name" />
+      <category id="com.vordel.ui.filter.category.amazon" name="%amazon.category.name" />
+      <category id="com.vordel.ui.filter.category.hidden" name="Hidden" />
+   </extension>
+
+   <extension id="com.vordel.ui.filters.sun" name="Sun Access Manager" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.sun.AccessManagerAttributesFilter" page="com.vordel.client.manager.filter.accessmanager.AccessManagerAttributesPage" icon="images/sun_icon.gif" name="%SUN_ACCESS_MANAGER_RETRIEVE_ATTR_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.sun.AccessManagerAuthZFilter" icon="images/sun_icon.gif" name="%SUN_ACCESS_MANAGER_AUTHZ_PALETTE_NAME" page="com.vordel.client.manager.filter.accessmanager.AccessManagerAuthZPage">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.sun.AccessManagerLogoutFilter" page="com.vordel.client.manager.filter.accessmanager.AccessManagerAttributeNamePage" icon="images/sun_icon.gif" name="%SUN_ACCESS_MANAGER_LOGOUT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.sun.AccessManagerSSOTokenValidationFilter"
+            icon="images/sun_icon.gif"
+            name="%SUN_ACCESS_MANAGER_SSO_TOKEN_VALIDATION_PALETTE_NAME"
+            page="com.vordel.client.manager.filter.accessmanager.AccessManagerSSOTokenValidationPage">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.ui.filters.oracle" name="Oracle Access Manager" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.oracle.AccessManagerAuthZFilter" page="com.vordel.client.manager.filter.oracleaccessmanager.AccessManagerAuthZPage" icon="images/filter_small.gif" name="%ORACLE_ACCESS_MANAGER_AUTHZ_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oracleAccessManager" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.AccessManagerLogoutFilter" page="com.vordel.client.manager.filter.oracleaccessmanager.AccessManagerLogoutPage" icon="images/filter_small.gif" name="%ORACLE_ACCESS_MANAGER_LOGOUT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oracleAccessManager" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.AccessManagerSSOTokenValidationFilter" page="com.vordel.client.manager.filter.oracleaccessmanager.AccessManagerSSOTokenValidationPage" icon="images/filter_small.gif" name="%ORACLE_ACCESS_MANAGER_SSO_TOKEN_VALIDATION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oracleAccessManager" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.AccessManagerX509Filter" page="com.vordel.client.manager.filter.oracleaccessmanager.AccessManagerX509Page" icon="images/filter_small.gif" name="%ORACLE_ACCESS_MANAGER_CERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oracleAccessManager" />
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.circuit.oauth.client" name="OAuth Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.oauth.client.DeleteOAuthTokenFilter" page="com.vordel.client.manager.filter.oauth2.client.DeleteOAuthTokenPage" icon="images/oauth2.png" name="%DELETE_OAUTH_TOKEN_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client"/>
+      </filter>
+      <filter class="com.vordel.circuit.oauth.client.RedirectToAuthzServerFilter" page="com.vordel.client.manager.filter.oauth2.client.RedirectToAuthzServerPage" icon="images/oauth2.png" name="%REDIRECT_AUTHZ_SERVER_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client"/>
+      </filter>
+      <filter class="com.vordel.circuit.oauth.client.RefreshTokenFilter" page="com.vordel.client.manager.filter.oauth2.client.RefreshTokenPage" icon="images/oauth2.png" name="%REFRESH_OAUTH_CLIENT_TOKEN_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client"/>
+      </filter>
+      <filter class="com.vordel.circuit.oauth.client.RetrieveTokenFilter" page="com.vordel.client.manager.filter.oauth2.client.RetrieveTokenPage" icon="images/oauth2.png" name="%RETRIEVE_OAUTH_CLIENT_TOKEN_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client"/>
+      </filter>
+      <filter class="com.vordel.circuit.oauth.client.SaveOAuthTokenFilter" page="com.vordel.client.manager.filter.oauth2.client.SaveOAuthTokenPage" icon="images/oauth2.png" name="%SAVE_OAUTH_TOKEN_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client"/>
+      </filter>
+      <filter class="com.vordel.circuit.oauth.client.GetOAuthClientTokenFilter" page="com.vordel.client.manager.filter.oauth2.client.GetOAuthClientTokenPage" icon="images/oauth2.png" name="%GET_OAUTH_CLIENT_TOKEN_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2_client" />
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.client.manager.filter.apikeys" name="API Keys Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.apikeys.AuthenticateAPIKeyFilter" page="com.vordel.client.manager.filter.apikeys.AuthenticateAPIKeyFilterPage" icon="images/auth_api_key.png" name="%AUTHENTICATE_API_KEY_FILTER">
+         <category id="com.vordel.ui.filter.category.authentication"/>
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.client.manager.filter.aws" name="API Keys Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.aws.s3.SendToS3BucketFilter" page="com.vordel.client.manager.filter.aws.s3.SendToS3BucketPage" icon="images/amazon.gif" name="%SEND_TO_S3_BUCKET_FILTER">
+         <category id="com.vordel.ui.filter.category.amazon"/>
+      </filter>
+      <filter class="com.vordel.circuit.aws.sqs.SendToSQSQueueFilter" page="com.vordel.client.manager.filter.aws.sqs.SendToSQSQueuePage" icon="images/amazon.gif" name="%SEND_TO_SQS_QUEUE_FILTER">
+         <category id="com.vordel.ui.filter.category.amazon"/>
+      </filter>
+   </extension>
+
+   <extension id="om.vordel.client.manager.filter.axway.sentinel" name="Axway Sentinel Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.axway.sentinel.SendSentinelCycleLinkFilter" page="com.vordel.client.manager.filter.axway.sentinel.SendSentinelCycleLinkPage" icon="images/passport.gif" name="%AXWAY_SENTINEL_SEND_CYCLE_LINK_FILTER">
+         <category id="com.vordel.ui.filter.category.monitoring"/>
+      </filter>
+      <filter class="com.vordel.circuit.axway.sentinel.SendSentinelEventFilter" page="com.vordel.client.manager.filter.axway.sentinel.SendSentinelEventPage" icon="images/passport.gif" name="%AXWAY_SENTINEL_EVENT_FILTER">
+         <category id="com.vordel.ui.filter.category.monitoring"/>
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.ui.filters.misc" name="Miscellaneous Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter
+            class="com.vordel.circuit.log.LogMessageFilter"
+            icon="images/log_filter.gif"
+            name="Log Message"
+            page="com.vordel.client.manager.filter.log.LogPointPage">
+         <category id="com.vordel.ui.filter.category.monitoring"/>
+      </filter>
+      <filter class="com.vordel.circuit.alert.AlertFilter" page="com.vordel.client.manager.filter.alert.AlertPage" icon="images/alert_icon.gif" name="%ALERT_FILTER">
+         <category id="com.vordel.ui.filter.category.monitoring"/>
+      </filter>
+      <!-- FIXME: AccessTokenFromAuthzCodeGUIFilter type seems unused! -->
+      <!-- 
+       <filter icon="images/oauth2.png" name="%ACCESS_TOKEN_PALETTE_NAME">
+          <category id="com.vordel.ui.filter.category.authentication" />
+       </filter>
+       -->
+      <filter class="com.vordel.circuit.conversion.AddHTTPHeaderFilter" icon="images/http_add.gif" name="%ADD_HTTP_HEADER_PALETTE_NAME" page="com.vordel.client.manager.filter.conversion.AddHTTPHeaderPage">
+         <category id="com.vordel.ui.filter.category.conversion"/>
+      </filter>
+      <filter class="com.vordel.circuit.authn.AttributeAuthnFilter" page="com.vordel.client.manager.filter.authn.AttributeAuthnPage" icon="images/system-user.png" name="%ATTRIBUTE_AUTHN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.AttributeAuthZFilter" page="com.vordel.client.manager.filter.attribute.AttributeAuthZPage" icon="images/user_attributes.gif" name="%AUTHZ_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.AttributeExtractDbFilter" page="com.vordel.client.manager.filter.attribute.AttributeExtractDbPage" icon="images/extract_attributes.gif" name="%DB_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.AttributeExtractHTTPHeaderFilter" page="com.vordel.client.manager.filter.attribute.AttributeExtractHTTPHeaderPage" icon="images/extract_attributes.gif" name="%HTTP_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.AttributeExtractLdapFilter" page="com.vordel.client.manager.filter.attribute.AttributeExtractLdapPage" icon="images/extract_attributes.gif" name="%LDAP_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.AttributeExtractXPathFilter" page="com.vordel.client.manager.filter.attribute.AttributeExtractXPathPage" icon="images/extract_attributes.gif" name="%XPATH_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <!-- FIXME: AuthNGUIFilter type seems unused! -->
+      <!--
+       <filter icon="images/system-user.png" name="Authn">
+          <category id="com.vordel.ui.filter.category.authentication" />
+       </filter>
+       -->
+      <filter class="com.vordel.circuit.cache.CacheAttributeFilter" page="com.vordel.client.manager.filter.cache.CacheAttributePage" icon="images/actions/document-save.png" name="%CACHE_ATTRIBUTE_PALLETTE_NAME">
+         <category id="com.vordel.ui.filter.category.cache" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CertChainCheckFilter" page="com.vordel.client.manager.filter.cert.CertChainPage" icon="images/mimetypes/text-x-generic.png" bottomRight="images/emblems/emblem-cert.png" name="%CERT_CHAIN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter
+            bottomRight="images/emblems/emblem-cert.png"
+            class="com.vordel.circuit.cert.CertValidationCrlMessageAttrFilter"
+            icon="images/mimetypes/text-x-generic.png"
+            name="CRL (Attribute)"
+            page="com.vordel.client.manager.filter.cert.CertValidationCrlMessageAttrPage">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CertValidationCrlFileFilter" page="com.vordel.client.manager.filter.cert.CRLFilePage" icon="images/mimetypes/text-x-generic.png" bottomRight="images/emblems/emblem-cert.png" name="CRL (static)">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+   </extension>
+   
+   <extension id="com.vordel.ui.filters.generated" name="Generated at Runtime Filter GUIs" point="com.vordel.rcp.filterbase.filterGUI">
+      <filter class="com.vordel.circuit.crypt.XMLEncryptionFilter" page="com.vordel.client.manager.filter.crypt.XMLEncryptionPage" icon="crypt" name="%ENCRYPTION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.crypt.SetDecryptionPropertiesFilter" page="com.vordel.client.manager.filter.crypt.SetDecryptionPropertiesPage" icon="crypt" name="%DECRYPTION_PROPS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.CheckSessionFilter" page="com.vordel.client.manager.filter.authn.CheckSessionFilterPage" icon="http_authn" name="%CHECK_SESSION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.SetAttributeFilter" page="com.vordel.client.manager.filter.util.SetAttributeFilterPage" icon="attributes" name="%SET_ATTRIBUTE_PAGE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.MessageAttrContentFilter" page="com.vordel.client.manager.filter.attribute.MessageAttrContentPage" icon="content_filtering" name="%MESSAGE_ATTR_TITLE">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.HttpHeaderAttrContentFilter" page="com.vordel.client.manager.filter.attribute.HTTPHeaderAttrContentPage" icon="http_header" name="%HTTP_HEADERS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.QueryStringAttrContentFilter" page="com.vordel.client.manager.filter.attribute.QueryStringAttrContentPage" icon="querystring" name="%QUERY_STRING_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.conversion.RemoveAttachmentFilter"            icon="attach_remove"
+            name="%REMOVE_ATTACHMENT_PALETTE_NAME"
+            page="com.vordel.client.manager.filter.conversion.RemoveAttachmentPage">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthZInsertFilter" page="com.vordel.client.manager.filter.saml.SamlAuthZInsertPage" icon="saml" name="%SAML_AUTHZ_INSERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthNInsertFilter" page="com.vordel.client.manager.filter.saml.SamlAuthNInsertPage" icon="saml" name="%SAML_AUTHN_INSERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAttributeInsertFilter" page="com.vordel.client.manager.filter.saml.SamlAttributeInsertPage" icon="insert_attributes" name="%SAML_ATTRIBUTE_INSERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.rbac.RbacFilter" page="com.vordel.client.manager.filter.rbac.RbacGUIFilterPage" icon="rbac" name="%RBAC_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.body.StoreContentBodyToAttributeFilter" page="com.vordel.client.manager.filter.body.StoreContentBodyPage" icon="store_body" name="%STORE_BODY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.websvc.SignWebServiceFilter" page="com.vordel.client.manager.filter.websvc.SignWebServicePage" icon="webservice" name="Sign Web Service">
+         <category id="com.vordel.ui.filter.category.security_services" />
+      </filter>
+      <filter class="com.vordel.circuit.websvc.StsWebServiceFilter" page="com.vordel.client.manager.filter.websvc.StsWebServicePage" icon="webservice" name="Sts Web Service">
+         <category id="com.vordel.ui.filter.category.security_services" />
+      </filter>
+      <filter class="com.vordel.circuit.websvc.VerifySigWebServiceFilter" page="com.vordel.client.manager.filter.websvc.VerifySigWebServicePage" icon="webservice" name="Verify Sig Web Service">
+         <category id="com.vordel.ui.filter.category.security_services" />
+      </filter>
+      <filter class="com.vordel.circuit.file.LoadFileFilter" page="com.vordel.client.manager.filter.file.LoadFileFilterPage" icon="loadfile" name="%LOAD_FILE_FILTER">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.soap.SOAPFaultFilter" page="com.vordel.client.manager.filter.faulthandlers.SOAPFaultPage" icon="soapfault" name="%SOAP_FAULT_TYPE">
+         <category id="com.vordel.ui.filter.category.fault_handlers" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.PauseFilter" page="com.vordel.client.manager.filter.util.PausePage" icon="pause" name="%PAUSE_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.body.RestoreContentBodyFromAttributeFilter" page="com.vordel.client.manager.filter.body.RestoreContentBodyPage" icon="restore_body" name="%RESTORE_BODY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.websvc.DecryptWebServiceFilter"
+            icon="webservice"
+            name="Decrypt Web Service"
+            page="com.vordel.client.manager.filter.websvc.WebServicePage">
+         <category id="com.vordel.ui.filter.category.security_services" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.net.DynamicRouterFilter"
+            icon="http"
+            name="%DEFAULT_DYNAMIC_ROUTER_PAGE_TITLE"
+            page="com.vordel.client.manager.filter.net.DynamicRouterPage">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.file.SaveToFileFilter" page="com.vordel.client.manager.filter.file.SaveToFileFilterPage" icon="savefile" name="%SAVE_FILE_FILTER">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.openidconnect.CreateIDTokenFilter" page="com.vordel.client.manager.filter.openidconnect.CreateIDTokenFilterPage" icon="token" name="%OPENID_CREATE_CLAIM_FILTER">
+         <category id="com.vordel.ui.filter.category.open_id_connect" />
+      </filter>
+      <filter class="com.vordel.circuit.tivoli.TivoliFilter" page="com.vordel.client.manager.filter.tivoli.TivoliPage" icon="ibm" name="%TIVOLI_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAttributePdpFilter" page="com.vordel.client.manager.filter.saml.SamlAttributePdpPage" icon="samlpdp" name="%SAML_ATTRIBUTE_PDP_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthNPdpFilter" page="com.vordel.client.manager.filter.saml.SamlAuthNPdpPage" icon="samlpdp" name="%SAML_AUTHN_PDP_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthZPdpFilter" page="com.vordel.client.manager.filter.saml.SamlAuthZPdpPage" icon="samlpdp" name="%SAML_AUTHZ_PDP_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.CircuitActivationFilter" page="com.vordel.client.manager.filter.CircuitActivationPage" icon="circuit_shortcut" name="Circuit Activation">
+         <category id="com.vordel.ui.filter.category.circuit_activation" />
+      </filter>
+      <filter class="com.vordel.circuit.net.FTPUploadFilter" page="com.vordel.client.manager.filter.net.FTPUploadFilterPage" icon="ftp_upload" name="%FTP_UPLOAD_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.net.FTPDownloadFilter" page="com.vordel.client.manager.filter.net.FTPDownloadFilterPage" icon="ftp_download" name="%FTP_DOWNLOAD_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.gss.GssAcceptorFilter" page="com.vordel.client.manager.filter.gss.GssAcceptorPage" icon="kerberos" name="%GSS_ACCEPTOR_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.EndSessionFilter" page="com.vordel.client.manager.filter.authn.EndSessionFilterPage" icon="http_authn" name="%END_SESSION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.token.WsUsernameInsertFilter" page="com.vordel.client.manager.filter.token.WsUsernameInsertPage" icon="ws_username" name="%WS_USERNAME_INSERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.replay.ValidateTimeStampFilter" page="com.vordel.client.manager.filter.replay.ValidateTimeStampPage" icon="saml" name="%VALIDATE_TIMESTAMP_FILTER">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.string.StringReplaceFilter" page="com.vordel.client.manager.filter.util.StringReplaceFilterPage" icon="string_replace" name="%STRING_REPLACE_TITLE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.log.LogMessagePayloadFilter" page="com.vordel.client.manager.filter.log.LogMessagePayloadPage" icon="log_filter" name="%LOG_POINT_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.monitoring" />
+      </filter>
+      <filter class="com.vordel.circuit.virus.McAfeeFilter" page="com.vordel.client.manager.filter.virus.McAfeePage" icon="mcafee" name="%MCAFEE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.cache.RemoveCachedAttributeFilter" page="com.vordel.client.manager.filter.cache.RemoveCachedAttributePage" icon="cache_remove_from_cache" name="%REMOVE_CACHED_ATTRIBUTE_PALLETTE_NAME">
+         <category id="com.vordel.ui.filter.category.cache" />
+      </filter>
+      <filter class="com.vordel.circuit.mtom.InsertMTOMAttachmentFilter" page="com.vordel.client.manager.filter.conversion.InsertMTOMAttachmentPage" icon="xml_node_add" name="%INSERT_MTOM_ATTACHMENT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.x509.X509AttrFilter" page="com.vordel.client.manager.filter.x509.X509AttrPage" icon="cert_tab" name="%X509_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.RemoveHTTPHeaderFilter" page="com.vordel.client.manager.filter.conversion.RemoveHTTPHeaderPage" icon="http_remove" name="%REMOVE_HTTP_HEADER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.ExtractWssHeaderBlockFilter" page="com.vordel.client.manager.filter.attribute.ExtractWssHeaderBlockPage" icon="extract_attributes" name="%EXTRACT_WSS_HEADER_BLOCK_FILTER_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.resolve.RelativePathFilter" page="com.vordel.client.manager.filter.resolve.RelativePathPage" icon="resolver_path" name="%STATIC_CONTENT_URI_DISPLAY_NAME">
+         <category id="com.vordel.ui.filter.category.resolver" />
+      </filter>
+      <filter class="com.vordel.circuit.resolve.MethodNameFilter" page="com.vordel.client.manager.filter.resolve.MethodNamePage" icon="resolver_method" name="%SOAP_OPERATION_NAME_RESOLVER_PALETTE">
+         <category id="com.vordel.ui.filter.category.resolver" />
+      </filter>
+      <filter class="com.vordel.circuit.resolve.SOAPActionResolver" page="com.vordel.client.manager.filter.resolve.SOAPActionPage" icon="resolver_action" name="SOAP Action Resolver">
+         <category id="com.vordel.ui.filter.category.resolver" />
+      </filter>
+      <filter class="com.vordel.circuit.mtom.ExtractMTOMContentFilter" page="com.vordel.client.manager.filter.conversion.ExtractMTOMContentPage" icon="xml_node_add" name="%EXTRACT_MTOM_CONTENT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.ws.ServiceContextFilter" page="com.vordel.client.manager.filter.ws.ServiceContextGUIFilterPage" icon="web_service" name="%SERVICE_CONTEXT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.monitoring" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.RevokeOAuthAccessTokenFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.RevokeOAuthTokenPage" icon="oauth2_img" name="%REVOKE_OAUTH_TOKEN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.ClientCredentialsFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.ClientCredentialsPage" icon="oauth2_img" name="%CLIENT_CREDENTIALS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.AccessCodeGrantFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.AccessCodeGrantPage" icon="oauth2_img" name="%ACCESS_CODE_GRANT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.RefreshingAccessTokenFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.RefreshingAccessTokenPage" icon="oauth2_img" name="%REFRESH_ACCESS_TOKEN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.JWTBearerTokenProfileFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.JWTBearerTokenProfilePage" icon="oauth2_img" name="%JWT_BEARER_TOKEN_PROFILE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.SAMLBearerAssertionGrantFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.SAMLBearerAssertionGrantPage" icon="oauth2_img" name="%SAML_BEARER_ASSERTION_GRANT_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.grants.ResourceOwnerPasswordCredentialsFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.ResourceOwnerPasswordCredentialsPage" icon="oauth2_img" name="%RESOURCE_OWNER_DETAILS">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.authorize.OAuthAuthorizationRequestFilter" page="com.vordel.client.manager.filter.oauth2.provider.authorize.OAuthAuthorizationRequestPage" icon="oauth2_img" name="%OAUTH_AUTHORIZATION_REQUEST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.AccessTokenInfoFilter" page="com.vordel.client.manager.filter.oauth2.provider.grants.AccessTokenInfoPage" icon="oauth2_img" name="%ACCESS_TOKEN_INFO_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.oauth.provider.ValidateOAuthAccessTokenFilter" page="com.vordel.client.manager.filter.oauth2.provider.ValidateOAuthAccessTokenPage" icon="oauth2_img" name="%ACCESS_TOKEN_VALIDATION_TITLE">
+         <category id="com.vordel.ui.filter.category.oauth2" />
+      </filter>
+      <filter class="com.vordel.circuit.ws.WSContextFilter" page="com.vordel.client.manager.filter.ws.WSContextGUIFilterPage" icon="web_service" name="%WEBSERVICE_CONTEXT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.web_service" />
+      </filter>
+      <filter class="com.vordel.circuit.ws.WSFilter" page="com.vordel.client.manager.filter.ws.WSEnginePage" icon="web_service" name="%WS_ENGINE_FILTER">
+         <category id="com.vordel.ui.filter.category.web_service" />
+      </filter>
+      <filter class="com.vordel.circuit.virus.ClamAvFilter" page="com.vordel.client.manager.filter.virus.ClamAvPage" icon="clamav" name="%CLAMAV_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CRLValidationFilter" page="com.vordel.client.manager.filter.cert.CRLValidationPage" icon="cert_tab" name="CRL (Dynamic)">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.cert.CRLResponderFilter"
+
+            icon="cert_tab"
+            name="%CRL_RESPONDER_TYPE"
+            page="com.vordel.client.manager.filter.cert.CRLResponderPage">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.VordelAttributeExtractFilter" page="com.vordel.client.manager.filter.attribute.VordelAttributeExtractPage" icon="extract_attributes" name="%VORDEL_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.faulthandlers.GenericFaultFilter" page="com.vordel.client.manager.filter.faulthandlers.GenericErrorPage" icon="soapfault" name="%GENERIC_ERROR_TYPE">
+         <category id="com.vordel.ui.filter.category.fault_handlers" />
+      </filter>
+      <filter class="com.vordel.circuit.sla.SLAFilter" page="com.vordel.client.manager.filter.sla.SLAPage" icon="sla" name="%SLA_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.monitoring" />
+      </filter>
+      <filter class="com.vordel.circuit.virus.SophosFilter" page="com.vordel.client.manager.filter.virus.SophosPage" icon="sophos" name="%SOPHOS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.MimeTypeFilter" page="com.vordel.client.manager.filter.contentfiltering.MimeTypePage" icon="attachment" name="%MIME_FILTER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.SetHTTPVerbFilter" page="com.vordel.client.manager.filter.conversion.SetHTTPVerbPage" icon="http_set_verb" name="%SET_HTTP_VERB_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.sig.GenerateSignatureFilter" page="com.vordel.client.manager.filter.sig.GenerateSignaturePage" icon="xmlsig" name="%GENERATE_SIGNATURE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.integrity" />
+      </filter>
+      <filter class="com.vordel.circuit.irs.DigestCertificateFilter" page="com.vordel.client.manager.filter.irs.DigestCertificatePage" icon="cert_tab" name="%DIGEST_CERTIFICATE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.apikeys.AuthenticateAPIKeyFilter"
+            icon="auth_api_key"
+            name="%AUTHENTICATE_API_KEY_FILTER"
+            page="com.vordel.client.manager.filter.apikeys.AuthenticateAPIKeyFilterPage">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.net.PathParameterFilter" page="com.vordel.client.manager.filter.net.PathParameterFilterPage" icon="resolver_path" name="%PATH_PARAMETER_TITLE">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.RemoveAttributeFilter" page="com.vordel.client.manager.filter.util.RemoveAttributeFilterPage" icon="remove_attributes" name="%REMOVE_ATTRIBUTE_PAGE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.smime.EncryptionFilter" page="com.vordel.client.manager.filter.smime.EncryptionPage" icon="crypt" name="%ENCRYPTION_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.ExtractTimestampFilter" page="com.vordel.client.manager.filter.attribute.ExtractTimestampPage" icon="extract_attributes" name="%EXTRACT_TIMESTAMP_FILTER">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.WsSecurityPolicyLayoutFilter" page="com.vordel.client.manager.filter.contentfiltering.WsSecurityPolicyLayoutPage" icon="wspolicy_layout" name="%WS_SECURITY_POLICY_LAYOUT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.crypt.XMLDecryptionFilter"
+            icon="crypt"
+            name="%DECRYPTION_PALETTE_NAME"
+            page="com.vordel.client.manager.filter.crypt.XMLDecryptionPage">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.ExtractRESTAttributesFilter" page="com.vordel.client.manager.filter.attribute.ExtractRESTAttributesPage" icon="extract_attributes" name="%EXTRACT_REST_ATTRS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.SslFilter" page="com.vordel.client.manager.filter.authn.SslPage" icon="ssl_authn" name="%SSL_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.SelectorEvalFilter" page="com.vordel.client.manager.filter.util.EvalPage" icon="eval_expression" name="(deprecated) Evaluate Expression">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.crypt.SetEncryptionPropertiesFilter" page="com.vordel.client.manager.filter.crypt.SetEncryptionPropertiesPage" icon="crypt" name="%ENCRYPTION_PROPS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.ExtractCertAttributesFilter" page="com.vordel.client.manager.filter.cert.ExtractCertAttributesPage" icon="cert_tab" name="%EXTRACT_CERT_ATTRIBUTES_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.sig.IntegrityVerifySignatureFilter" page="com.vordel.client.manager.filter.sig.IntegrityVerifySignaturePage" icon="integrity" name="%INTEGRITY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.integrity" />
+      </filter>
+      <filter class="com.vordel.circuit.cache.IsCachedAttributeFilter" page="com.vordel.client.manager.filter.cache.IsCachedAttributePage" icon="cache_is_in_cache" name="%IS_CACHED_ATTRIBUTE_PALLETTE_NAME">
+         <category id="com.vordel.ui.filter.category.cache" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.XmlComplexityFilter" page="com.vordel.client.manager.filter.contentfiltering.XmlComplexityPage" icon="xml-doc" name="%XML_COMPLEXITY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.getaccess.GetAccessAuthZFilter" page="com.vordel.client.manager.filter.getaccess.GetAccessAuthZPage" icon="getaccess_tab" name="%GETACCESS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.attribute.ExtractWssUsernameTokenFilter"
+            icon="extract_attributes"
+            name="%EXTRACT_WSS_USERNAME_TOKEN_FILTER_NAME"
+            page="com.vordel.client.manager.filter.attribute.ExtractWssUsernameTokenPage">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.passport.PassPortAuthZFilter" page="com.vordel.client.manager.filter.passport.PassPortAuthZPage" icon="passport" name="%AUTHZ_PASSPORT_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.crypt.GenerateKeyFilter" page="com.vordel.client.manager.filter.crypt.GenerateKeyFilterPage" icon="crypt" name="%GENERATE_KEY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.True" page="com.vordel.client.manager.filter.util.TrueFilterPage" icon="true" name="%TRUE_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.openidconnect.VerifyIDTokenFilter" page="com.vordel.client.manager.filter.openidconnect.VerifyIDTokenFilterPage" icon="token" name="%OPENID_VERIFY_CLAIM_FILTER">
+         <category id="com.vordel.ui.filter.category.open_id_connect" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.MessageSizeFilter" page="com.vordel.client.manager.filter.contentfiltering.MessageSizePage" icon="ruler" name="%MESSAGE_SIZE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.tivoli.TivoliAttributeExtractFilter" page="com.vordel.client.manager.filter.tivoli.TivoliAttributeExtractPage" icon="ibm" name="%TIVOLI_ATTRIBUTE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.CircuitChainFilter" page="com.vordel.client.manager.filter.CircuitChainPage" icon="circuit_shortcut" name="%CIRCUIT_CHAIN_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.switchcase.SwitchFilter" page="com.vordel.client.manager.filter.SwitchChainPage" icon="circuit_shortcut" name="%SWITCH_TYPENAME">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CertValidityCheckFilter" page="com.vordel.client.manager.filter.cert.CertValidityCheckPage" icon="cert_tab" name="%CERT_VALIDITY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.gss.GssInitiatorFilter" page="com.vordel.client.manager.filter.gss.GssInitiatorPage" icon="kerberos" name="%GSS_INITIATOR_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.SelectorFilter" page="com.vordel.client.manager.filter.util.SelectorPage" icon="expression" name="%SELECTOR_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.httpclient.XACMLPEPFilter" page="com.vordel.client.manager.filter.httpclient.XACMLPEPFilterPage" icon="oasis" name="%XACML_PEP_FILTER">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.wstrust.STSClientFilter" page="com.vordel.client.manager.filter.wstrust.STSClientFilterPage" icon="wstrust_create" name="%STS_CLIENT_FILTER">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.ocsp.OCSPFilter" page="com.vordel.client.manager.filter.cert.ocsp.OCSPFilterPage" icon="passport" name="%OCSP_FILTER">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.CopyAttributeFilter" page="com.vordel.client.manager.filter.util.CopyPage" icon="copy" name="%COPY_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.FindCertificateFilter" page="com.vordel.client.manager.filter.cert.FindCertificatePage" icon="find_cert" name="%FIND_CERTIFICATE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.jms.JMSFilter" page="com.vordel.client.manager.filter.jms.JMSPage" icon="jms" name="%JMS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.net.ProtocolDelegateFilter" page="com.vordel.client.manager.filter.net.ProtocolDelegateGUIFilterPage" icon="pcap_monitor" name="%HTTP_DELEGATE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.pgp.DecryptFilter" page="com.vordel.client.manager.filter.pgp.DecryptVerifyFilterPage" icon="crypt" name="%DECRYPT_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.pgp.EncryptFilter" page="com.vordel.client.manager.filter.pgp.EncryptSignFilterPage" icon="crypt" name="%ENCRYPT_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.pgp.SignFilter" page="com.vordel.client.manager.filter.pgp.EncryptSignFilterPage" icon="crypt" name="%SIGN_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.pgp.VerifyFilter" page="com.vordel.client.manager.filter.pgp.DecryptVerifyFilterPage" icon="crypt" name="%VERIFY_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.CircuitDelegateFilter" page="com.vordel.client.manager.filter.CircuitDelegatePage" icon="circuit_shortcut" name="%POLICY_SHORTCUT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.CircuitDelegatePerBodyFilter" page="com.vordel.client.manager.filter.CircuitDelegatePerBodyPage" icon="body_unzip" name="%POLICY_SHORTCUT_PER_BODY_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.cleartrust.ClearTrustAuthZFilter" page="com.vordel.client.manager.filter.cleartrust.ClearTrustAuthZPage" icon="cleartrust_tab" name="%CLEARTRUST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.net.QaReflectFilter" page="com.vordel.client.manager.filter.util.QaReflectFilterPage" icon="reflect" name="Reflect Message &amp; Attributes">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.ThreateningContentFilter" page="com.vordel.client.manager.filter.contentfiltering.ThreateningContentPage" icon="attachment" name="%GENERATE_TC_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.smtp.SMTPFilter" page="com.vordel.client.manager.filter.smtp.SmtpPage" icon="mail" name="%SMTP_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.cache.CreateMessageKeyFilter" page="com.vordel.client.manager.filter.cache.CreateMessageKeyPage" icon="cache_create_cache_key" name="%CREATE_MESSAGE_KEY_PALLETTE_NAME">
+         <category id="com.vordel.ui.filter.category.cache" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.StylesheetFilter" page="com.vordel.client.manager.filter.conversion.StylesheetPage" icon="stylesheet" name="%STYLESHEET_CONVERT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.CompoundFilter" page="com.vordel.client.manager.filter.conversion.CompoundPage" icon="compound_convert" name="%COMPOUND_CONVERTER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.ChangeMessageFilter" page="com.vordel.client.manager.filter.conversion.ChangeMessagePage" icon="message" name="%CHANGE_MESSAGE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.net.MonitorConnectionFilter" page="com.vordel.client.manager.filter.net.MonitorConnectionGUIFilterPage" icon="pcap_wait" name="%PCAP_MONITOR_CONNECTION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.jms.JMSReaderFilter" page="com.vordel.client.manager.filter.jms.JMSReaderPage" icon="jms" name="%JMS_READER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CheckIfCertsWillExpireFilter" page="com.vordel.client.manager.filter.cert.CheckIfCertsWillExpirePage" icon="has_cert_expired" name="%CHECK_GATEWAY_CERTS_FILTER">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.ws.WSDLResponderFilter" page="com.vordel.client.manager.filter.ws.WSDLResponderGUIFilterPage" icon="web_service" name="%WEBSERVICE_RESPONDER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.web_service" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.RemoveXMLNodeFilter" page="com.vordel.client.manager.filter.conversion.RemoveXMLNodePage" icon="xml_node_remove" name="%REMOVE_XML_NODE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.user.AuthZUserFilter" page="com.vordel.client.manager.filter.user.AuthZUserFilterPage" icon="single_user" name="%USER_AUTHORISATION_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.sun.SunAccessManagerX509AuthNFilter" page="com.vordel.client.manager.filter.accessmanager.SunAccessManagerx509AutnNPage" icon="sun_logo" name="%SUN_ACCESS_MANAGER_X509_AUTHN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.InsertXMLNodeFilter" page="com.vordel.client.manager.filter.conversion.InsertXMLNodePage" icon="xml_node_add" name="%INSERT_XML_NODE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.ip.IpFilter" page="com.vordel.client.manager.filter.ip.IpPage" icon="ip" name="%IP_IPADDRESS">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.attribute.CompareAttributeFilter" page="com.vordel.client.manager.filter.attribute.CompareAttributeFilterPage" icon="filter_small" name="%COMPARE_ATTRIBUTE_FILTER">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.ldap.CompareLDAPAttributeFilter" page="com.vordel.client.manager.filter.ldap.CompareLDAPAttributeFilterPage" icon="filter_small" name="%COMPARE_LDAP_ATTRIBUTE_FILTER">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.FormAuthnFilter" page="com.vordel.client.manager.filter.authn.FormAuthnFilterPage" icon="http_authn" name="%FORM_AUTHN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.conversion.CreateRESTRequestFilter" page="com.vordel.client.manager.filter.conversion.CreateRESTRequestPage" icon="http_add" name="%CREATE_REST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.conversion" />
+      </filter>
+      <filter class="com.vordel.circuit.schema.JSONSchemaValidationFilter" page="com.vordel.client.manager.filter.schema.JSONSchemaValidationPage" icon="json" name="%JSON_SCHEMA_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.ExceptionFilter" page="com.vordel.client.manager.filter.util.ExceptionFilterPage" icon="exception" name="%EXCEPTION_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.icap.IcapFilter" page="com.vordel.client.manager.filter.icap.IcapFilterPage" icon="icap" name="%ICAP_TYPENAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.net.StaticRouterFilter" page="com.vordel.client.manager.filter.net.StaticPage" icon="http" name="%STATIC_FILTER_TYPE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.throttling.MaximumNumberMsgsFilter" page="com.vordel.client.manager.filter.throttling.MaximumNumberMsgsPage" icon="speedometer" name="%MAX_MESSAGES_FILTER">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAttribExtractFilter" page="com.vordel.client.manager.filter.saml.SamlAttribExtractPage" icon="extract_attributes" name="%SAML_ATTRIBUTE_EXTRACT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.attributes" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthNExtractFilter" page="com.vordel.client.manager.filter.saml.SamlAuthNExtractPage" icon="saml" name="%SAML_AUTHN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.saml.SamlAuthZExtractFilter" page="com.vordel.client.manager.filter.saml.SamlAuthZExtractPage" icon="saml" name="%SAML_AUTHZ_EXTRACT_TITLE">
+         <category id="com.vordel.ui.filter.category.authorization" />
+      </filter>
+      <filter class="com.vordel.circuit.net.ConnectionFilter" page="com.vordel.client.manager.filter.net.ConnectionPage" icon="connect" name="%CONNECTION">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.net.ConnectToURLFilter" page="com.vordel.client.manager.filter.net.ConnectToURLPage" icon="connect" name="%ROUTE_TO_URL_FILTER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.XPathContentFilter" page="com.vordel.client.manager.filter.contentfiltering.XPathContentPage" icon="xpath" name="%GENERATE_XPATH_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.faulthandlers.json.JSONErrorFilter" page="com.vordel.client.manager.filter.faulthandlers.JsonErrorPage" icon="soapfault" name="%JSON_ERROR_TYPE">
+         <category id="com.vordel.ui.filter.category.fault_handlers" />
+      </filter>
+      <filter class="com.vordel.circuit.net.SetHTTPStatusFilter" page="com.vordel.client.manager.filter.util.SetHTTPStatusPage" icon="httpstatus" name="%HTTP_STATUS_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.net.ReflectFilter" page="com.vordel.client.manager.filter.util.ReflectPage" icon="reflect" name="%REFLECT_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.smime.VerifyFilter" page="com.vordel.client.manager.filter.smime.VerifyPage" icon="integrity" name="%VERIFY_FILTER">
+         <category id="com.vordel.ui.filter.category.integrity" />
+      </filter>
+      <filter class="com.vordel.circuit.timestamp.InsertTimestampFilter" page="com.vordel.client.manager.filter.timestamp.InsertTimestampPage" icon="saml" name="%INSERT_TIMESTAMP_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.WsUsernameTokenFilter" page="com.vordel.client.manager.filter.authn.WsUsernameTokenPage" icon="ws_username" name="%WS_USERNAME_TOKEN_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.HttpHeaderFilter" page="com.vordel.client.manager.filter.authn.HttpHeaderPage" icon="http_authn" name="%HTTP_HEADER_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.smime.SignFilter" page="com.vordel.client.manager.filter.smime.SignPage" icon="xmlsig" name="%SIGN_FILTER">
+         <category id="com.vordel.ui.filter.category.integrity" />
+      </filter>
+      <filter class="com.vordel.circuit.net.RedirectFilter" page="com.vordel.client.manager.filter.net.RedirectPage" icon="reflect" name="%REDIRECT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.HttpDigestFilter" page="com.vordel.client.manager.filter.authn.HttpDigestPage" icon="http_authn" name="%HTTP_DIGEST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.HttpBasicFilter" page="com.vordel.client.manager.filter.authn.HttpBasicPage" icon="http_authn" name="%HTTP_BASIC_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.net.URLRewriteFilter" page="com.vordel.client.manager.filter.net.URLPage" icon="http" name="%URL_REWRITE_FILTER_TYPE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.websvc.EncryptWebServiceFilter"
+            icon="webservice"
+            name="Encrypt Web Service"
+            page="com.vordel.client.manager.filter.websvc.WebServicePage">
+         <category id="com.vordel.ui.filter.category.security_services" />
+      </filter>
+      <filter class="com.vordel.circuit.wstrust.ConsumeWsTrustFilter" page="com.vordel.client.manager.filter.wstrust.ConsumeWsTrustPage" icon="wstrust_consume" name="%CONSUME_WS_TRUST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.trust" />
+      </filter>
+      <filter class="com.vordel.circuit.authn.CreateSessionFilter" page="com.vordel.client.manager.filter.authn.CreateSessionFilterPage" icon="http_authn" name="%CREATE_SESSION_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.authentication" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CertValidationCrlFilter" page="com.vordel.client.manager.filter.cert.CRLPage" icon="cert_tab" name="CRL (in LDAP)">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.cert.CertValidationXkmsFilter" page="com.vordel.client.manager.filter.cert.XKMSPage" icon="cert_tab" name="%CERT_VALIDATION_XKMS">
+         <category id="com.vordel.ui.filter.category.certificate" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.SetResponseStatusFilter" page="com.vordel.client.manager.filter.util.ResponseStatusPage" icon="responseStatus" name="%SET_RESPONSE_STATUS_FILTER">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter
+            class="com.vordel.circuit.HTTPBodyParserFilter"
+            icon="parse"
+            name="%HTTP_PARSE_FILTER"
+            page="com.vordel.client.manager.filter.circuit.HTTPBodyParserPage">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.xml.LocateNodeFilter" page="com.vordel.client.manager.filter.xml.LocateNodePage" icon="xml-doc" name="%LOCATE_NODE_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.smime.DecryptionFilter" page="com.vordel.client.manager.filter.smime.DecryptionPage" icon="crypt" name="%DECRYPTION_FILTER">
+         <category id="com.vordel.ui.filter.category.encryption" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.oes.OESGetRolesFilter" page="com.vordel.client.manager.filter.oracle.oes.OESGetRolesPage" icon="filter_small" name="%ORACLE_ENTITLEMENTS_SERVER_GET_ROLES_PALETTE">
+         <category id="com.vordel.ui.filter.category.oracle_entitlements_server" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.oes.OESAuthZFilter" page="com.vordel.client.manager.filter.oracle.oes.OESAuthZPage" icon="filter_small" name="%ORACLE_ENTITLEMENTS_SERVER_AUTHZ_PALETTE">
+         <category id="com.vordel.ui.filter.category.oracle_entitlements_server" />
+      </filter>
+      <filter class="com.vordel.circuit.oracle.oeseleveng.OES11GAuthZFilter" page="com.vordel.client.manager.filter.oracle.oes.eleveng.OES11GAuthZPage" icon="filter_small" name="%ORACLE_ENTITLEMENTS_SERVER_AUTHZ_PALETTE">
+         <category id="com.vordel.ui.filter.category.oracle_entitlements_server" />
+      </filter>
+      <filter class="com.vordel.circuit.tibco.RendezvousForwardFilter" page="com.vordel.client.manager.filter.tibco.RendezvousForwardPage" icon="tibco" name="%RENDEZVOUS_FORWARD_FILTER_TYPE_NAME">
+         <category id="com.vordel.ui.filter.category.routing" />
+      </filter>
+      <filter class="com.vordel.circuit.contentfiltering.ValidateRESTFilter" page="com.vordel.client.manager.filter.contentfiltering.ValidateRESTPage" icon="content_filtering" name="%VALIDATE_REST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.TraceFilter" page="com.vordel.client.manager.filter.util.TraceFilterPage" icon="trace" name="%TRACE_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.schema.SchemaValidationFilter" page="com.vordel.client.manager.filter.schema.SchemaValidationPage" icon="xsd" name="%GENERATE_SCHEMA_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.content_filtering" />
+      </filter>
+      <filter class="com.vordel.circuit.wstrust.GenerateWsTrustFilter" page="com.vordel.client.manager.filter.wstrust.GenerateWsTrustPage" icon="wstrust_create" name="%GENERATE_WS_TRUST_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.trust" />
+      </filter>
+      <filter class="com.vordel.circuit.basic.False" page="com.vordel.client.manager.filter.util.FalseFilterPage" icon="false" name="%FALSE_PAGE_TITLE">
+         <category id="com.vordel.ui.filter.category.utility" />
+      </filter>
+      <filter class="com.vordel.circuit.vapi.VApiServiceContextFilter" page="com.vordel.client.manager.filter.ws.ServiceContextGUIFilterPage" icon="web_service" name="%VAPI_SERVICE_CONTEXT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+      <filter class="com.vordel.apiportal.runtime.virtualized.VApiCircuitDelegateFilter" page="com.vordel.client.manager.filter.CircuitDelegatePage" icon="circuit_shortcut" name="%VAPI_POLICY_SHORTCUT_PALETTE_NAME">
+         <category id="com.vordel.ui.filter.category.hidden" />
+      </filter>
+   </extension>
+   <extension
+         point="com.vordel.rcp.filterbase.filterModel">
+      <filter
+            class="com.vordel.client.manager.filter.attribute.AttributeExtractDbGUIFilter"
+            type="com.vordel.circuit.attribute.AttributeExtractDbFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.attribute.AttributeExtractLdapGUIFilter"
+            type="com.vordel.circuit.attribute.AttributeExtractLdapFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.CircuitActivationGUIFilter"
+            type="com.vordel.circuit.CircuitActivationFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.CircuitChainGUIFilter"
+            type="com.vordel.circuit.CircuitChainFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.SwitchChainGUIFilter"
+            type="com.vordel.circuit.switchcase.SwitchFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.CircuitDelegateGUIFilter"
+            type="com.vordel.circuit.CircuitDelegateFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.CircuitDelegateGUIFilter"
+            type="com.vordel.circuit.CircuitDelegatePerBodyFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.attribute.CompareAttributeGUIFilter"
+            type="com.vordel.circuit.attribute.CompareAttributeFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.net.ConnectionGUIFilter"
+            type="com.vordel.circuit.net.ConnectionFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.net.ConnectionGUIFilter"
+            type="com.vordel.circuit.net.ConnectToURLFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.cert.ocsp.OCSPGUIFilter"
+            type="com.vordel.circuit.cert.ocsp.OCSPFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.util.SetAttributeGUIFilter"
+            type="com.vordel.circuit.attribute.SetAttributeFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.faulthandlers.SOAPFaultDialog"
+            type="com.vordel.circuit.soap.SOAPFaultFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.wstrust.STSClientGUIFilter"
+            type="com.vordel.circuit.wstrust.STSClientFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.ws.WSGUIFilter"
+            type="com.vordel.circuit.ws.WSFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.ws.VApiServiceContextGUIFilter"
+            type="com.vordel.circuit.vapi.VApiServiceContextFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.CircuitDelegateGUIFilter"
+            type="com.vordel.apiportal.runtime.virtualized.VApiCircuitDelegateFilter">
+      </filter>
+      <filter
+            class="com.vordel.client.manager.filter.httpclient.XACMLPEPGUIFilter"
+            type="com.vordel.circuit.httpclient.XACMLPEPFilter">
+      </filter>
+   </extension>
+
+   <extension id="com.vordel.rcp.filterbase.trackers" name="Base Filter Trackers" point="com.vordel.rcp.filterbase.tracker">
+      <tracker class="com.vordel.client.circuit.model.FirewallTracker" />
+      <tracker class="com.vordel.client.circuit.model.SMTPHELOTracker" />
+      <tracker class="com.vordel.client.circuit.model.SMTPAUTHTracker" />
+      <tracker class="com.vordel.client.circuit.model.SMTPMAILTracker" />
+      <tracker class="com.vordel.client.circuit.model.SMTPRCPTTracker" />
+      <tracker class="com.vordel.client.circuit.model.SMTPDATATracker" />
+      <tracker class="com.vordel.client.circuit.model.FTPScannerTracker" />
+      <tracker class="com.vordel.client.circuit.model.AMAModuleTracker" />
+      <tracker class="com.vordel.client.circuit.model.ClientRegistrySettingsTracker" />
+   </extension>
+   <extension
+         point="org.eclipse.ui.services">
+      <sourceProvider
+            provider="com.vordel.rcp.filterbase.EntityStoreSourceProvider">
+         <variable
+               name="activeEntityStore"
+               priorityLevel="workbench">
+         </variable>
+      </sourceProvider>
+   </extension>
+</plugin>

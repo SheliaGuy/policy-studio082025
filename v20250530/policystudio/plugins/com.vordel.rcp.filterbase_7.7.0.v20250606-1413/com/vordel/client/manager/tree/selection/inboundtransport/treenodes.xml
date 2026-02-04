@@ -1,0 +1,78 @@
+<treeNodes>
+
+<treeNode>
+	<type name="ROOT_CONTAINER"/>
+	<childTypes>
+		<type name="NetService"/>		
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="NetService"/>
+	<childTypes>
+		<type name="HTTP"/>	
+		<type name="JMSService"/>	
+		<type name="DirectoryScanner"/>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="HTTP"/>
+	<childTypes>
+	    <type name="InetInterface"/>
+	    <type name="SSLInterface"/>	
+		<type name="XMLFirewall"/>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="InetInterface"/>
+	<childTypes>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="SSLInterface"/>
+	<childTypes>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="XMLFirewall"/>
+	<childTypes>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="JMSService"/>
+	<childTypes>
+		<type name="JMSSession"/>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="JMSSession"/>
+	<childTypes>
+	   <type name="JMSConsumer"/>		
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="JMSConsumer"/>
+	<childTypes>	
+	</childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="DirectoryScanner"/>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+	<forEntity>
+		<rootKey/>
+	</forEntity>
+	<type name="ROOT_CONTAINER"/>
+</seedNode>
+
+</treeNodes>

@@ -1,0 +1,14 @@
+---
+type: CategoryGroup
+fields:
+  name: Filter Categories
+children:
+- type: Category
+  fields:
+    name: miscellaneous
+- type: Category
+  fields:
+    name: authentication
+- type: Category
+  fields:
+    name: attribute

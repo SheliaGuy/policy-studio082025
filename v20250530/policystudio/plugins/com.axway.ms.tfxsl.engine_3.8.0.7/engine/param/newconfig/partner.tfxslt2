@@ -1,0 +1,18 @@
+
+# ========================= partners for TFXSLT2 test =========================================
+
+PARTNER=TFXSLT_PARTNER1
+  ADDRESS=
+  DEPARTMENT=
+  CONTACT_PERSON=
+  TELEPHONE=
+  FAX=
+
+PARTNER=TFXSLT_PARTNER2
+  ADDRESS=
+  DEPARTMENT=
+  CONTACT_PERSON=
+  TELEPHONE=
+  FAX=
+
+# ========================= End: partners for TFXSLT2 test ====================================

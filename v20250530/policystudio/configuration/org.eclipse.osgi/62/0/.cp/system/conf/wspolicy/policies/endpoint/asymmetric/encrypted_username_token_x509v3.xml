@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsp:Policy xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" 
+            xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+            xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702"
+            wsu:Id="encrypted_username_token_x509v3" >
+  <sp:AsymmetricBinding>
+    <wsp:Policy>
+      <sp:InitiatorEncryptionToken>
+        <wsp:Policy>
+          <sp:X509Token sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/Never">
+            <wsp:Policy>
+              <sp:WssX509V3Token10/>
+            </wsp:Policy>
+          </sp:X509Token>
+        </wsp:Policy>
+      </sp:InitiatorEncryptionToken>
+      <sp:RecipientSignatureToken>
+        <wsp:Policy>
+          <sp:X509Token sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/Never">
+            <wsp:Policy>
+              <sp:WssX509V3Token10/>
+            </wsp:Policy>
+          </sp:X509Token>
+        </wsp:Policy>
+      </sp:RecipientSignatureToken>
+      <sp:AlgorithmSuite>
+        <wsp:Policy>
+          <sp:Basic256/>
+        </wsp:Policy>
+      </sp:AlgorithmSuite>
+      <sp:Layout>
+        <wsp:Policy>
+          <sp:Lax/>
+        </wsp:Policy>
+      </sp:Layout>
+      <sp:IncludeTimestamp/>
+      <sp:OnlySignEntireHeadersAndBody/>
+    </wsp:Policy>
+  </sp:AsymmetricBinding>
+  <sp:Wss10>
+    <wsp:Policy>
+      <sp:MustSupportRefKeyIdentifier/>
+      <sp:MustSupportRefIssuerSerial/>
+    </wsp:Policy>
+  </sp:Wss10>
+  <sp:EncryptedSupportingTokens>
+    <wsp:Policy>
+      <sp:UsernameToken sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/AlwaysToRecipient">
+        <wsp:Policy>
+          <sp:HashPassword/>
+          <sp:WssUsernameToken10/>
+        </wsp:Policy>
+      </sp:UsernameToken>
+    </wsp:Policy>
+  </sp:EncryptedSupportingTokens>
+</wsp:Policy>

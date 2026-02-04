@@ -1,0 +1,32 @@
+<treeNodes>
+
+<treeNode>
+    <type name="BlackList"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="WhiteList"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="RegularExpressionGroup"><id field="name" value="Regular Expression Library"/><key type="ThreatContentRegularExpressionGroup"><id field="name" value="Threatening Content Regular Expressions"/></key></key>
+	</forEntity>
+	<type name="BlackList"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="RegularExpressionGroup"><id field="name" value="Regular Expression Library"/><key type="RequiredContentRegularExpressionGroup"><id field="name" value="Required Content Regular Expressions"/></key></key>
+	</forEntity>
+	<type name="WhiteList"/>
+</seedNode>
+
+</treeNodes>

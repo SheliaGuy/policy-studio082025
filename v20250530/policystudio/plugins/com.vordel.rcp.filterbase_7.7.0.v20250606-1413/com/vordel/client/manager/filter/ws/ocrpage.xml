@@ -1,0 +1,13 @@
+<panel columns="1">
+  <group label="OP_A" fill="false">
+    <ReferenceSelector field="beforeOperationHooks" label="BEFORE_OPS_CIRCUIT" title="CHOOSE_BEFORE_OP_CIRCUIT" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>
+  </group>
+  <group label="OP_B" fill="false">
+    <panel span="2" fill="false">
+      <CircuitChainTable flavor="OperationCircuitReference" setOrderable="false" setCapabilities="EDIT"/>
+    </panel>
+  </group>
+  <group label="OP_C" fill="false">
+    <ReferenceSelector field="afterOperationHooks" label="AFTER_OPS_CIRCUIT" title="CHOOSE_AFTER_OP_CIRCUIT" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>
+  </group>
+</panel>

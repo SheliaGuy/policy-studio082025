@@ -1,0 +1,120 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="FileTransfer" extends="TransportModule">
+        <constant name="_version" type="integer" value="12"/>
+        <constant name="class" type="string" value="com.vordel.fileservice.integration.VordelFileService"/>
+        <constant name="descriptorClass" type="string" value="com.vordel.client.manager.filetransfer.FileTransferServiceTransportDescriptor"/>
+
+        <!-- List of ip adddess to allow -->
+        <componentType name="AccessControlList1" cardinality="*" />
+
+        <!-- List of ip adddess to block -->
+        <componentType name="AccessControlList2" cardinality="*" />
+
+        <!-- List of configurable commands -->
+        <componentType name="FileTransferCommand" cardinality="*" />
+
+        <!-- Circuit to invoke when file is uploaded -->
+        <componentType name="PatternPolicyPair" cardinality="*" />
+
+        <field name="name" type="string"  cardinality="1" isKey="true"/>
+
+        <!-- ftp, ftps, sftp -->
+        <field name="serviceType" type="string" cardinality="1" default="ftp" />
+
+        <field name="port" type="integer" cardinality="1" default="21" />
+
+        <!-- * means any interface, otherwise an ip address -->
+        <field name="bindingAddress" type="string" cardinality="1" default="*" /> 
+
+        <!-- 
+        
+            For client authentication:
+                ftp(s) must use password based auth
+                sftp must use password based auth OR pub key based auth
+                
+            For server authentication:
+                ftps must use ssl cert based auth
+                sftp must use ssl cert based auth OR pub/private key pair aith
+                                            
+         -->
+
+        <!-- Circuit to invoke to perform authentication based on username, password -->
+        <field name="passwordAuthCircuit" type="^FilterCircuit" cardinality="1" default="-1"/>
+
+        <!-- Circuit to invoke to perform authentication based on public key, password (sftp only) -->
+        <field name="pubKeyAuthCircuit" type="^FilterCircuit" cardinality="1" default="-1"/>
+
+        <!-- Gateway/server SSL certificate for ftp/s and sftp -->
+		<field name="sslCertificate" type="^Certificate" cardinality="1" default="-1" />
+
+        <!--  Ftps option -->
+        <field name="useImplicitFtps" type="boolean" cardinality="1" default="false" />
+
+        <!-- Gateway/server key pair (sftp only) -->
+        <field name="keyPair" type="^KeyPair" cardinality="1" default="-1" />
+
+        <!-- Timeout the user after this number of seconds. O means never -->
+        <field name="idleTimeout" type="long" cardinality="1" default="0" />
+
+        <!-- File system can be persistent or transient -->
+        <field name="persistent" type="boolean" cardinality="1" default="true" />
+
+        <!-- Uploaded files are placed here -->
+        <field name="inDir" type="string" cardinality="1" default="${environment.VINSTDIR}/file-transfer/in/" />
+
+        <!-- Processed files are placed here -->
+        <field name="outDir" type="string" cardinality="1"  default="out" />
+
+        <!-- Unsuccessfully processed files are placed here -->
+        <field name="quarantineDir" type="string" cardinality="1"   default="quarantine" />
+
+        <!-- Suffix to append to processed file name -->
+        <field name="responseSuffix" type="string" cardinality="1"  default=".resp.${id}"  /> 
+
+        <!-- Delete uploaded file after successful file processing -->
+        <field name="deleteFileOnSuccessfulResponse" type="boolean" cardinality="1"  default="false" />
+    
+        <!-- Persistent file system. File age in seconds, Delete files in 
+        in and out dir that that older than this. 0 means never. -->
+        <field name="fileExpiry" type="long" cardinality="1"  default="0"  />
+
+        <!-- Persistent file system. Wakup after the specified number of seconds to check and delete old files. 
+        0 means never check -->
+        <field name="filePurgerSleepTime" type="long" cardinality="1"  default="0" /> 
+
+        <field name="welcomeMessage" type="string" cardinality="1"  default="" />
+
+        <field name="goodbyeMessage" type="string" cardinality="1"  default="" />
+
+        <field name="logMask" type="integer" cardinality="1" default="2"/>
+        <field name="payloadMask" type="integer" cardinality="1" default="0"/>
+    </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="FileTransfer">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var dir = e.getStringValue("inDir");
+    
+    if (null != dir && dir.indexOf("${VINSTDIR}") != -1) {
+	e.setStringField("inDir", dir.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+        es.updateEntity(e);           
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

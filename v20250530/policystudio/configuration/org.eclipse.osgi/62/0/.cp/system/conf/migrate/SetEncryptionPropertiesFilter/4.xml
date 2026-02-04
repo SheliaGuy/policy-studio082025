@@ -1,0 +1,8 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <importTypedoc typefile="${basedir}/resources/SetEncryptionPropertiesFilter-Temp-To-4.xml"/>
+      <convert stylesheet="${basedir}/resources/EncryptionPropertiesFilter-Update-To-4.xsl"/>
+    </upgradeEntityStore> 
+  </target>
+</project>

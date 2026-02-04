@@ -1,0 +1,13 @@
+<entityStoreData>
+    <entityType name="EncryptionRecipient" extends="Entity">
+       <constant name="_version" type="integer" value="1"/>
+	   <componentType name="KeyInfoFormat" cardinality="*"/>    
+       <field name="name" type="string" isKey="true"/>
+       <field name="actor" type="string" cardinality="?" default="##current##" />
+       <field name="certificateAttribute" type="string" cardinality="?" default="certificate"/>
+       
+       <!-- deprecated -->
+       <field name="includeSymmetricKeyInMessage" type="boolean" cardinality="*" default="1"/>         						              
+       <field name="symmetricKeyEmbedMethod" type="integer" cardinality="*" default="6"/>
+    </entityType>
+</entityStoreData>

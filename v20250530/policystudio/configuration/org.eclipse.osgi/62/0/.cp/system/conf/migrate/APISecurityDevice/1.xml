@@ -1,0 +1,26 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="APISecurityDevice">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+	Trace.always("Adding field 'order' to type " + type.getName() + "");
+	var newType = UpgradeUtils.addFieldType(es, type, "order", "integer", "1", null);
+}
+
+function migrate(es, passphrase, e) {
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,52 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="MimeType">
+          <script>
+        <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.text);
+
+var applicationXDownloadFound = false;
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating MimeType from version 6 to version 7 to add 'application/x-download' Mime Type.");
+}
+
+function migrate(es, passphrase, e) {
+    Trace.info("Migrating MimeType from version 6 to version 7.");
+
+    var mimeType = e.getStringValue("mimeType");
+    if (mimeType.equals("application/x-download")) {
+        applicationXDownloadFound = true;
+        Trace.always("MimeType entity 'applications/x-download' already present in configuration.");
+    }
+}
+
+function postEntityMigration(es, type) {
+    var shkf = new ShorthandKeyFinder(es);
+    var mimeTypeGroup = shkf.getEntity("/[MimeTypeGroup]");
+    if (mimeTypeGroup != null) {
+        if (!applicationXDownloadFound) {
+            Trace.info("Adding MimeType 'application/x-download'.");
+
+            var e = EntityStoreDelegate.createDefaultedEntity(es, "MimeType");
+            e.setStringField("mimeType", "application/x-download");
+
+            es.addEntity(mimeTypeGroup.getPK(), e);
+        }
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

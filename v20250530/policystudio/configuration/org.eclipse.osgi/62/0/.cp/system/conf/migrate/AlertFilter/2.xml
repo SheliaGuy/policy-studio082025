@@ -1,0 +1,89 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+            <entityStoreData>
+            <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="AlertNotification">
+                <constant name="_version" type="integer" value="1"/>
+                <field cardinality="1" isKey="true" name="alertSystem" type="^AlertSystem"/>
+                <field cardinality="1" default="" name="customMessage" type="string"/>
+            </entityType>
+            <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="AlertNotification" name="EmailAlertNotification">
+                <constant name="_version" type="integer" value="0"/>
+                <field cardinality="1" default="-1" name="mimeType" type="@MimeType"/>
+                <field cardinality="1" default="" name="messageTemplateFile" type="string"/>
+            </entityType>
+            </entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="AlertFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating AlertFilter from version 1 to version 2");
+	
+	Trace.always("Adding component type AlertNotification");
+	var newType = UpgradeUtils.addComponentType(es, type, "AlertNotification", "+");
+	
+	Trace.always("Changing cardinality of field alertSystem");
+	UpgradeUtils.updateField(es, newType, "alertSystem", "^AlertSystem", "*", null);
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating filter " + getAnnotationName(es, e, false));
+    
+    var shkf = new ShorthandKeyFinder(es);
+	var alertSystems = e.getReferences("alertSystem");
+	var alertSysIt = alertSystems.iterator();
+	while(alertSysIt.hasNext()) {
+		var eachPpk = alertSysIt.next();
+		var alertSystemType = eachPpk.getTypeNameOfReferencedEntity();
+		var alertSystemName = eachPpk.getFieldValueOfReferencedEntity("name");
+		if ("EmailAlertSystem".equals(alertSystemType)) {
+			Trace.always("Converting a reference to EmailAlertSystem "
+				+ alertSystemName + " into an EmailAlertNotification.");
+			var notif = EntityStoreDelegate.create(es, e.getPK(), "EmailAlertNotification",
+				[
+					["alertSystem", eachPpk]
+				]);
+		} else {
+			Trace.always("Converting a reference to " + alertSystemType + " "
+				+ alertSystemName + " into an AlertNotification.");
+			var notif = EntityStoreDelegate.create(es, e.getPK(), "AlertNotification",
+				[
+					["alertSystem", eachPpk]
+				]);		
+		}
+		e.removeField("alertSystem");
+	}
+	es.updateEntity(e);
+	
+    Trace.always("Filter " + getAnnotationName(es, e, true) + " migrated");
+}
+
+function postEntityMigration(es, type) {
+	UpgradeUtils.removeField(es, type, "alertSystem");
+}
+
+function getAnnotationName(es, e, shortDesc) {
+    var shortName = e.getStringValue("name");
+    return shortDesc ? shortName : shortName + " with ESPK " + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,58 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+  <entityType name="LoadFileFilter" extends="Filter">
+    <constant name="_version" type="integer" value="2"/>
+    <constant name="class" type="string" value="com.vordel.circuit.file.LoadFileFilter"/>
+
+    <field name="fileIn" type="string" cardinality="1"/>
+    
+    <field name="treatFileAs" type="string" cardinality="1" default="RAWFILE"/> <!-- RAWFILE, HTTPMESSAGE, EXTENSION, CONTENTTYPE -->
+    <field name="inFileContentType" type="string" />
+    <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+    <field name="workDir" type="string" cardinality="1"/>
+    <field name="outDir" type="string" cardinality="1"/>
+    
+    <field name="onComplete" type="string" cardinality="1" default="NOTHING"/> <!-- NOTHING, DELETE, MOVE -->
+    <field name="completeDir" type="string" cardinality="?"/>
+    <field name="outPrefix" type="string"/>
+    <field name="outSuffix" type="string"/>
+   </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="LoadFileFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {      	
+    var val = e.getStringValue("fileIn");    
+    if (null != val && val.indexOf("${VINSTDIR}") != -1)
+	e.setStringField("fileIn", val.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+
+    val = e.getStringValue("workDir");    
+    if (null != val && val.indexOf("${VINSTDIR}") != -1)
+	e.setStringField("workDir", val.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+
+    val = e.getStringValue("outDir");    
+    if (null != val && val.indexOf("${VINSTDIR}") != -1)
+	e.setStringField("outDir", val.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+
+    val = e.getStringValue("completeDir");    
+    if (null != val && val.indexOf("${VINSTDIR}") != -1)
+	e.setStringField("completeDir", val.replace("${VINSTDIR}", "${environment.VINSTDIR}"));
+
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

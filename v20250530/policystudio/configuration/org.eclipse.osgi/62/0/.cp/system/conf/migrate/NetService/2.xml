@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <migrateEntities>
+        <targetEntity type="NetService" migrator="com.vordel.upgrade.es.fivezero.NetServiceNameChangeMigrator">
+          <property name="*" value="Service"/>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

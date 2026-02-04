@@ -1,0 +1,92 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+<entityStoreData>
+  <entityType name="CircuitReference" extends="Entity">
+    <constant name="_version" type="integer" value="1"/>
+    <componentType name="Property" cardinality="*"/>
+    <field name="name" type="string" isKey="true"/>
+    <field name="priority" type="integer" cardinality="1"/>
+    <field name="circuitPK" type="@FilterCircuit" cardinality="?"/>
+    <!-- The evaluation of the referenced circuit is conditional. By default evaluation is enabled. -->
+    <field name="evaluate" type="boolean" cardinality="1" default="true"/>
+  </entityType>
+  <entityType name="PortableCircuitReference" extends="CircuitReference">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="circuitPK" type="^FilterCircuit" cardinality="?"/>
+  </entityType>
+  <entityType name="SoftCircuitReference" extends="CircuitReference">
+    <constant name="_version" type="integer" value="0"/>
+    <!-- 
+      Override the circuitPK reference, making it a string value which can be interpreted as a reference 
+      at run time.
+    -->
+    <field name="circuitPK" type="string" cardinality="?"/>
+  </entityType>
+  <entityType name="XMLFirewall" extends="URIHandler">
+    <constant name="_version" type="integer" value="4"/>
+    <constant name="class" type="string" value="com.vordel.dwe.http.HTTPPlugin"/>
+    <constant name="loadorder" type="integer" value="2000000"/>
+    <componentType name="CircuitReference" cardinallity="*"/>
+    <field name="evaluate" type="boolean" default="1"/>
+    <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+    <field name="logMask" type="integer" cardinality="1" default="2"/>
+    <field name="payloadMask" type="integer" cardinality="1" default="0"/>
+    <field name="enabled" type="boolean" cardinality="1" default="1"/>
+  </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      
+      <migrateEntities>
+        <!-- Ensure we pick up WebServicePlugins too by extending XMLFirewall before calling this task -->
+        <targetEntity type="XMLFirewall">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+    Trace.info("Adding default references to '"+PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+"'...");
+    es.addEntity(e.getPK(), create(es, "GLOBAL_POLICY_REQ", 0, "system.policy.request"));
+    es.addEntity(e.getPK(), create(es, "CUSTOM_POLICY_REQ", 1, null));
+    es.addEntity(e.getPK(), create(es, "CUSTOM_POLICY_RSP", 3, null));
+    es.addEntity(e.getPK(), create(es, "GLOBAL_POLICY_RSP", 4, "system.policy.response"));
+    uri = e.getStringValue("uriprefix");
+    if ("/VAADIN".equals(uri)) {
+        e.setIntegerField("logMask", 0);
+        es.updateEntity(e);
+    } else if ("/manager/login".equals(uri)) {
+        e.setIntegerField("logMask", 2);              	
+        es.updateEntity(e);
+    }
+}
+
+function create(es, name, priority, val) {
+    if (val == null)
+      type = es.getTypeForName("PortableCircuitReference");
+    else
+      type = es.getTypeForName("SoftCircuitReference");
+    cr = EntityStoreDelegate.createDefaultedEntity(es, type);
+    if (val == null) {
+      cr.setReferenceField("circuitPK", EntityStore.ES_NULL_PK);
+    } else {
+      cr.setStringField("circuitPK", val);
+    }
+    cr.setBooleanField("evaluate", false);
+    cr.setStringField("name", name);
+    cr.setStringField("priority", priority);
+    return cr;
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

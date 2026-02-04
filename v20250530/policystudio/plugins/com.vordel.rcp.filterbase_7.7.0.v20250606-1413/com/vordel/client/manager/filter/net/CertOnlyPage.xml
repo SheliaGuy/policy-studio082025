@@ -1,0 +1,10 @@
+<ui>
+
+	<panel columns="3" span="3">
+		<panel>
+			<CertTreeAttribute label="CA_CERTS_LABEL" field="caCerts"
+				required="false" tableHeight="300" />
+		</panel>
+	</panel>
+</ui>
+      

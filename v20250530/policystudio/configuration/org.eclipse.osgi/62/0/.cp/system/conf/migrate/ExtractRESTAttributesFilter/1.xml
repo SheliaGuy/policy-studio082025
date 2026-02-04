@@ -1,0 +1,31 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="ExtractRESTAttributesFilter">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating ExtractRESTAttributesFilter from version 0 to version 1");
+       UpgradeUtils.addFieldType(es, type, "queryAttributePrefix", "string", "1", "params.query");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) { 
+       Trace.info("Setting queryAttributePrefix to http.querystring for existing filters");  
+       e.setStringField("queryAttributePrefix", "http.querystring");
+       es.updateEntity(e);    
+   }
+   
+   function postEntityMigration(es, type) {
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+   </target>
+</project>

@@ -1,0 +1,17 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    	
+        <!-- Add a GenerateSigningFilter if the SamlInsertFilter signs the token|body|cert.
+         -->
+		  <migrateEntities>
+		      <targetEntity
+		            type="WsUsernameInsertFilter"
+		            migrator="com.vordel.upgrade.es.fivezero.WSUsernameInsertFilterAddSigningMigrator"/>
+		  </migrateEntities>
+    	
+      <importTypedoc typefile="${basedir}/resources/WsUsernameInsertFilter-Temp-To-4.xml"/>
+      <convert stylesheet="${basedir}/resources/WsUsernameInsertFilter-Update-To-4.xsl"/>
+    </upgradeEntityStore> 
+  </target>
+</project>

@@ -1,0 +1,43 @@
+<ui>
+  <panel margin="0,0,0,7">
+    <ButtonAttribute field="enabled" label="FD_ENABLE" required="true"/>
+    <panel margin="0" label="TAB">
+      <tabFolder span="2">     
+        <tab label="FIREWALL_DIALOG_POLICY_PAGE">
+          <panel columns="2" margin="0,0,0,7">
+            <TextAttribute field="uriprefix" label="FIREWALL_DIALOG_URI_LABEL" required="true" displayName="FIREWALL_DIALOG_URI_DISPLAY_NAME" widthHint="200" environmentalize="false" clearValueWhenDisabled="false"/>
+            <label span="2" label="FD_LABEL_CALL_POLICIES"/>
+            <include resource="policyChain.xml"/>
+          </panel>
+          <panel span="2" fill="true"/>
+        </tab>
+        <tab label="FIREWALL_DIALOG_AUDIT_PAGE">
+          <panel>
+            <include resource="audit_tab.xml" />
+          </panel>
+        </tab>
+        <tab label="HTTPMETHOD_TAB">
+          <panel>
+            <include resource="http_method_tab.xml" />
+          </panel>
+        </tab>
+        <tab label="FIREWALL_ADVANCED_TAB">
+          <panel>
+	          <group label="FD_PATH_MATCH_GROUP_NAME" fill="false">
+		          <RadioGroupAttribute field="pathMatching" columns="1">
+		            <choice value="LONGEST" label="FD_LONGEST_PATH_MATCH_LABEL"/>
+		            <choice value="EXACT" label="FD_EXACT_PATH_MATCH_LABEL" />
+		          </RadioGroupAttribute>
+	          </group>
+	      </panel>
+        </tab>
+        <tab label="CORS_TAB">
+			<panel>
+            	<include resource="cors_tab.xml" />
+			</panel>
+        </tab>
+      </tabFolder>
+    </panel>
+  </panel>
+  <binding driver="FD_ENABLE" driven="TAB" class="com.vordel.client.ui.declarative.Enabler"/>                              
+</ui>

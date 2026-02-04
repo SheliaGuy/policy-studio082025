@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Built-By: root
+Created-By: Apache Maven 3.2.3
+Build-Jdk: 1.8.0_121
+
+Name: META-INF/svnrevision.txt
+SHA-256-Digest: wrNCaapbYytKUxUQ4CVbg5WPtVzapY9zsdSKVOgqXi4=
+
+Name: feature.xml
+SHA-256-Digest: 1xjcyUPoCYXOjQ0OD1CIxMzmIcbfB4kVboQq5DxP15I=
+
+Name: feature.properties
+SHA-256-Digest: SoXu+ZUGSaH7bNSl1SqRy5j/QCMUdHg77GwcZ42hrYA=
+

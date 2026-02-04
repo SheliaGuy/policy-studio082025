@@ -1,0 +1,74 @@
+
+<ui>
+  <validator class="com.vordel.client.manager.filter.util.TimeFilterPageValidator" />
+    
+  <panel columns="2">
+    <NameAttribute/>
+    
+		<group span="2" fill="false">
+		    <RadioGroupAttribute field="allowMessage" label="ALLOW_OR_DENY">
+		        <choice value="false" label="BLOCK" />
+		        <choice value="true" label="ALLOW" />
+		    </RadioGroupAttribute>
+		</group>
+      
+		<group span="2" label="TIME_OPTIONS" fill="false">
+		    <RadioGroupAttribute field="timeOfDaySelected" label="BASIC_TIME">
+		        <choice value="true" label="BASIC_TIME" />
+		
+		        <panel indent="30">
+		            <group indent="20" margin="0"  fill="false">
+		                <RadioGroupAttribute field="timeOption" span="2">
+		                    <choice value="USER_TIME" label="USER_DEFINED_TIME" />
+		                    <panel columns="14">
+		                        <panel columns="7" margin="5,5,5,10">
+		                            <label label="START" />
+		                            <SpinAttribute field="startTimeHour" label="HOUR" required="true" rangeMin="0" rangeMax="23" />
+		                            <SpinAttribute field="startTimeMinute" label="MIN" required="true" rangeMin="0" rangeMax="59" />
+		                            <SpinAttribute field="startTimeSecond" label="SEC" required="true" rangeMin="0" rangeMax="59" />
+		                        </panel>
+		
+		                        <label label="END" />
+		
+		                        <SpinAttribute field="endTimeHour" label="HOUR" required="true" rangeMin="0" rangeMax="23" />
+		                        <SpinAttribute field="endTimeMinute" label="MIN" required="true" rangeMin="0" rangeMax="59" />
+		                        <SpinAttribute field="endTimeSecond" label="SEC"	required="true" rangeMin="0" rangeMax="59" />
+		                    </panel>
+		
+		                    <choice value="OTHER_TIME" label="TIME_FROM_ATTRIBUTE" />
+		
+		                    <panel columns="6">
+		                        <panel columns="7" margin="5,5,5,10">
+		                            <TextAttribute field="startName" label="START" />
+		                            <TextAttribute field="endName" label="END" />
+		                            <TextAttribute field="formatName" label="FORMAT_NAME" />
+		                        </panel>
+		                    </panel>
+		
+		                </RadioGroupAttribute>
+		
+		                <group label="DAYS_OF_WEEK_SELECTED" fill="false">
+		                    <panel columns="7">
+		                        <ButtonAttribute field="monday" label="MONDAY" />
+		                        <ButtonAttribute field="tuesday" label="TUESDAY" />
+		                        <ButtonAttribute field="wednesday" label="WEDNESDAY" />
+		                        <ButtonAttribute field="thursday" label="THURSDAY" />
+		                        <ButtonAttribute field="friday" label="FRIDAY" />
+		                        <ButtonAttribute field="saturday" label="SATURDAY" />
+		                        <ButtonAttribute field="sunday" label="SUNDAY" />
+		                    </panel>
+		                </group>
+		            </group>
+		        </panel>
+		
+		        <choice value="false" label="ADVANCED_TIME" />
+               <panel indent="30">
+		          <panel columns="3" indent="20">
+				    <ReferenceSelector label="CRON_EXPRESSION"
+                        field="cronExpressionRef" selectableTypes="CronExpression" searches="CronExpressionGroup" title="CRON_EXPRESSION_DIALOG_TITLE" required="false"/>				    
+		          </panel>
+              </panel>
+		    </RadioGroupAttribute>
+		</group>
+  </panel>
+</ui>

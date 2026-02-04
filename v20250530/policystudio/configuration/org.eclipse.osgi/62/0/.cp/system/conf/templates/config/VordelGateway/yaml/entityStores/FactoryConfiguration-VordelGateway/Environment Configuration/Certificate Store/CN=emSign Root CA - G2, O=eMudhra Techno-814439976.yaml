@@ -1,0 +1,5 @@
+---
+type: Certificate
+fields:
+  dname: CN=emSign Root CA - G2, O=eMudhra Technologies Limited, OU=emSign PKI, C=IN
+  content: '{{file "CN=emSign Root CA - G2, O=eMudhra Techno-814439976-cert.pem"}}'

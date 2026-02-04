@@ -1,0 +1,36 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="EnvironmentalizedFieldString">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Update EnvironmentalizedFieldString to version 2.");
+    UpgradeUtils.addFieldType(es, type, "replaceAll", "boolean", "1", "false");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    if (e.getStringValue("entityFieldName").equals("inputEncodings")
+        || e.getStringValue("entityFieldName").equals("outputEncodings"))
+        e.setBooleanField("replaceAll", true);
+    else
+        e.setBooleanField("replaceAll", false);
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.updateField(es, type, "value", "string", "*", null);
+}
+
+  ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

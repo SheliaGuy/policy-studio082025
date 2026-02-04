@@ -1,0 +1,85 @@
+<ui>
+	<panel columns="2">
+
+		<NameAttribute />
+
+		<group label="AWS_SETTINGS" span="2" columns="2" margin="0,0,0,7"
+			fill="false">
+			<ReferenceSelector field="awsCredential" required="true"
+				selectableTypes="ApiKeyProfile" label="CHOOSE_AWS_CREDENTTIAL_LABEL"
+				title="CHOOSE_AWS_CREDENTTIAL_DIALOG_TITLE" searches="AuthProfilesGroup,ApiKeyGroup,ApiKeyProviderProfile" />
+
+			<ComboAttribute field="region" label="AWS_REGION_LABEL"
+				required="true" contentSource="com.vordel.circuit.aws.RegionUtils.regions"
+				stretch="true" />
+
+			<ReferenceSelector field="clientConfiguration" required="true"
+				selectableTypes="AWSClientConfiguration" label="AWS_CLIENT_CONFIGURATION"
+				title="AWS_CLIENT_CONFIGURATION_DIALOG_TITLE" searches="AWSSettings" />
+		</group>
+
+		<tabFolder span="2">
+
+			<tab label="AWS_SQS_QUEUE_SETTINGS">
+				<panel columns="3">
+					<panel columns="3" margin="0,0,0,7" horizontalSpacing="14"
+						fill="false">
+						<TextAttribute field="queueName" label="AWS_SQS_QUEUE_NAME_LABEL" />
+						<ButtonAttribute field="createQueue"
+							label="AWS_SQS_QUEUE_CREATE_LABEL" />
+					</panel>
+					<panel span="3" margin="0">
+						<RadioGroupAttribute field="whatToSend">
+							<choice value="ContentBody" label="AWS_SQS_WHAT_TO_SEND_BODY_LABEL" />
+							<choice value="Attribute" label="AWS_SQS_WHAT_TO_SEND_ATTRIBUTE_LABEL" />
+							<panel indent="20" columns="2">
+								<TextAttribute field="attributeName"
+									label="AWS_SQS_ATTRIBUTE_NAME_LABEL" />
+								<TextAttribute field="contentType" label="AWS_SQS_CONTENT_TYPE_LABEL" />
+								<TextAttribute field="contentEncoding"
+									label="AWS_SQS_CONTENT_ENCODING_LABEL" />
+							</panel>
+						</RadioGroupAttribute>
+					</panel>
+				</panel>
+			</tab>
+			<tab label="AWS_ADVANCED_SETTINGS">
+				<panel>
+					<group label="AWS_SQS_HANDLE_LARGE_MESSAGES" columns="3">
+						<RadioGroupAttribute field="handleLargeMessages"
+							label="AWS_SQS_HANDLE_LARGE_MESSAGES" columns="2">
+							<choice value="Split" label="AWS_SQS_HANDLE_LARGE_MESSAGES_SPLIT" />
+							<choice value="SendToS3" label="AWS_SQS_HANDLE_LARGE_MESSAGES_S3" />
+							<group label="AWS_S3_SETTINGS" span="2" margin="0,0,0,7"
+								fill="false">
+								<panel columns="3" horizontalSpacing="12" margin="0,0,0,7">
+									<TextAttribute field="s3Bucket" label="AWS_BUCKET_NAME_LABEL" />
+									<ButtonAttribute field="createBucket"
+										label="AWS_BUCKET_CREATE_LABEL" />
+								</panel>
+
+								<panel span="3" columns="2" margin="0,0,0,7">
+									<TextAttribute field="s3Key" label="AWS_BUCKET_KEY_LABEL" />
+									<ReferenceSelector field="encryptionKey"
+										selectableTypes="ApiKeyProfile" label="ENCRYPTION_KEY_LABEL"
+										title="CHOOSE_AWS_CREDENTTIAL_DIALOG_TITLE" searches="ApiKeyProfile" />
+								</panel>
+
+								<panel span="3" columns="4" margin="0">
+									<label label="AWS_S3_HOW_TO_STORE_LABEL" />
+									<RadioGroupAttribute field="storageClass"
+										columns="3">
+										<choice value="STANDARD" label="AWS_S3_HOW_TO_STORE_STANDARD_LABEL" />
+										<choice value="REDUCED_REDUNDANCY"
+											label="AWS_S3_HOW_TO_STORE_REDUCED_REDUNDANCY_LABEL" />
+										<choice value="GLACIER" label="AWS_S3_HOW_TO_STORE_GLACIER_LABEL" />
+									</RadioGroupAttribute>
+								</panel>
+							</group>
+						</RadioGroupAttribute>
+					</group>
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+</ui>

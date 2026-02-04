@@ -1,0 +1,4 @@
+---
+type: SMTPServer
+fields:
+  name: Portal SMTP

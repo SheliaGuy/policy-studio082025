@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+Update X-XSS-Protection header from '0' to '1; mode=block'
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity instance="/[CircuitContainer]name=Client App Registry Policies/[FilterCircuit]name=Client App Registry Secure Headers/[AddHTTPHeaderFilter]name=Add X-XSS-Protection">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("headerValue", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Header. " + err);
+        }
+    } 
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[CircuitContainer]name=API Manager Policies/[FilterCircuit]name=Secure Headers/[AddHTTPHeaderFilter]name=Add X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("headerValue", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection header. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

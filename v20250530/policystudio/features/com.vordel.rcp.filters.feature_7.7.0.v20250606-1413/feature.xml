@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.vordel.rcp.filters.feature"
+      label="Filters Feature"
+      version="7.7.0.v20250606-1413"
+      provider-name="Axway">
+
+   <description>
+      Filters Feature
+   </description>
+
+   <copyright>
+      Copyright © Axway Limited 2015
+   </copyright>
+
+   <requires>
+      <import plugin="com.vordel.rcp.policystudio"/>
+      <import plugin="com.vordel.rcp.filterbase"/>
+      <import plugin="com.axway.ms.tfxsl.mapping.ui"/>
+      <import plugin="com.axway.ms.tfxsl.core"/>
+      <import plugin="com.axway.ms.core"/>
+      <import plugin="com.axway.ms.tfxsl.codegenerator"/>
+      <import plugin="com.axway.ms.mapping.ui"/>
+      <import plugin="com.axway.ms.json.core"/>
+      <import plugin="com.axway.ms.tfxsl.xsd.core"/>
+      <import plugin="com.axway.ms.tfxsl.map.builder"/>
+      <import plugin="com.axway.ms.tfxsl.xsd2json.schema.generator"/>
+   </requires>
+
+   <plugin
+         id="com.vordel.filter.apimanagement.rt"
+         download-size="28"
+         install-size="57"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.apimanagement.ui"
+         download-size="14"
+         install-size="19"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.bst.rt"
+         download-size="5"
+         install-size="8"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.bst.ui"
+         download-size="7"
+         install-size="7"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.cookie.rt"
+         download-size="17"
+         install-size="31"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.cookie.ui"
+         download-size="12"
+         install-size="16"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.exec.rt"
+         download-size="8"
+         install-size="13"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.exec.ui"
+         download-size="11"
+         install-size="13"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.json.rt"
+         download-size="41"
+         install-size="81"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.json.ui"
+         download-size="20"
+         install-size="31"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.jwt.rt"
+         download-size="99"
+         install-size="209"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.jwt.ui"
+         download-size="54"
+         install-size="117"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.mapper.rt"
+         download-size="20"
+         install-size="44"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.mapper.ui"
+         download-size="182"
+         install-size="388"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.quote.rt"
+         download-size="5"
+         install-size="7"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.quote.ui"
+         download-size="10"
+         install-size="11"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.script.rt"
+         download-size="7"
+         install-size="11"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.script.ui"
+         download-size="29"
+         install-size="54"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.siteminder.rt"
+         download-size="98"
+         install-size="197"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.siteminder.ui"
+         download-size="61"
+         install-size="129"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.time.rt"
+         download-size="9"
+         install-size="15"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.time.ui"
+         download-size="7"
+         install-size="11"
+         version="7.7.0.v20250606-1413"/>
+
+   <plugin
+         id="com.vordel.filter.wsaddressing.rt"
+         download-size="10"
+         install-size="17"
+         version="7.7.0.20250530-1"/>
+
+   <plugin
+         id="com.vordel.filter.wsaddressing.ui"
+         download-size="11"
+         install-size="17"
+         version="7.7.0.v20250606-1413"/>
+
+</feature>

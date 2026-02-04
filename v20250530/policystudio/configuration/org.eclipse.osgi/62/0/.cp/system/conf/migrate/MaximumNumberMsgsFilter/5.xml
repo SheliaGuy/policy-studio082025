@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="MaximumNumberMsgsFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+    var current =  e.getStringValue("key");
+    if (current.equals("${http.request.clientaddr}")) {
+         e.setStringField("key", "${http.request.clientaddr.getAddress()}");
+         es.updateEntity(e);
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

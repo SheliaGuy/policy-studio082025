@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>   
+      <importTypedoc typefile="${basedir}/resources/RemoteHostHTTPSupportIntermediate.xml"/>
+      <migrateEntities>
+        <targetEntity type="RemoteHost" migrator="com.vordel.upgrade.es.sixone.RemoteHostHTTPSupportMigrator"/>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

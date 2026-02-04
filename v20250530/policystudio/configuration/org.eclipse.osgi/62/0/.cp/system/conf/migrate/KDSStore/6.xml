@@ -1,0 +1,80 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KDSStore">
+          <script>
+            <![CDATA[
+
+importPackage(Packages.java.lang);
+importPackage(Packages.java.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.common.crypto);
+importPackage(Packages.com.vordel.common.base64);
+
+function preEntityMigration(es, type) {
+    Trace.always("Updating type. Adding passphrase and passphraseTest properties.");
+    var result = UpgradeUtils.addFieldType(es, type, "passphrase", "encrypted", "1", "");
+    UpgradeUtils.addFieldType(es, result, "passphraseTest", "string", "1", "");
+}
+
+function migrate(es, passphrase, e) {
+    // Note:
+    // Broken 7.1 passphrase change mechanism replaced in 7.2.
+    // No need to migrate it.
+    return;
+}
+
+function postEntityMigration(es, type) {
+
+    //finally prune scope kps here if it exists 
+    pruneScopeKPS(es);
+}
+
+function pruneScopeKPS(es) {
+    //Clean up an existing scope kps store
+    Trace.always("pruning kps");
+    var shk = new ShorthandKeyFinder(es);
+    var ROOT = "/[KDSRoot]identity=kdsRoot";
+    var SCOPES= ROOT + "/[KDSAlias]alias=applicationscopes";
+    var ALIAS= ROOT + "/[KDSStore]identity=OauthScope";
+    var TYPE= ROOT + "/[KDSType]identity=ScopeInfo";
+
+    var scopesArr = shk.getEntities(SCOPES);
+    Trace.always("scopes are:" + scopesArr);
+    var aliasesArr = shk.getEntities(ALIAS);
+    Trace.always("aliases are:" + aliasesArr);
+    var typesArr = shk.getEntities(TYPE);
+    Trace.always("types are:" + typesArr);
+
+    for (var i =0; i < scopesArr.size(); i++) {
+        var res = scopesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    }
+    for (var i =0; i < aliasesArr.size(); i++) {
+        var res = aliasesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    }
+    for (var i =0; i < typesArr.size(); i++) {
+        var res = typesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    } 
+    Trace.always("pruning of kps complete");
+}
+
+
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

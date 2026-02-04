@@ -1,0 +1,78 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="APIMethod">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating APIMethod from version 14 to version 15");
+    Trace.always("Updating 'body' parameters to 'form' parameters");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + getAnnotationName(e) + "))\'");
+    
+    var shkf = new ShorthandKeyFinder(es);
+    
+    migrateInboundParameters(es, shkf, e);
+    migrateOutboundParameters(es, shkf, e);
+	
+    Trace.always("'" + getAnnotationName(e) + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+}
+
+function migrateInboundParameters(es, shkf, method) {
+    params = shkf.getEntities(method.getPK(), "[APIMethodQueryStringParameter]");
+    
+    for (var i=0; i<params.size(); i++) {
+        param = params.get(i);
+        
+        if (param.getStringValue("paramType").equals("body")) {
+	    Trace.always("Updating paramType of inbound parameter '" + param.getStringValue("name") + "' from 'body' to 'form'.");
+            param.setStringField("paramType", "form");
+            es.updateEntity(param);
+        }
+    }
+}
+
+function migrateOutboundParameters(es, shkf, method) {
+    params = shkf.getEntities(method.getPK(), "[APIMethodDestinationParameter]");
+    
+    for (var i=0; i<params.size(); i++) {
+        param = params.get(i);
+        
+        if (param.getStringValue("type").equals("body")) {
+	    Trace.always("Updating type of destination parameter '" + param.getStringValue("name") + "' from 'body' to 'form'.");
+            param.setStringField("type", "form");
+            es.updateEntity(param);
+        }
+    }
+}
+
+function getTypeName(e) {
+    var typeName = e.getType().getName();
+    if (typeName.equals("APIMethod"))
+    	return "REST API Method";
+    return "";
+}
+
+function getAnnotationName(e) {
+    return getTypeName(e) + ": " + e.getStringValue("httpMethod") + " " + e.getStringValue("uriprefix");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

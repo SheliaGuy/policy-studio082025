@@ -1,0 +1,4 @@
+<panel columns="2">
+    <TextAttribute field="name" label="PROPERTY_NAME_LABEL" required="true"/>
+    <TextAttribute field="value" label="PROPERTY_VALUE_LABEL" required="false"/>
+</panel>

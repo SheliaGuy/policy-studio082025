@@ -1,0 +1,36 @@
+Manifest-Version: 1.0
+Export-Package: com.axway.commons.core,com.axway.commons.core.clone,co
+ m.axway.commons.core.deployment,com.axway.commons.core.deployment.sta
+ tus.serializer,com.axway.commons.core.formatters,com.axway.commons.co
+ re.importer.model,com.axway.commons.core.importer.service,com.axway.c
+ ommons.core.messages,com.axway.commons.core.proxy,com.axway.commons.c
+ ore.resources,com.axway.commons.core.secure.storage,com.axway.commons
+ .core.system,com.axway.commons.core.validation,com.axway.commons.core
+ .validation.internal.validations;x-friends:="com.axway.commons.core.t
+ est",com.axway.commons.core.versioning,com.axway.defence,com.axway.de
+ fence.annotations,com.axway.defence.codecs,com.axway.defence.crypto,c
+ om.axway.defence.crypto.api,com.axway.defence.crypto.exception,com.ax
+ way.defence.errors,com.axway.defence.io,com.axway.defence.jdbc,com.ax
+ way.defence.logging,com.axway.defence.password,com.axway.defence.serv
+ let.filter,com.axway.defence.servlet.http,com.axway.defence.taglib,co
+ m.axway.defence.util,com.axway.defence.validation,org.owasp.encoder
+Bundle-ActivationPolicy: lazy
+Bundle-ClassPath: lib/axway-defence.jar,com.axway.commons.core.jar
+Built-By: root
+Eclipse-BundleShape: dir
+Bundle-Name: %Bundle-Name
+Bundle-Localization: plugin
+Created-By: Apache Maven 3.2.3
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Require-Bundle: com.axway.logging;bundle-version="3.1.2",org.eclipse.c
+ ore.runtime,org.eclipse.core.resources,org.eclipse.core.filebuffers,o
+ rg.eclipse.equinox.security;bundle-version="1.0.200"
+Bundle-Vendor: %Bundle-Vendor
+Bundle-Version: 3.13.0.1
+Build-Jdk: 1.7.0_85
+Bundle-ManifestVersion: 2
+Bundle-Activator: com.axway.commons.core.internal.Activator
+Import-Package: org.osgi.service.component;version="1.1.0"
+Bundle-SymbolicName: com.axway.commons.core;singleton:=true
+Archiver-Version: Plexus Archiver
+

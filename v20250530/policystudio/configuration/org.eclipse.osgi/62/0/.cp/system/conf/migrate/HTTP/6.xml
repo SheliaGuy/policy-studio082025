@@ -1,0 +1,267 @@
+<!--
+Update X-XSS-Protection header from '0' to '1; mode=block'
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent],/[Property]name=X-XSS-Protection">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {    
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile],httpMethod=GET/[Property]name=X-XSS-Protection">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticContent]uriprefix=\/,httpMethod=GET/[Property]name=X-XSS-Protection">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticFile]uriprefix=\/home,httpMethod=GET/[Property]name=X-XSS-Protection">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=Management Services/[StaticContent]uriprefix=\/login\/,httpMethod=*/[Property]name=X-XSS-Protection">
+                <script>
+                <![CDATA[                    
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+                ]]>
+            </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticContent]uriprefix=\/,httpMethod=*/[Property]name=X-XSS-Protection">
+                <script>
+                <![CDATA[
+
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+                ]]>
+            </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent],httpMethod=GET/[Property]name=X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticContent],httpMethod=*/[Property]name=X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile],httpMethod=GET/[Property]name=X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticContent]uriprefix=\/,httpMethod=GET/[Property]name=X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticFile]uriprefix=\/home,httpMethod=GET/[Property]name=X-XSS-Protection">
+          <script><![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var xXssProtectionHeaderValue = "1; mode=block";
+    if (null != e) {
+        try {
+            e.setStringField("value", xXssProtectionHeaderValue);
+            es.updateEntity(e);
+        } catch(err) {
+            Trace.error("Failed to update X-XSS-Protection Property setting. " + err);
+        }
+    }
+}
+          ]]></script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

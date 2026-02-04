@@ -1,0 +1,47 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SetDecryptionPropertiesFilter">
+          <script>
+          <![CDATA[
+	importPackage(Packages.com.vordel.trace);
+	importPackage(Packages.com.vordel.upgrade.es);
+	importPackage(Packages.com.vordel.es);
+	importPackage(Packages.com.vordel.es.util);
+	importPackage(Packages.com.vordel.es.xes);
+
+	function preEntityMigration(es, type) {
+            Trace.always("Migrating from Version 3 to Version 4 of SetDecryptionPropertiesFilter");
+	}
+	                       
+	function migrate(es, passphrase, e, destStore) { 
+
+            var algSuiteValue;
+            if(e.getStringValue("algorithmSuite") != null) {
+               algSuiteValue = e.getStringValue("algorithmSuite");
+               var newSuiteNames = ["Basic256Cbc","Basic192Cbc", "Basic128Cbc", "Basic256CbcRsa15", "Basic192CbcRsa15", "Basic128CbcRsa15", 
+                                 "Basic256CbcSha256", "Basic192CbcSha256", "Basic128CbcSha256", "Basic256CbcSha256Rsa15", 
+                                 "Basic192CbcSha256Rsa15", "Basic128CbcSha256Rsa15"];
+               var oldSuiteNames = ["Basic256", "Basic192", "Basic128", "Basic256Rsa15", "Basic192Rsa15", "Basic128Rsa15",
+                                 "Basic256Sha256", "Basic192Sha256", "Basic128Sha256", "Basic256Sha256Rsa15", 
+                                 "Basic192Sha256Rsa15", "Basic128Sha256Rsa15"];
+
+               for (var i = 0; i < oldSuiteNames.length; i++) {
+                   if (algSuiteValue.equals(""))
+                       break;
+                   if (algSuiteValue.equals(oldSuiteNames[i])) {
+                       e.setStringField("algorithmSuite", newSuiteNames[i]);
+                       es.updateEntity(e);
+                       break;
+                   }
+               }
+            }
+        }
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

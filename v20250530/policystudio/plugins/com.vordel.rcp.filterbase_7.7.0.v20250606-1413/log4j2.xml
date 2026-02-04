@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration name="Axway-RCP-Filter-Base" status="ERROR" packages="com.vordel.trace">
+
+    <Appenders>
+        <Console name="STDOUT" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="d [%t] %-5p %c - %m%n"/>
+        </Console>
+
+        <VordelTraceAppender name="VordelTrace"/>
+    </Appenders>
+
+    <Loggers>
+        <Root level="error">
+            <AppenderRef ref="VordelTrace" />
+        </Root>
+
+        <!-- Logging for common  -->
+        <Logger name="com.vordel.common" level="info" additivity="false">
+            <AppenderRef ref="VordelTrace"/>
+        </Logger>
+
+        <!-- Logging for Entity Store  -->
+        <Logger name="com.vordel.es" level="info" additivity="false">
+            <AppenderRef ref="VordelTrace"/>
+        </Logger>
+
+        <!-- Logging for KPS  -->
+        <Logger name="com.vordel.kps" level="info" additivity="false">
+            <AppenderRef ref="VordelTrace"/>
+        </Logger>
+
+        <!-- Logging for Quartz Scheduler -->
+        <Logger name="org.quartz" level="error" additivity="false">
+            <AppenderRef ref="VordelTrace"/>
+        </Logger>
+    </Loggers>
+
+</Configuration>
+

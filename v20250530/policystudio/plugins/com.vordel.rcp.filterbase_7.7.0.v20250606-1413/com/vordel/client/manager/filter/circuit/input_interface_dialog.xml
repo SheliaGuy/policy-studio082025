@@ -1,0 +1,7 @@
+<panel>
+  <group label="INPUT_INTERFACE_DLG_TITLE" columns="2" >
+    <TextAttribute field="name" label="INPUT_INTERFACE_DLG_NAME_LABEL" required="true" readOnly="true"/>
+    <TextAttribute field="value" label="INPUT_INTERFACE_DLG_TYPE_LABEL" required="true" readOnly="true"/>
+    <TextAttribute field="description" label="INPUT_INTERFACE_DLG_DESC_LABEL" required="false" />
+  </group>
+</panel>

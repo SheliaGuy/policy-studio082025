@@ -1,0 +1,88 @@
+<project default="default">
+	<target name="default">
+		<upgradeEntityStore>
+			<esImport>
+				<![CDATA[
+		    <entityStoreData>
+				<entityType name="AttributeExtractDbFilter" extends="Filter">
+					<constant name="_version" type="integer" value="6"/>
+					<constant name="class" type="string" value="com.vordel.circuit.attribute.AttributeExtractDbFilter"/>
+					<componentType name="Query" cardinality="+"/>
+					<field name="dbConn" type="^DbConnection" cardinality="1"/>
+					<field name="userIdentityAttribName" type="string" cardinality="?" default="${authentication.subject.id}"/>
+					<field name="placeDbResultsIntoUserAttributeList" type="boolean" cardinality="1" default="1"/>
+					<field name="messageAttrPrefix" type="string" cardinality="?" default="user"/>
+					<field name="enablyLegacyAttrNaming" type="boolean" cardinality="1" default="0" />
+					<field name="attributeNameCase" type="string" cardinality="1" default="lower"/>
+					<field name="outParamName" type="string" cardinality="1" default="out.param.value."/>
+
+					<field name="failOnEmptyAttributeSet" type="boolean" cardinality="1" default="0" />
+					<field name="resultCountAttributeName" type="string" cardinality="1" default="db.result.count"/>
+
+					<!-- Override the category to give it a different default -->
+					<field name="category" type="@Category" cardinality="1">
+						<defaultRef>
+							<key type="CategoryGroup">
+								<id field="name" value="Filter Categories"/>
+								<key type="Category">
+									<id field="name" value="attribute"/>
+								</key>
+							</key>
+						</defaultRef>
+					</field>
+				</entityType>
+				<entityType name="Query" extends="Entity">
+					<constant name="_version" type="integer" value="2"/>
+					<field name="name" type="string" isKey="true"/>
+					<field name="sqlStatement" type="string" cardinality="1"/>
+					<field name="statementType" type="integer" cardinality="1" default="1"/>
+					<field name="resultSetType" type="string" cardinality="1" default="2"/>
+					<field name="expectNumRows" type="integer" cardinality="1" default="1"/>
+					<field name="order" type="integer" cardinality="1" default="1"/>
+				</entityType>
+			</entityStoreData>
+	          ]]>
+			</esImport>
+		<migrateEntities>
+			<targetEntity type="AttributeExtractDbFilter">
+				<script>
+					<![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating " + type.getName() + " from version 5 to version 6.");
+}
+
+function migrate(es, passphrase, e) {
+	Trace.always("@UPGRADE(@LABEL(Ordering SQL statements in filter '" + e.getStringValue("name") + "'.), @TYPE(DB_STATEMENT_ORDERING), @SEVERITY(WARNING), @DESC(An ordering is being imposed on SQL statements that were previously unordered. You should verify that the imposed order is correct.), @ESPK(" +   PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+    Trace.indentEnter();
+    var index = 0;
+    queryESPKsIter = es.listChildren(e.getPK(), es.getTypeForName("Query")).iterator();
+    while(queryESPKsIter.hasNext()) {
+    	query = es.getEntity(queryESPKsIter.next());
+    	index++;
+    	Trace.debug("Setting order of query '" + query.getStringValue("name") + "' to '" + index + "'.");
+    	query.setIntegerField("order", index);
+		es.updateEntity(query);
+    }
+    Trace.indentLeave();
+
+    es.updateEntity(e);
+					
+    Trace.always("AttributeExtractDbFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    Trace.always("Migration of " + type.getName() + " complete.");
+}
+					]]>
+				</script>
+			</targetEntity>
+		</migrateEntities>
+	</upgradeEntityStore>
+</target>
+</project>

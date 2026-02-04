@@ -1,0 +1,18 @@
+
+# ========================= jobs for TFX test =========================================
+
+jobname=A.TFX.EDISLAVE
+  used_cf=TFX
+  event_trigg=
+  param_formal=FDE ENCODING MODE
+  wait_remove_job=01:00:00
+  E_COMMENT=Perform an EDI>XML or XML>EDI transformation. 
+  COMMENT=Führt eine EDI>XML- oder XML>EDI-Transformation aus. 
+  jobstep=TFX_EDISLAVE MODE=$(MODE) FDE=$(FDE) ENCODING=$(ENCODING) INPUT=$(EDIOBJ.COMP.FN) OUTPUT=MKOUTFILE(EDIOBJ.TF.FN,$(EDIOBJ.COMP.FN).tfx)
+    background=N
+    max_retry=5
+    retry_delay=5:00
+    appl_messg=N
+    step_sequ=N
+
+# ========================= End: jobs for TFX test ====================================

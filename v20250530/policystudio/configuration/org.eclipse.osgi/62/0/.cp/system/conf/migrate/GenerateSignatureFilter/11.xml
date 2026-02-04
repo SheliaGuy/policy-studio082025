@@ -1,0 +1,7 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+    	<importTypedoc typefile="${basedir}/resources/GenerateSignatureFilter-v11.xml"/>
+    </upgradeEntityStore> 
+  </target>
+</project>

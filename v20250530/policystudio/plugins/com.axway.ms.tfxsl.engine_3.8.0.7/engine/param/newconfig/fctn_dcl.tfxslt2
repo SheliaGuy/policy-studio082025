@@ -1,0 +1,33 @@
+
+# ========================= job steps for TFXSLT2 test ============================ 
+
+fctnclass=TFXSLT_EDISLAVE
+  sequence=*
+    used_cf=TFXSLT
+    slave=edislave
+    maxslaveload=4
+    max_calls=1
+    nice_prio=0
+    max_retry=0
+    fctncall=$ACTISEDI/lib/convert/tfxslt2 stepfile=$ACTISEDI/lib/convert/formdb/$(STEPFILE) in=$(INPUT) out=$(OUTPUT) encoding_in=$(ENCODING_IN) encoding_out=$(ENCODING_OUT) output_all=$(OUTPUT_ALL) tf_factory=$(TF_FACTORY) PPATH=$(PPATH) protfile=$PROTFILE resultfile=$RESULT >& $PROTFILE
+	    in_rcclass=OK
+	    rcc_reaction=RETURN
+	    in_rcclass=NOT_OK
+	    rcc_reaction=FAIL
+
+fctnclass=TFXSLT_IS
+  sequence=*
+    used_cf=TFXSLT
+    slave=n0is0
+    maxslaveload=4
+    max_calls=1
+    nice_prio=0
+    max_retry=0
+    fctncall=SERVICE:TFXSLT stepfile=$ACTISEDI/lib/convert/formdb/$(STEPFILE) in=$(INPUT) out=$(OUTPUT) encoding_in=$(ENCODING_IN) encoding_out=$(ENCODING_OUT) output_all=$(OUTPUT_ALL) tf_factory=$(TF_FACTORY) PPATH=$(PPATH) protfile=$PROTFILE resultfile=$RESULT
+		in_rcclass=OK
+		rcc_reaction=RETURN
+		in_rcclass=NOT_OK
+		rcc_reaction=FAIL
+
+# ========================= End: job steps for TFXSLT2 test =====================
+

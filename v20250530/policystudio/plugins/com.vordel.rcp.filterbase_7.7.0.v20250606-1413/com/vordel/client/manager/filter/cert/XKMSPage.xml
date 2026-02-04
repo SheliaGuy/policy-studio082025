@@ -1,0 +1,10 @@
+<ui>
+    <panel columns="2">
+        <NameAttribute />
+        <ReferenceSelector field="xkmsCheck" selectableTypes="XkmsConfig"
+            searches="XkmsConfigGroup" required="true" label="XKMS_CONNECTION"
+            title="XKMS_CONNECTION" />
+    </panel>
+</ui>
+
+

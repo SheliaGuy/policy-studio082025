@@ -1,0 +1,9 @@
+<project default="default">
+    <!-- management services removed from entity store for gateway -->
+    <target name="default">
+       <upgradeEntityStore>   
+         <cut shk="/[NetService]/[HTTP]name=Management Services"/>           	
+         <cut shk="/[CircuitContainer]name=Management Services"/>
+       </upgradeEntityStore>
+    </target>
+</project>

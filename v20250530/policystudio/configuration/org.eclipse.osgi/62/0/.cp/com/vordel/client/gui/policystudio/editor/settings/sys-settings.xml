@@ -1,0 +1,29 @@
+<panel margin="0,0,0,5" columns="1" span="2">
+    <panel columns="2" span="2">
+        <ComboAttribute field="tracelevel" label="tracelevel" required="true" readOnly="true" trackChanges="true"
+                        contentSource="com.vordel.client.manager.filter.LogLevelHelper.logLevels"/>
+        <NumberAttribute field="connectTimeout" label="connectTimeout" trackChanges="true"/>
+        <NumberAttribute field="activetimeout" label="activetimeout" trackChanges="true"/>
+        <TextAttribute field="dateFormat" label="dateFormat" trackChanges="true"/>
+        <NumberAttribute field="externalDataCacheRefreshIntervalSecs" label="externalDataCacheRefreshIntervalSecs" trackChanges="true"/>
+        <NumberAttribute field="maxTransTimeout" label="maxTransTimeout" trackChanges="true"/>
+        <NumberAttribute field="maxInputLen" label="maxInputLen" trackChanges="true"/>
+        <NumberAttribute field="maxOutputLen" label="maxOutputLen" trackChanges="true"/>
+        <NumberAttribute field="idletimeout" label="idletimeout" trackChanges="true"/>
+        <TextAttribute field="ldapServiceProvider" label="ldapServiceProvider" trackChanges="true"/>
+        <NumberAttribute field="maxRequestMemory" label="maxRequestMemory" trackChanges="true"/>
+        <TextAttribute field="realm" label="realm" trackChanges="true"/>
+        <NumberAttribute field="schemaParserMaxPoolSize" label="schemaParserMaxPoolSize" trackChanges="true"/>
+        <TextAttribute field="serverBrand" label="serverBrand" trackChanges="true"/>
+        <NumberAttribute field="sessionCacheSize" label="sessionCacheSize" trackChanges="true"/>
+        <NumberAttribute field="tokenDriftTimeSecs" label="tokenDriftTimeSecs" trackChanges="true"/>
+        <NumberAttribute field="xpathAllowedNodeOpsNum" label="xpathAllowedNodeOpsNum" trackChanges="true"/>
+        <ContentEncodingAttribute field="inputEncodings" label="inputEncodings" trackChanges="true"/>
+        <ContentEncodingAttribute field="outputEncodings" label="outputEncodings" trackChanges="true"/>
+    </panel>
+    <panel columns="1" span="2">
+        <ButtonAttribute field="verifyServerHostname" label="verifyServerHostname" trackChanges="true"/>
+        <ButtonAttribute field="offerTlsServerName" label="offerTlsServerName" trackChanges="true"/>
+        <ButtonAttribute field="exportCorrelationId" label="exportCorrelationId" trackChanges="true"/>
+    </panel>
+</panel>

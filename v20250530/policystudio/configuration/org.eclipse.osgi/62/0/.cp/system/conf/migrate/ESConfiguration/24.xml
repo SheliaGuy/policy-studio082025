@@ -1,0 +1,40 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalVirtualizedAPI">
+                <script>
+                <![CDATA[
+                /*jslint white: true */
+                importPackage(Packages.java.util);
+                importPackage(Packages.java.lang);
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.es.util);
+                importPackage(Packages.com.vordel.trace);
+
+                function migrate(es, passphrase, e) {
+                    var APIROUTINGKEY_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalVirtualizedAPI/[KPSTypeProperty]name=apiRoutingKey";
+                    try {
+                        var shkf = new ShorthandKeyFinder(es);
+                        var apiRoutingKey = shkf.getEntity(APIROUTINGKEY_SHK);
+                        if(!apiRoutingKey) {
+                            Trace.always("Adding 'apiRoutingKey' property to PortalVirtualizedAPI");
+                            var apiRoutingKeyProp = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+                            apiRoutingKeyProp.setStringField("name", "apiRoutingKey");
+                            apiRoutingKeyProp.setStringField("type", "java.lang.String");
+                            apiRoutingKeyProp.setStringField("key", "");
+                            apiRoutingKeyProp.setStringField("value", "");
+                            es.addEntity(e.getPK(), apiRoutingKeyProp);
+                        }
+                    } catch(err) {
+                        Trace.always("Failed to update PortalVirtualizedAPI with new KPSTypeProperty. " + err);
+                    }
+                }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

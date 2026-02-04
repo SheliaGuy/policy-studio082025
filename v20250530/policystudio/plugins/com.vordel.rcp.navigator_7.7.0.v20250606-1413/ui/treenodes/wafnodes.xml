@@ -1,0 +1,29 @@
+<treeNodes>
+
+<treeNode>
+	<type name="WAFProfileGroup" />
+	<childTypes>
+		<type name="WAFProfile" />
+	</childTypes>
+	<actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.modsecurity.AddWAFProfileAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="WAFProfile"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.modsecurity.EditWAFProfileAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="WAFProfileGroup"><id field="name" value="Threat Protection Profiles"/></key>
+	</forEntity>
+	<type name="WAFProfileGroup"/>
+</seedNode>
+
+</treeNodes>

@@ -1,0 +1,14 @@
+<project default="default">
+    <!-- we want to pick up the latest default circuitry for mgt api, so delete them here -->
+    <target name="default">
+       <upgradeEntityStore>
+         <cut shk="/[NetService]/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/manager\/login"/>
+       	 <cut shk="/[NetService]/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/configuration\/deployments"/>
+         <cut shk="/[NetService]/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\/"/>
+         <cut shk="/[CircuitContainer]name=Management Services/[FilterCircuit]name=Protect Management and Policy Director Interfaces"/>
+         <cut shk="/[CircuitContainer]name=Management Services/[FilterCircuit]name=Login Form AuthN"/>
+         <cut shk="/[CircuitContainer]name=Management Services/[CircuitContainer]name=LDAP Sample Policies/[FilterCircuit]name=Login Form AuthN (LDAP)"/>
+         <cut shk="/[CircuitContainer]name=Management Services/[CircuitContainer]name=LDAP Sample Policies/[FilterCircuit]name=Protect Management and Policy Director Interfaces (LDAP)"/>
+       </upgradeEntityStore>
+    </target>
+</project>

@@ -1,0 +1,86 @@
+<!--
+    Upgrade OAuth Services REST API Servlet Application to Match Portal Configuration
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <cut shk="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1"/>
+            
+            <migrateEntities>
+                <!-- 
+                    Update API Portal v1.2
+                -->
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.2/[Property]name=jersey.config.server.provider.packages" migrator="com.vordel.upgrade.es.FieldMigrator">
+                    <property name="value" value="com.vordel.apiportal.api.portal.v1_2,com.vordel.apiportal.api.mappers"/>
+                </targetEntity>
+
+                <!-- 
+                    Add API Portal v1.3
+                -->
+                <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*"> 
+                <script>
+                <![CDATA[
+/*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var apiPortalMigrator = new APIPortalMigrator(es);
+    apiPortalMigrator.addAPIVersion("v1.3");
+}
+
+function APIPortalMigrator(es) {
+    var migrator = {
+        es : es,
+        shkf: new ShorthandKeyFinder(es),
+
+        addAPIVersion : function(version) {
+            Trace.always("Adding Listener for API Version " + version);
+
+            servletClass = 'com.vordel.apiportal.api.PortalServletContainer';
+            props = [
+                {name: 'jersey.config.server.provider.packages', value: 'com.vordel.apiportal.api.portal.' + version.replace('.','_') + ',com.vordel.apiportal.api.mappers'},
+                {name: 'jersey.config.server.provider.classnames', value: 'org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory, com.vordel.apiportal.api.inject.StoreAccessContextProvider'}
+                ];
+
+            var type = this.es.getTypeForName("Servlet");
+            var prpType = this.es.getTypeForName("Property");
+            var espk;
+            try {
+                var servletAppEnt = this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=API Portal/[ServletApplication]uriprefix=\\/api\\/portal\\/,httpMethod=*");
+                st = EntityStoreDelegate.createDefaultedEntity(this.es, type);
+                st.setStringField("name", "API Portal " + version);
+                st.setStringField("uri", version);
+                st.setStringField("class", servletClass);
+                espk = this.es.addEntity(servletAppEnt.getPK(), st);
+                for (var j = 0; j < props.length; j++) {
+                    this.addEntityProperty(espk, prpType, props[j]);
+                }
+                this.es.updateEntity(servletAppEnt);
+                Trace.always("Added servlet to Servlet Application");
+            } catch(err) {
+                Trace.always("Adding servlet " + version + " failed " + err);
+            }
+        },
+
+        addEntityProperty : function (typePK, propType,  prop) {
+            var newProp = EntityStoreDelegate.createDefaultedEntity(this.es, propType);
+            newProp.setStringField("name", prop.name);
+            if (prop.type) newProp.setStringField("type", prop.type);
+            if (prop.value) newProp.setStringField("value", prop.value);
+            this.es.addEntity(typePK, newProp);
+        }
+    }
+    return migrator;
+}
+                ]]>
+              </script>
+            </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

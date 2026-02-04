@@ -1,0 +1,40 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+<entityStoreData>
+    <entityType name="SmtpFilter" extends="Filter">
+        <constant name="_version" type="integer" value="2"/>	    
+        <constant name="class" type="string" value="com.vordel.circuit.smtp.SMTPFilter"/>
+        <field name="smtpServer" type="^SMTPServer" cardinality="1"/>
+        <field name="to" type="string" cardinality="1"/>
+        <field name="from" type="string" cardinality="1"/>
+        <field name="subject" type="string"/>
+        <field name="contentAsAttachment" type="boolean" default="0"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="SmtpFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+        var shk = PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+        Trace.info("Preserving content as attachment for Filter '"+shk+"'.");
+        e.setStringField("contentAsAttachment", "true");
+        es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

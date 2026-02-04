@@ -1,0 +1,131 @@
+<ui>
+	<validator
+		class="com.vordel.client.manager.filter.oauth2.dlg.OAuthAppValidator" />
+	<scrollpanel>
+		<panel>
+			<panel columns="2" span="2" margin="0,0,0,7">
+				<NameAttribute />
+				<TextAttribute field="clientid" label="CLIENT_ID_LABEL"
+					required="true" />
+				<PasswordAttribute field="clientsecret" label="CLIENT_SECRET_LABEL" trackChanges="true" required="false" />
+				<ComboAttribute field="oauthFlowType" label="OAUTH_FLOW_TYPE"
+					required="true" stretch="true" readOnly="true"
+					contentSource="com.vordel.client.manager.filter.oauth2.dlg.OAuthFlowTypes.FLOWS" />
+				<TextAttribute field="redirectURL" label="REDIRECTS_LABEL"
+					required="false" />
+			</panel>
+
+			<tabFolder span="2" fill="true">
+				<tab label="SCOPES_LABEL">
+					<panel>
+						<TablePage type="ScopeList" tableHeight="150"
+							dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2ScopesDialog"
+							columnProperties="name" fill="true" columnResources="NAME_LABEL"
+							columnWidths="300" deleteText="DELETE_SCOPE_LABEL">
+						</TablePage>
+					</panel>
+				</tab>
+				<tab label="SAML_BEARER_FLOW">
+					<panel label="SAML_PANEL">
+						<RadioGroupAttribute field="assertionType">
+							<choice value="CreateAssertion" label="GENERATE_ASSERTION" />
+							<panel columns="2" indent="25">
+								<certSelector label="SAML_SIGNER_KEY" field="samlSigner"
+									required="false" view="privateKey" />
+								<TextAttribute field="samlResourceOwnerId" label="SAML_RESOURCE_OWNER_ID"
+									required="false" />
+								<LifeTimeAttribute label="SAML_EXPIRE_IN"
+									field="lifeTime" required="true" />
+								<SpinAttribute label="SAML_DRIFT_TIME_LABEL"
+									field="driftTime" required="true" />
+
+							</panel>
+							<choice value="UseAssertion" label="GET_ASSERTION_FROM_SELECTOR"
+								span="4" />
+							<panel indent="25">
+								<TextAttribute field="externalAssertion" required="false" />
+							</panel>
+						</RadioGroupAttribute>
+					</panel>
+				</tab>
+
+				<tab label="JWT_FLOW">
+					<panel label="JWT_PANEL">
+						<group indent="10" span="2" label="OAUTH_SIGN_JWT" fill="false">
+							<panel columns="4" fill="false">
+								<RadioGroupAttribute field="signatureAlg">
+									<choice value="RS256" label="OAUTH_SIGN_USING_PRIVATE_KEY" />
+									<panel>
+										<certSelector field="jwtSigner" required="false"
+											view="privateKey" />
+									</panel>
+									<choice value="HS256" label="OAUTH_SIGN_USING_CLIENT_SECRET"
+										span="4" />
+								</RadioGroupAttribute>
+							</panel>
+							<panel columns="2" span="2">
+								<NumberAttribute field="jwtExpiresIn" label="JWT_TOKEN_EXPIRES_IN"
+									required="false" />
+							</panel>
+						</group>
+						<group label="JWT_ADDITIONAL_CLAIMS" fill="false" columns="2"
+							span="2">
+							<TablePage type="AdditionalClaims" 
+								dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuth2JWTClaimFieldsDialog"
+								columnProperties="name,value" columnResources="NAME_LABEL,VALUE_LABEL"
+								columnWidths="200,100" deleteText="DELETE_PROPERTY_TEXT"
+								dialog.setFlavor="oauth2tokenfields.xml" />
+						</group>
+					</panel>
+				</tab>
+				<tab label="ADVANCED_LABEL">
+					<panel>
+
+						<group column="4" label="WHERE_IS_CLIENT_ID" fill="false">
+							<RadioGroupAttribute field="locationOfClientDetails"
+								label="OAUTH_FIND_CREDENTIALS" span="4">
+								<choice value="AuthorizationHeader" label="OAUTH_AUTHORIZATION_HEADER" />
+								<choice value="QueryString" label="OAUTH_QUERYSTRING" />
+								<panel columns="4" fill="false">
+									<TextAttribute field="clientIdHeaderName" label="OAUTH_CLIENT_ID"/>
+									<TextAttribute field="clientSecretHeaderName"
+										label="OAUTH_CLIENT_SECRET" indent="30"/>
+								</panel>
+							</RadioGroupAttribute>
+						</group>
+
+						<group label="RESOURCE_OWNER_DETAILS" columns="2" margin="0,0,0,7">
+							<TextAttribute field="resourceOwnerId" label="RESOURCE_OWNER_ID"
+								required="false" />
+						
+							<group label="RESOURCE_OWNER_PASSWORD" columns="1" span="2">
+						
+								<RadioGroupAttribute field="resourceOwnerPasswordType" label="RESOURCE_OWNER_PASSWORD" columns="4">
+									<choice value="entered"/>
+									<panel columns="2" margin="0,0,0,7">
+										<PasswordAttribute field="resourceOwnerPasswordPrivate" label="ENTERED_RESOURCE_OWNER_PASSWORD" required="false"/>
+									</panel>
+									<choice value="wildcard" />
+									<panel columns="2" margin="0,0,0,7">
+										<TextAttribute field="resourceOwnerPassword" label="WILDCARD_RESOURCE_OWNER_PASSWORD" required="false" />
+									</panel>
+								</RadioGroupAttribute>
+						
+							</group>
+						
+						</group>
+
+						<group label="PROPS_LABEL">
+							<TablePage type="Property"
+								dialogClass="com.vordel.client.manager.filter.oauth2.dlg.OAuthPropsDialog"
+								columnProperties="name,value" columnResources="NAME_LABEL,VALUE_LABEL"
+								columnWidths="150,150" deleteText="DELETE_PROPS_LABEL"
+								dialog.setFlavor="oauth2tokenfields.xml" />
+						</group>
+					</panel>
+				</tab>
+			</tabFolder>
+		</panel>
+
+	</scrollpanel>
+</ui>

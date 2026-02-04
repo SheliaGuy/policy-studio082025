@@ -1,0 +1,52 @@
+<project default="default">
+  <target name="default">
+    <!-- Use the binding descriptor to set the actual port value -->
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="InetInterface">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+
+var templates = new Array(
+    new Array("8080", "${env.PORT.TRAFFIC}"),
+    new Array("8090", "${env.PORT.MANAGEMENT}"));
+    
+function migrate(es, passphrase, e, destStore) {
+    var port = e.getStringValue("port");
+    for (var i=0; i<templates.length; i++) {
+      if (port.startsWith(templates[i][0])) {
+          var newval = templates[i][1]+port.substring(templates[i][0].length);
+          Trace.always("Changing hardcoded port number "+templates[i][0]+ 
+              " on HTTP Service group '" + es.getEntity(e.getParentPK()).getStringValue("name") + 
+              "' to use environment value '"+newval+"'");
+          e.setStringField("port", newval);
+          es.updateEntity(e);
+          break;
+      }
+    }
+    // See if there's an equivalent port in the templated store - we'll want to remove it
+    // as the user's predefined port should take precedence
+    var equiv = getOtherPort(es, e.getParentPK(), destStore);
+    if (equiv !== null) {
+        destStore.deleteEntity(equiv.getPK());
+    }    
+}
+
+function getOtherPort(es, pk, destStore) {
+    var ppk = PortableESPKFactory.newInstance().createPortableESPK(es, pk);
+    var other = ppk.toShorthandString()+"/[InetInterface]";
+    Trace.info("Looking for Interface '"+other+"' in destination store");
+    var e = new ShorthandKeyFinder(destStore).getEntity(other);
+    return e;
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

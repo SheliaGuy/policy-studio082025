@@ -1,0 +1,47 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="FileTransfer">
+          <script>
+            <![CDATA[
+            importPackage(Packages.com.vordel.trace);
+            importPackage(Packages.com.vordel.es);
+            importPackage(Packages.com.vordel.es.xes);
+
+            function migrate(es, passphrase, e) {
+                Trace.always("Migrating FileTransfer from version 12 to version 13");
+
+                var ftcEntityType = es.getTypeForName("FileTransferCommand");
+                var ftcPks = es.findChildren(e.getPK(), null, ftcEntityType).toArray();
+                var displayPORTMessage = true;
+                var displayEPRTMessage = true;
+                if(ftcPks.length > 0){
+                    for (var i = 0; i < ftcPks.length; i++) {
+                        var ftcEntity = es.getEntity(ftcPks[i]);
+                        if(ftcEntity.getStringValue("name").equals("PORT") && !ftcEntity.getBooleanValue("enabled")){
+                            displayPORTMessage = false;
+                        }
+                        if(ftcEntity.getStringValue("name").equals("EPRT") && !ftcEntity.getBooleanValue("enabled")){
+                            displayEPRTMessage = false;
+                        }
+                    }
+                }
+
+                if(displayPORTMessage){
+                    Trace.always("@UPGRADE(@LABEL(File Transfer Service.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider disabling PORT Command settings to prevent a FTP bounce attack.)@ESPK(" +
+                      PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                }
+                if(displayEPRTMessage){
+                    Trace.always("@UPGRADE(@LABEL(File Transfer Service.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider disabling EPRT Command settings to prevent a FTP bounce attack.)@ESPK(" +
+                      PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                }
+            }
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

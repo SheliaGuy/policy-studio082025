@@ -1,0 +1,111 @@
+<!--
+    Upgrade CSP Header for Client Application Registry (CAR) StaticContent and StaticFile stored in environment variable - env.SERVICES.CONTENTSECURITYPOLICY
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+          <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent],/[Property]name=Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+      e.setStringField("value", contentSecurityPolicyHeaderValue);
+      es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile],httpMethod=GET/[Property]name=Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+      e.setStringField("value", contentSecurityPolicyHeaderValue);
+      es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticContent]uriprefix=\/,httpMethod=GET/[Property]name=Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+      e.setStringField("value", contentSecurityPolicyHeaderValue);
+      es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/,httpMethod=*/[StaticFile]uriprefix=\/home,httpMethod=GET/[Property]name=Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+      e.setStringField("value", contentSecurityPolicyHeaderValue);
+      es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+        <targetEntity instance="/[CircuitContainer]name=Client App Registry Policies/[FilterCircuit]name=Client App Registry Secure Headers/[AddHTTPHeaderFilter]name=Add Content-Security-Policy">
+            <script>
+              <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+function migrate(es, passphrase, e) {
+    var contentSecurityPolicyHeaderValue = "${env.SERVICES.CONTENTSECURITYPOLICY}";
+    if (null != e) {
+      e.setStringField("headerValue", contentSecurityPolicyHeaderValue);
+      es.updateEntity(e);
+    }
+}
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

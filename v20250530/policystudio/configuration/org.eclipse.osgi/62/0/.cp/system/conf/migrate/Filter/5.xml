@@ -1,0 +1,57 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+<entityStoreData>
+    <entityType name="Filter" extends="Entity" abstract="true">
+        <constant name="_version" type="integer" value="4"/>
+        <field name="successNode" type="@Filter" cardinality="?"/>
+        <field name="failureNode" type="@Filter" cardinality="?"/>
+        <field name="name" type="string" isKey="true"/>
+        <field name="logMask" type="integer" cardinality="1" default="2"/>
+        <field name="logFatal" type="string" cardinality="1" default="Filter aborted due to exception"/>
+        <field name="logFailure" type="string" cardinality="1" default="Filter failed"/>
+        <field name="logSuccess" type="string" cardinality="1" default="Filter passed"/>
+        <field name="category" type="@Category" cardinality="1">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+      <field name="abortProcessingOnLogError" type="boolean" cardinality="1" default="0"/>
+      <field name="logMaskType" type="string" cardinality="1" default="SERVICE"/>
+      <field name="classloader" type="^ClassLoader" cardinality="*"/>
+    </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      
+      <migrateEntities>
+        <targetEntity type="Filter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e) {
+    if (e.getIntegerValue("logMask") !== 2) {
+        var shk = PortableESPK.toPortableKey(es, e.getPK()).toShorthandString();
+        Trace.info("Preserving user-customized logging settings for Filter '"+shk+"'.");
+        e.setStringField("logMaskType", "FILTER");
+        es.updateEntity(e);
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

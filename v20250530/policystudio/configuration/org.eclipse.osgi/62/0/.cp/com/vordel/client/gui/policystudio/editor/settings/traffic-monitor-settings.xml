@@ -1,0 +1,52 @@
+<panel margin="0,0,0,7" span="2">
+    <ButtonAttribute field="enabled" label="OPDB_ENABLE_LABEL" span="2" trackChanges="true" />
+
+    <panel label="OPDB_SETTINGS" margin="0" span="2">
+        <group label="OPDB_LOCATION_SETTINGS_GROUP_LABEL" span="2" fill="false">
+           <panel columns="2" margin="0,16,0,0" verticalSpacing="0">
+               <label label="OPDB_DIRECTORY_MESSAGE" span="2" margin="0,0,20,7"/>
+               <panel columns="2" span="2" margin="5,-5,0,0" horizontalSpacing="12" verticalSpacing="0">
+                   <TextAttribute field="dataDirectory" label="OPDB_DIRECTORY_LABEL" required="true" trackChanges="true"/>
+               </panel>
+           </panel>
+        </group>
+        <group label="OPDB_DATA_SETTINGS_GROUP_LABEL" fill="false">
+            <panel margin="0,8,0,0">
+                <label label="OPDB_PERSISTENCE_MESSAGE"/>
+                <panel fill="true" margin="0,16,0,0">
+                    <ButtonAttribute field="recordInboundTxns" label="OPDB_RECORD_INBOUND_LABEL" trackChanges="true"/>
+                    <ButtonAttribute field="recordOutboundTxns" label="OPDB_RECORD_OUTBOUND_LABEL" trackChanges="true"/>
+                </panel>
+                <label label="OPDB_PERSISTENCE_ADDITIONAL_MESSAGE" margin="8,8,0,7"/>
+                <panel fill="true" margin="0,16,0,0">
+                    <ButtonAttribute field="recordCircuitPath" label="OPDB_RECORD_CIRCUIT_PATH_LABEL" trackChanges="true"/>
+                    <ButtonAttribute field="recordTrace" label="OPDB_RECORD_TRACE_LABEL" trackChanges="true"/>
+                    <ButtonAttribute field="recordSent" label="OPDB_RECORD_SENT_LABEL" trackChanges="true"/>
+                    <ButtonAttribute field="recordReceived" label="OPDB_RECORD_RECEIVED_LABEL" trackChanges="true"/>
+                </panel>
+            </panel>
+        </group>
+        <group label="OPDB_DATA_PURGE_SETTINGS_GROUP_LABEL" fill="false">
+            <panel margin="5,8,0,7">
+                <label label="OPDB_EXPIRY_LABEL"/>
+                <panel columns="3" margin="0,16,0,0" horizontalSpacing="12" verticalSpacing="10">
+                    <SizeAttribute field="targetFileSize" label="OPDB_TARGET_FILE_SIZE_LABEL" min="1048576" units="MIB,GIB" required="true" trackChanges="true"/>
+                    <label label="OPDB_TARGET_FILE_SIZE_WARNING" span="3"/>
+                    <ButtonAttribute field="useDailyFile" label="OPDB_USE_DAILY_FILE" required="true" trackChanges="true" span="3"/>
+                </panel>
+            </panel>
+            <panel margin="0,8,0,7">
+                <label label="OPDB_EXPIRY_ADDITIONAL_LABEL"/>
+                <panel columns="2" margin="0,16,0,0" horizontalSpacing="12">
+                    <NumberAttribute field="targetFileCount" label="OPDB_TARGET_FILE_COUNT_LABEL" required="true" trackChanges="true"/>
+                </panel>
+                <label label="OPDB_EXPIRATION_DATE_LABEL"/>
+                <panel columns="2" margin="0,16,0,0" horizontalSpacing="12">
+                    <NumberAttribute field="targetFileExpiration" label="OPDB_TARGET_FILE_EXPIRATION_LABEL" min="0" max="3650" required="true" trackChanges="true"/>
+                </panel>
+            </panel>
+        </group>
+    </panel>
+    <binding driver="OPDB_ENABLE_LABEL" driven="OPDB_SETTINGS" class="com.vordel.client.ui.declarative.Enabler" />
+ </panel>
+

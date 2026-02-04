@@ -1,0 +1,10 @@
+<ui>
+    <group label="OAUTH_SERVICE_MONITOR_PANEL" columns="2" fill="false">
+        <BitMaskAttribute field="metricsMask">
+            <choice value="1" label="OAUTH_SERVICE_MONITOR_WEBSERVICE_USAGE" />
+        </BitMaskAttribute>
+        
+        <TextAttribute field="clientAttributeName" label="OAUTH_SERVICE_MONITOR_CLIENT_ATTRIBUTE_NAME"/>
+        <ButtonAttribute field="compositeContext" label="OAUTH_SERVICE_MONITOR_COMPOSITE_CONTEXT" />
+    </group>
+</ui>

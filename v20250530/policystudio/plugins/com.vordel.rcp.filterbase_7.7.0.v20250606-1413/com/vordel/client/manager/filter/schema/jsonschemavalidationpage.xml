@@ -1,0 +1,40 @@
+
+<ui>
+	<validator
+		class="com.vordel.client.manager.filter.schema.JSONSchemaPageValidator" />
+	<panel columns="2">
+		<NameAttribute />
+ 
+		 <group label="SELECT_JSON_SCHEMA_TO_USE_LABEL" span="2" fill="false">
+			<RadioGroupAttribute field="schemaTypeChosen">
+
+				<choice value="USE_JSON_SCHEMA" label="USE_FILE" span="2" />
+				<panel columns="3" fill="true" span="3" indent="30">
+					<ReferenceSelector field="jsonSchemaRef"
+						selectableTypes="JSONSchema" searches="JSONSchemaGroup, JSONSchemaContainer, JSONSchema"
+						title="JSON_SCHEMA_DIALOG_TITLE" required="false"/>
+
+<panel columns="3" fill="true" span="3">
+			  		 <RadioGroupAttribute field="schemaDraftVersion">
+							<choice value="V4" label="USE_V4_SCHEMA_VALIDATOR" span="3" />
+							<choice value="V3" label="USE_V3_SCHEMA_VALIDATOR" span="3" />
+					</RadioGroupAttribute> 
+					</panel>
+
+				</panel>
+
+				<choice value="USE_JAVA_CLASS" label="USE_OBJECT" span="2" />
+				<panel columns="3" fill="false" indent="30">
+					<TextAttribute field="objectToUse" required="false"
+						span="3" />
+					<panel columns="2" fill="false">
+						<TextAttribute field="storeInMsgAttr"
+							label="Store created object in message attribute" required="false" />
+					</panel>
+				</panel>
+
+			</RadioGroupAttribute>
+		</group>   
+
+	</panel>
+</ui>

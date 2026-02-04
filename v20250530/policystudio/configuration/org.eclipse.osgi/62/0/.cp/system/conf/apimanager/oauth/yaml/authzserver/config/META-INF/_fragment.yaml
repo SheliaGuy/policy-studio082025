@@ -1,0 +1,673 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addOrReplace:
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/application/image/,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/X-Frame-Options
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/picture,
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/Cache-Control
+- /Environment Configuration/Default User Store/sampleuser/email,sampleuser@apigateway.sample
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/createdOn
+- /Environment Configuration/Service/OAuth 2.0 Services//oauth/login,*/GLOBAL_POLICY_RSP
+- '/Policies/Policy Library/Return HTTP Error 401: Unauthorized'
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/email,
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/created
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Default User Store/sampleuser/hd,apigateway.sample
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/X-XSS-Protection
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/corsOrigins
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/application/image/,*
+- /Policies/OAuth 2.0/Authorization Service/Client Application Logo/Extract Path Parameters
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Client Registry Login Authn
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/Pragma
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/tags
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/AccessTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/X-Frame-Options
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/ClientAccessTokens
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Retrieve from user store/email,
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes
+- /Policies/OAuth 2.0/Revoke Token Service
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/X-Frame-Options
+- '/Policies/Policy Library/Return HTTP Error 401: Unauthorized/Flag as blocked message'
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.3/jersey.config.server.provider.packages
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/token,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/cert
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/refreshToken
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Authorization Service/Login/Redirect to OAuth Service
+- /Environment Configuration/Default User Store/regadmin/gender,male
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/authRequest
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalApiKeyStore
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/oauth2AccessToken
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Load Client App Registry Manager Login Page
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/revoke,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Default User Store/regadmin
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Is This Root or Home?/${http.request.path},IS,/home
+- /Policies/OAuth 2.0/User Info Service/Server user info/Remove Cookie Header
+- /Policies/OAuth 2.0/Authorization Service/Authorization Request
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/ClientRefreshTokens
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/accessToken
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/X-XSS-Protection
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Set User's Role
+- /Environment Configuration/Service/OAuth 2.0 Services//api/openid/user_info,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Certificate Store
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/Content-Security-Policy
+- /External Connections/Auth Profiles/HTTP Basic
+- /Policies/OAuth 2.0/Management Services/logout/End Session
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/X-Frame-Options
+- /Environment Configuration/Default User Store/regadmin/role,admin
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/corsOrigins
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/revoke,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/Cache-Control
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/protected,*/CUSTOM_POLICY_REQ
+- /Policies/OAuth 2.0/User Info Service/Server user info/Validate Access Token
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Is This Root or Home?/${http.request.path},IS,/
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/Cache-Control
+- /Policies/OAuth 2.0/Resource Service/Resource Service/Validate Access Token in Message/resource.WRITE
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/Cache-Control
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/picture,
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/Expires
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Add Secure Headers
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/Pragma
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/createdBy
+- /Environment Configuration/Service/OAuth 2.0 Services//api/openid/user_info,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/refreshToken
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/uriprefix
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/Pragma
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/applicationId
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/Pragma
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/created
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/X-XSS-Protection
+- /Resources/Stylesheet Group/#oauth2SAMLAssertion
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/Authorizations
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/email
+- /Environment Configuration/Default User Store/regadmin/given_name,Reg
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/clientId
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalApplicationStore
+- /Environment Configuration/Default User Store/regadmin/family_name,Admin
+- /Environment Configuration/Default User Store/sampleuser/family_name,User
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/Cache-Control
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001386691053525-000000003910f87e-1
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Authorization Service/Login/Set Open Redirect Message
+- /Environment Configuration/Service/OAuth 2.0 Services//,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/id
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/Pragma
+- /Policies/OAuth 2.0/Authorization Service/Authorization Request/OAuthAuthZ/VIDTXN
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/tokenId
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/Expires
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET
+- /Environment Configuration/Default User Store/regadmin/email_verified,true
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Access Token Service/Access Code
+- /Environment Configuration/Service/OAuth 2.0 Services//logout,GET
+- /Policies/OAuth 2.0/Authorization Service/Login/Compare Attribute checks for open redirect
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Set Message
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/Cache-Control
+- /Policies/OAuth 2.0/Authorization Service/Authorization Request/OAuthAuthZ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/enabled
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/X-Frame-Options
+- /Libraries/Cache Manager/OAuth Access Token Cache
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/X-Frame-Options
+- /Policies/OAuth 2.0/Authorization Service/Login/Compare Attribute checks for open redirect/${http.client.getCgiArgument("continue")},BEGINS_WITH,/api/oauth/authorize
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth Server
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/given_name,
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/userdetails,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/token,*
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.2/jersey.config.server.provider.packages
+- /Environment Configuration/Key Property Stores/API Server/Data Sources
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/email_verified,
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/authorize,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/family_name,
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/userAuthentication
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/createdOn
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//oauth/login,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/Cache-Control
+- /Policies/OAuth 2.0/User Info Service/Server user info
+- /Policies/OAuth 2.0/Token Info Service
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/id
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/API Server/Data Sources/Cassandra Storage
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/authentication
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/applicationId
+- /Policies/OAuth 2.0/Authorization Service/Login/Trace Filter
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/tokeninfo,POST
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Set User's Email
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/Pragma
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/authentication
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/Expires
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Load Client App Registry Manager Login Page
+- /Environment Configuration/Default User Store/regadmin/picture,/xlib/images/regadmin.png
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/OAuth/Type Group
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/Cache-Control
+- /Resources/Stylesheet Group
+- /Policies/OAuth 2.0
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/apiKeyEncrypted
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001340660962253-0000000023c88300-2
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001340660962253-0000000023c88300-1
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/X-Frame-Options
+- /Policies/OAuth 2.0/Access Token Service/Resource Owner Password Credentials
+- /Policies/OAuth 2.0/Access Token Service/Client Credentials/Access Token using client credentials
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/X-Frame-Options
+- /Environment Configuration/Key Property Stores
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001340660962253-0000000023c88300-4
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001340660962253-0000000023c88300-3
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/protected,*/CUSTOM_POLICY_RSP
+- /Policies/OAuth 2.0/Authorization Service
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/Pragma
+- /Policies/OAuth 2.0/User Info Service/Server user info/Validate Access Token/openid
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET
+- /Environment Configuration/Key Property Stores/API Server
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET
+- /Environment Configuration/Default User Store/sampleuser/role,resourceowner
+- /Environment Configuration/Default User Store/sampleuser/email_verified,true
+- /Policies/OAuth 2.0/Authorization Service/Login/Login via HTML Form
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/X-Content-Type-Options
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Delete AXCLIENTAPPREGSTATIC cookie
+- /Environment Configuration/Service/OAuth 2.0 Services//login-failed,GET
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/given_name,
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/scopes
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/protected,*
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/Cachce-Control
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/organizationId
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/tokeninfo,POST/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//api/openid/user_info,*
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/locale,
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/expiresIn
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/X-Frame-Options
+- '/Policies/Policy Library/Return HTTP Error 401: Unauthorized/Make the "Unauthorized" Message'
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Return 400 Bad Request
+- /Libraries/OAuth2 Stores/Access Token Stores/OAuth Access Token Store
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/authorize,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/X-XSS-Protection
+- /Policies/OAuth 2.0/User Info Service/Server user info/Reflect Message
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Is this Root (Valid Session)?/${http.request.path},IS,/
+- /Policies/OAuth 2.0/Access Token Service/Refresh/Refresh Access token
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.3/jersey.config.server.provider.classnames
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/id
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/clientId
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/tokenType
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/application/image/,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/corsOrigins
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/revoke,*
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.2
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.3
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/enabled
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.4
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Call internal service
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/token,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/Pragma
+- /Policies/OAuth 2.0/User Info Service
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/application/image/,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET
+- /Environment Configuration/Default User Store/regadmin/locale,en
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/redirectUrls
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Send Login Page
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/Content-Security-Policy
+- /Environment Configuration/Default User Store/sampleuser
+- /Policies/OAuth 2.0/Authorization Service/Login/Login Failed
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.4/jersey.config.server.provider.packages
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/Pragma
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Query String Exists?
+- /Policies/OAuth 2.0/Authorization Service/Authorization Request/Remove Cookie Header
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/applicationID
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/Cache-Control
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/subject
+- /Policies/OAuth 2.0/Authorization Service/Client Application Logo/Extract Path Parameters/clientID
+- /Policies/OAuth 2.0/Access Token Service/SAML
+- /Policies/OAuth 2.0/Token Info Service/Access Token Info
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/hd,
+- /Policies/OAuth 2.0/Access Token Service/Verify SAML Signature
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/Pragma
+- /System/Client Registry Settings
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/X-Content-Type-Options
+- /Policies/OAuth 2.0/Authorization Service/Client Application Logo
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/protected,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/id
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/Cache-Control
+- /Environment Configuration/Default User Store/sampleuser/given_name,Sample
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalExternalClientStore
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/userdetails,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/Authorization Service/Client Application Logo/Connect to URL/Persistence Details
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/X-XSS-Protection
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/family_name,
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.2/jersey.config.server.provider.classnames
+- /Policies/OAuth 2.0/Resource Service
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/X-Content-Type-Options
+- /Environment Configuration/Default User Store
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/Cache-Control
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/applicationId
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/Management Services
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Check Session
+- /Environment Configuration/Default User Store/regadmin/hd,apigateway.sample
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/Pragma
+- /Policies/OAuth 2.0/Authorization Service/Get User Details
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Is This Root or Home?
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes/code
+- /Environment Configuration/Service/OAuth 2.0 Services//,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/userdetails,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/X-XSS-Protection
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/createdOn
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/authorize,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET
+- /Environment Configuration/Key Property Stores/API Server/Stores
+- /Policies/OAuth 2.0/Access Token Service/JWT
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/refreshToken
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/revoke,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/Cache-Control
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/image
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/X-Frame-Options
+- /Policies/OAuth 2.0/Access Token Service/JWT/Access token using JWT
+- /Policies/OAuth 2.0/Token Info Service/Access Token Info/Access Token Information
+- /Environment Configuration/Service/OAuth 2.0 Services//docs,*
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/Pragma
+- /Environment Configuration/Default User Store/regadmin/email,regadmin@apigateway.sample
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Access Token Service/Client Credentials
+- /Environment Configuration/Service/OAuth 2.0 Services/OAuth 2.0 Interface
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/HTTP Redirect
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/gender,
+- /Policies/OAuth 2.0/Authorization Service/Client Application Logo/Connect to URL
+- /Environment Configuration/Service/OAuth 2.0 Services//,*/GLOBAL_POLICY_REQ
+- /Policies/Policy Library
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/Pragma
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/internalClientId
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/id
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/locale,
+- /Policies/OAuth 2.0/Resource Service/Resource Service/Validate Access Token in Message/resource.READ
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalOAuthResourcesStore
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/Cache-Control
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/email_verified,
+- /Policies/OAuth 2.0/Authorization Service/Login/Remove HTTP Header
+- /Policies/OAuth 2.0/Authorization Service/Login/Reflect Message
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/clientId
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/Pragma
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Delete CLIENTREGISTRYCOOKIE
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/id
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/Pragma
+- /Environment Configuration/Key Property Stores/OAuth
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/Cache-Control
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/deletedOn
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/X-Content-Type-Options
+- /External Connections/Authentication Repositories/Local Repositories
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/description
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/CollectionStore.js,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/Resource Service/Resource Service/Set Congrats Message
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/enabled
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuthResource/enabled
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add Pragma
+- /Policies/OAuth 2.0/Authorization Service/Login
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/X-Frame-Options
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/RefreshTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/Pragma
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Query String Exists?/${http.raw.querystring},MATCHES,.*
+- /Libraries/OAuth2 Stores/Authorization Code Stores/Authz Code Store
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Reflect Message
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/params
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/tokeninfo,POST/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/idToken
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/Pragma
+- /Policies/OAuth 2.0/Resource Service/Resource Service/Reflect
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/clientId
+- /External Connections/Auth Profiles/HTTP Basic/Get Application Image
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/createdBy
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/X-Frame-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/createdOn
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/token,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Stores/PortalOAuthStore
+- /Policies/OAuth 2.0/Access Token Service
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/phone
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/userdetails,*
+- /Environment Configuration/Key Property Stores/API Server/Types
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/X-Frame-Options
+- /Policies/Client App Registry Policies
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//api/openid/user_info,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/name
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/Expires
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/authRequest
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/userdetails,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens
+- /Environment Configuration/Service/OAuth 2.0 Services//oauth/login,*/GLOBAL_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET/X-XSS-Protection
+- /External Connections/Auth Profiles
+- /Policies/OAuth 2.0/Access Token Service/Access Code/Create an Open ID Connect ID Token
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientRefreshTokens/id
+- /Environment Configuration/Service/OAuth 2.0 Services
+- /Environment Configuration/Default User Store/sampleuser/locale,en
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Observable.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/authorize,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/X-XSS-Protection
+- /Policies/OAuth 2.0/Resource Service/Resource Service
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/oauth2RefreshToken
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/applicationId
+- /Environment Configuration/Service/OAuth 2.0 Services//oauth/login,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ
+- /Policies/OAuth 2.0/Management Services/logout
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/JsonRest.js,GET/Content-Security-Policy
+- /External Connections/Authentication Repositories/Local Repositories/Local User Store
+- /System/Entity Store Configuration
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AuthZCodes/auth
+- /Policies/OAuth 2.0/Access Token Service/SAML/Access token using SAML Assertion
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//favicon.ico,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/RefreshManager.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/accessToken
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/expiresIn
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/Expires
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/quotaId
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/apiAttrs.js,GET/Pragma
+- /Policies/OAuth 2.0/Revoke Token Service/Revoke Token/Revoke OAuth token
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/X-XSS-Protection
+- /External Connections/Authentication Repositories
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/X-Frame-Options
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Add Secure Headers
+- /Environment Configuration/Service/OAuth 2.0 Services//api/openid/user_info,*/GLOBAL_POLICY_RSP
+- /Policies/OAuth 2.0/Revoke Token Service/Revoke Token
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/Cache-Control
+- /Libraries/Cache Manager
+- /Environment Configuration/Key Property Stores/OAuth/Store Group/AuthZCodes
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use/Id-0001340660819595-0000000038480ba3-1
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET
+- /Libraries/OAuth2 Stores/Access Token Stores
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/authzCode
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/tokeninfo,POST/GLOBAL_POLICY_RSP
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add Content-Security-Policy
+- /Environment Configuration/Certificate Store/CN=Change this for production
+- /Environment Configuration/Service/OAuth 2.0 Services//common/data/ModelManager.js,GET/Cache-Control
+- /Policies/OAuth 2.0/Resource Service/Resource Service/Validate Access Token in Message
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/util.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/Pragma
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Retrieve from user store/role,
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/tokeninfo,POST/CUSTOM_POLICY_RSP
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApplications/createdBy
+- /Policies/OAuth 2.0/Access Token Service/Refresh
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/OAuth/Store Group
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/Content-Security-Policy
+- /Policies/OAuth 2.0/Management Services/Client Registry AuthN-AuthZ/Retrieve from user store
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/ClientAccessTokens/id
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Client App Registry Home Page
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/applicationId
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/protected,*/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/Pragma
+- '/Policies/Policy Library/Return HTTP Error 401: Unauthorized/Pass the "Unauthorized" message back'
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/enabled
+- /Policies/OAuth 2.0/Authorization Service/Authorization Request/Create an Open ID Connect ID Token
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET
+- /Policies/Client App Registry Policies/Client App Registry Static Content Protection Policy/Send Login Page
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/X-XSS-Protection
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/id
+- /Environment Configuration/Service/OAuth Server/4be6ffae-b902-4f7a-b16a-ea976f45b447
+- /Policies/OAuth 2.0/Access Token Service/Verify SAML Signature/XML Signature Verification
+- /Policies/OAuth 2.0/User Info Service/Server user info/Set Message
+- /Environment Configuration/Key Property Stores/OAuth/DataSources
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/jquery-3.5.1.min.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//api/portal/,*/v1.4/jersey.config.server.provider.classnames
+- /Environment Configuration/Service/OAuth 2.0 Services//common/saferequire.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/revoke,*/CUSTOM_POLICY_REQ
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/userName
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET
+- /Libraries/OAuth2 Stores
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/authorize,*
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/Memory.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/token,*/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/X-Frame-Options
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/secret
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/models.js,GET/Expires
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/Authorizations/created
+- /Environment Configuration/Service/OAuth 2.0 Services//xlib/,*/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/object.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/dojo.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/QueryResults.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/cookie.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/themes,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//vordel/apiportal/registry-login,GET/Expires
+- /Policies/OAuth 2.0/Management Services/logout/HTTP Redirect
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalExternalClientStore/createdBy
+- /Environment Configuration/Key Property Stores/OAuth/DataSources/Cassandra Storage
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/HTTP Header
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/Content-Security-Policy
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/api/watch.js,GET/X-Frame-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalApiKeys/secret
+- /Environment Configuration/Default User Store/sampleuser/picture,/xlib/images/sampleuser.png
+- /Environment Configuration/Service/OAuth 2.0 Services//api/oauth/application/image/,*/GLOBAL_POLICY_REQ
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add Expires
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers
+- /Environment Configuration/Service/OAuth 2.0 Services//oauth/login,*
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/Cache-Control
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/Memory.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Access Token Service/Access Token Service/Decide what grant type to use
+- /Libraries/OAuth2 Stores/Authorization Code Stores
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestStore.js,GET/X-Content-Type-Options
+- /Policies/Client App Registry Policies/Client App Registry Secure Headers/Add X-XSS-Protection
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/hd,
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRestObjectStore.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//,*//home,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/orgAttrs.js,GET/X-Frame-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/X-Content-Type-Options
+- /Environment Configuration/Key Property Stores/API Server/Types/PortalOAuth/type
+- /Policies/Client App Registry Policies/Client App Registry Protection Policy/Is this Root (Valid Session)?
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/PageableWriteBack.js,GET/Cache-Control
+- /System/Client Registry Settings/CLIENTREGISTRYCOOKIE
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/X-XSS-Protection
+- /Policies/OAuth 2.0/User Info Service/Server user info/Retrieve from user store/gender,
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/WriteBack.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//dojox/lang/functional/lambda.js,GET/Content-Security-Policy
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/applicationId
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/Expires
+- /Policies/OAuth 2.0/Access Token Service/Access Code/Exchange AuthZ Code for Access Token
+- /Policies/OAuth 2.0/Access Token Service/Resource Owner Password Credentials/Resource Owner Password Credentials
+- /Environment Configuration/Service/OAuth Server/0
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/appAttrs.js,GET/Expires
+- /Environment Configuration/Default User Store/sampleuser/gender,female
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/resources/blank.gif,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//lib/highcharts/js/highcharts.js,GET/Content-Security-Policy
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonRest.js,GET/Pragma
+- /Environment Configuration/Service/OAuth 2.0 Services//common/cache.js,GET/X-XSS-Protection
+- /Environment Configuration/Service/OAuth 2.0 Services//common/components/apiportal/userAttrs.js,GET/X-Content-Type-Options
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/JsonPaginationRestStore.js,GET/X-Content-Type-Options
+- /Policies/OAuth 2.0/Authorization Service/Get User Details/Retrieve from user store/email,
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/RefreshTokens/clientId
+- /Environment Configuration/Service/OAuth 2.0 Services//common/store/observe.js,GET/Expires
+- /Environment Configuration/Service/OAuth 2.0 Services//dojo/store/util/SimpleQueryEngine.js,GET/X-XSS-Protection
+- /Environment Configuration/Key Property Stores/OAuth/Type Group/AccessTokens/userName

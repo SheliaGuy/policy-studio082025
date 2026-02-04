@@ -1,0 +1,8 @@
+---
+type: PolicyCategoryGroup
+fields:
+  name: Policy Categories
+children:
+- type: PolicyCategory
+  fields:
+    name: miscellaneous

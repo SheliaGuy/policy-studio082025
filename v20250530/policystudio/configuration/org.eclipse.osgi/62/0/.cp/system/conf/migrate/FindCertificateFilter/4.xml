@@ -1,0 +1,34 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <!-- "certUser" has been removed
+             If an entity has a certUser value, get the User entity it refers to to and put the 
+             User's name into the "certDetails" field. -->
+        <targetEntity type="FindCertificateFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+   
+function migrate(es, passphrase, e, destStore) {
+	var userPk = e.getReferenceValue("certUser");
+    if (!userPk.equals(EntityStore.ES_NULL_PK)) {
+       shk = PortableESPK.toPortableKey(es, userPk).toShorthandString();
+       shkf = new ShorthandKeyFinder(es);
+       userEntity = shkf.getEntity(shk);
+       var username = userEntity.getStringValue("name");
+       e.setStringField("certDetails", username);
+    }    
+    e.removeField("certUser");
+    es.updateEntity(e);            	
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

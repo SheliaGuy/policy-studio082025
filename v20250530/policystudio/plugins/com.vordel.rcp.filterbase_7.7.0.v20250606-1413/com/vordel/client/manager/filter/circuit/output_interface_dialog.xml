@@ -1,0 +1,13 @@
+<panel>
+  <group label="OUTPUT_INTERFACE_DLG_TITLE" columns="2" >
+    <TextAttribute field="selector" label="OUTPUT_INTERFACE_EXPRESSION" 
+                   required="true" readOnly="false" 
+                   />
+    <TextAttribute field="type" label="OUTPUT_INTERFACE_TYPE" 
+                   required="true" includeBlank="false" 
+                   /> 
+    <TextAttribute field="name" label="OUTPUT_INTERFACE_OUTPUT_ATTR" 
+    			   required="true" includeBlank="false" 
+    			   /> 
+  </group>
+</panel>

@@ -1,0 +1,10 @@
+<!--
+	vapiPollerInitialDelayMs
+	vapiPollerPeriodMs
+	vapiPollerStopWaitMs
+	vapiNotifierCorePoolSize
+	vapiNotifierMaxPoolSize
+	vapiNotifierKeepAliveMs
+	vapiNotifierStopWaitMs
+-->
+<project />

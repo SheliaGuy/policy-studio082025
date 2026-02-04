@@ -1,0 +1,8 @@
+<!-- TaminoLogger type and instances removed -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <convert stylesheet="${basedir}/resources/RemoveTaminoLogger.xsl"/>	  
+    </upgradeEntityStore> 
+  </target>
+</project>

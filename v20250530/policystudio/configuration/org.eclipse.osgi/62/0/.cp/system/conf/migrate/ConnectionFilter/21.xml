@@ -1,0 +1,24 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="ConnectionFilter">
+          <script>
+            <![CDATA[
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.es.xes);
+
+    function migrate(es, passphrase, e, destStore) {
+        // Add warnings for all the Connection Filters
+
+        Trace.always("@UPGRADE(@LABEL(Insecure server initiated SSL renegotiation is allowed.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider disabling SSL renegotiation.)@ESPK(" +
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+        }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

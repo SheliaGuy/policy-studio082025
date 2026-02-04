@@ -1,0 +1,6 @@
+{
+	"errors": [ {
+		"state": "validateInput",
+		"message": "${stage.error}"
+	} ]
+}

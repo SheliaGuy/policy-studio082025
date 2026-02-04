@@ -1,0 +1,17 @@
+Signature-Version: 1.0
+SHA-256-Digest-Manifest-Main-Attributes: Gt32IuAHcGdZ3y03sMhFGL6e8aHrO
+ jAs5X0/eQYMl6c=
+SHA-256-Digest-Manifest: AzdLFcZsaCA2CkMVD6r+NfMlfx5waYuIk9iioXswxdM=
+Created-By: 1.7.0_75 (Oracle Corporation)
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/nu.xom/pom
+ .properties
+SHA-256-Digest: jL+85LyVK0US/BuDD6jl2Sy01UsfVGhEKIJZM/DTZZ4=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/nu.xom/pom
+ .xml
+SHA-256-Digest: 4vD1Gi6PjJFExawpv+x8O7/l75E25rQf6naxNTLZEtw=
+
+Name: com.springsource.nu.xom.jar
+SHA-256-Digest: nZWo2Tjd4Oo41UmasRTVaP0XNvvaUYF+eU3EnSjasNQ=
+

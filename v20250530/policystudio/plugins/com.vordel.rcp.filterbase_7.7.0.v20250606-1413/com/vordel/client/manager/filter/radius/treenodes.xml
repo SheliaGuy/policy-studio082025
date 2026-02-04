@@ -1,0 +1,32 @@
+<treeNodes>
+
+<treeNode>
+    <type name="RadiusClients"/>
+    <childTypes>
+        <type name="RadiusClient"/>
+    </childTypes>
+    <actions>
+        <action id="paste"/>
+        <action id="add" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="RadiusClient"/>
+    <actions>
+        <action id="copy"/>
+        <action id="export"/>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+       <key type='RadiusClients'><id field='name' value='RADIUS Client Settings'/></key>
+	</forEntity>
+	<type name="RadiusClients"/>
+</seedNode>
+
+</treeNodes>

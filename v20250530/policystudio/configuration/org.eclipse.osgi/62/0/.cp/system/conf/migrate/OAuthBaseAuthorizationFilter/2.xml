@@ -1,0 +1,39 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OAuthBaseAuthorizationFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating OAuthBaseAuthorizationFilter from version 1 to version 2");
+    Trace.always("Removing 'validateScopes' (boolean field)");
+    
+    // Downgrade the cardinality so we can remove the field
+    UpgradeUtils.updateField(es, type, "validateScopes", "boolean", "?", "false");
+}
+                        
+function migrate(es, passphrase, e, destStore) {        
+    Trace.always("Type:" + e.getType().getName());
+    Trace.always("Migrate OAuthBaseAuthorizationFilter");
+    e.removeField("validateScopes");
+    Trace.always("Field validateScopes removed so updating entity");
+    es.updateEntity(e);
+    Trace.always("Entity updated");
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeField(es, type, "validateScopes");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

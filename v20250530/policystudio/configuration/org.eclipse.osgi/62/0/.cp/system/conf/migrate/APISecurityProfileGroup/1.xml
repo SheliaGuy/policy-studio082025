@@ -1,0 +1,11 @@
+<project default="default">
+    <!--
+		PS-registered APIs not part of API Manager any longer.
+		The types will remain until we completely decouple API Manager configuration from ES.
+	-->
+    <target name="default">
+       <upgradeEntityStore>   
+         <cut shk="/[APISecurityProfileGroup]"/>
+       </upgradeEntityStore>
+    </target>
+</project>

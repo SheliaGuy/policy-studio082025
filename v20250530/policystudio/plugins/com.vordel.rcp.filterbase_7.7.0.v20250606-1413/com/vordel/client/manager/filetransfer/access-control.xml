@@ -1,0 +1,11 @@
+<panel columns="2" span="2">
+
+    <validator class="com.vordel.client.manager.filetransfer.AccessControlValidator" />
+    
+	<TextAttribute field="ipAddress" label="IP_IPADDRESS"
+		required="true" />
+	
+    <TextAttribute field="mask" label="IP_MASK"
+        required="true" />
+
+</panel>

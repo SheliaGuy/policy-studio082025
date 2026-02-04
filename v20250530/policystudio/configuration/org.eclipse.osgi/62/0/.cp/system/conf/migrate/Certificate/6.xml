@@ -1,0 +1,44 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="Certificate">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating Certificate from version 5 to version 6");       
+       Trace.always("Adding 'conversation' (string field)");
+       var newType = UpgradeUtils.addFieldType(es, type, "conversation", "string", "?", "");
+       UpgradeUtils.addFieldType(es, newType, "storeType", "string", "1", "LOCAL");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {       
+       
+       var keyid = e.getStringValue("keyId");
+
+       if (keyid != null && keyid != "") {
+           var keyidconvpair = keyid.split(";");
+
+           if (keyidconvpair.length > 1) {
+               e.setStringField("keyId", keyidconvpair[0]);
+               e.setStringField("conversation", keyidconvpair[1]);
+               Trace.always("Reverting keyId (string field) to " + keyidconvpair[0]);
+               Trace.always("Setting conversation (string field) to " + keyidconvpair[1]);
+           } else {
+               e.setStringField("conversation","");
+               Trace.always("No previous conversation found")
+           }
+       }
+       
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

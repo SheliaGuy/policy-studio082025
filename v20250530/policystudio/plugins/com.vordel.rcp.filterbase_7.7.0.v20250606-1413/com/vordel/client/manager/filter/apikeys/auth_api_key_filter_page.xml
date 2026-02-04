@@ -1,0 +1,114 @@
+<ui>
+	<panel columns="2">
+
+	<NameAttribute />
+
+    <group label="KPS_DETAILS_GROUP" span="2">
+        <panel margin="0,0,0,7" columns="2" >
+            <TextAttribute field="kpsAlias" label="KPS_ALIAS_LABEL"/>
+            <TextAttribute field="secretKPSFieldName" label="FIELD_CONTAINING_SECRET_LABEL"/>
+        </panel>
+    </group>
+    
+    <tabFolder span="2">
+    
+        <tab label="API_KEY_TAB_NAME">
+            <panel  margin="0,0,0,7">
+                <group label="WHERE_TO_FIND_API_KEY_GROUP">
+             
+                    <RadioGroupAttribute field="whereToLookForAPIKey" columns="3" removeEnvWhenFieldDisabled="true">
+                        <choice value="HTTP_VALUES" label="API_KEY_LOCATION_LABEL" />
+                        <panel margin="0,0,0,7" columns="4" span="2" horizontalSpacing="12">
+                            <ComboAttribute field="apiKeyHTTPLocation" required="true" readOnly="true"
+								contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.httpLocationTypes"/>
+                            <TextAttribute field="apiKeyName" label="API_KEY_NAME_LABEL"/>	
+                        </panel>
+                        <choice value="AUTHORIZATION_HEADER" label="AUTHORIZATION_HEADER_LABEL" />
+                        <panel margin="0,0,0,7" columns="2" span="2">
+                            <ComboAttribute field="apiKeyAuthorizationFormatClass" required="true" readOnly="true"
+                               contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.keyExtractorClasses"/>	
+                        </panel>
+                        <choice value="SELECTOR"  label="API_SELECTOR_LABEL"/>
+                        <panel margin="0,0,0,7" columns="2" span="2">
+                            <TextAttribute field="apiKeySelector"/>	
+                        </panel>
+                    </RadioGroupAttribute>
+                </group>
+                <group label="WHERE_TO_FIND_SECRET_KEY_GROUP" span="2">
+                    <panel margin="0,0,0,7">
+                        <ButtonAttribute field="extractSecret" label="EXTRACT_SECRET" span="2" />
+                            <panel margin="0" label="EXTRACT_SECRET_PANEL">
+                                <RadioGroupAttribute field="secretLocation" columns="3" removeEnvWhenFieldDisabled="true">
+                                    <choice value="HTTP_VALUES" label="SECRET_KEY_LOCATION_LABEL"/>
+                                    <panel margin="0,0,0,7" columns="4" span="2" horizontalSpacing="12">
+                                        <ComboAttribute field="secretHTTPLocation" required="true" readOnly="true"
+                                            contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.httpLocationTypes"/>
+                                        <TextAttribute field="secretLocationName" label="SECRET_KEY_NAME_LABEL"/>	
+                                     </panel>
+                                     <choice value="AUTHORIZATION_HEADER" label="SECRET_AUTHORIZATION_HEADER_LABEL"/>
+                                     <panel margin="0,0,0,7" columns="2" span="2">
+                                         <ComboAttribute field="secretAuthorizationFormatClass" required="true" readOnly="true"
+                                             contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.secretHeaderFormatters"/>	
+                                     </panel>
+                                     <choice value="INFER_FROM_SIGNATURE" label="SECRET_INFERED_FROM_SIGNATURE_LABEL"/>
+                                     <panel margin="0,0,0,7" columns="2" span="2">
+                                         <ComboAttribute field="secretProcessorClass" required="true" readOnly="true"
+                                             contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.secretProcessorClasses"/>
+                                     </panel>
+                                     <choice value="SELECTOR" label="SECRET_FROM_SELECTOR_LABEL"/>
+                                     <panel margin="0,0,0,7" columns="2" span="2">
+                                         <TextAttribute field="secretSelector"/>	
+                                     </panel>                                     
+                                </RadioGroupAttribute>
+                            </panel>
+                            <binding driver="EXTRACT_SECRET" driven="EXTRACT_SECRET_PANEL" class="com.vordel.client.ui.declarative.Enabler" />
+                    </panel>
+                </group>
+                <ButtonAttribute field="performAuthentication" label="PERFORM_AUTHENTICATION" />
+            </panel>
+        </tab>
+
+        <tab label="ADVANCED_TAB_NAME">
+                <panel margin="0,0,0,7" columns="2" span="2">
+                <ButtonAttribute field="validateTimeStamp" label="VALIDATE_TIMESTAMP" span="2" />
+                    <panel span="0" label="TIMESTAMP_PANEL">
+                        <panel margin="0,0,0,7" columns="4" horizontalSpacing="12">
+						    <ComboAttribute  label="TIMESTAMP_LOCATION_LABEL" field="timeStampLocation" required="true" readOnly="true" 
+                                contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.httpLocationTypes"/>
+                            <TextAttribute field="timeStampLocationName" label="TIMESTAMP_LOCATION_NAME_LABEL"/>
+                        </panel>
+                        <panel margin="0,0,0,7" columns="3"  horizontalSpacing="12">
+						    <ComboAttribute label="TIMESTAMP_FORMAT_LABEL" field="timeStampType" required="true" readOnly="true" 
+                                contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.timestampTypes"/>
+                            <TextAttribute field="timeStampFormat"/>
+                        </panel>
+                        <panel margin="0,0,0,7" columns="2">
+                            <NumberAttribute field="timeStampWiggleRoom" label="TIMESTAMP_DRIFT_LABEL"/>
+                        </panel>
+                    </panel>
+                    <panel span="2" fill="true"/>
+                    <binding driver="VALIDATE_TIMESTAMP" driven="TIMESTAMP_PANEL" class="com.vordel.client.ui.declarative.Enabler" />
+                <ButtonAttribute field="validateExpires" label="VALIDATE_EXPIRES" span="2" />
+                    <panel span="0" label="EXPIRES_PANEL">
+                        <panel margin="0,0,0,7" columns="4" horizontalSpacing="12">
+						    <ComboAttribute  label="EXPIRES_LOCATION_LABEL" field="expiresLocation" required="true" readOnly="true"
+                                contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.httpLocationTypes"/>
+                            <TextAttribute field="expiresLocationName" label="EXPIRES_LOCATION_NAME_LABEL"/>
+                        </panel>
+                        <panel margin="0,0,0,7" columns="3" horizontalSpacing="12">
+						    <ComboAttribute label="EXPIRES_FORMAT_LABEL" field="expiresType" required="true" readOnly="true" 
+                                contentSource="com.vordel.client.manager.filter.apikeys.APIKeyHelper.timestampTypes"/>
+                            <TextAttribute field="expiresFormat"/>
+                        </panel>
+                        <panel margin="0,0,0,7" columns="2">
+                            <NumberAttribute field="expiresWiggleRoom" label="TIMESTAMP_DRIFT_LABEL"/>
+                        </panel>
+                    </panel>
+                    <panel span="2" fill="true"/>
+                    <binding driver="VALIDATE_EXPIRES" driven="EXPIRES_PANEL" class="com.vordel.client.ui.declarative.Enabler" />
+            </panel>
+        </tab>  
+
+    </tabFolder>
+</panel>
+</ui>

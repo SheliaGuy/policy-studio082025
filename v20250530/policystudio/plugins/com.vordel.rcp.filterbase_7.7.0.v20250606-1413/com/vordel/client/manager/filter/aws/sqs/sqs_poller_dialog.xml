@@ -1,0 +1,68 @@
+<ui>
+	<panel columns="2">
+
+		<NameAttribute />
+
+		<group label="AWS_SETTINGS" span="2" columns="2" margin="0,0,0,7" fill="false">
+			<ReferenceSelector field="awsCredential"
+				selectableTypes="ApiKeyProfile" label="CHOOSE_AWS_CREDENTTIAL_LABEL"
+				title="CHOOSE_AWS_CREDENTTIAL_DIALOG_TITLE" searches="AuthProfilesGroup,ApiKeyGroup,ApiKeyProviderProfile" />
+
+			<ComboAttribute field="region" label="AWS_REGION_LABEL"
+				required="true" contentSource="com.vordel.circuit.aws.RegionUtils.regions" stretch="true"/>
+				
+			<ReferenceSelector field="clientConfiguration"
+				selectableTypes="AWSClientConfiguration" label="AWS_CLIENT_CONFIGURATION"
+				title="AWS_CLIENT_CONFIGURATION_DIALOG_TITLE" searches="AWSSettings" />
+		</group>
+
+		<group label="AWS_SQS_QUEUE_POLL_SETTINGS" span="2" columns="5" margin="0,0,0,7" fill="false">
+		    <!-- poll the queue X every Y milliseconds -->
+			<TextAttribute field="queueName" required="true" label="AWS_SQS_QUEUE_POLL_QUEUE_NAME" />
+			<NumberAttribute field="pollRateMs" required="true" label="AWS_SQS_QUEUE_POLL_EVERY"/>
+		    <label label="AWS_SQS_QUEUE_POLL_MILLISECONDS"/>
+		    
+		    <!-- Call the following policy  -->
+		    <panel margin="0" columns="2" span="5">
+			    <ReferenceSelector field="filterCircuit" label="AWS_SQS_CALL_POLICY_LABEL"
+					title="AWS_SQS_POLICY_DIALOG_TITLE" selectableTypes="FilterCircuit"
+					searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" required="true"/>
+			</panel>
+						
+			<!--  handle the body as -->
+			<panel margin="0" span="5">
+				<RadioGroupAttribute field="processSQSMessageAs">
+					<choice value="Body" label="AWS_SQS_QUEUE_PROCESS_MESSAGE_AS_BODY"/>
+					<panel indent="30" columns="2">
+                        <TextAttribute field="contentType" />
+                    </panel>
+					<choice value="Attribute" label="AWS_SQS_QUEUE_PROCESS_MESSAGE_AS_ATTRIBUTE" />
+                    <panel indent="30" columns="2">
+                        <TextAttribute field="storeInAttribute" />
+                    </panel>
+				</RadioGroupAttribute>
+			</panel>
+						 
+			<!--  delete the message on completion -->
+			<ButtonAttribute field="deleteMessage" label="AWS_SQS_DELETE_MESSAGE" span="5"/>
+			<NumberAttribute field="numMessages" label="AWS_SQS_NUM_MESSAGES_LABEL" required="true" span="2" />
+			<NumberAttribute field="visibilityTimeout" label="AWS_SQS_VISIBILITY_LABEL" required="true" span="2"/>
+			<label label="AWS_SQS_QUEUE_POLL_SECONDS"/>
+		</group>
+		
+		<group label="AWS_SQS_QUEUE_RESPONSE_SETTINGS" span="2" columns="2" margin="0,0,0,7" fill="false">
+			<ButtonAttribute field="sendResponse" label="AWS_SQS_QUEUE_RESPONSE_ENABLE_LABEL" span="2"/>
+			<TextAttribute field="responseQueue" label="AWS_SQS_RESPONSE_QUEUE_NAME_LABEL" />
+			
+			<panel margin="0" span="2">
+				<RadioGroupAttribute field="takeResponseFrom" columns="2">
+					<choice value="Body" label="AWS_SQS_QUEUE_RESPONSE_FROM_BODY" span="2"/>
+					<choice value="Attribute" label="AWS_SQS_QUEUE_RESPONSE_FROM_ATTRIBUTE" />
+	                <panel indent="20" columns="2">
+	                	<TextAttribute field="responseAttributeName" />
+	                </panel>
+				</RadioGroupAttribute>
+			</panel>
+		</group>
+	</panel>
+</ui>

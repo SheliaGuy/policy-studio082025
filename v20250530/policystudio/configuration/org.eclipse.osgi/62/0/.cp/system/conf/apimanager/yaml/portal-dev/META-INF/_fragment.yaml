@@ -1,0 +1,49 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_CLOSURE
+addIfAbsent:
+- /Environment Configuration/Service
+- /Environment Configuration/Service/API Portal
+- /Environment Configuration/Service/API Portal//request-forgotten-pw-success,*
+- /Environment Configuration/Service/API Portal//login-failed,*
+- /Environment Configuration/Service/API Portal//registration-failed,*
+- /Environment Configuration/Service/API Portal/API Portal Port
+- /Environment Configuration/Certificate Store
+- /Environment Configuration/Certificate Store/CN=Change this for production
+- /Environment Configuration/Service/API Portal//home,*
+- /Environment Configuration/Service/API Portal//dojo,*
+- /Environment Configuration/Service/API Portal//request-forgotten-pw-failed,*
+- /Environment Configuration/Service/API Portal//validation-failed,*
+- /Environment Configuration/Service/API Portal//validation-success,*
+- /Environment Configuration/Service/API Portal//reset-forgotten-pw-success,*
+- /Environment Configuration/Service/API Portal//logout,*
+- /Environment Configuration/Service/API Portal//lib,*
+- /Environment Configuration/Service/API Portal//,*
+- /Environment Configuration/Service/API Portal//docs,*
+- /Environment Configuration/Service/API Portal//api/portal/,*
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/jersey.config.server.provider.classnames
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/jersey.config.server.provider.packages
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/RateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/RateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/UnauthenticatedRateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.4/UnauthenticatedRateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/jersey.config.server.provider.packages
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/RateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/RateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/UnauthenticatedRateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/UnauthenticatedRateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.2/jersey.config.server.provider.classnames
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/jersey.config.server.provider.classnames
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/jersey.config.server.provider.packages
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/RateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/RateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/UnauthenticatedRateLimitFilter.rateLimitSize
+- /Environment Configuration/Service/API Portal//api/portal/,*/v1.3/UnauthenticatedRateLimitFilter.rateLimitOffset
+- /Environment Configuration/Service/API Portal//reset-forgotten-pw-failed,*
+- /Environment Configuration/Service/API Portal//password-reset,*
+- /Environment Configuration/Service/API Portal//registration-success,*

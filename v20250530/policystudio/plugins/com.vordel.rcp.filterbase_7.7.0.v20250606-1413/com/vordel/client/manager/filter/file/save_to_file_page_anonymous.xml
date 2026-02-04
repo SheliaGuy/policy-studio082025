@@ -1,0 +1,29 @@
+<ui>
+  <panel columns="2" span="2">
+		<group label="SAVE_TO_FILE_LOCATION_LABEL" span="2" fill="false">
+			<panel columns="2">
+				<TextAttribute field="fileName" label="SAVE_TO_FILE_FILENAME_LABEL"
+					required="true" clearValueWhenDisabled="false"/>
+				<DirectoryChooser field="directory"
+					label="SAVE_TO_FILE_DIRECTORY_LABEL" title="SAVE_TO_FILE_DIRECTORY_LABEL" required="true" span="2" clearValueWhenDisabled="false"/>
+			</panel>
+		</group>
+		<group label="SAVE_TO_FILE_FILE_MANAGMENT_LABEL" span="2" fill="false">
+			<panel columns="2">
+				<NumberAttribute field="maxNumberFiles"
+					label="SAVE_TO_FILE_MAX_NUMBER_FILES_LABEL" required="true" clearValueWhenDisabled="false"/>
+				<NumberAttribute field="maxFileSize"
+					label="SAVE_TO_FILE_MAX_FILE_SIZE_LABEL" required="true" clearValueWhenDisabled="false"/>
+			</panel>
+		</group>
+	
+		<group label="SAVE_TO_WHAT_TO_WRITE_LABEL" span="2" fill="false">
+			<panel>
+				<ButtonAttribute field="includeHeaders"
+					label="SAVE_TO_INCLUDE_HTTP_HEADERS_LABEL" />
+				<ButtonAttribute field="includeRequestLine"
+					label="SAVE_TO_INCLUDE_REQUEST_LINE_LABEL" />
+			</panel>
+		</group>
+	</panel>
+</ui>

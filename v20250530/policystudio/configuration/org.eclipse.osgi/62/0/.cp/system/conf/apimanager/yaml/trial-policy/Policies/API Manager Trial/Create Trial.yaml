@@ -1,0 +1,106 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Call 'ValidateInput'
+  name: Create Trial
+  description: ""
+children:
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/ValidateInput
+    name: Call 'ValidateInput'
+  routing:
+    success: ../Create Organization
+    failure: ../Set Error Response - ValidateInput
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Organization Policies/Create Organization
+    name: Create Organization
+  routing:
+    success: ../Create OrgAdmin
+    failure: ../SetMessage.1 - CreateOrg - Error
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/User Policies/Create OrgAdmin
+    name: Create OrgAdmin
+  routing:
+    success: ../Create Route53 DNS
+    failure: ../SetMessage - CreateOrgAdmin - Error
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Route53 Policies/Create Route53 DNS
+    name: Create Route53 DNS
+  routing:
+    success: ../SetMessage.2 - Trial created
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: ChangeMessageFilter
+  fields:
+    outputContentType: application/json
+    name: SetMessage.2 - Trial created
+    body: '{{file "Create Trial-Files/SetMessage.2 - Trial created.json"}}'
+  logging:
+    fatal: 'Error in setting the message. Error: ${circuit.exception}'
+    failure: Failed in setting the message
+    success: Success in setting the message
+- type: ChangeMessageFilter
+  fields:
+    outputContentType: application/json
+    name: SetMessage - CreateOrgAdmin - Error
+    body: '{{file "Create Trial-Files/SetMessage - CreateOrgAdmin - Error.json"}}'
+  routing:
+    success: ../ReflectMessage.2 - OrgAdmin Error - 400
+  logging:
+    fatal: 'Error in setting the message. Error: ${circuit.exception}'
+    failure: Failed in setting the message
+    success: Success in setting the message
+- type: Reflector
+  fields:
+    httpResponseStatus: 400
+    name: ReflectMessage.2 - OrgAdmin Error - 400
+  logging:
+    fatal: 'Error occurred while echoing the message. Error: ${circuit.exception}'
+    failure: Failed to echo back the message
+    success: Successfully echoed back the message
+- type: ChangeMessageFilter
+  fields:
+    outputContentType: application/json
+    name: SetMessage.1 - CreateOrg - Error
+    body: '{{file "Create Trial-Files/SetMessage.1 - CreateOrg - Error.json"}}'
+  logging:
+    fatal: 'Error in setting the message. Error: ${circuit.exception}'
+    failure: Failed in setting the message
+    success: Success in setting the message
+- type: ChangeMessageFilter
+  fields:
+    outputContentType: application/json
+    name: Set Error Response - ValidateInput
+    body: '{{file "Create Trial-Files/Set Error Response - ValidateInput.json"}}'
+  routing:
+    success: ../ReflectMessage.1 - Validation Error - 400
+  logging:
+    fatal: 'Error in setting the message. Error: ${circuit.exception}'
+    failure: Failed in setting the message
+    success: Success in setting the message
+- type: Reflector
+  fields:
+    httpResponseStatus: 400
+    name: ReflectMessage.1 - Validation Error - 400
+  logging:
+    fatal: 'Error occurred while echoing the message. Error: ${circuit.exception}'
+    failure: Failed to echo back the message
+    success: Successfully echoed back the message

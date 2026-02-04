@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="com.axway.ms.core.structureModelBuilder">
+      <builder
+            class="com.axway.ms.json.core.model.JsonStructureModelBuilder"
+            extension="json"
+            id="amodelbuilder1">
+      </builder>
+   </extension>
+   <extension
+         point="org.eclipse.core.contenttype.contentTypes">
+      <content-type
+            file-extensions="json"
+            id="com.axway.ms.tfl.core.content.type.fde"
+            name="FormatDescription"
+            priority="normal">
+      </content-type>
+   </extension>
+   <extension
+         point="com.axway.ms.core.aggregateModelExtension">
+      <extender
+            class="com.axway.ms.json.core.model.JsonAggregateModelExtension"
+            type="json">
+      </extender>
+   </extension>
+
+</plugin>

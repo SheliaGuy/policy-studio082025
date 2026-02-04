@@ -1,0 +1,136 @@
+---
+flags:
+- EXPORT_TYPES
+- EXPORT_ENTITIES
+- EXPORT_TRUNKS
+addIfAbsent:
+- /Policies/API Manager Trial
+- /Policies/API Manager Trial/Utilities
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/SetAttribute.2 - stage.error
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/SetAttribute - org.vhost
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/Check Response Code
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/Check Response Code/${http.response.status},IS,200
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/FalseFilter.1
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/FalseFilter.3
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/Connect to URL
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/Connect to URL/Persistence Details
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/FalseFilter.2
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/JSON Path
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/JSON Path/$[?(@.virtualHost == '${org.vhost}')]
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/SetAttribute.1 - stage.error
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/SetAttribute.3 - stage.error
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/ScriptingLanguage.1 - validate hostname
+- /Policies/API Manager Trial/Utilities/ValidateVirtualHost/ScriptingLanguage.2 - Check vhost matches
+- /Policies/API Manager Trial/User Policies
+- /Policies/API Manager Trial/User Policies/Change OrgAdmin Password
+- /Policies/API Manager Trial/User Policies/Change OrgAdmin Password/Connect to URL
+- /Policies/API Manager Trial/User Policies/Change OrgAdmin Password/Connect to URL/Persistence Details
+- /Policies/API Manager Trial/User Policies/Change OrgAdmin Password/Set Message
+- /Environment Configuration/Service
+- /Environment Configuration/Service/Axway Cloud Trial Services
+- /Environment Configuration/Service/Axway Cloud Trial Services/18080
+- /Resources/JSON Schemas
+- /Resources/JSON Schemas/API Manager Trial
+- /Resources/JSON Schemas/API Manager Trial/U:\Public\Cloud\Trial\CloudTrialSchema.json
+- /Policies/API Manager Trial/Route53 Policies
+- /Policies/API Manager Trial/Route53 Policies/Create Route53 DNS
+- /Policies/API Manager Trial/Route53 Policies/Create Route53 DNS/True Filter
+- /Policies/API Manager Trial/Utilities/Parameterize JSON Body
+- /Policies/API Manager Trial/Utilities/Parameterize JSON Body/Scripting Language
+- /Policies/API Manager Trial/Organization Policies
+- /Policies/API Manager Trial/Organization Policies/Get Organization ID
+- /Policies/API Manager Trial/Organization Policies/Get Organization ID/Set Organization ID
+- /Policies/API Manager Trial/Organization Policies/Get Organization ID/Trace Filter
+- /Policies/API Manager Trial/Utilities/Fault Circuit
+- /Policies/API Manager Trial/Utilities/Fault Circuit/Reflect Message
+- /Policies/API Manager Trial/Utilities/Fault Circuit/False Filter
+- /Policies/API Manager Trial/Utilities/Fault Circuit/SetAttribute - stage.error
+- /Policies/API Manager Trial/Utilities/Delegator
+- /Policies/API Manager Trial/Utilities/Delegator/Call internal service
+- /Policies/API Manager Trial/User Policies/Reset OrgAdmin Password
+- /Policies/API Manager Trial/User Policies/Reset OrgAdmin Password/Connect to URL
+- /Policies/API Manager Trial/User Policies/Reset OrgAdmin Password/Connect to URL/Persistence Details
+- /Environment Configuration/Service/apimanager
+- /Environment Configuration/Service/apimanager/99960f76-7b73-4e03-9e07-5f5e7933c203
+- /Environment Configuration/Service/apimanager/0
+- /Policies/API Manager Trial/Organization Policies/Create Organization
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Set Destination Attribute
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Parameterize JSON Body
+- /Policies/API Manager Trial/Organization Policies/Create Organization/SetAttribute - stage.error
+- /Policies/API Manager Trial/Organization Policies/Create Organization/SetAttribute.1 - stage.error
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Check Response Code
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Check Response Code/${http.response.status},IS,201
+- /Policies/API Manager Trial/Organization Policies/Create Organization/FalseFilter.4
+- /Policies/API Manager Trial/Organization Policies/Create Organization/SetAttribute.2 - stage.error
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Set Message
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Connect to URL
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Connect to URL/Persistence Details
+- /Policies/API Manager Trial/Organization Policies/Create Organization/FalseFilter.3
+- /Policies/API Manager Trial/Organization Policies/Create Organization/SetAttribute.4 - stage.error
+- /Policies/API Manager Trial/Organization Policies/Create Organization/Get Organization ID
+- /Policies/API Manager Trial/Organization Policies/Create Organization/FalseFilter.1
+- /Policies/API Manager Trial/Organization Policies/Create Organization/FalseFilter.2
+- /System/Entity Store Configuration
+- /Policies/API Manager Trial/Organization Policies/Delete Organization
+- /Policies/API Manager Trial/Organization Policies/Delete Organization/Connect to URL
+- /Policies/API Manager Trial/Organization Policies/Delete Organization/Connect to URL/Persistence Details
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute.1 - stage.error
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Connect to URL
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Connect to URL/Persistence Details
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Reset OrgAdmin Password
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute.4 - stage.error
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/FalseFilter.1
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Parameterize JSON Body
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Rollback.2 - Delete Organization
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Rollback.1 - Delete Organization
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Check Response Code
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Check Response Code/${http.response.status},IS,201
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Set Destination Attribute
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Get User ID
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/HTTPStatusCode.2 - 500
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/FalseFilter.2
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute.3 - stage.error
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute - stage.response
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute.5 - stage.error
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/Set Message
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/SetAttribute.2 - stage.error
+- /Policies/API Manager Trial/User Policies/Create OrgAdmin/HTTPStatusCode.1 - 500
+- /Environment Configuration/Certificate Store
+- /Environment Configuration/Certificate Store/CN=Change this for production
+- /Policies/API Manager Trial/User Policies/Get User ID
+- /Policies/API Manager Trial/User Policies/Get User ID/Set Destination Attribute
+- /Policies/API Manager Trial/User Policies/Get User ID/Set User ID
+- /Policies/API Manager Trial/User Policies/Get User ID/Parameterize JSON Body
+- /External Connections/Auth Profiles
+- /External Connections/Auth Profiles/HTTP Basic
+- /External Connections/Auth Profiles/HTTP Basic/API Manager
+- /Policies/API Manager Trial/Create Trial
+- /Policies/API Manager Trial/Create Trial/Call 'ValidateInput'
+- /Policies/API Manager Trial/Create Trial/SetMessage.2 - Trial created
+- /Policies/API Manager Trial/Create Trial/SetMessage - CreateOrgAdmin - Error
+- /Policies/API Manager Trial/Create Trial/Set Error Response - ValidateInput
+- /Policies/API Manager Trial/Create Trial/Create Organization
+- /Policies/API Manager Trial/Create Trial/Create OrgAdmin
+- /Policies/API Manager Trial/Create Trial/Create Route53 DNS
+- /Policies/API Manager Trial/Create Trial/ReflectMessage.2 - OrgAdmin Error - 400
+- /Policies/API Manager Trial/Create Trial/SetMessage.1 - CreateOrg - Error
+- /Policies/API Manager Trial/Create Trial/ReflectMessage.1 - Validation Error - 400
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*//trial,POST
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*//trial,POST/CUSTOM_POLICY_REQ
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*//trial,POST/GLOBAL_POLICY_RSP
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*//trial,POST/CUSTOM_POLICY_RSP
+- /Environment Configuration/Service/Axway Cloud Trial Services//cloud,*//trial,POST/GLOBAL_POLICY_REQ
+- /Policies/API Manager Trial/Utilities/ValidateInput
+- /Policies/API Manager Trial/Utilities/ValidateInput/Delegate to Fault Circuit
+- /Policies/API Manager Trial/Utilities/ValidateInput/Parameterize JSON Request
+- /Policies/API Manager Trial/Utilities/ValidateInput/JSON Schema Validation
+- /Policies/API Manager Trial/Utilities/ValidateInput/Validate required fields
+- /Policies/API Manager Trial/Utilities/ValidateInput/SetAttribute.2 - stage.error
+- /Policies/API Manager Trial/Utilities/ValidateInput/FalseFilter.1
+- /Policies/API Manager Trial/Utilities/ValidateInput/FalseFilter.2
+- /Policies/API Manager Trial/Utilities/ValidateInput/Validate Virtual Host
+- /Policies/API Manager Trial/Utilities/ValidateInput/Set Attribute Filter
+- /Policies/API Manager Trial/Utilities/ValidateInput/SetAttribute - stage.error

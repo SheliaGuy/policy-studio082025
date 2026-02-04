@@ -1,0 +1,75 @@
+<treeNodes>
+
+<treeNode>
+    <type name="OAuth2StoresGroup"/>    
+    <childTypes>
+        <type name="AuthzCodeStoreGroup"/>
+        <type name="AccessTokenStoreGroup"/>
+        <type name="ClientAccessTokenStoreGroup"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+	<type name="AuthzCodeStoreGroup" />
+	<childTypes>
+		<type name="AuthzCodePersist" />
+	</childTypes>
+	<actions>
+		<action id="add"
+			class="com.vordel.client.rcp.navigator.actions.oauth.OAuthzAddTokenAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="AuthzCodePersist"/>
+        <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuthzEditTokenAction"/>
+        <action id="delete"/>
+    </actions>    
+</treeNode>
+
+<treeNode>
+	<type name="AccessTokenStoreGroup" />
+	<childTypes>
+		<type name="AccessTokenPersist" />
+	</childTypes>
+	<actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddTokenAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="ClientAccessTokenStoreGroup" />
+    <childTypes>
+        <type name="ClientAccessTokenPersist" />
+    </childTypes>
+    <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddClientTokenAction" />
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="AccessTokenPersist"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditTokenAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ClientAccessTokenPersist"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditClientTokenAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="OAuth2StoresGroup"><id field="name" value="OAuth2 Stores"/></key>
+	</forEntity>
+	<type name="OAuth2StoresGroup"/>
+</seedNode>
+
+</treeNodes>

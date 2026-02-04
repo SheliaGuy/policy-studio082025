@@ -1,0 +1,31 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <esImport>
+                <![CDATA[
+                    <entityStoreData>
+                    	<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AuthnRepositoryGroup">
+                    	    <fval name="name"><value>Authentication Repositories</value></fval>
+                    	</entity>
+                        <addOrReplace>
+                            <entity type="AuthnRepositoryClearTrustGroup">
+                                <key type="AuthnRepositoryGroup">
+                                    <id field="name" value="Authentication Repositories"/>
+                                </key>
+                                <fval name="name">
+                                    <value>RSA Access Manager Repositories</value>
+                                </fval>
+                                <fval name="allowedFilter">
+                                    <value>HttpBasicFilter</value>
+                                    <value>WsBasicFilter</value>
+                                    <value>AttributeAuthnFilter</value>
+                                    <value>FormAuthnFilter</value>
+                                </fval>
+                            </entity>                       
+                        </addOrReplace>          
+                    </entityStoreData>
+                ]]>
+            </esImport>
+       </upgradeEntityStore>    
+    </target>
+</project>

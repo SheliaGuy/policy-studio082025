@@ -1,0 +1,23 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="IntegrityVerifySignatureFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Upgrade wraps the name of message attributes in ${ } to create a Selector. 
+  MakeSelectorised.makeSelectorised(es, e, "extractNodeListAttributeName");
+  MakeSelectorised.makeSelectorised(es, e, "certAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "sourceAttribute");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

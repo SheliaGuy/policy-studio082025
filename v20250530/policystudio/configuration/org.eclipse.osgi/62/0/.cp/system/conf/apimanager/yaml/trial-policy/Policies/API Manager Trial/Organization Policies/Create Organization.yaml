@@ -1,0 +1,156 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Set Message
+  name: Create Organization
+  description: ""
+children:
+- type: ChangeMessageFilter
+  fields:
+    outputContentType: application/json
+    name: Set Message
+    body: '{{file "Create Organization-Files/Set Message.json"}}'
+  routing:
+    success: ../Connect to URL
+  logging:
+    fatal: 'Error in setting the message. Error: ${circuit.exception}'
+    failure: Failed in setting the message
+    success: Success in setting the message
+- type: ConnectToURLFilter
+  fields:
+    url: https://apimanager:8075/api/portal/v1.2/organizations
+    method: POST
+    profileInUse: true
+    profile: /External Connections/Auth Profiles/HTTP Basic/API Manager
+    caCerts: []
+    sslUsers: /Environment Configuration/Certificate Store/CN=Change this for production
+    ssloptions:
+    - nosslv2
+    - nosslv3
+    - notlsv1
+    - notlsv1_1
+    name: Connect to URL
+  routing:
+    success: ../Set Destination Attribute
+    failure: ../SetAttribute.1 - stage.error
+  logging:
+    fatal: 'Error occurred while routing request to endpoint. Error: ${circuit.exception}'
+    failure: Failed to route request to endpoint.
+    success: Successfully routed request to endpoint
+  children:
+  - type: SaveToFileFilter
+    fields:
+      name: Persistence Details
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: destination.attr
+    attributeValue: response.params.body
+    name: Set Destination Attribute
+  routing:
+    success: ../Parameterize JSON Body
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/Parameterize JSON Body
+    name: Parameterize JSON Body
+  routing:
+    success: ../Check Response Code
+    failure: ../SetAttribute.4 - stage.error
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: CompareAttributeFilter
+  fields:
+    matchingRule: MATCH_ONE
+    name: Check Response Code
+  routing:
+    success: ../Get Organization ID
+    failure: ../SetAttribute.2 - stage.error
+  children:
+  - type: AttributeCompare
+    fields:
+      attrName: ${http.response.status}
+      matchType: IS
+      expression: 201
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Organization Policies/Get Organization ID
+    name: Get Organization ID
+  routing:
+    failure: ../SetAttribute - stage.error
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Failed to retrieve Organization ID
+    name: SetAttribute - stage.error
+  routing:
+    success: ../FalseFilter.3
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.3
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: ${response.params.body.errors[0].message}
+    name: SetAttribute.2 - stage.error
+  routing:
+    success: ../FalseFilter.2
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.2
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create Organization. Failed to parse response from API Manager.
+    name: SetAttribute.4 - stage.error
+  routing:
+    success: ../FalseFilter.4
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.4
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create Organization. Failed to connect to API Manager.
+    name: SetAttribute.1 - stage.error
+  routing:
+    success: ../FalseFilter.1
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.1
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""

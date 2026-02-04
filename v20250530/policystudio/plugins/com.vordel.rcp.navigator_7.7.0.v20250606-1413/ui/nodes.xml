@@ -1,0 +1,194 @@
+<nodes name="Navigator Nodes">
+    <node
+        id="gateway_root"
+        label="${productName}"
+        icon="icons/nodemanager_gateway.png">
+        <task id="com.vordel.client.ext.coreapireg.actions.AddRestApiAction"/>
+        <task id="com.vordel.client.gui.policystudio.actions.DeployAction"/>
+        <task id="com.vordel.client.gui.policystudio.tasks.RegisterWebServiceTask"/>
+        
+        <node
+            id="gateway_business_services"
+            label="APIs"
+            icon="icons/business.png">
+            <task id="com.vordel.client.ext.coreapireg.actions.AddRestApiAction"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.RegisterWebServiceTask"/>
+            <content>
+                <entityType>WebService</entityType>
+                <treeNodes>treenodes/webservicenodes.xml</treeNodes>
+            </content>
+            <extensionPoint id="business_services_extension"/>
+        </node>
+        <node
+            id="gateway_policies"
+            label="Policies"
+            type="FilterCircuit"
+            class="com.vordel.client.rcp.navigator.tree.SecurityCircuitsRootTreeItem">
+        </node>
+        <node
+            id="gateway_resources"
+            label="Resources"
+            icon="icons/resources.png">
+            <node
+                id="rr_schemas"
+                class="com.vordel.client.manager.rr.tree.SchemasTreeItem"
+                type="ResourceRepository">
+            </node>
+            <node
+                id="rr_wsdls"
+                class="com.vordel.client.manager.rr.tree.WSDLsTreeItem"
+                type="ResourceRepository">
+            </node>
+            <extensionPoint id="resources_extension"/>
+            <content>
+                <entityType>Script</entityType>
+                <treeNodes>treenodes/externalresourcenodes.xml</treeNodes>
+            </content>
+        </node>
+        <node
+            id="gateway_environment_configuration"
+            label="Environment Configuration"
+            icon="icons/policydirector.png">
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageListenersTask"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageExternalConnectionsTask"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageLibrariesTask"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageCertsTask"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageUsersGroupsTask"/>
+            <task id="com.vordel.client.gui.policystudio.tasks.ManageSettingsTask"/>
+            <node
+                id="gateway_listeners"
+                label="Listeners"
+                icon="icons/listener.png">
+                <content>
+                    <entityType>NetService</entityType>
+                    <class>com.vordel.client.rcp.navigator.tree.NetServiceTreeItem</class>
+                </content>
+            </node>
+            <node
+                id="gateway_external_connections"
+                label="External Connections"
+                icon="icons/extconnection.png">
+                <content>
+                    <entityType>ConnectionSetGroup</entityType>
+                    <treeNodes>treenodes/externalconnectionstreenodes.xml</treeNodes>
+                </content>
+            </node>
+            <node
+                id="gateway_libraries"
+                label="Libraries"
+                icon="icons/library.png">
+                <content>
+                    <entityType>AlertManager</entityType>
+                    <treeNodes>treenodes/alertnodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>RegularExpressionGroup</entityType>
+                    <treeNodes>treenodes/regularexpressionnodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>CacheManager</entityType>
+                    <treeNodes>treenodes/cachenodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>OAuth2StoresGroup</entityType>
+                    <treeNodes>treenodes/oauth2nodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>CronExpressionGroup</entityType>
+                    <treeNodes>treenodes/schedulenodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>CORSGroup</entityType>
+                    <treeNodes>treenodes/corsnodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>HSTSProfileGroup</entityType>
+                    <treeNodes>treenodes/hstsnodes.xml</treeNodes>
+                </content>
+                <content>
+                    <entityType>WAFProfileGroup</entityType>
+                    <treeNodes>treenodes/wafnodes.xml</treeNodes>
+                </content>
+            </node>
+            <node
+                id="gateway_cert_store"
+                label="Certificates and Keys"
+                icon="icons/cert.png">
+                <node
+                    id="gateway_certs"
+                    label="Certificates"
+                    type="Certificate"
+                    treeNodes="treenodes/certificatenodes.xml"/>
+                <node
+                    id="gateway_keys"
+                    label="Key Pairs"
+                    type="KeyPairs"
+                    treeNodes="treenodes/keypairnodes.xml"/>
+                <node
+                    id="gateway_pgp_keys"
+                    label="PGP Key Pairs"
+                    type="PGPKeyPairs"
+                    treeNodes="treenodes/pgpkeypairnodes.xml"/>
+            </node>
+            <node
+                id="gateway_resources_users_groups"
+                label="Users and Groups"
+                icon="icons/system-users.png">
+                <content>
+                    <entityType>User</entityType>
+                    <class>com.vordel.client.rcp.navigator.tree.UsersTreeItem</class>
+                </content>
+                <content>
+                    <entityType>Group</entityType>
+                    <class>com.vordel.client.rcp.navigator.tree.GroupsTreeItem</class>
+                </content>
+            </node>
+            <node
+                id="kpsRoot"
+                label="Key Property Stores"
+                type="KPSRoot"
+                class="com.vordel.client.gui.policystudio.tree.KPSRootTreeItem">
+            </node>
+            <node
+                id="env_settings"
+                label="Environment Settings"
+                type="EnvironmentalizedField"
+                class="com.vordel.client.gui.policystudio.tree.EnvironmentSettingsTreeItem">
+            </node>
+            <node
+                id="yaml_values"
+                label="Yaml Values Settings"
+                type="EnvironmentalizedField"
+                class="com.vordel.client.gui.policystudio.tree.ValuesYamlRootTreeItem">
+            </node>
+            <node
+                id="manifest_properties"
+                label="Package Properties"
+                icon="icons/manifest_properties.png">
+                <node
+                    id="policy_properties"
+                    label="Policy"
+                    icon="icons/manifest_pol.png"
+                    leafNode="true"/>
+                <node
+                    id="environment_properties"
+                    label="Environment"
+                    icon="icons/manifest_env.png"
+                    leafNode="true"/>
+            </node>
+        </node>
+        <node
+            id="gateway_settings"
+            label="Server Settings"
+            type="SystemSettings"
+            treeNodes="treenodes/serversettings.xml"
+            leafNode="true">
+        </node>
+        <node
+            id="project_dependencies"
+            label="Project Dependencies"
+            type="FilterCircuit"
+            class="com.vordel.client.gui.policystudio.tree.ProjectDependenciesTreeItem">
+        </node>
+    </node>
+</nodes>

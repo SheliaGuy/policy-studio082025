@@ -1,0 +1,90 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore productCondition="VordelGateway,VordelNodeManager,OracleGateway,OracleNodeManager">
+        <esImport>
+          <![CDATA[
+    <entityStoreData>
+	<entityType name="RealtimeMonitoring" extends="NamedLoadableModule">
+        <constant name="_version" type="integer" value="12"/>
+        <constant name="class" type="string" value="com.vordel.reporting.rtm.RealtimeMonitoring"/>
+        <constant name="loadorder" type="integer" value="95"/>
+        <componentType name="MetricsMetadata" cardinality="*"/>
+
+        <field name="enabled" type="boolean" cardinality="1" default="true"/>
+        <!-- maximum number of metric groups stored in memory for any metric group type,
+             i.e., maximum number of clients, services, etc. for which metrics will be
+             maintained in the Gateway -->
+        <field name="maxNumMetricGroupsPerType" type="integer" cardinality="1" default="100000"/>
+        <field name="systemMonitorPollingIntervalSecs" type="integer" cardinality="1" default="3"/>
+        <field name="metricsStoringEnabled" type="boolean" cardinality="?" default="false"/>
+	<field name="dbConn" type="^DbConnection" cardinality="?" default="-1"/>
+    </entityType>
+
+    <entity type="RealtimeMonitoring">
+        <fval name="name">
+            <value>Monitoring Configuration</value>
+        </fval>
+    </entity>	
+</entityStoreData>
+        ]]>
+      </esImport> 
+
+       <migrateEntities>
+         <targetEntity type="RealtimeMonitoring">
+           <script>
+            <![CDATA[
+   importPackage(Packages.com.vordel.trace);
+   importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+              
+   function migrate(es, passphrase, e, destStore) { 
+       Trace.info("RealtimeMonitoring migrate started");
+       //updatePortalConfig(es, e);
+       Trace.always("Removing 'dbConn'");       
+       e.removeField("dbConn");
+       Trace.always("Removing 'metricsStoringEnabled'");       
+       e.removeField("metricsStoringEnabled");
+       es.updateEntity(e);
+       Trace.info("Entity updated");
+   }
+
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "dbConn");
+       UpgradeUtils.removeField(es, type, "metricsStoringEnabled");
+   }
+   
+   function updatePortalConfig(es, realtimeMonitoringEntity) {
+       var rootPK = es.getRootPK();
+       var portalConfigEntityType = es.getTypeForName("PortalConfiguration");
+       var pks = es.findChildren(
+            rootPK, null, portalConfigEntityType);
+       if (pks.size() == 0) {
+           return;
+       }
+ 
+       var portalConfigPk = pks.iterator().next();
+       var portalConfigEntity = es.getEntity(portalConfigPk);
+       if(portalConfigEntity != null){
+          var metricsStoringEnabled = realtimeMonitoringEntity.getBooleanValue("metricsStoringEnabled");
+	      portalConfigEntity.setBooleanField("metricsStoringEnabled", metricsStoringEnabled);
+          var dbConn = realtimeMonitoringEntity.getReferenceValue("dbConn");
+	      portalConfigEntity.setReferenceField("dbConn", dbConn);
+	      es.updateEntity(portalConfigEntity);
+       }
+   }
+   
+   ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>
+     
+
+       
+
+    
+ 
+
+    

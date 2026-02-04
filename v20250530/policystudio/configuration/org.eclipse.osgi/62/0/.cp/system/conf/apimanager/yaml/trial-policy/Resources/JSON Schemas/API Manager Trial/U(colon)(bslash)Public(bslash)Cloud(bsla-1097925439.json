@@ -1,0 +1,26 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "description": "Axway Cloud Trial object",
+    "type": "object",
+    "required": [ "orgName", "orgAdminName", "orgAdminEmail", "orgVHostPrefix", "isTrial" ],
+    "properties": {
+        "orgName": {
+            "type": "string"
+        },
+        "orgAdminName": {
+            "type": "string"
+        },
+        "orgAdminEmail": {
+            "type": "string"
+        },
+        "orgVHostPrefix": {
+            "type": "string"
+        },
+        "isTrial": {
+            "type": "boolean"
+        },
+        "trialDuration": {
+            "type": "integer"
+        }
+    }
+}

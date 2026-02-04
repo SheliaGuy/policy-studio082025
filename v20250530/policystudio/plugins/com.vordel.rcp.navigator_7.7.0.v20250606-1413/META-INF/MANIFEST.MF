@@ -1,0 +1,34 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 11
+Bundle-ManifestVersion: 2
+Bundle-Name: RCP Navigation Tree
+Bundle-SymbolicName: com.vordel.rcp.navigator; singleton:=true
+Bundle-Version: 7.7.0.v20250606-1413
+Bundle-Vendor: Axway
+Bundle-ActivationPolicy: lazy
+Eclipse-ExtensibleAPI: true
+Eclipse-BundleShape: dir
+Bundle-ClassPath: .
+Require-Bundle: com.vordel.rcp.common,org.eclipse.ui;visibility:=reexpor
+ t
+Bundle-Activator: com.vordel.client.rcp.navigator.Activator
+Export-Package: com.vordel.client.rcp.navigator,com.vordel.client.rcp.na
+ vigator.actions,com.vordel.client.rcp.navigator.actions.apikeys,com.vor
+ del.client.rcp.navigator.actions.basicauthn,com.vordel.client.rcp.navig
+ ator.actions.connectionSet,com.vordel.client.rcp.navigator.actions.kerb
+ eros,com.vordel.client.rcp.navigator.actions.modsecurity,com.vordel.cli
+ ent.rcp.navigator.actions.oauth,com.vordel.client.rcp.navigator.actions
+ .pgp,com.vordel.client.rcp.navigator.actions.repository,com.vordel.clie
+ nt.rcp.navigator.actions.services,com.vordel.client.rcp.navigator.actio
+ ns.sslengine,com.vordel.client.rcp.navigator.actions.test,com.vordel.cl
+ ient.rcp.navigator.tree,com.vordel.client.rcp.navigator.tree.alert,com.
+ vordel.client.rcp.navigator.tree.aws,com.vordel.client.rcp.navigator.tr
+ ee.certs,com.vordel.client.rcp.navigator.tree.declarative.sslengine,com
+ .vordel.client.rcp.navigator.tree.dirscan,com.vordel.client.rcp.navigat
+ or.tree.ftp,com.vordel.client.rcp.navigator.tree.jms,com.vordel.client.
+ rcp.navigator.tree.net,com.vordel.client.rcp.navigator.tree.pcap,com.vo
+ rdel.client.rcp.navigator.tree.pop,com.vordel.client.rcp.navigator.tree
+ .tibco
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+

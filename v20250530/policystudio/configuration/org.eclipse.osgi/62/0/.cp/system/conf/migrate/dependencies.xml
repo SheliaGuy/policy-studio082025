@@ -1,0 +1,183 @@
+<dependencies>
+  <!--
+    Add your dependencies on the upgrade sequence here: e.g.
+
+    <dependency type="SamlInsertFilter" version="5"
+              reqType="GenerateSignatureFilter" reqVersion="8"/>
+
+    This segment declares that before SamlInsertFilter can be upgraded to
+    version 5, the GenerateSignature Filter version should be at version
+    8.
+
+    Multiple dependencies for the same type and version can be declared.
+   -->
+
+
+   <dependency type="SamlInsertFilter" version="5"
+              reqType="GenerateSignatureFilter" reqVersion="11"/>
+
+   <dependency type="WsUsernameInsertFilter" version="4"
+              reqType="GenerateSignatureFilter" reqVersion="11"/>
+
+   <dependency type="EncryptionRecipient" version="2"
+              reqType="SetEncryptionPropertiesFilter" reqVersion="10"/>
+
+   <!-- The Verification filters, replace each of these with an IntegrityVerifySignatureFilter -->
+   <dependency type="AuthnVerifySignatureFilter" version="1"
+              reqType="IntegrityVerifySignatureFilter" reqVersion="4"/>
+   <dependency type="WsVerifySignatureFilter" version="1"
+              reqType="IntegrityVerifySignatureFilter" reqVersion="4"/>
+   <dependency type="SamlAuthNVerifySignatureFilter" version="1"
+              reqType="IntegrityVerifySignatureFilter" reqVersion="4"/>
+   <dependency type="SamlAuthZVerifySignatureFilter" version="1"
+              reqType="IntegrityVerifySignatureFilter" reqVersion="5"/>
+   <dependency type="SamlPdpResponseVerifySignatureFilter" version="1"
+              reqType="IntegrityVerifySignatureFilter" reqVersion="5"/>
+
+   <!-- Ensure all specific-verification filters upgraded before remove base classes -->
+   <dependency type="VerifySignatureFilter" version="4"
+              reqType="AuthnVerifySignatureFilter" reqVersion="1"/>
+   <dependency type="VerifySignatureFilter" version="4"
+              reqType="WsVerifySignatureFilter" reqVersion="1"/>
+   <dependency type="VerifySignatureFilter" version="4"
+              reqType="SamlAuthNVerifySignatureFilter" reqVersion="1"/>
+   <dependency type="VerifySignatureFilter" version="4"
+              reqType="SamlAuthZVerifySignatureFilter" reqVersion="1"/>
+   <dependency type="VerifySignatureFilter" version="4"
+              reqType="SamlPdpResponseVerifySignatureFilter" reqVersion="1"/>
+
+   <dependency type="ReportParameter" version="1"
+              reqType="StringReportParameter" reqVersion="1"/>
+   <dependency type="StatsHandler" version="1"
+              reqType="StatsHandlerDatabase" reqVersion="1"/>
+   <dependency type="StatsHandlerDatabase" version="1"
+              reqType="StatsHandlers" reqVersion="1"/>
+
+   <dependency type="BIRTReport" version="1"
+              reqType="ReportStore" reqVersion="1"/>
+
+   <dependency type="RemoteHost" version="6"
+              reqType="AddressRank" reqVersion="3"/>
+
+   <dependency type="RemoteHost" version="7"
+              reqType="RoundRobinLbCfg" reqVersion="0"/>
+
+   <dependency type="RoundRobinLbCfg" version="0"
+              reqType="LoadBalanceConfig" reqVersion="0"/>
+   <dependency type="JMSFilter" version="3" reqType="JMSService" reqVersion="1"/>
+   <dependency type="XMLFirewall" version="4" reqType="WebServicePlugin" reqVersion="5"/>
+
+   <dependency type="AuthnRepositoryPDGroup" version="2" reqType="AuthnRepositoryPD" reqVersion="2"/>
+   <dependency type="AuditTrailManager" version="2" reqType="AuditTrail" reqVersion="1"/>
+   <dependency type="AuditTrail" version="1" reqType="XMLFileAuditTrail" reqVersion="6"/>
+   <dependency type="AuthnRepositoryPDGroup" version="3" reqType="AuthnRepositoryPD" reqVersion="3"/>
+   <dependency type="AuditTrailManager" version="3" reqType="AuditTrail" reqVersion="2"/>
+   <dependency type="AuditTrail" version="2" reqType="XMLFileAuditTrail" reqVersion="7"/>
+   <dependency type="OAuthScopeGroup" version="1" reqType="ValidateOAuth2AccessTokenFilter" reqVersion="1"/>
+   <dependency type="Scope" version="1"
+              reqType="ValidateOAuth2AccessTokenFilter" reqVersion="1"/>
+   <!-- The WebService migrate task #4 handles migration to the Resource Repository for SchemaValidationFilter too -->
+   <dependency type="SchemaValidationFilter" version="3" reqType="WebService" reqVersion="4"/>
+   <dependency type="SchemaCache" version="2" reqType="SchemaValidationFilter" reqVersion="3"/>
+   <dependency type="SchemaCache" version="2" reqType="WebService" reqVersion="4"/>
+
+   <dependency type="CertValidationOcspFilter" version="2" reqType="ConnectionFilter" reqVersion="15"/>
+   <dependency type="ConnectToURLFilter" version="4" reqType="CertValidationOcspFilter" reqVersion="2"/>
+   <dependency type="OcspConfigGroup" version="1" reqType="CertValidationOcspFilter" reqVersion="2"/>
+   <dependency type="OAuthAuthorizationRequestFilter" version="3" reqType="StaticContent" reqVersion="1"/>
+   <dependency type="OAuthAuthorizationRequestFilter" version="3" reqType="URIHandler" reqVersion="4"/>
+   <dependency type="OAuthAuthorizationRequestFlowFilter" version="1" reqType="OAuthAuthorizationRequestFilter" reqVersion="4"/>
+   <dependency type="OAuthAuthorizationRequestFilter" version="5" reqType="OAuthAuthorizationRequestFlowFilter" reqVersion="1"/>
+
+   <dependency type="ESConfiguration" version="20" reqType="URIHandler" reqVersion="4"/>
+   <dependency type="ESConfiguration" version="25" reqType="Property" reqVersion="0"/>
+   <dependency type="ESConfiguration" version="25" reqType="CORS" reqVersion="0"/>
+   <dependency type="ESConfiguration" version="25" reqType="URIHandler" reqVersion="5"/>
+   <dependency type="ESConfiguration" version="25" reqType="StaticContent" reqVersion="2"/>
+   <dependency type="ESConfiguration" version="25" reqType="StaticFile" reqVersion="1"/>
+   <dependency type="ESConfiguration" version="25" reqType="Servlet" reqVersion="0"/>
+   <dependency type="ESConfiguration" version="25" reqType="ServletApplication" reqVersion="1"/>
+   <dependency type="ESConfiguration" version="25" reqType="HTTP" reqVersion="5"/>
+   <dependency type="ESConfiguration" version="25" reqType="NetService" reqVersion="5"/>
+   <dependency type="ESConfiguration" version="27" reqType="CircuitChainFilter" reqVersion="1"/>
+   <dependency type="ESConfiguration" version="27" reqType="CircuitReference" reqVersion="2"/>
+   <dependency type="ESConfiguration" version="27" reqType="ConnectionFilter" reqVersion="19"/>
+   <dependency type="ESConfiguration" version="27" reqType="ConnectToURLFilter" reqVersion="4"/>
+   <dependency type="ESConfiguration" version="27" reqType="GetOAuthClientTokenFilter" reqVersion="6"/>
+   <dependency type="ESConfiguration" version="27" reqType="SwitchCircuitReference" reqVersion="1"/>
+   <dependency type="ESConfiguration" version="27" reqType="SwitchFilter" reqVersion="4"/>
+
+   <dependency type="PDSystemSettings" version="9" reqType="XMLFirewall" reqVersion="9"/>
+   <dependency type="LogAccessFilter" version="1" reqType="XMLFirewall" reqVersion="9"/>
+   <dependency type="RealtimeMonitoringDemo" version="3" reqType="WebServicePlugin" reqVersion="5"/>
+   <dependency type="RealtimeMonitoringDemo" version="3" reqType="XMLFirewall" reqVersion="9"/>
+   <dependency type="MetricGroupType" version="4" reqType="MetricsMetadata" reqVersion="3"/>
+   <dependency type="CircuitDelegateFilter" version="1" reqType="PortalConfiguration" reqVersion="25"/>
+   <dependency type="CircuitDelegateFilter" version="1" reqType="OAuthAuthorizationRequestFilter" reqVersion="7"/>
+   <dependency type="ConnectionFilter" version="16" reqType="ConnectToURLFilter" reqVersion="4"/>
+   <dependency type="PortalConfiguration" version="25" reqType="ESConfiguration" reqVersion="20"/>
+   <dependency type="WebServicePlugin" version="6" reqType="WebService" reqVersion="4"/>
+   <dependency type="SystemSettings" version="13" reqType="PDSystemSettings" reqVersion="9" />
+   <dependency type="CacheManager" version="2" reqType="SystemSettings" reqVersion="13"/>
+   <dependency type="StaticFile" version="1" reqType="URIHandler" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="26" reqType="StaticFile" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="26" reqType="StaticContent" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="AddHTTPHeaderFilter" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="AttributeCompare" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Category" reqVersion="4"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CategoryGroup" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Certificate" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Certificates" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CheckSessionFilter" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CircuitContainer" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CircuitDelegateFilter" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CircuitReference" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="CompareAttributeFilter" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Entity" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Filter" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="FilterCircuit" reqVersion="4"/>
+   <dependency type="PortalConfiguration" version="32" reqType="HTTP" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="InetInterface" reqVersion="14"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Interface" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="JavaProcess" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="LoadFileFilter" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="LoadableModule" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="NamedLoadableModule" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="NamedTopLevelGroup" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="NativeModule" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="NegotiableSSLInterface" reqVersion="6"/>
+   <dependency type="PortalConfiguration" version="32" reqType="NetService" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="PolicyCategory" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="PolicyCategoryGroup" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="PortableCircuitReference" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Process" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Property" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="ProtocolDelegateFilter" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="RedirectFilter" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Reflector" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="RootChild" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="SSLInterface" reqVersion="3"/>
+   <dependency type="PortalConfiguration" version="32" reqType="Servlet" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="ServletApplication" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="SetHTTPStatusCode" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="SocketProtocol" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="SoftCircuitReference" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="32" reqType="StaticContent" reqVersion="2"/>
+   <dependency type="PortalConfiguration" version="32" reqType="StaticFile" reqVersion="1"/>
+   <dependency type="PortalConfiguration" version="32" reqType="URIHandler" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="32" reqType="XMLFirewall" reqVersion="9"/>
+   <dependency type="MaximumNumberMsgsFilter" version="7" reqType="CassandraSettings" reqVersion="6"/>
+   <dependency type="PortalConfiguration" version="34" reqType="URIHandler" reqVersion="6"/>
+   <dependency type="PortalConfiguration" version="34" reqType="Certificate" reqVersion="6"/>
+   <dependency type="PortalConfiguration" version="50" reqType="Filter" reqVersion="5"/>
+   <dependency type="PortalConfiguration" version="50" reqType="FilterCircuit" reqVersion="4"/>
+   <dependency type="PortalConfiguration" version="40" reqType="ESConfiguration" reqVersion="35"/>
+   <dependency type="PortalConfiguration" version="50" reqType="JSONErrorFilter" reqVersion="0"/>
+   <dependency type="PortalConfiguration" version="50" reqType="ChangeMessageFilter" reqVersion="0"/>
+   <dependency type="NegotiableSSLInterface" version="9" reqType="HSTSProfile" reqVersion="0"/>
+   <dependency type="Certificate" version="6" reqType="PortalConfiguration" reqVersion="32"/>
+   <dependency type="HTTP" version="6" reqType="ESConfiguration" reqVersion="37"/>
+   <dependency type="HTTP" version="6" reqType="PortalConfiguration" reqVersion="41"/>
+   <dependency type="CircuitContainer" version="2" reqType="ESConfiguration" reqVersion="37"/>
+   <dependency type="CircuitContainer" version="2" reqType="PortalConfiguration" reqVersion="41"/>
+</dependencies>

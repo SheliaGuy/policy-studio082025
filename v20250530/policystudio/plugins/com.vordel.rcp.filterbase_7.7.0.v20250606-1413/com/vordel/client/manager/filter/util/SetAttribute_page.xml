@@ -1,0 +1,8 @@
+<ui>
+	<panel columns="2" margin="0,0,0,7">
+	    <NameAttribute />
+	    <TextAttribute field="messageAttribute" label="SET_ATTRIBUTE_ATTRIBUTE" required="true" />
+	    <label label="SET_ATTRIBUTE_VALUE" span="2"/>
+	    <TextAttribute field="attributeValue" widthHint="300" heightHint="40" multiline="true" vscroll="true" span="2" />
+	</panel>
+</ui>

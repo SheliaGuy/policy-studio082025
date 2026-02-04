@@ -1,0 +1,28 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  
+      <migrateEntities>
+        <targetEntity type="OAuthPersist">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating OAuthPersist from version 3 to version 4");
+}
+
+function migrate(es, passphrase, e, destStore) {      	
+    if (e.getStringValue("writeConsistencyLevel").equals("ANY")) {
+        e.setStringField("writeConsistencyLevel", "ONE");
+    }
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+
+

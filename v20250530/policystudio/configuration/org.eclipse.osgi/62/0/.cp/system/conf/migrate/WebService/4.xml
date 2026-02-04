@@ -1,0 +1,31 @@
+<!-- Upgrade the WebService and SchemaValidationProcessor to use the ResourceRepository -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>    
+        <esImport>
+          <![CDATA[
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+  <entityType name="OperationList" extends="Entity">
+    <constant name="_version" type="integer" value="0"/>
+    <componentType name="Operation" cardinality="*"/>
+    <field name="name" type="string" isKey="true"/>
+  </entityType>   
+  <entityType name="Operation" extends="Entity">
+    <constant name="_version" type="integer" value="0"/>
+    <field name="bindingName" type="string" isKey="true"/>
+    <field name="bindingOperation" type="string" isKey="true"/>
+    <field name="bindingInput" type="string"/>
+    <field name="bindingOutput" type="string"/>
+  </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="WebService" migrator="com.vordel.upgrade.es.MigrateToRR"/>
+      </migrateEntities>
+          
+      <!-- Remove surplus types -->
+      <removeEntityType entitytypes="SchemaCache,SchemaContainer,Schema,WSDL,OriginalWebService"/>
+    </upgradeEntityStore>
+  </target>
+</project>

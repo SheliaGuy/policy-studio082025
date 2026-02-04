@@ -1,0 +1,53 @@
+<ui>
+	<validator class="com.vordel.client.manager.filter.gss.GssInitiatorPageValidator" />
+	
+	<panel columns="2">
+		<NameAttribute />
+
+		<tabFolder span="2">
+
+			<tab label="GSS_INITIATOR_MAIN_TAB">
+				<panel columns="2">
+					<ReferenceSelector label="GSS_INITIATOR_DISP" field="gssInitiator" selectableTypes="GSSInitiator" searches="GSSInitiators" title="GSS_INITIATOR_DISP" required="true" />
+                    <ReferenceSelector label="GSS_SERVICE_PRINCIPAL_DISP" field="servicePrincipal" selectableTypes="GSSPrincipal" searches="GSSPrincipals" title="GSS_SERVICE_PRINCIPAL_DISP" required="true" />
+
+					<group columns="2" span="2" fill="false"
+						label="GSS_INITIATOR_STANDARD_GROUP_NAME">
+						<RadioGroupAttribute field="gssStandard"
+							columns="2">
+							<choice value="KerberosTokenProfile" label="GSS_INITIATOR_STANDARD_KERBEROS_TOKEN_PROFILE" />
+							<choice value="WsTrustForSPNEGO" label="GSS_INITIATOR_STANDARD_WS_TRUST_FOR_SPNEGO" />
+						</RadioGroupAttribute>
+					</group>
+				</panel>
+			</tab>
+			
+			<tab label="GSS_INITIATOR_KERBEROS_TOKEN_PROFILE_TAB">
+
+				<panel columns="2">
+					<group columns="2" span="2" label="GSS_INITIATOR_TOKEN_LOCATION_GROUP_NAME" fill="false">
+						<button label="GSS_INITIATOR_TOKEN_LOCATION_ACTOR" style="radio" />
+						<ActorAttribute field="actor" />
+
+						<button label="GSS_INITIATOR_TOKEN_LOCATION_XPATH_LABEL" style="radio" />
+						<XPathAttribute field="insertTokenLocationXPath" xpathGroup="XPathTokenInsertionLocationGroup" />
+						<label />
+						
+						<RadioGroupAttribute field="tokenLocationType" columns="2">
+							<choice value="1" label="GSS_INITIATOR_TOKEN_LOCATION_APPEND" />
+							<choice value="2" label="GSS_INITIATOR_TOKEN_LOCATION_BEFORE" />
+						</RadioGroupAttribute>
+					</group>
+
+					<group columns="2" label="GSS_INITIATOR_GENERAL_SETTINGS_GROUP_NAME" fill="false">
+
+						<ComboAttribute field="valueType" label="GSS_INITIATOR_TOKEN_REFERENCE_LABEL" contentSource="com.vordel.client.manager.filter.gss.GssInitiatorPage.tokenReferenceTypes"
+							includeBlank="false" required="true" readOnly="true" stretch="true" />
+					</group>
+
+				</panel>
+			</tab>
+		</tabFolder>
+	</panel>
+
+</ui>

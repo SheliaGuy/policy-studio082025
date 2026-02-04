@@ -1,0 +1,628 @@
+<SecurityConstraints>
+
+  <!-- ================ The Security Suite Blacklists ==================== -->
+
+  <securityMode name="FIPS">
+    <blacklist>
+      <match>FIPS-SSLInterface</match>
+      <match>FIPS-SMTPInterface</match>
+      <match>FIPS-ICAP</match>
+      <match>FIPS-Connect_to_URL</match>
+      <match>FIPS-Connection</match>
+      <match>MD5-HTTPDigest</match>
+      <match>MD5-PGPEncryptSign</match>
+      <match>RIPEMD160-PGPEncryptSign</match>
+      <match>CAST5-PGPEncryptSign</match>
+      <match>DES-PGPEncryptSign</match>
+      <match>TWOFISH-PGPEncryptSign</match>
+      <match>SMIMEDecrypt</match>
+      <match>NOT-PS256-JWTSign</match>
+      <match>NOT-PS384-JWTSign</match>
+      <match>NOT-PS512-JWTSign</match>
+      <match>NOT-RSA-OAEP-JWTEncrypt</match>
+      <match>NOT-RSA-OAEP-256-JWTEncrypt</match>
+      <match>NOT-RSA-OAEP-JWK-JWTEncrypt</match>
+      <match>NOT-RSA-OAEP-256-JWK-JWTEncrypt</match>
+      <match>NOT-AES-GSM-128-asymmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-192-asymmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-256-asymmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-128-symmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-192-symmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-256-symmetric-JWTEncrypt</match>
+      <match>NOT-AES-GSM-128-jwk-JWTEncrypt</match>
+      <match>NOT-AES-GSM-192-jwk-JWTEncrypt</match>
+      <match>NOT-AES-GSM-256-jwk-JWTEncrypt</match>
+      <match>NOT-A128GCMKW-symmetric-JWTEncrypt</match>
+      <match>NOT-A192GCMKW-symmetric-JWTEncrypt</match>
+      <match>NOT-A256GCMKW-symmetric-JWTEncrypt</match>
+      <match>NOT-A128GCMKW-jwk-JWTEncrypt</match>
+      <match>NOT-A192GCMKW-jwk-JWTEncrypt</match>
+      <match>NOT-A256GCMKW-jwk-JWTEncrypt</match>
+      <match>FIPS-SMIMEEncryptFilter</match>
+      <match>FIPS-KerberosSettings</match>
+      <match>WARN_JavaScriptFilter</match>
+      <match>FIPS-JMS-Service-JSSE</match>
+      <match>FIPS-JMS-Service-MQ</match>
+      <match>FIPS-Embedded-JSSE</match>
+      <match>FIPS-SiteMinder</match>
+      <match>FIPS-DBAuthnRepo</match>
+    </blacklist>
+  </securityMode>
+
+  <securityMode name="SuiteB">
+    <blacklist>
+      <match>NOT-SUITEB-SSLInterface</match>
+      <match>NOT-SUITEB-SMTPInterface</match>
+      <match>NOT-SUITEB-ICAP</match>
+      <match>NOT-SUITEB-Connect_to_URL</match>
+      <match>NOT-SUITEB-Connection</match>
+      <match>MD5-HTTPDigest</match>
+      <match>SHA1-SMIMESign</match>
+      <match>SHA1-SMIMEVerify</match>
+      <match>SuiteB_PGPEncrypt</match>
+      <match>MD5-PGPEncryptSign</match>
+      <match>NOT-SHA256-PGPEncryptSign</match>
+      <match>SuiteB-SetEncryptionPropertiesFilter</match>
+      <match>SuiteB-XMLEncryptionFilter</match>
+      <match>SuiteB-SetDecryptionPropertiesFilter</match>
+      <match>SuiteB-XMLDecryptionFilter</match>
+      <match>SHA256-GenerateSignatureFilter</match>
+      <match>EcdsaSha256-GenerateSignatureFilter</match>
+      <match>SuiteB-KeyInfoFormat</match>
+      <match>SUITEB-KerberosSettings</match>
+      <match>AlgSuite-IntegrityVerifySignatureFilter</match>
+      <match>NOT-SHA256-DigestCertificateFilter</match>
+      <match>SHA1-WsUsernameTokenFilter</match>
+      <match>SMIMEDecrypt</match>
+      <match>SuiteB-SMIMEEncryptFilter</match>
+      <match>WARN_JavaScriptFilter</match>
+      <match>NOT-SUITEB-JMS-Service</match>
+      <match>NOT-SUITEB-Embedded-ActiveMQ</match>
+      <match>SuiteB-SiteMinder</match>
+      <match>SuiteB-DBAuthnRepo</match>
+      <match>EcdsaSha256-JWTSignFilter-Asymmetric</match>
+      <match>EcdsaSha256-JWTSignFilter-Symmetric</match>
+      <match>SuiteB-JWTEncryptFilter</match>
+    </blacklist>
+  </securityMode>
+
+  <securityMode name="SuiteBTS">
+    <blacklist>
+      <match>NOT-SUITEBTS-SSLInterface</match>
+      <match>NOT-SUITEBTS-SMTPInterface</match>
+      <match>NOT-SUITEBTS-ICAP</match>
+      <match>NOT-SUITEBTS-Connect_to_URL</match>
+      <match>NOT-SUITEBTS-Connection</match>
+      <match>MD5-HTTPDigest</match>
+      <match>SHA1-SMIMESign</match>
+      <match>SHA1-SMIMEVerify</match>
+      <match>SuiteB_PGPEncrypt</match>
+      <match>NOT-SHA384-PGPEncryptSign</match>
+      <match>SuiteB-SetEncryptionPropertiesFilter</match>
+      <match>SuiteB-XMLEncryptionFilter</match>
+      <match>SuiteB-SetDecryptionPropertiesFilter</match>
+      <match>SuiteB-XMLDecryptionFilter</match>
+      <match>SHA384-GenerateSignatureFilter</match>
+      <match>SuiteB-KeyInfoFormat</match>
+      <match>SUITEB-KerberosSettings</match>
+      <match>EcdsaSha384-GenerateSignatureFilter</match>
+      <match>AlgSuite-IntegrityVerifySignatureFilter</match>
+      <match>NOT-SHA384-DigestCertificateFilter</match>
+      <match>SHA1-WsUsernameTokenFilter</match>
+      <match>SMIMEDecrypt</match>
+      <match>SuiteBTS-SMIMEEncryptFilter</match>
+      <match>WARN_JavaScriptFilter</match>
+      <match>NOT-SUITEB-JMS-Service</match>
+      <match>NOT-SUITEB-Embedded-ActiveMQ</match>
+      <match>SuiteB-SiteMinder</match>
+      <match>SuiteB-DBAuthnRepo</match>
+      <match>EcdsaSha384-JWTSignFilter-Asymmetric</match>
+      <match>EcdsaSha384-JWTSignFilter-Symmetric</match>
+      <match>SuiteB-JWTEncryptFilter</match>
+    </blacklist>
+  </securityMode>
+
+  <!-- ================ The Matching Constraints ==================== -->
+  <!-- OPENSSL CIPHERS CONFIG -->
+  <!-- HTTPS INTERFACE -->
+  <constraint id="FIPS-SSLInterface" name="HTTPS Interface not using recommended FIPS compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[HTTP]**/[NegotiableSSLInterface]</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>FIPS,FIPS:!SSLv3,FIPS:!SSLv3:!aNULL,FIPS:!SSLv3:!aNULL:!TLSv1,FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEB-SSLInterface" name="HTTPS Interface not using Suite B compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[HTTP]**/[NegotiableSSLInterface]</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA,ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEBTS-SSLInterface" name="HTTPS Interface not using Suite B(TS) compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[HTTP]**/[NegotiableSSLInterface]</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA,ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- SMTP INTERFACE -->
+  <constraint id="FIPS-SMTPInterface" name="SMTP Service not using recommended FIPS compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[SMTP]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>FIPS,FIPS:!SSLv3,FIPS:!SSLv3:!aNULL,FIPS:!SSLv3:!aNULL:!TLSv1,FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEB-SMTPInterface" name="SMTP Service not using Suite B compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[SMTP]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA,ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEBTS-SMTPInterface" name="SMTP Service not using Suite B(TS) compliant cipher suite">
+    <entityFinder>/[NetService]name=Service/[SMTP]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA,ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- ICAP SERVER -->
+  <constraint id="FIPS-ICAP" name="ICAP Server not using recommended FIPS compliant cipher suite">
+    <entityFinder>/[ICAPServerGroup]/[ICAPServer]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>FIPS,FIPS:!SSLv3,FIPS:!SSLv3:!aNULL</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEB-ICAP" name="ICAP Server not using Suite B compliant cipher suite">
+    <entityFinder>/[ICAPServerGroup]/[ICAPServer]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA,ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEBTS-ICAP" name="ICAP Server not using Suite B(TS) compliant cipher suite">
+    <entityFinder>/[ICAPServerGroup]/[ICAPServer]**/</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA,ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- CONNECTION FILTER -->
+  <constraint id="FIPS-Connection" name="Connection Filter not using recommended FIPS compliant cipher suite">
+    <entityFinder>ConnectionFilter</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>FIPS,FIPS:!SSLv3,FIPS:!SSLv3:!aNULL,FIPS:!SSLv3:!aNULL:!TLSv1,FIPS:!SSLv3:!aNULL:!TLSv1:!kRSA</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEB-Connection" name="Connection Filter not using Suite B compliant cipher suite">
+    <entityFinder>ConnectionFilter</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA,ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-SHA256</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SUITEBTS-Connection" name="Connection Filter not using Suite B(TS) compliant cipher suite">
+    <entityFinder>ConnectionFilter</entityFinder>
+    <entityField>ciphers</entityField>
+    <onlyAllowsString>ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA,ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- JMS SERVICE CONFIGURATION -->
+  <constraint id="FIPS-JMS-Service-JSSE" name="JMS Service (Apache MQ) not using FIPS compliant cipher suite">
+    <entityFinder>/[JMSServiceGroup]/[JMSService]serviceType=ACTIVEMQ/</entityFinder>
+    <entityField>SSLCipherSuite</entityField>
+    <allowsListSubset>
+      SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA,SSL_RSA_WITH_3DES_EDE_CBC_SHA,TLS_DHE_DSS_WITH_AES_128_CBC_SHA,
+      TLS_DHE_DSS_WITH_AES_256_CBC_SHA,TLS_DHE_RSA_WITH_AES_128_CBC_SHA,TLS_DHE_RSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA,TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDH_RSA_WITH_AES_128_CBC_SHA,TLS_ECDH_RSA_WITH_AES_256_CBC_SHA,
+      TLS_RSA_WITH_AES_128_CBC_SHA,TLS_RSA_WITH_AES_256_CBC_SHA
+    </allowsListSubset>
+  </constraint>
+  <constraint id="FIPS-JMS-Service-MQ" name="JMS Service (IBM MQ) not using FIPS compliant cipher suite">
+    <entityFinder>/[JMSServiceGroup]/[JMSService]serviceType=MQ/</entityFinder>
+    <entityField>SSLCipherSuite</entityField>
+    <allowsListSubset>
+      SSL_RSA_WITH_3DES_EDE_CBC_SHA,SSL_RSA_WITH_AES_128_CBC_SHA256,SSL_RSA_WITH_AES_256_CBC_SHA256
+    </allowsListSubset>
+  </constraint>
+
+  <!--EMBEDDED ACTIVE MQ -->
+  <constraint id="FIPS-Embedded-JSSE" name="Embedded Active MQ not using FIPS compliant cipher suite">
+    <entityFinder>/[AmaModule]</entityFinder>
+    <entityField>SSLCipherSuite</entityField>
+    <allowsListSubset>
+      SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA,SSL_RSA_WITH_3DES_EDE_CBC_SHA,TLS_DHE_DSS_WITH_AES_128_CBC_SHA,
+      TLS_DHE_DSS_WITH_AES_256_CBC_SHA,TLS_DHE_RSA_WITH_AES_128_CBC_SHA,TLS_DHE_RSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA,TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA,
+      TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA,TLS_ECDH_RSA_WITH_AES_128_CBC_SHA,TLS_ECDH_RSA_WITH_AES_256_CBC_SHA,
+      TLS_RSA_WITH_AES_128_CBC_SHA,TLS_RSA_WITH_AES_256_CBC_SHA
+    </allowsListSubset>
+  </constraint>
+
+  <!-- JMS Suite B: JSSE 7 providers only support SSL ciphers in CBC mode, which is not Suite B compliant -->
+  <constraint id="NOT-SUITEB-JMS-Service" name="JMS Service using cipher suite in CBC mode">
+    <entityFinder>/[JMSServiceGroup]/[JMSService]**/</entityFinder>
+  </constraint>
+  <constraint id="NOT-SUITEB-Embedded-ActiveMQ" name="Embedded Active MQ using cipher suite in CBC mode">
+    <entityFinder>/[AmaModule]</entityFinder>
+  </constraint>
+
+
+  <!-- PGP Encryption: Not SuiteB compliant due to CFB mode -->
+  <constraint id="SuiteB_PGPEncrypt" name="PGP Encrypt Filter using CFB mode">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>encrypt</entityField>
+    <containsString>1</containsString>
+  </constraint>
+  <!-- PGP Encryption: MD5 and RIPE not FIPS compliant -->
+  <constraint id="MD5-PGPEncryptSign" name="PGP Encrypt Filter using MD5 Hash">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>hashAlgo</entityField>
+    <containsString>MD5</containsString>
+  </constraint>
+  <constraint id="RIPEMD160-PGPEncryptSign" name="PGP Encrypt Filter using RIPEMD160 Hash">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>hashAlgo</entityField>
+    <containsString>RIPEMD160</containsString>
+  </constraint>
+  <!-- PGP Encryption: CAST5,DES TWOFISH not FIPS compliant -->
+  <constraint id="CAST5-PGPEncryptSign" name="PGP Encrypt Filter using CAST5 Encryption Algorithm">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>symmetricKeyAlgo</entityField>
+    <containsString>CAST5</containsString>
+  </constraint>
+  <constraint id="TWOFISH-PGPEncryptSign" name="PGP Encrypt Filter using TWOFISH Encryption Algorithm">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>symmetricKeyAlgo</entityField>
+    <containsString>TWOFISH</containsString>
+  </constraint>
+  <constraint id="DES-PGPEncryptSign" name="PGP Encrypt Filter using DES Encryption Algorithm">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>symmetricKeyAlgo</entityField>
+    <containsString>DES</containsString>
+  </constraint>
+
+
+  <!-- PGP Signature: Suite B restrictions for SHA-235 and SHA-384 -->
+  <constraint id="NOT-SHA256-PGPEncryptSign" name="PGP Encrypt Filter requires SHA-256 Hash">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>hashAlgo</entityField>
+    <onlyAllowsString>SHA256</onlyAllowsString>
+  </constraint>
+  <constraint id="NOT-SHA384-PGPEncryptSign" name="PGP Encrypt Filter requires SHA-384 Hash">
+    <entityFinder>PGPEncryptFilter</entityFinder>
+    <entityField>hashAlgo</entityField>
+    <onlyAllowsString>SHA384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- JWS filter -->
+  <constraint id="NOT-PS256-JWTSign" name="JWT Sign filter using RSA PSS algorithm with non-FIPS provider">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>signAlgorithm</entityField>
+    <containsString>PS256</containsString>
+  </constraint>
+  <constraint id="NOT-PS384-JWTSign" name="JWT Sign filter using RSA PSS algorithm with non-FIPS provider">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>signAlgorithm</entityField>
+    <containsString>PS384</containsString>
+  </constraint>
+  <constraint id="NOT-PS512-JWTSign" name="JWT Sign filter using RSA PSS algorithm with non-FIPS provider">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>signAlgorithm</entityField>
+    <containsString>PS512</containsString>
+  </constraint>
+
+
+  <!-- JWE Filter -->
+  <constraint id="NOT-RSA-OAEP-JWTEncrypt" name="JWT Encrypt filter using RSA-OAEP/RSA-OAEP-256 algorithm with non-FIPS provider">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>asymmetricEncryptAlgorithm</entityField>
+    <containsString>RSA-OAEP</containsString>
+  </constraint>
+  <constraint id="NOT-RSA-OAEP-JWK-JWTEncrypt" name="JWT Encrypt filter using RSA-OAEP/RSA-OAEP-256 algorithm with non-FIPS provider">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptAlg</entityField>
+    <containsString>RSA-OAEP</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-128-asymmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>asymmetricEncryptMethod</entityField>
+    <containsString>A128GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-192-asymmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>asymmetricEncryptMethod</entityField>
+    <containsString>A192GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-256-asymmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>asymmetricEncryptMethod</entityField>
+    <containsString>A256GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-128-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptMethod</entityField>
+    <containsString>A128GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-192-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptMethod</entityField>
+    <containsString>A192GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-256-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptMethod</entityField>
+    <containsString>A256GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-128-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptMethod</entityField>
+    <containsString>A128GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-192-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptMethod</entityField>
+    <containsString>A192GCM</containsString>
+  </constraint>
+  <constraint id="NOT-AES-GSM-256-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption method">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptMethod</entityField>
+    <containsString>A256GCM</containsString>
+  </constraint>
+  <constraint id="NOT-A128GCMKW-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptAlgorithm</entityField>
+    <containsString>A128GCMKW</containsString>
+  </constraint>
+  <constraint id="NOT-A192GCMKW-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptAlgorithm</entityField>
+    <containsString>A192GCMKW</containsString>
+  </constraint>
+  <constraint id="NOT-A256GCMKW-symmetric-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>symmetricEncryptAlgorithm</entityField>
+    <containsString>A256GCMKW</containsString>
+  </constraint>
+  <constraint id="NOT-A128GCMKW-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptAlg</entityField>
+    <containsString>A128GCMKW</containsString>
+  </constraint>
+  <constraint id="NOT-A192GCMKW-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptAlg</entityField>
+    <containsString>A192GCMKW</containsString>
+  </constraint>
+  <constraint id="NOT-A256GCMKW-jwk-JWTEncrypt" name="JWT Encrypt filter not using FIPS-compliant AES-GCM encryption algorithm">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+    <entityField>jwkEncryptAlg</entityField>
+    <containsString>A256GCMKW</containsString>
+  </constraint>
+
+
+  <!-- XML Encryption/Decryption Filters -->
+  <constraint id="SuiteB-SetEncryptionPropertiesFilter" name="XML-Encryption Settings Filter using CBC mode">
+    <entityFinder>SetEncryptionPropertiesFilter</entityFinder>
+  </constraint>
+  <constraint id="SuiteB-XMLEncryptionFilter" name="XML-Encryption Filter using CBC mode">
+    <entityFinder>XMLEncryptionFilter</entityFinder>
+  </constraint>
+  <constraint id="SuiteB-SetDecryptionPropertiesFilter" name="XML-Decryption Settings Filter using CBC mode">
+    <entityFinder>SetDecryptionPropertiesFilter</entityFinder>
+  </constraint>
+  <constraint id="SuiteB-XMLDecryptionFilter" name="XML-Decryption Filter using CBC mode">
+    <entityFinder>XMLDecryptionFilter</entityFinder>
+  </constraint>
+
+
+  <!-- GenerateSignatureFilter -->
+  <!-- Symmetric signature not allowed because KW uses AES in CBC mode -->
+  <constraint id="SuiteB_Symmetric_GenerateSignatureFilter" name="XML Signature Generation Filter using symmetric key wrapping with AES in CBC mode">
+    <entityFinder>GenerateSignatureFilter</entityFinder>
+    <entityField>keyType</entityField>
+    <containsString>symmetric</containsString>
+  </constraint>
+
+  <!-- Suite B -->
+  <constraint id="SHA256-GenerateSignatureFilter" name="XML Signature Generation Filter requires SHA-256 Digest Algorithm">
+    <entityFinder>GenerateSignatureFilter</entityFinder>
+    <entityField>digestAlgorithm</entityField>
+    <onlyAllowsString>http://www.w3.org/2001/04/xmlenc#sha256</onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha256-GenerateSignatureFilter" name="XML Signature Generation Filter requires ECDSAwithSHA256 Signature Method">
+    <entityFinder>GenerateSignatureFilter</entityFinder>
+    <entityField>signatureMethod</entityField>
+    <onlyAllowsString>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256</onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha256-JWTSignFilter-Asymmetric" name="JWT Sign filter asymmetric algorithm should be ECDSA using P-256 and SHA-256(ES256) algorithm">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>signAlgorithm</entityField>
+    <allowsListSubset>ES256</allowsListSubset>
+    <!-- Here is a workaround to accept empty field as proper value because 
+        "allowsListSubset" is trimed and if the value is null or "" than it will 
+        be skiped in the checker code -->
+		<onlyAllowsString>
+        </onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha256-JWTSignFilter-Symmetric" name="JWT Sign filter HMAC protection is not Suite B compliant">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>protectAlgorithm</entityField>
+		<onlyAllowsString>
+		</onlyAllowsString>
+  </constraint>
+  <constraint id="SuiteB-JWTEncryptFilter" name="JWT Encrypt filter is not Suite B compliant">
+    <entityFinder>JWTEncryptFilter</entityFinder>
+  </constraint>
+
+  <!-- Suite B TS -->
+  <constraint id="SHA384-GenerateSignatureFilter" name="XML Signature Generation Filter requires SHA-384 Digest Algorithm">
+    <entityFinder>GenerateSignatureFilter</entityFinder>
+    <entityField>digestAlgorithm</entityField>
+    <onlyAllowsString>http://www.w3.org/2001/04/xmldsig-more#sha384</onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha384-GenerateSignatureFilter" name="XML Signature Generation Filter requires ECDSAwithSHA384 Signature Method">
+    <entityFinder>GenerateSignatureFilter</entityFinder>
+    <entityField>signatureMethod</entityField>
+    <onlyAllowsString>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384</onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha384-JWTSignFilter-Asymmetric" name="JWT Sign filter asymmetric algorithm should be ECDSA using P-384 and SHA-384(ES384) algorithm">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>signAlgorithm</entityField>
+    <allowsListSubset>ES384</allowsListSubset>
+    <!-- Here is a workaround to accept empty field as proper value because 
+        "allowsListSubset" is trimed and if the value is null or "" than it will 
+        be skiped in the checker code -->
+		<onlyAllowsString>		    
+		</onlyAllowsString>
+  </constraint>
+  <constraint id="EcdsaSha384-JWTSignFilter-Symmetric" name="JWT Sign filter HMAC protection is not Suite B compliant">
+    <entityFinder>JWTSignFilter</entityFinder>
+    <entityField>protectAlgorithm</entityField>
+		<onlyAllowsString>
+		</onlyAllowsString>
+  </constraint>
+
+  <!-- IntegrityVerifySignatureFilter -->
+  <constraint id="AlgSuite-IntegrityVerifySignatureFilter" name="XML Signature Verification Filter using non-compliant WS-Security Policy Algorithm Suites">
+    <entityFinder>IntegrityVerifySignatureFilter</entityFinder>
+    <entityField>algorithmSuite</entityField>
+    <onlyAllowsString> </onlyAllowsString>
+  </constraint>
+
+
+  <!-- KeyInfoFormat Component -->
+  <constraint id="SuiteB-KeyInfoFormat" name="Key Info configuration using SHA1">
+    <entityFinder>/[FilterCircuit]**/[Filter]**/[KeyInfoFormat],/[CircuitContainer]**/[FilterCircuit]**/[Filter]**/[KeyInfoFormat]</entityFinder>
+    <entityField>valueType</entityField>
+    <containsString>http://docs.oasis-open.org/wss/oasis-wss-soap-message-security-1.1#ThumbprintSHA1,
+      http://docs.oasis-open.org/wss/oasis-wss-soap-message-security-1.1#EncryptedKeySHA1,
+      http://docs.oasis-open.org/wss/oasis-wss-kerberos-token-profile-1.1#Kerberosv5APREQSHA1
+    </containsString>
+  </constraint>
+
+
+  <!-- DigestCertificateFilter -->
+  <constraint id="NOT-SHA256-DigestCertificateFilter" name="Create Thumbprint Filter requires SHA-256 Digest">
+    <entityFinder>DigestCertificateFilter</entityFinder>
+    <entityField>digestAlgorithm</entityField>
+    <onlyAllowsString>SHA-256</onlyAllowsString>
+  </constraint>
+
+  <constraint id="NOT-SHA384-DigestCertificateFilter" name="Create Thumbprint Filter requires SHA-384 Digest">
+    <entityFinder>DigestCertificateFilter</entityFinder>
+    <entityField>digestAlgorithm</entityField>
+    <onlyAllowsString>SHA-384</onlyAllowsString>
+  </constraint>
+
+
+  <!-- FIPS SMIME Encrypt -->
+  <constraint id="FIPS-SMIMEEncryptFilter" name="SMIME Encrypt Filter encryption algorithm is not compliant.">
+    <entityFinder>SMIMEEncryptFilter</entityFinder>
+    <entityField>cipher</entityField>
+    <onlyAllowsString>
+      AES-128-CBC,AES-128-CFB,AES-128-CFB1,AES-128-CFB8,AES-128-CTR,AES-128-ECB,AES-128-GCM,AES-128-OFB,AES-128-XTS,
+      AES-192-CBC,AES-192-CFB,AES-192-CFB1,AES-192-CFB8,AES-192-CTR,AES-192-ECB,AES-192-GCM,AES-192-OFB,AES-256-CBC,
+      AES-256-CFB,AES-256-CFB1,AES-256-CFB8,AES-256-CTR,AES-256-ECB,AES-256-GCM,AES-256-OFB,AES-256-XTS,AES128,
+      AES192,AES256,DES-EDE3,DES-EDE3-CBC,DES-EDE3-CFB,DES-EDE3-CFB1,DES-EDE3-CFB8,DES-EDE3-OFB,DES3,
+      id-aes128-GCM,id-aes192-GCM,id-aes256-GCM
+    </onlyAllowsString>
+  </constraint>
+
+  <!-- Suite B SMIMEEncryptFilter -->
+  <constraint id="SuiteB-SMIMEEncryptFilter" name="SMIME Encrypt Filter requires aes-128-gcm">
+    <entityFinder>SMIMEEncryptFilter</entityFinder>
+    <entityField>cipher</entityField>
+    <onlyAllowsString>id-aes128-GCM,aes-128-gcm</onlyAllowsString>
+  </constraint>
+  <constraint id="SuiteBTS-SMIMEEncryptFilter" name="SMIME Encrypt Filter requires aes-256-gcm">
+    <entityFinder>SMIMEEncryptFilter</entityFinder>
+    <entityField>cipher</entityField>
+    <onlyAllowsString>id-aes256-GCM,aes-256-gcm</onlyAllowsString>
+  </constraint>
+
+
+  <!-- SMIMEDecryptFilter -->
+  <constraint id="SMIMEDecrypt" name="WARNING: SMIME Decrypt Filter may not be compliant. Please refer to the documentation for more details.">
+    <entityFinder>SMIMEDecryptFilter</entityFinder>
+  </constraint>
+
+
+  <!-- SMIMESignFilter -->
+  <constraint id="SHA1-SMIMESign" name="SMIME Sign Filter using SHA1">
+    <entityFinder>SMIMESignFilter</entityFinder>
+  </constraint>
+
+
+  <!-- SMIMEVerifyFilter -->
+  <constraint id="SHA1-SMIMEVerify" name="SMIME Verify Filter using SHA1">
+    <entityFinder>SMIMEVerifyFilter</entityFinder>
+  </constraint>
+
+
+  <!-- HTTP Digest -->
+  <constraint id="MD5-HTTPDigest" name="HTTP Digest Filter using MD5">
+    <entityFinder>HttpDigestFilter</entityFinder>
+  </constraint>
+
+
+  <!-- SCRIPT -->
+  <constraint id="WARN_JavaScriptFilter" name="WARNING: Custom scripting code is not covered by this tool and must be scanned manually.">
+    <entityFinder>JavaScriptFilter</entityFinder>
+  </constraint>
+
+
+  <!-- WS-Security Username Authentication -->
+  <constraint id="SHA1-WsUsernameTokenFilter" name="WS-Security Username Filter using SHA1">
+    <entityFinder>WsUsernameTokenFilter</entityFinder>
+  </constraint>
+
+  <!-- KERBEROS SETTINGS -->
+  <constraint id="FIPS-KerberosSettings" name="Kerberos Settings are not compliant">
+    <entityFinder>/[NetService]name=Service/[KerberosConfiguration]</entityFinder>
+    <entityField>configFile</entityField>
+    <containsPropertyValue>des-cbc-md5,des-cbc-crc,rc4-hmac</containsPropertyValue>
+  </constraint>
+
+  <constraint id="SUITEB-KerberosSettings" name="Kerberos Settings are not compliant">
+    <entityFinder>/[NetService]name=Service/[KerberosConfiguration]</entityFinder>
+    <entityField>configFile</entityField>
+  </constraint>
+
+
+  <!-- KERBEROS SERVICE AUTHENTICATION: Warning -->
+  <constraint id="FIPS_GSSAcceptorFilter" name="WARNING: Kerberos Service Authentication Filter may not compliant. Please refer to the documentation for more details.">
+    <entityFinder>GSSAcceptorFilter</entityFinder>
+  </constraint>
+  <constraint id="SuiteB_GSSAcceptorFilter" name="Kerberos Service Authentication Filter is not compliant">
+    <entityFinder>GSSAcceptorFilter</entityFinder>
+  </constraint>
+
+
+  <!-- SITEMINDER SMHOST CONFIG -->
+  <constraint id="FIPS-SiteMinder" name="SiteMinder SMHost.conf configuration is not compliant">
+    <entityFinder>/[SiteMinderConnectionSet]/[SiteMinderConnection]/</entityFinder>
+    <entityField>connectionInfo</entityField>
+    <containsPropertyValue>{RC4},{RC2},{DES}</containsPropertyValue>
+  </constraint>
+
+  <constraint id="SuiteB-SiteMinder" name="SiteMinder SMHost.conf configuration is not compliant">
+    <entityFinder>/[SiteMinderConnectionSet]/[SiteMinderConnection]/</entityFinder>
+  </constraint>
+
+
+  <!-- DB AUTHN REPO -->
+  <constraint id="FIPS-DBAuthnRepo" name="Database Authentication Repository is using MD5">
+    <entityFinder>/[AuthnRepositoryGroup]/[AuthnRepositoryDbGroup]/[AuthnRepositoryDb]/</entityFinder>
+    <entityField>hashAlg</entityField>
+    <containsString>MD5</containsString>
+  </constraint>
+
+  <constraint id="SuiteB-DBAuthnRepo" name="Database Authentication Repository is using MD5/SHA1">
+    <entityFinder>/[AuthnRepositoryGroup]/[AuthnRepositoryDbGroup]/[AuthnRepositoryDb]/</entityFinder>
+  </constraint>
+
+</SecurityConstraints>

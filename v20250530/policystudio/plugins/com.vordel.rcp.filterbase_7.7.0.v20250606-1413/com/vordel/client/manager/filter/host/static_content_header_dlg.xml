@@ -1,0 +1,4 @@
+<panel columns="2" widthHint="200">
+	<TextAttribute field="name" label="STATIC_CONTENT_HEADER_NAME_LABEL" required="true" displayName="HEADER_DISPLAY_NAME" widthHint="100" environmentalize="false"/>
+	<TextAttribute field="value" label="STATIC_CONTENT_HEADER_VALUE_LABEL" required="false" displayName="VALUE_DISPLAY_NAME" widthHint="100" environmentalize="false"/>
+</panel>

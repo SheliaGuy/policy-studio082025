@@ -1,0 +1,17 @@
+<ui>
+	<panel columns="2">
+		<NameAttribute/>
+		<panel columns="2" span="2">
+			<label label="CRON_EXPRESSION_TO_USE_LABEL" span="2" />
+			<!-- when to invoke the circuit -->
+			<ReferenceSelector label="CIRCUIT_SCHEDULER_CRON_EXPRESSION_LABEL"
+				field="cronExpression" selectableTypes="CronExpression" searches="CronExpressionGroup" title="CRON_EXPRESSION_DIALOG_TITLE"
+				required="true" />
+			<label label="CIRCUIT_SCHEDULER_POLICY_LABEL" span="2" />
+			<!-- the circuit / policy to invoke -->
+			<ReferenceSelector label="SCHEDULE_FOLLOWING_POLICY_LABEL"
+				field="filterCircuit" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" title="POLICY_SELECTION_TITLE"
+				required="true" />
+		</panel>
+	</panel>
+</ui>

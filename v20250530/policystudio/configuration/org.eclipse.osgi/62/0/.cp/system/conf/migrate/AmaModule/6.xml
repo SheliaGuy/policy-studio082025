@@ -1,0 +1,40 @@
+<!--
+    Add hostname verification and disable for upgrade.
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity type="AmaModule">
+                    <script>
+                        <![CDATA[
+                            importPackage(Packages.com.vordel.trace);
+                            importPackage(Packages.com.vordel.upgrade.es);
+                            importPackage(Packages.com.vordel.es);
+                            importPackage(Packages.com.vordel.es.xes);
+
+                            function preEntityMigration(es, type) {
+                                Trace.always("Migrate AmaModule 5 to 6");
+                                UpgradeUtils.addFieldType(es, type, "hostnameVerificationEnabled", "boolean", "1", "true");
+                            }
+
+                            function migrate(es, passphrase, e, destStore) {
+                                Trace.always("Disabling Hostname Verification");
+                                
+                                Trace.always("@UPGRADE(@LABEL(ActiveMQ Hostname Verification)@TYPE(ACTIVEMQ_HOSTNAME_VERIFICATION),@SEVERITY(WARNING),@DESC(It is recommended to enable hostname verification for security purposes. Enabling hostname verification requires the certificate used by ActiveMQ to have SAN(s) present for all the gateways.)@ESPK(" + 
+                                    PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+                                try {
+                                    e.setBooleanField("hostnameVerificationEnabled", false);
+                                    es.updateEntity(e);
+                                } catch(err) {
+                                    Trace.error("Error upgrading AmaModule entity: " + err.message);
+                                }
+                                
+                            }
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

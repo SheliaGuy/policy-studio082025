@@ -1,0 +1,8 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[RegistryCategorizationSchemeGroup]name=UDDI Registry Categorization Schemes"/>
+      <cut shk="/[RegistryIdentificationSchemeGroup]name=UDDI Registry Identification Schemes"/>	
+    </upgradeEntityStore>
+  </target>
+</project>

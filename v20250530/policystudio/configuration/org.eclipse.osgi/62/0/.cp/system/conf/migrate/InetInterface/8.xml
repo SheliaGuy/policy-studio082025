@@ -1,0 +1,92 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+    <entityType name="InetInterface" extends="Interface">
+        <constant name="_version" type="integer" value="8"/>
+        <!-- Load these late, so we don't listen until we've started most 
+             things -->
+        <constant name="loadorder" type="integer" value="1500000"/>
+
+        <field name="name" type="string" isKey="true"/>
+        
+        <!-- Note: port is a "string", not "integer from 0 to 65535" -->
+        <field name="port" type="string" />
+
+        <!-- Address: specific interface to listen on, or "*" for wildcard -->
+        <field name="address" type="string" default="*"/>
+
+        <!-- enable / diabled listening port -->
+        <field name="enabled" type="boolean" default="true"/>
+        
+        <!-- Socket backlog, see socket(2) (or (3)) -->
+        <field name="backlog" type="integer" default="64"/>
+
+        <!-- Timeout for an idle connection -->
+        <field name="idletimeout" type="integer" default="60000"/>
+
+        <!-- Timeout for a connection that is involved in a transaction -->
+        <field name="activetimeout" type="integer" default="60000"/>
+
+        <!-- ipv6, ipv4, or any -->
+        <field name="protocol" type="string" default="ipv4"/>
+
+        <!-- Max memory per-request on this interface -->
+        <field name="maxRequestMemory" type="string" default="16777216"/>
+
+        <!-- Allow listening on non-local address for transparent proxy support. -->
+        <field name="transparentProxy" type="boolean" isKey="false" default="false"/>
+        <field name="reuseAddress" type="boolean" isKey="false" default="false"/>
+
+        <field name="opsSettingsUsage" type="string" cardinality="1" default="SYSTEM"/>
+        <field name="recordInboundTxns" type="boolean" cardinality="1" default="true"/>
+        <field name="recordOutboundTxns" type="boolean" cardinality="1" default="true"/>
+        <field name="recordCircuitPath" type="boolean" cardinality="1" default="true"/>
+        <field name="recordTrace" type="boolean" cardinality="1" default="true"/>
+
+        <!--
+            The list of content-encodings that we will receive or send
+            We cannot distinguish between an empty list, and an absent property,
+            so we use the magic single value ".inherit" to mean "derive settings
+            from parent context
+        -->
+        <field name="inputEncodings" type="string" cardinality="*" default=".inherit"/>
+        <field name="outputEncodings" type="string" cardinality="*" default=".inherit"/>
+    </entityType>	
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="InetInterface">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {
+    var port = e.getStringValue("port");
+    var address = e.getStringValue("address");
+    Trace.debug("Updating Inetinterface port=" + port + " address=" + address);
+    if (port.equals("${env.PORT.TRAFFIC}") && address.equals("*")) {
+        e.setStringField("name", "Traffic HTTP Interface");
+    } else if (port.equals("${env.PORT.SAMPLE.SERVICES}") && address.equals("*")) {
+        e.setStringField("name", "Samples HTTP Interface");
+    } else if (port.equals("${env.PORT.MANAGEMENT}") && address.equals("*")) {
+        if (e.getType().getName().equals("InetInterface")) {
+            e.setStringField("name", "Management HTTP Interface");
+        } else {
+            e.setStringField("name", "Management HTTPS Interface");
+        }
+    } else {   
+        e.setStringField("name", "Interface '" + address + " : " +  port + "'");
+    }
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

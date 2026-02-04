@@ -1,0 +1,43 @@
+<!-- Fixup for FTPScanner, see MANTIS 113426 ticket -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="FTPScanner">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.debug("Adding fields execPbsz and execProt to " + type.getName());
+
+    // Update the type to add the new fields
+    type = UpgradeUtils.addFieldType(es, type, "execPbsz", "string", "?", "0");
+    UpgradeUtils.addFieldType(es, type, "execProt", "string", "?", "C");
+}
+
+function migrate(es, passphrase, e) {
+    // checking sslProtocol field for {SSL|TLS[:{C|E|P|S}]} content,
+    // SSL:P, TLS:C, etc. see MANTIS 113426 ticket
+    var sslProtocol = e.getStringValue("sslProtocol");
+    if (sslProtocol.contains(":")) {
+        var vals = sslProtocol.split(":");
+        e.setStringField("sslProtocol", vals[0]);
+        if (vals.length > 1 && vals[1] != null && !vals[1].isEmpty()) {
+            Trace.debug("Setting field execProt to " + vals[1] + " for " + e.getType().getName() + " PK=" + e.getPK());
+            e.setStringField("execProt", vals[1]);
+        }
+        es.updateEntity(e);
+        TraceEntity.trace(e, Trace.TRACE_DEBUG);
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,65 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="Certificate">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating Certificate from version 3 to version 4");       
+       Trace.always("Removing 'conversation' (string field)");
+       UpgradeUtils.updateField(es, type, "conversation", "string", "?", "");
+       Trace.always("Removing 'usePublicKeyForKeyId' (string field)");
+       UpgradeUtils.updateField(es, type, "usePublicKeyForKeyId", "string", "?", "");
+
+       // Update the type to add the new fields
+       var newType = UpgradeUtils.addFieldType(es, type, "certificateRealm", "string", "?", "");
+       UpgradeUtils.addFieldType(es, newType, "storeType", "string", "1", "LOCAL");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {       
+       
+       var engine = e.getStringValue("engine");
+       var conversation = e.getStringValue("conversation");
+
+       if (engine != null && engine != "RAW") {
+           e.setStringField("storeType", "OPENSSL");
+       }
+
+       if (engine == "RAW") {
+           e.setStringField("engine", "");
+       }
+
+       if (conversation != null && conversation != "") {
+           var keyid = e.getStringValue("keyId")
+           if (keyid != null && keyid != "") {
+               keyid = keyid + ";" + conversation;
+               e.setStringField("keyId", keyid);
+               Trace.always("Updating 'keyId' (string field) with " + keyid);
+           }
+       }
+
+       Trace.always("About to remove field conversation");
+       e.removeField("conversation");
+       Trace.always("Field conversation removed so updating entity");
+       Trace.always("About to remove field usePublicKeyForKeyId");
+       e.removeField("usePublicKeyForKeyId");
+       Trace.always("Field usePublicKeyForKeyId removed so updating entity");
+       es.updateEntity(e);
+       Trace.always("Entity updated");
+   }
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "conversation");
+       UpgradeUtils.removeField(es, type, "usePublicKeyForKeyId");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

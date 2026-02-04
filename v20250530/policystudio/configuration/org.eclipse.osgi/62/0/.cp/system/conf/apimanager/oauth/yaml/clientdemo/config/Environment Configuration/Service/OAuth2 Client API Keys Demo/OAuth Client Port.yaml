@@ -1,0 +1,11 @@
+---
+type: SSLInterface
+fields:
+  serverCert: /Environment Configuration/Certificate Store/CN=Change this for production
+  caCert: []
+  ssloptions:
+  - nosslv2
+  - nosslv3
+  resolveSubjectCNtoNetAddr: false
+  name: OAuth Client Port
+  port: ${env.PORT.OAUTH2.CLIENT}

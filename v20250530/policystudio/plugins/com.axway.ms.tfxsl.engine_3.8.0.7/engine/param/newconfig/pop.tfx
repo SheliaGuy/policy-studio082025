@@ -1,0 +1,19 @@
+
+# ========================= pops for TFX test =========================================
+
+POP="*"
+  POP_SENDER="TFX_PARTNER1"
+  POP_OBJ_CLASS="tfx_edislave"
+  POP_RECEIVER="TFX_PARTNER2"
+  POP_JOB_NAME="A.TFX.EDISLAVE"
+  ACTUAL_PARAM="MODE="
+  ACTUAL_PARAM="FDE="
+  ACTUAL_PARAM="ENCODING="
+  POP_CHECKED="Y"
+  POP_ENABLE="Y"
+  SEQUENTIALIZED="N"
+  PRIORITY="0"
+  TIME_WINDOW=""
+  COMMENT=""
+
+# ========================= End: pops for TFX test ====================================

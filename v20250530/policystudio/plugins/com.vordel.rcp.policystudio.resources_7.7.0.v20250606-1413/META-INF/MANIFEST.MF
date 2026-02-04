@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 11
+Bundle-ManifestVersion: 2
+Bundle-Name: PolicyStudio Resource Fragment
+Bundle-SymbolicName: com.vordel.rcp.policystudio.resources;singleton:=tr
+ ue
+Bundle-Version: 7.7.0.v20250606-1413
+Bundle-Vendor: Axway
+Fragment-Host: com.vordel.rcp.filterbase
+Eclipse-BundleShape: dir
+Bundle-ClassPath: lib/productbranding.jar,lib/branding.jar,.
+

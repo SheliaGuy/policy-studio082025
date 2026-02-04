@@ -1,0 +1,35 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="APISecurityProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+//Note: The type itself is not changed.
+
+function migrate(es, passphrase, e) {
+	Trace.always("Ordering devices for Security Profile " + e.getStringValue("name"));
+	Trace.indentEnter();
+	var counter = 0;
+	var devicePks = es.listChildren(e.getPK(), es.getTypeForName("APISecurityDevice"));
+	var devicePksIt = devicePks.iterator();
+	while (devicePksIt.hasNext()) {
+		var eachDevice = es.getEntity(devicePksIt.next());
+		Trace.always("Setting order=" + counter + " for Security Device " + eachDevice.getStringValue("id"));
+		eachDevice.setIntegerField("order", counter++);
+		es.updateEntity(eachDevice);
+	}
+	Trace.indentLeave();
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

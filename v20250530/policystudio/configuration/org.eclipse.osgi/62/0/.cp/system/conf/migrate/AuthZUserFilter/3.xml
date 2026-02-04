@@ -1,0 +1,54 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+  <entityType name="AuthZUserFilter" extends="Filter">
+    <constant name="_version" type="integer" value="3"/>
+    <constant name="class" type="string" value="com.vordel.circuit.user.AuthZUserFilter"/>
+
+    <field name="user" type="string" cardinality="1" default="${authentication.subject.id}"/>
+    
+    <!-- interim type with both fields -->
+    <field name="groupName" type="string" cardinality="1"/>
+    <field name="group" type="^Group" cardinality="?"/>    
+  </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>        
+      <migrateEntities>
+        <!-- Field "group" of type Group has been removed.
+             Field "groupName" of type string has been added.
+             An interim type has been loaded which has both "group" and "groupName" fields.
+             The "group" is no longer required, so will be deleted when typedocs relaoded as 
+             removed here.
+             Get the Group entity relating to "group", get its "name" and copy it to the
+             "gorupName" field. -->
+        <targetEntity type="AuthZUserFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+   
+function migrate(es, passphrase, e, destStore) {
+	var groupPk = e.getReferenceValue("group");
+    if (!groupPk.equals(EntityStore.ES_NULL_PK)) {
+	   shk = PortableESPK.toPortableKey(es, groupPk).toShorthandString();  
+       shkf = new ShorthandKeyFinder(es);
+       groupEntity = shkf.getEntity(shk);
+       var name = groupEntity.getStringValue("name");
+       e.setStringField("groupName", name);  
+    }   
+    e.removeField("group");
+    es.updateEntity(e);	
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

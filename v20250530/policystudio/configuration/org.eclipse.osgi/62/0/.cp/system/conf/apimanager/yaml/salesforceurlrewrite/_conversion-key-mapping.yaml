@@ -1,0 +1,14 @@
+---
+"-301894916458286547": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting/(TraceFilter)Trace message contents after URL rewriting
+"-5248354695800249898": '/Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting '
+"-5906149725334573918": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting/(StringReplaceFilter)Re-write URLs in message contents
+"-7812609409113498667": /System/(CategoryGroup)Filter Categories
+"-8779256328062459066": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting/(TraceFilter)Trace message contents before URL rewriting
+"0": /
+"1168980488795011877": /System/(PolicyCategoryGroup)Policy Categories/(PolicyCategory)miscellaneous
+"1941386692324471766": /Policies/(CircuitContainer)Sample Policies
+"2731970915808950581": /System/(CategoryGroup)Filter Categories/(Category)miscellaneous
+"659295477438097708": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting
+"8087537536095094203": /System/(PolicyCategoryGroup)Policy Categories
+"8454397983738878072": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting/(ChangeMessageFilter)Update message contents post-transformation
+"898081987360772956": /Policies/(CircuitContainer)Sample Policies/(CircuitContainer)API Management URL Rewriting /(FilterCircuit)Salesforce API URL Rewriting/(SetAttributeFilter)Copy message contents to temp variable

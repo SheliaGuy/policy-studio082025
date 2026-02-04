@@ -1,0 +1,13 @@
+<ui>
+    <validator class="com.vordel.client.manager.filter.oauth2.client.ProfileAndKeyValidator" />
+    <panel columns="2" fill="false">
+        <NameAttribute />
+        <TextAttribute field="tokenKey" label="OAUTH_TOKEN_ID"/>
+    </panel>
+                
+    <panel label="USE_EXPLICIT_PROFILE_PANEL">
+        <ReferenceSelector label="CHOOSE_PROFILE_FOR_TOKEN" required="false" field="profile" selectableTypes="OAuthAppProfile"
+            searches="AuthProfilesGroup, NamedAuthnProfile,OAuthGroup, OAuthProviderProfile"
+            title="CHOOSE_PROFILE_FOR_TOKEN"/>  
+    </panel>
+</ui>

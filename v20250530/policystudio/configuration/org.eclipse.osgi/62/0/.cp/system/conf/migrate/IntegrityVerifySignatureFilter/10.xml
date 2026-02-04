@@ -1,0 +1,45 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="IntegrityVerifySignatureFilter">
+          <script>
+          <![CDATA[
+	importPackage(Packages.com.vordel.trace);
+	importPackage(Packages.com.vordel.upgrade.es);
+	importPackage(Packages.com.vordel.es);
+	importPackage(Packages.com.vordel.es.util);
+	importPackage(Packages.com.vordel.es.xes);
+
+	function preEntityMigration(es, type) {
+            Trace.always("Migrating from Version 9 to Version 10 of IntegrityVerifySignatureFilter");
+	}
+	                       
+	function migrate(es, passphrase, e, destStore) { 
+
+            var algSuiteValue;
+            if(e.getStringValue("algorithmSuite") != null) {
+               algSuiteValue = e.getStringValue("algorithmSuite");
+               if (!algSuiteValue.equals("")) {
+                   if (algSuiteValue.contains("Rsa15")) {
+                       if (algSuiteValue.contains("Sha256"))
+                           e.setStringField("algorithmSuite", "RsaSha1/HmacSha1Rsa15 Sha256");
+                       else
+                           e.setStringField("algorithmSuite", "Rsa/HmacRsa15 Sha1");
+                   } else {
+                       if (algSuiteValue.contains("Sha256"))
+                           e.setStringField("algorithmSuite", "RsaSha1/HmacSha1RsaOaep Sha256");
+                       else
+                           e.setStringField("algorithmSuite", "Rsa/HmacRsaOaep Sha1");
+                   }
+                   es.updateEntity(e);
+               }
+            }
+         }
+          ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

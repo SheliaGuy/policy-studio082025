@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- test -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[EMSClientGroup]**"/> 
+      <removeEntityType entitytypes="EMSClientGroup"/>
+    </upgradeEntityStore>
+  </target>
+</project>

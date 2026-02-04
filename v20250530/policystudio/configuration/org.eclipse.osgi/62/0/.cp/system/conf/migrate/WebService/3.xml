@@ -1,0 +1,141 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+   <entityType name="WebService" extends="Entity">
+      <constant name="_version" type="integer" value="3"/>
+      <componentType name="OriginalWebService" cardinality="1"/>
+      <!-- Any WSDLs which the web service can serve up. In the case where
+           the WS is a proxy for an existing WS, then we serve up at least
+           one WSDL, transformed to have its bindings pointing to us and
+           its included schema/wsdl locations modified for us to serve up. -->
+      <componentType name="WSDL" cardinality="*"/>
+      <!-- Any schemas to which the webservice may refer -->
+      <componentType name="Schema" cardinality="*"/>      
+      <field name="name" type="string" isKey="true"/>      
+      <field name="primaryWSDL" type="@WSDL" cardinality="?"/>  
+      <!-- User who created this, by name rather than reference to handle 
+           subsequently deleted users -->
+      <field name="createdBy" type="string" cardinality="1"/>
+      <!-- Creation time -->
+      <field name="createdOn" type="long"/>
+      <field name="version" type="string" default="1.0"/>
+   </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="WebService">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.client.manager.actions.services);
+importPackage(Packages.com.vordel.trace);
+
+var ROOT = "/[CircuitContainer]name=Generated Policies/[CircuitContainer]name=API Service Manager";
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Web Services from version 2 to version 3");
+    Trace.always("WARNING: Web Services virtuaized using API Service Manager will be removed. These services must be re-registered using the Web Service Registration Wizard in PolicyStudio.");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    
+    if (e.getType().getName().equals("WebService")) {
+        var shkf = new ShorthandKeyFinder(es);
+
+    	removeService(es, shkf, e.getStringValue("name"));
+    	removeTemplate(es, shkf, e.getStringValue("name"));
+    }
+}
+
+function removeService(es, shkf, serviceName) {
+    // [RM-657] Delete WebService's that were virtualised using ServiceManager.
+    var ROOT_SERVICE = ROOT + "/[CircuitContainer]name=Services";
+    
+    // get a list of Services virtualised by SM
+    var services = shkf.getEntities(ROOT_SERVICE + "/[CircuitContainer]");
+    
+    for (var i=0; i<services.size(); i++) {
+    	var service = services.get(i);
+    	var name = service.getStringValue("name");
+    	
+    	if (name.equals(serviceName)) {
+	    var key = "[FilterCircuit]name=Main Policy Chain for API Service '" + serviceName + "'";
+	    var policyChain = shkf.getEntity(service.getPK(), key);
+	    var wsFilter = shkf.getEntity(policyChain.getPK(), "[WSFilter]");
+	    
+	    if (wsFilter != null) {
+		Trace.always("Deleting API Service Manager Web service: '" + serviceName + "'");
+		
+		var wsPK = wsFilter.getReferenceValue("webService");
+		var deleteatron = new WebServiceDeleteatron(es, wsPK, service.getPK());
+		deleteatron.deleteWS();
+		break;
+	    }
+    	}
+    }
+}
+
+function removeTemplate(es, shkf, serviceName) {
+    var ROOT_TEMPLATE = ROOT + "/[CircuitContainer]name=Service Templates";
+    
+    // get a list of Services virtualised by SM
+    var templates = shkf.getEntities(ROOT_TEMPLATE + "/[CircuitContainer]");
+    
+    for (var i=0; i<templates.size(); i++) {
+    	var template = templates.get(i);
+    	
+    	if (serviceName.equals(template.getStringValue("name"))) {
+	    Trace.always("Deleting API Service Manager Service Template for Web Service: '" + serviceName + "'");
+	    new BranchPruner(es).prune(template.getPK());
+    	}
+    }
+}
+
+function postEntityMigration(es, type) {
+    // RM-725: Migrate PK's of existing templates to PortableESPK's so that workspaces can be created in ServiceManager
+    updateTemplatePKs(es, new ShorthandKeyFinder(es));
+}
+
+function updateTemplatePKs(es, shkf) {
+    // The fact that we have removed WSDL services, we only need to update virtualised REST services
+    var ROOT_SERVICE = ROOT + "/[CircuitContainer]name=Services";
+    var ROOT_TEMPLATE = ROOT + "/[CircuitContainer]name=Service Templates";
+    var ppkf = PortableESPKFactory.newInstance();
+
+    // get a list of Services virtualised by SM
+    var services = shkf.getEntities(ROOT_SERVICE + "/[CircuitContainer]");
+
+    for (var i=0; i<services.size(); i++) {
+    	var s = services.get(i);
+    	var name = s.getStringValue("name");
+
+	Trace.always("Service: '" + name + "'");
+
+	// now find the corresponding template, of the same name
+	var t = shkf.getEntities(ROOT_TEMPLATE + "/[CircuitContainer]name=" + name + "/[FilterCircuit]name=Main Service Template Policy").get(0);
+
+	if (t) {
+	    Trace.always("Template for '" + name + "': " + t);
+
+            var c = shkf.getEntity(s.getPK(), "[FilterCircuit]name=Main Policy Chain for API Service '" + name + "'");
+
+	    // Finally we need to update the description of the Service to the PortableESPK of the template
+            c.setStringField("description", PortableESPK.toPortableKey(es, es.decodePK(t.getPK())).toString());
+            es.updateEntity(c);
+	}
+    }
+
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

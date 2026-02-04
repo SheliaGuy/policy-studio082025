@@ -1,0 +1,4 @@
+<panel columns="2" margin="0,0,0,7">
+    <TextAttribute field="name" label="APP_CONFIG_PROPERTY_NAME_COLUMN" required="true" environmentalize="false"/>
+    <TextAttribute field="value" label="APP_CONFIG_PROPERTY_VALUE_COLUMN" required="false"/>
+</panel>

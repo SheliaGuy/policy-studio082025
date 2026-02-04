@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="HTTPResponseStatusFilter" migrator="com.vordel.upgrade.es.EmptyFieldMigrator">
+          <property name="exactMatch" value="200"/>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.axway.logging.feature"
+      label="Axway Logging Feature"
+      version="3.13.0.1"
+      provider-name="Axway">
+
+   <requires>
+      <import plugin="org.eclipse.core.runtime"/>
+      <import plugin="org.eclipse.ui"/>
+      <import plugin="org.eclipse.ui.console"/>
+      <import plugin="org.eclipse.ui.views.log"/>
+      <import plugin="org.eclipse.osgi"/>
+      <import plugin="org.eclipse.osgi.services"/>
+      <import plugin="org.eclipse.equinox.ds"/>
+      <import plugin="org.eclipse.equinox.util"/>
+   </requires>
+
+   <plugin
+         id="com.axway.logging"
+         download-size="16"
+         install-size="26"
+         version="3.13.0.1"
+         unpack="false"/>
+
+   <plugin
+         id="com.axway.logging.equinox"
+         download-size="27"
+         install-size="30"
+         version="3.13.0.1"
+         fragment="true"/>
+
+   <plugin
+         id="org.eclipse.equinox.cm"
+         download-size="62"
+         install-size="120"
+         version="1.0.400.v20120522-1841"
+         unpack="false"/>
+
+   <plugin
+         id="org.ops4j.pax.logging.pax-logging-api"
+         download-size="83"
+         install-size="102"
+         version="3.6.0.5"/>
+
+   <plugin
+         id="org.ops4j.pax.logging.pax-logging-service"
+         download-size="485"
+         install-size="541"
+         version="3.6.0.5"/>
+
+</feature>

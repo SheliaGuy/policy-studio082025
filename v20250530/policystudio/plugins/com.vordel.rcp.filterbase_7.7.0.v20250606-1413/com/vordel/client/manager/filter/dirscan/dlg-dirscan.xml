@@ -1,0 +1,124 @@
+<ui>
+    <validator class="com.vordel.client.manager.filter.dirscan.DirectoryScannerDialogValidator" />
+    
+    <panel columns="2">
+        <NameAttribute />
+
+	    <panel span="2">
+	       <tabFolder>
+	            <tab label="SETTINGS_LABEL">
+                   <scrollpanel>
+		               <panel>
+				           <group columns="2" label="INPUT_SETTINGS_LABEL" fill="false" margin="0,0,0,7"> 
+				              <label label="INPUT_DIRECTORY_LABEL"/>                                
+				              <DirectoryChooser field="inDir" required="true" displayName="INPUT_DIRECTORY_DISP_NAME"/>
+		                      <label label="MATCH_FILE_LABEL" verticalAlignment="top"/>
+		
+	                         <panel columns="2" margin="-10,-10,-10,-10">
+					            <RadioGroupAttribute field="inMatchType" columns="2">
+					                <choice value="NAME" label="MATCH_TYPE_NAME_LABEL"/>
+					                <panel margin="0,0,0,7">
+					                    <TextAttribute field="inPatternName" displayName="MATCH_TYPE_NAME_LABEL"/>
+					                </panel>
+					                
+					                <choice value="EXTENSION" label="MATCH_TYPE_EXTESION_LABEL"/>
+					                <panel margin="0,0,0,7">
+					                    <TextAttribute field="inPatternExtension" displayName="MATCH_TYPE_EXTESION_LABEL"/>
+					                </panel>
+
+                                    <choice value="REGEX" label="MATCH_TYPE_REGEX_LABEL"/>
+                                    <panel margin="0,0,0,7">
+                                       <TextAttribute field="inPattern" displayName="MATCH_TYPE_REGEX_LABEL"/>
+                                    </panel>
+					            </RadioGroupAttribute>
+	                         </panel>
+	                         <NumberAttribute field="pollRateMs" label="POLL_RATE_LABEL" displayName="POLL_RATE_DISP_NAME" required="true"/>       
+				           </group>
+				           
+				           <group columns="2" label="PROCESSING_SETTINGS_LABEL" fill="false">
+		                        <label label="PROCESSING_DIRECTORY_LABEL" />
+		                        <DirectoryChooser field="workDir" displayName="PROCESSING_DIRECTORY_DISP_NAME" />               
+	                            <label label="RESPONSE_DIRECTORY_LABEL" />
+	                            <DirectoryChooser field="outDir" displayName="RESPONSE_DIRECTORY_DISP_NAME" />               
+	                            <ReferenceSelector field="filterCircuit" label="PROCESSING_POLICY_LABEL"
+	                                displayName="PROCESSING_POLICY_DISP_NAME" title="PROCESSING_POLICY_DIALOG_TITLE"
+	                                selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+	                                required="true"/>
+	                                
+	                             <label label="FILE_TYPE_LABEL" verticalAlignment="top"/>
+		    
+	                             <panel columns="2" margin="-10,-10,-10,-10">
+	                                <RadioGroupAttribute field="inFileType" columns="2">
+	                                    <choice value="RAWFILE" label="FILE_TYPE_RAW_LABEL" span="2"/>
+	                                    <choice value="HTTPMESSAGE" label="FILE_TYPE_HTTP_LABEL" span="2"/>
+	                                    <choice value="FROM_EXTENSION" label="FILE_TYPE_EXTENSION_LABEL" span="2"/>
+	                                    <choice value="CONTENT_TYPE" label="FILE_TYPE_CONTENT_TYPE_LABEL"/>
+	                                    <panel margin="0,0,0,7">
+	                                       <TextAttribute field="inFileContentType"/>
+	                                    </panel>
+	                                </RadioGroupAttribute>
+	                             </panel>
+	                             
+	                             <ButtonAttribute field="sortFiles" label="SORT_FILES_LABEL"/>
+	                             <panel columns="2" margin="0">
+	                                <panel label="SORT_TYPE_LABEL" margin="0,0,0,7">
+								        <ComboAttribute field="sortType" contentSource="com.vordel.client.manager.filter.dirscan.DirectoryScannerDialog.sortType"
+									        includeBlank="false" readOnly="true" required="true" stretch="true" />
+									</panel>
+	                                <panel label="SORT_DIRECTION_LABEL" margin="0,0,0,7">
+		                                <ComboAttribute field="sortDirection" contentSource="com.vordel.client.manager.filter.dirscan.DirectoryScannerDialog.sortDirection"
+		                                    includeBlank="false" readOnly="true" required="true" stretch="true" />
+		                            </panel>
+	                                <binding driver="SORT_FILES_LABEL" driven="SORT_TYPE_LABEL,SORT_DIRECTION_LABEL" class="com.vordel.client.ui.declarative.Enabler" />
+	                             </panel>
+	                             
+	                             <panel columns="2" margin="0,0,0,0" span="2">
+	                               <panel margin="-10,-5,-10,-10" columns="2" span="2">
+	                                 <label label="FILE_PROCESSING_LABEL" margin="0,0,0,0" />
+	                                 <RadioGroupAttribute columns="3" field="processFiles" margin="0,0,0,0">
+	                                   <choice value="SEQUENTIAL" label="PROCESS_FILE_SEQUENCE_LABEL" margin="0,0,0,0"/>
+	                                   <choice value="PARALLEL" label="PROCESS_FILE_PARALLEL_LABEL" margin="0,0,0,0"/>
+	                                   <panel margin="0,0,0,0">
+	                                     <NumberAttribute field="inMaxSimultaneousFileProcessings" min="1" max="100" margin="0,0,0,0"/>
+	                                   </panel>
+	                                 </RadioGroupAttribute>
+	                               </panel>
+	                             <panel margin="-10,-5,-10,0" columns="2" span="2">
+	                               <ButtonAttribute field="inRestrictMaxFilesToProcess" label="MAX_FILES_LABEL" margin="0,0,0,0"/>
+	                               <panel label="MAX_FILES_PANE" margin="0,0,0,0">
+	                                 <NumberAttribute field="inMaxFilesToProcess" min="1" margin="0,0,0,0"/>
+	                               </panel>
+	                               <binding driver="MAX_FILES_LABEL" driven="MAX_FILES_PANE" class="com.vordel.client.ui.declarative.Enabler" />
+	                             </panel>
+                               </panel>
+    		               </group>
+				           
+				           
+	                       <group columns="2" label="COMPLETION_LABEL" fill="false">
+		                       <RadioGroupAttribute field="completionType" columns="1">
+		                           <choice value="NOTHING" label="COMPLETION_TYPE_NOTHING_LABEL"/>
+	                               <choice value="DELETE" label="COMPLETION_TYPE_DELETE_LABEL"/>
+	                               <choice value="MOVE" label="COMPLETION_TYPE_MOVE_LABEL"/>
+	                               <panel columns="2" margin="-5,20,0,7">
+		                                <label label="OUTPUT_DIRECTORY_LABEL" />
+		                                <DirectoryChooser field="completeDir" displayName="COMPLETION_DIRECTORY_DISP_NAME" />               
+				                        <TextAttribute field="outPrefix" label="OUT_PREFIX_LABEL" displayName="OUT_PREFIX_DISP_NAME" />       
+				                        <TextAttribute field="outSuffix" label="OUT_SUFFIX_LABEL" displayName="OUT_SUFFIX_DISP_NAME" />       
+	                               </panel>
+		                       </RadioGroupAttribute>
+	                       </group>
+		               </panel>
+		           </scrollpanel>
+	            </tab>
+	
+	            <tab label="OPERATIONS_MONITORING_SETTINGS_LABEL">
+	                <panel margin="0">
+			            <include resource="AuditSettings-page.xml"
+			                     class="com.vordel.client.manager.AuditSettingsPage"/>                      
+	                </panel>
+	            </tab>
+	        </tabFolder>
+	    </panel>
+    </panel>
+</ui>
+ 

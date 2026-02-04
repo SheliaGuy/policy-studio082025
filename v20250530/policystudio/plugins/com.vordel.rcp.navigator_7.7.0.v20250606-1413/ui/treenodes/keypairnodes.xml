@@ -1,0 +1,19 @@
+<treeNodes>
+
+<treeNode>
+    <type name="KeyPairs"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+
+<seedNode>
+    <forEntity>
+        <key type="KeyPairs"><id field="name" value="Key Pairs"/></key>
+	</forEntity>
+	<type name="KeyPairs"/>
+</seedNode>
+
+</treeNodes>

@@ -1,0 +1,10 @@
+---
+type: BasicAuthGroup
+fields:
+  name: HTTP Basic
+children:
+- type: BasicProfile
+  fields:
+    httpAuthUser: apiadmin
+    httpAuthPass: Y2hhbmdlbWU=
+    name: API Manager

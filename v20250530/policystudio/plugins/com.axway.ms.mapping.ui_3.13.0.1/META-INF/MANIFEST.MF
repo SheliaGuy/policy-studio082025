@@ -1,0 +1,39 @@
+Manifest-Version: 1.0
+Export-Package: com.axway.ms.mapping.ui,com.axway.ms.mapping.ui.action
+ s,com.axway.ms.mapping.ui.actions.find,com.axway.ms.mapping.ui.dialog
+ s,com.axway.ms.mapping.ui.editors,com.axway.ms.mapping.ui.editors.com
+ mands,com.axway.ms.mapping.ui.editors.commands.item,com.axway.ms.mapp
+ ing.ui.editors.figures,com.axway.ms.mapping.ui.editors.outline.action
+ s,com.axway.ms.mapping.ui.editors.outline.helper,com.axway.ms.mapping
+ .ui.editors.outline.parts,com.axway.ms.mapping.ui.editors.palette,com
+ .axway.ms.mapping.ui.editors.parts,com.axway.ms.mapping.ui.editors.pa
+ rts.actions,com.axway.ms.mapping.ui.editors.parts.anchors,com.axway.m
+ s.mapping.ui.editors.parts.filters,com.axway.ms.mapping.ui.editors.pa
+ rts.helper,com.axway.ms.mapping.ui.editors.parts.tree,com.axway.ms.ma
+ pping.ui.editors.parts.xsd,com.axway.ms.mapping.ui.editors.policies,c
+ om.axway.ms.mapping.ui.listeners,com.axway.ms.mapping.ui.preferences,
+ com.axway.ms.mapping.ui.provider,com.axway.ms.mapping.ui.views.outlin
+ e,com.axway.ms.mapping.ui.views.properties,com.axway.ms.mapping.ui.wi
+ zards.items,com.axway.ms.mapping.ui.wizards.variable
+Bundle-ActivationPolicy: lazy
+Bundle-ClassPath: com.axway.ms.mapping.ui.jar
+Built-By: root
+Eclipse-BundleShape: dir
+Bundle-Name: %Bundle-Name
+Bundle-Localization: plugin
+Created-By: Apache Maven 3.2.3
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Require-Bundle: org.eclipse.gef,org.eclipse.jface.text,org.eclipse.cor
+ e.resources,org.eclipse.ui.ide,org.eclipse.ui.views.properties.tabbed
+ ,org.eclipse.core.runtime,com.axway.logging;bundle-version="3.1.2",co
+ m.axway.ms.core;bundle-version="3.1.2",com.axway.commons.ui;bundle-ve
+ rsion="3.1.2",nu.xom;bundle-version="1.2.5"
+Bundle-Vendor: %Bundle-Vendor
+Bundle-Version: 3.13.0.1
+Build-Jdk: 1.7.0_85
+Bundle-ManifestVersion: 2
+Bundle-Activator: com.axway.ms.mapping.ui.MappingUiPlugin
+Import-Package: com.axway.commons.core.messages
+Bundle-SymbolicName: com.axway.ms.mapping.ui;singleton:=true
+Archiver-Version: Plexus Archiver
+

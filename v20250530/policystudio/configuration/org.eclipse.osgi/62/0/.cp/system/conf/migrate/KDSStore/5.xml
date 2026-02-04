@@ -1,0 +1,91 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="KDSStore">
+          <script>
+            <![CDATA[
+
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.common.crypto);
+importPackage(Packages.com.vordel.common.base64);
+
+function migrate(es, passphrase, e) {
+    
+    // Allows stores to have separate passphrases to the entity store passphrase
+    // for encrypting/decrypting content. Previously data is secured with the entity
+    // store passphrase. KPS Stores have a different lifecycle to the
+    // entity store and may be unavailable/offline when data 
+    // re-encryption is required.
+
+    // null and "" are treated the same by PasswordCipher. So
+    // use "" so that code does not have to check for both states.
+
+    var pp = passphrase;
+    if (pp == null) {
+        pp = "";
+    }
+
+    var cipher = new PasswordCipher(pp);
+    var id = e.getStringValue("identity");
+
+    Trace.info("Migrate " + id + ", pkey " + e.getPK());
+    try {
+        // (a) Save the store passphrase, encrypted with the entity store
+        // passphrase. Initailly this is the same as the entity store
+        // passphrase. The user may change this via KPS Admin.
+
+        var value = new java.lang.String(pp);
+        var encrypted = cipher.encrypt(value.getBytes());
+        var encoded = "\"" + Encoder.encode(encrypted) + "\"";
+
+        var ppe = EntityStoreDelegate.createDefaultedEntity(es, "KDSProperty");
+        ppe.setStringField("name", "passphrase");
+        ppe.setStringField("value", encoded);
+        es.addEntity(e.getPK(), ppe);
+        es.updateEntity(e);
+        Trace.info("Added encrypted passphrase to store: " + id);
+    } catch (ex) {
+        if (ex instanceof JavaException && ex.javaException instanceof com.vordel.es.DuplicateKeysException) {
+            Trace.info("Encrypted KDSProperty 'passphrase' exists in " + id);
+        } else {
+            throw ex;
+        }
+    }
+    try {
+        // (b) Save an encrypted sentinel value in the Store config. It is
+        // encrypted with the store passphrase. This is used to ensure that
+        // the user knows the old passphrase when changing the store passphrase.
+        // note: data must be decrypted with the old passphrase and
+        // encrypted with the new passphrase when this changes.
+
+        var value = new java.lang.String("http;//www.vordel.com");
+        var encrypted = cipher.encrypt(value.getBytes());
+        var encoded = "\"" + Encoder.encode(encrypted) + "\"";
+
+        var ppt = EntityStoreDelegate.createDefaultedEntity(es, "KDSProperty");
+        ppt.setStringField("name", "passphraseTest");
+        ppt.setStringField("value", encoded);
+        es.addEntity(e.getPK(), ppt);
+        es.updateEntity(e);
+        Trace.info("Added encrypted passphraseTest to store: " + id);
+    } catch (ex) {
+        if (ex instanceof JavaException && ex.javaException instanceof com.vordel.es.DuplicateKeysException) {
+            Trace.info("Encrypted KDSProperty 'passphraseTest' exists in " + id);
+        } else {
+            throw ex;
+        }
+    }
+    Trace.info("Done.");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

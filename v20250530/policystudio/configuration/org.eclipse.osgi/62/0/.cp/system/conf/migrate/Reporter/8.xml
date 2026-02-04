@@ -1,0 +1,84 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+        <entityStoreData>
+          <entityType name="Reporter" extends="NamedLoadableModule">
+            <constant name="_version" type="integer" value="8"/>
+            <constant name="class" type="string" value="com.vordel.reporting.reporter.Reporter"/>
+            <constant name="loadorder" type="integer" value="158"/>
+            <field name="dbConn" type="^DbConnection" cardinality="1" default="-1"/>
+            <field name="runScheduledReport" type="boolean" cardinality="1" default="0"/>
+            <field name="reportScheduledTime" type="string" cardinality="?"/>
+            <field name="reportScheduledTimeRef" type="@CronExpression" cardinality="1"/>
+            <field name="reportEndWeekOffset" type="integer" cardinality="1" default="1"/>
+            <field name="metricsTimeWindowType" type="integer" cardinality="1" default="0"/>
+            <field name="dontDeleteIntermediaryFiles" type="boolean" cardinality="1" default="0"/>
+            <field name="emailTo" type="string" cardinality="1"/>
+            <field name="emailFrom" type="string" cardinality="1"/>
+            <field name="smtpHost" type="string" cardinality="1"/>
+            <field name="smtpPort" type="string" cardinality="1" default="25"/>
+            <field name="smtpConnectionType" type="string" cardinality="1" default="NONE"/>
+            <field name="smtpUsername" type="string" cardinality="?"/>
+            <field name="smtpPassword" type="encrypted" cardinality="?"/>
+            <field name="mailDebugOn" type="boolean" cardinality="1" default="0"/>
+          </entityType>
+
+          <entityType extends="Entity" name="CronExpression">
+            <constant name="_version" type="integer" value="0"/>
+            <field isKey="true" name="name" type="string"/>
+            <field cardinality="1" name="expression" type="string"/>
+          </entityType>
+          <entityType extends="NamedTopLevelGroup" name="CronExpressionGroup">
+            <constant name="_version" type="integer" value="0"/>
+            <componentType cardinality="*" name="CronExpression"/>
+          </entityType>
+
+          <entity type="CronExpressionGroup">
+           <fval name="name">
+           <value>Cron Expression Library</value>
+           </fval>
+          </entity>
+
+        </entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="Reporter">
+          <script>
+            <![CDATA[
+              importPackage(Packages.com.vordel.es);
+              importPackage(Packages.com.vordel.es.util);
+              importPackage(Packages.com.vordel.trace);
+              function migrate(es, passphrase, e) {
+
+                 //Get the value of the cronExpression field from the to be updated entity
+                 expression  = e.getStringValue("reportScheduledTime");
+                 Trace.info("expression is:" + expression);
+                 //An auto generated name for this new upgraded entity
+                 name = "Cron expression from filter: " + e.getStringValue("name") + ", upgraded " + new Date();
+                 Trace.info("name is:" + name);
+
+                 //Create a new Entity and set the field values name and expression to the old entity values
+                 refcron = EntityStoreDelegate.createDefaultedEntity(es, "CronExpression");
+                 refcron.setStringField("name", name);
+                 refcron.setStringField("expression", expression);
+                 shkf = new ShorthandKeyFinder(es);
+                 grp = shkf.getEntity("/[CronExpressionGroup]");
+                 espk = es.addEntity(grp.getPK(), refcron);
+                 e.setReferenceField("reportScheduledTimeRef", espk);
+                 e.removeField("reportScheduledTime");
+                 es.updateEntity(e);
+                 TraceEntity.trace(e, Trace.TRACE_DEBUG);
+              }
+               ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+
+    </upgradeEntityStore>
+  </target>
+</project>

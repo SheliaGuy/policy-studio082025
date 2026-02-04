@@ -1,0 +1,47 @@
+<entityStoreData> 
+	<entityType name="SamlInsertFilter" extends="Filter" abstract="true">
+        <constant name="_version" type="integer" value="5"/>
+	    <componentType name="KeyInfoFormat" cardinality="1"/>
+        <field name="wsVersion" type="string" cardinality="1" default="1.1"/>       
+		<field name="actor" type="string" cardinality="?" default="##current##"/> 
+		<field name="lifeTime" type="long" cardinality="1"/>
+		<field name="driftTime" type="long" cardinality="1" default="0"/>
+		<field name="samlVersion" type="integer" cardinality="1" default="11"/>
+		<field name="issuerName" type="string" cardinality="?"/>
+		<field name="securityTokenType" type="integer" cardinality="1" default="0"/>
+		<field name="subjectConfirmationMethod" type="string" cardinality="1" default="Sender Vouches"/>
+ 		<field name="subjectConfirmationKeyType" type="string" cardinality="1" default="certificateInStore" />	
+        <field name="subjectConfirmationCert" type="@Certificate" cardinality="?"/>	
+        <field name="subjectConfirmationCertAttribute" type="string" cardinality="?"/>
+		<field name="readableFormat" type="boolean" cardinality="1" default="0"/> 		
+		<field name="addAttributeStatement" type="boolean" cardinality="1" default="0"/>
+		
+        <!-- holder-of-key Subject Confirmation key type -->	
+        <field name="keyType" type="string" cardinality="1" default="none"/> 		
+        
+        <!-- Asymmetric holder-of-key Subject Confirmation -->	
+		<field name="subjectConfirmationKeyType" type="string" cardinality="1" default="certificateInStore" />	
+        <field name="subjectConfirmationCert" type="@Certificate" cardinality="?"/>	
+        <field name="subjectConfirmationCertAttribute" type="string" cardinality="?" default="certificate" />	
+
+        <!-- Symmetric holder-of-key Subject Confirmation -->	
+		<field name="symmetricSigningKeyType" type="string" cardinality="1" default="generated" />	
+        <field name="symmetricKeyAttribute" type="string" cardinality="?" default="symmetric.key" />	
+		<field name="symmetricKeyEncryptionKeyType" type="string" cardinality="1" default="certificateInStore" />		
+        <field name="symmetricKeyEncryptionCert" type="@Certificate" cardinality="?"/>	
+        <field name="symmetricKeyEncryptionCertAttribute" type="string" cardinality="?" default="certificate" />												
+        <field name="hmacSymmetricKeyLen" type="integer" cardinality="1" default="256"/>
+        <field name="keyWrapAlgorithm" type="string" cardinality="1" default="http://www.w3.org/2001/04/xmlenc#rsa-1_5"/>
+        
+		<!-- Start deprecated -->
+		<field name="itemsToSign" type="integer" cardinality="*" default="0"/> 		
+		<field name="sigLocation" type="integer" cardinality="*" default="0"/> 		 	
+        <field name="signingCert" type="@Certificate" cardinality="?"/>		
+		<field name="subjectConfirmationXPath" type="@XPath" cardinality="?"/>
+        <field name="subjectConfirmationAdditionalItemsToSign" type="integer" cardinality="*" default="0"/>		
+		<field name="subjectConfirmationEnvSig" type="boolean" cardinality="*" default="0"/>
+		<field name="specifyInclusiveNamespaces" type="boolean" cardinality="*" default="0"/> 
+		<field name="subjectConfirmationKeyInfo" type="integer" cardinality="?" default="1"/>		
+        <!-- End deprecated -->				
+	</entityType>
+</entityStoreData>

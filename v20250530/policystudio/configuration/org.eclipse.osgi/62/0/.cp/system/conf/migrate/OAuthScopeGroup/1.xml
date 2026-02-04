@@ -1,0 +1,75 @@
+<project default="default">
+  <target name="default">
+  <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="OAuthScopeGroup">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+
+
+function preEntityMigration(es, type) {
+    Trace.info("Removing OAuthScopeGroup entity and all its Scope Components");
+}
+
+function migrate(es, passphrase, e, destStore) {         
+    Trace.info("entity migrate started - pruning the entire OAuthScopeGroup"); 
+    new BranchPruner(es).prune(e.getPK());
+    Trace.info("entity migrate complete"); 
+    //Now pruning KPS 
+    pruneKPS(es);
+} 
+
+function pruneKPS(es) {
+    //Clean up an existing scope kps store
+    Trace.always("pruning kps");
+    var shk = new ShorthandKeyFinder(es);
+    var ROOT = "/[KDSRoot]identity=kdsRoot";
+    var SCOPES= ROOT + "/[KDSAlias]alias=applicationscopes";
+    var ALIAS= ROOT + "/[KDSStore]identity=OauthScope";
+    var TYPE= ROOT + "/[KDSType]identity=ScopeInfo";
+
+    var scopesArr = shk.getEntities(SCOPES);
+    Trace.always("scopes are:" + scopesArr);
+    var aliasesArr = shk.getEntities(ALIAS);
+    Trace.always("aliases are:" + aliasesArr);
+    var typesArr = shk.getEntities(TYPE);
+    Trace.always("types are:" + typesArr);
+
+    for (var i =0; i < scopesArr.size(); i++) {
+        var res = scopesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    }
+    for (var i =0; i < aliasesArr.size(); i++) {
+        var res = aliasesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    }
+    for (var i =0; i < typesArr.size(); i++) {
+        var res = typesArr.get(i);
+        var pk = res.getPK();
+        new BranchPruner(es).prune(pk);
+    } 
+    Trace.always("pruning of kps complete");
+}
+
+
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+      
+      <cut shk="/[OAuthScopeGroup]**"/>
+      <removeEntityType entitytypes="OAuthScopeGroup"/>
+
+    </upgradeEntityStore>
+  </target>
+</project>
+

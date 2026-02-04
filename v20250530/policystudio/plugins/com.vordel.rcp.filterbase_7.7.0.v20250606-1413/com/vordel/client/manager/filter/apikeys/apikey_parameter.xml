@@ -1,0 +1,6 @@
+<panel>
+  <group label="CREATE_APIKEY_PARAM_DLG_TITLE" columns="2" margin="0,0,0,7">
+    <TextAttribute field="name" label="CREATE_APIKEY_PARAM_DLG_NAME_LABEL" required="true" environmentalize="false"/>
+    <TextAttribute field="value" label="CREATE_APIKEY_PARAM_DLG_VALUE_LABEL" required="false"  />
+  </group>
+</panel>

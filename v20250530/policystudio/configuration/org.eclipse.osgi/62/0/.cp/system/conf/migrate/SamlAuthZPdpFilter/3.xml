@@ -1,0 +1,74 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+	<entityType name="SamlAuthZPdpFilter" extends="SamlPdpFilter">
+        <constant name="_version" type="integer" value="3"/>
+		<constant name="class" type="string" value="com.vordel.circuit.saml.SamlAuthZPdpFilter"/>
+		<field name="evidenceType" type="integer" cardinality="1" default="1"/>
+		<field name="evidenceActor" type="string" cardinality="?"/>   
+		<field name="evidenceDriftTime" type="long" cardinality="?"/>      
+
+        <!-- interim type with all fields -->
+        <field name="signEvidenceKeyType" type="string" cardinality="1" default="certificateInStore" />          
+		<field name="signEvidenceCert" type="^Certificate" cardinality="?"/> 
+		<field name="signEvidenceCertAttribute" type="string" cardinality="?" default="${certificate}"/>   
+		<field name="signEvidenceUser" type="^User" cardinality="?"/>   
+
+		<field name="subjectMatchType" type="integer" cardinality="1" default="0"/>   
+		<field name="subjectMatch" type="string" cardinality="?"/>   
+		<field name="resource" type="string" cardinality="?"/>
+        <field name="category" type="@Category" cardinality="1">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="authorization"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+	</entityType>
+</entityStoreData>
+
+         ]]>
+      </esImport>        
+      <migrateEntities>
+        <!-- Field "signEvidenceUser" of type User has been removed.
+             Field "signEvidenceCert" of type Certificate has been added.
+             Field "signEvidenceCertAttribute" of type string has been added.
+             An interim type has been loaded which has both "signEvidenceUser" and
+             "signEvidenceCert" and "signEvidenceCertAttribute" fields.
+             The "signEvidenceUser" is not required, so will be deleted when typedocs reloaded as 
+             removed here.
+             Get the User entity relating to "signEvidenceUser", get its "certificate" value and copy it to the
+             "signEvidenceCert" field. -->
+        <targetEntity type="SamlAuthZPdpFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes)
+   
+function migrate(es, passphrase, e, destStore) {
+	var userPk = e.getReferenceValue("signEvidenceUser");
+    if (!userPk.equals(EntityStore.ES_NULL_PK)) {
+       shk = PortableESPK.toPortableKey(es, userPk).toShorthandString();
+       shkf = new ShorthandKeyFinder(es);
+       userEntity = shkf.getEntity(shk);
+       var certPk = userEntity.getReferenceValue("certificate");
+       e.setReferenceField("signEvidenceCert", certPk);  
+    }         
+    e.removeField("signEvidenceUser");
+    es.updateEntity(e);          	
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

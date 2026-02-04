@@ -1,0 +1,145 @@
+---
+type: FilterCircuit
+fields:
+  start: ./SetAttribute - org.vhost
+  name: ValidateVirtualHost
+  description: ""
+children:
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: org.vhost
+    attributeValue: ${org.vhostPrefix}.trial.axwaycloud.net
+    name: SetAttribute - org.vhost
+  routing:
+    success: ../ScriptingLanguage.1 - validate hostname
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: JavaScriptFilter
+  fields:
+    engineName: jython
+    requiredProperties: []
+    generatedProperties: []
+    consumedProperties: []
+    name: ScriptingLanguage.1 - validate hostname
+    script: '{{file "ValidateVirtualHost-Files/ScriptingLanguage.1 - validate hostname.py"}}'
+  routing:
+    success: ../Connect to URL
+    failure: ../SetAttribute.3 - stage.error
+  logging:
+    fatal: 'Error while attempt to run script filter. Error: ${circuit.exception}'
+    failure: Failed script filter
+    success: Passed script filter
+- type: ConnectToURLFilter
+  fields:
+    url: https://apimanager:8075/api/portal/v1.2/organizations
+    method: GET
+    profileInUse: true
+    profile: /External Connections/Auth Profiles/HTTP Basic/API Manager
+    caCerts: []
+    ssloptions:
+    - nosslv2
+    - nosslv3
+    - notlsv1
+    - notlsv1_1
+    name: Connect to URL
+  routing:
+    success: ../Check Response Code
+  logging:
+    fatal: 'Error occurred while routing request to endpoint. Error: ${circuit.exception}'
+    failure: Failed to route request to endpoint.
+    success: Successfully routed request to endpoint
+  children:
+  - type: SaveToFileFilter
+    fields:
+      name: Persistence Details
+- type: CompareAttributeFilter
+  fields:
+    matchingRule: MATCH_ONE
+    name: Check Response Code
+  routing:
+    success: ../JSON Path
+    failure: ../SetAttribute.2 - stage.error
+  children:
+  - type: AttributeCompare
+    fields:
+      attrName: ${http.response.status}
+      matchType: IS
+      expression: 200
+- type: JSONPathFilter
+  fields:
+    name: JSON Path
+  routing:
+    success: ../ScriptingLanguage.2 - Check vhost matches
+  children:
+  - type: JSONPath
+    fields:
+      attributeName: org.vhost.matches
+      expression: $[?(@.virtualHost == '${org.vhost}')]
+      failOnError: true
+- type: JavaScriptFilter
+  fields:
+    engineName: jython
+    requiredProperties: []
+    generatedProperties: []
+    consumedProperties: []
+    name: ScriptingLanguage.2 - Check vhost matches
+    script: '{{file "ValidateVirtualHost-Files/ScriptingLanguage.2 - Check vhost matches.py"}}'
+  routing:
+    failure: ../SetAttribute.1 - stage.error
+  logging:
+    fatal: 'Error while attempt to run script filter. Error: ${circuit.exception}'
+    failure: Failed script filter
+    success: Passed script filter
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Virtual host is not unique
+    name: SetAttribute.1 - stage.error
+  routing:
+    success: ../FalseFilter.1
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.1
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: ${response.params.body.errors[0].message}
+    name: SetAttribute.2 - stage.error
+  routing:
+    success: ../FalseFilter.2
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.2
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create virtual host. Invalid prefix.
+    name: SetAttribute.3 - stage.error
+  routing:
+    success: ../FalseFilter.3
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.3
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""

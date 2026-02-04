@@ -1,0 +1,47 @@
+<!--
+    filter circuit for portal-registered apis
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="PortalConfiguration">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.seventhree);
+importPackage(Packages.com.vordel.es.util);
+
+function preEntityMigration(es, type) {
+	Trace.always("Adding field 'filterCircuit' to type " + type.getName());
+	var newType = UpgradeUtils.addFieldType(es, type, "filterCircuit", "^FilterCircuit", "1", null);
+}
+
+function migrate(es, passphrase, e) {
+	var cfgUpdate = new PortalConfigurationUpdate(es);
+	cfgUpdate.createDefaultPortalApiPolicy();
+
+    var shkf = new ShorthandKeyFinder(es);
+    var filterCircuit = shkf.getEntity(PortalConfigurationUpdate.DEFAULT_PORTAL_API);
+    if (filterCircuit != null) {
+		var filterCircuitPk = PortableESPK.toPortableKey(es, filterCircuit.getPK());
+		Trace.always("Setting field 'filterCircuit' to " + filterCircuitPk.toString());
+		e.setReferenceField("filterCircuit", filterCircuitPk);
+		es.updateEntity(e);
+		
+		//handle metaRefs
+		new MetaRefs(es).add(filterCircuit);
+    } else {
+		Trace.always("Field 'filterCircuit' not set");
+	}
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

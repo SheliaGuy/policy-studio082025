@@ -1,0 +1,8 @@
+<panel columns="2">
+    <group label="MATCH_OP_LABEL" span="2" columns="2" fill="false">
+      <TextAttribute field="operationNamespace" label="OP_NAMESPACE_LABEL" readOnly="true"/>
+      <TextAttribute field="operationName" label="OP_NAME_LABEL" readOnly="true"/>
+    </group>
+    <TextAttribute field="soapAction" label="SOAP_ACTION_LABEL"/>
+    <ReferenceSelector field="circuitPK" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" label="CIRCUIT_REF" title="CHOOSE_CIRCUIT"/>
+</panel>

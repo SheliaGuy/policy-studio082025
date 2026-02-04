@@ -1,0 +1,84 @@
+<ui>
+	<panel columns="2">
+
+		<NameAttribute />
+
+		<tabFolder span="2">
+
+			<tab label="SETTINGS_TAB">
+			<panel>
+				<panel columns="2" fill="false">
+					<ReferenceSelector field="sentinelClient"
+						selectableTypes="SentinelServer" label="CHOOSE_SENTINEL_SERVER_LABEL"
+						title="CHOOSE_SENTINEL_SERVER_DIALOG_TITLE" searches="SentinelServerGroup"
+						displayName="CHOOSE_SENTINEL_SERVER_LABEL"
+						required="true"/>
+				</panel>
+				<group label="CHOOSE_SENTINEL_TRACKED_OBJECT_LABEL" fill="false">
+					<RadioGroupAttribute field="whereToGetTrackedObject">
+						<choice value="Configuration"
+							label="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL" />
+						<panel indent="30" columns="2">
+							<ReferenceSelector field="trackedObject"
+								selectableTypes="TrackedObject" title="CHOOSE_SENTINEL_TRACKED_OBJECT_DIALOG_TITLE"
+								searches="TrackedObjects" referenceFormat="${name} ${version}" 
+								displayName="CHOOSE_SENTINEL_TRACKED_OBJECT_USE_THE_FOLLOWING_LABEL"
+								required="true" />
+						</panel>
+						<choice value="Message"
+							label="CHOOSE_SENTINEL_TRACKED_OBJECT_OR_USE_THE_FOLLOWING_LABEL" />
+						<panel indent="30" columns="2">
+							<TextAttribute field="trackedObjectNameInMessage"
+								required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_NAME_LABEL" />
+							<TextAttribute field="trackedObjectIdentityInMessage"
+								required="true" label="CHOOSE_SENTINEL_TRACKED_OBJECT_VERSION_LABEL" />
+						</panel>
+					</RadioGroupAttribute>
+				</group>
+				<group label="SEND_THE_FOLLOWING_IN_THE_EVENT" columns="2">
+					<ButtonAttribute field="includeCycleID"
+						label="SEND_CYCLE_ID_IN_EVENT_NAMED_LABEL" />
+					<TextAttribute field="includeCycleIDValue" />
+					<ButtonAttribute field="includePolicyName"
+						label="SEND_POLICY_NAME_IN_EVENT_NAMED_LABEL" />
+					<TextAttribute field="attributeNameForPolicy" />
+					<ButtonAttribute field="includeFilterName"
+						label="SEND_FILTER_NAME_IN_EVENT_NAMED_LABEL" />
+					<TextAttribute field="attributeNameForFilter" />
+					<TablePage type="EventProperty"
+						dialogClass="com.vordel.client.manager.filter.axway.sentinel.SentinelEventDialog"
+						columnProperties="name,value" sortColumns="name,value"
+						columnResources="COLUMN_SENTINEL_EVENT_NAME,COLUMN_SENTINEL_EVENT_VALUE"
+						columnWidths="200,200" deleteText="DELETE_SENTINEL_EVENT_CONFIRMATION"
+						dialog.setFlavor="sentinel_event_dialog.xml" span="2" showColumns="true" />
+					<ButtonAttribute field="sendAsUpdate"
+						label="SENTINEL_EVENT_SEND_AS_UPDATE_LABEL" />
+				</group>
+				</panel>
+			</tab>
+
+			<tab label="TRACKING_TAB">
+			     <panel>
+					<group label="INCLUDE_HTTP_HEADERS" columns="2">
+	
+						<ButtonAttribute field="includeCycleIDHeader"
+							label="INCLUDE_CYCLE_ID_HEADER" />
+						<TextAttribute field="includeCycleIDHeaderName" />
+	
+						<ButtonAttribute field="includeTrackedObjectName"
+							label="INCLUDE_TRACKED_OBJECT_NAME_IN_HEADER" />
+						<TextAttribute field="includeTrackedObjectNameHeaderName" />
+	
+						<ButtonAttribute field="includeTrackedObjectIdentity"
+							label="INCLUDE_TRACKED_OBJECT_VERSION_IN_HEADER" />
+						<TextAttribute field="includeTrackedObjectIdentityHeaderName" />
+	
+					</group>
+			     </panel>
+			</tab>
+
+
+		</tabFolder>
+
+	</panel>
+</ui>

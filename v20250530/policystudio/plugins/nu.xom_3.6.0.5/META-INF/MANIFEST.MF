@@ -1,0 +1,41 @@
+Manifest-Version: 1.0
+Export-Package: nu.xom, nu.xom.canonical, nu.xom.converters, nu.xom.xi
+ nclude, nu.xom.xslt
+Implementation-Title: XOM
+Implementation-Version: 1.2.5
+Bundle-ClassPath: com.springsource.nu.xom.jar
+Built-By: elharo
+Specification-Vendor: Elliotte Rusty Harold
+Eclipse-BundleShape: dir
+Bundle-Name: XOM
+Created-By: 1.6.0_17-b04-248-10M3025 (Apple Inc.)
+Bundle-RequiredExecutionEnvironment: J2SE-1.2
+Bundle-Vendor: xom.nu
+Ant-Version: Apache Ant 1.8.0
+Implementation-Vendor: Elliotte Rusty Harold
+Build-Jdk: 1.7.0_75
+Bundle-Version: 3.6.0.5
+Bundle-ManifestVersion: 2
+Specification-Title: XOM
+Import-Package: javax.xml.transform.sax,javax.xml.transform,org.w3c.do
+ m,org.xml.sax,org.xml.sax.helpers,org.xml.sax.ext,org.apache.xerces.p
+ arsers;resolution:=optional;version="2.8.0",org.apache.xerces.impl;re
+ solution:=optional;version="2.8.0",org.apache.xerces.jaxp;resolution:
+ =optional;version="2.9.0",junit.framework;resolution:=optional;versio
+ n="3.8.1"
+Bundle-SymbolicName: nu.xom
+Specification-Version: 1.2.5
+Main-Class: nu.xom.Info
+Archiver-Version: Plexus Archiver
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/nu.xom/pom
+ .properties
+SHA-256-Digest: 8tRkQNt5C/I8VpgK/RQAGC9SJBKKlbiRWmDNbwevNZI=
+
+Name: META-INF/maven/com.axway.mappingservices.externaljars/nu.xom/pom
+ .xml
+SHA-256-Digest: JuouQg0IKx2vg8C+PhsJ7LIYtC+dAkLJz98rDpT8KxE=
+
+Name: com.springsource.nu.xom.jar
+SHA-256-Digest: sf6U4OYOnDidNZ3H71gaDt7vvy/LC1Pm1ELdsOd2PeQ=
+

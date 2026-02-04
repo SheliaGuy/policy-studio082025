@@ -1,0 +1,33 @@
+<entityStoreData>
+  <entityType name="WsUsernameInsertFilter" extends="Filter">
+    <constant name="_version" type="integer" value="4"/>      
+    <constant name="class" type="string" value="com.vordel.circuit.token.WsUsernameInsertFilter"/>
+    <field name="actor" type="string" cardinality="1"/>
+    <field name="username" type="string" cardinality="1" default="${authentication.subject.id}"/>
+    <field name="password" type="encrypted" cardinality="1"/>
+    <field name="wildcardPassword" type="string" cardinality="1" default="${authentication.subject.password}"/>
+    <field name="readableFormat" type="boolean" cardinality="1" default="0"/>     
+    <field name="insertPassword" type="boolean" cardinality="1" default="0"/>     
+    <field name="passwordType" type="integer" cardinality="1" default="2"/>     
+        
+        
+    <!-- start deprecated -->
+    <field name="wsVersion" type="string" cardinality="*" default="1.1"/>    
+	<field name="specifyInclusiveNamespaces" type="boolean" cardinality="*" default="0"/>      
+    <field name="itemsToSign" type="integer" cardinality="*" default="0"/> 		
+    <field name="signingCert" type="@Certificate" cardinality="?"/>
+    <!-- end deprecated -->  
+               
+    <field name="category" type="@Category" cardinality="1">
+      <defaultRef>
+        <key type="CategoryGroup">
+          <id field="name" value="Filter Categories"/>
+          <key type="Category">
+            <id field="name" value="authentication"/>
+          </key>
+        </key>
+      </defaultRef>
+    </field>  
+    </entityType>
+
+</entityStoreData>

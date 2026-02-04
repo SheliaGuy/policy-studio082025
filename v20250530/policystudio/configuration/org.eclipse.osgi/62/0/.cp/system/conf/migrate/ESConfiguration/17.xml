@@ -1,0 +1,52 @@
+<project default="default">
+    <typedef resource="net/sf/antcontrib/antlib.xml"/>
+    <target name="default">
+        <if>
+        <or>
+        <equals arg1="${vordel.destStore.productKey}" arg2="VordelNodeManager" />
+        <equals arg1="${vordel.destStore.productKey}" arg2="OracleNodeManager" />
+        </or>
+        <then>
+            <upgradeEntityStore>
+                <migrateEntities>
+                    <targetEntity type="HTTP">
+                        <script>
+                        <![CDATA[
+                        importPackage(Packages.com.vordel.es.util);
+                        importPackage(Packages.com.vordel.trace);
+                        importPackage(Packages.com.vordel.es.xes);
+
+                        function preEntityMigration(es, type) {
+                        }
+
+                        function migrate(es, passphrase, e) {
+                        }
+
+                        function postEntityMigration(es, type) {
+                            // Include AMA Jersey Endpoint
+                            var shk = new ShorthandKeyFinder(es);
+                            var entity = shk.getEntity("/[NetService]name=Service/[HTTP]name=Management Services/[XMLFirewall]uriprefix=\\/,httpMethod=*/[ServletApplication]uriprefix=\\/,httpMethod=*/[Servlet]uri=api");
+                            var properties = es.listChildren(entity.getPK(), es.getTypeForName("Property"));
+                            var iterator = properties.iterator();
+                            while(iterator.hasNext()) {
+                                var property = es.getEntity(iterator.next());
+                                var name = property.getStringValue("name");
+                                if (name.equals("com.sun.jersey.config.property.packages")) {
+                                    var value = property.getStringValue("value");
+                                    value = value + ";com.vordel.ama.rest";
+                                    property.setStringField("value", value);
+                                    es.updateEntity(property);
+                                    break
+                                }
+                            }
+                        }
+                        ]]>
+                        </script>
+                    </targetEntity>
+                </migrateEntities>
+            </upgradeEntityStore>
+        </then>
+        </if>
+    </target>
+</project>
+

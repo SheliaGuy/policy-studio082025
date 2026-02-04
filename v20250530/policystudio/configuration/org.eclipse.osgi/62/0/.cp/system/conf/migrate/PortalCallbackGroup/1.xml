@@ -1,0 +1,54 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[PortalCallbackGroup]name=Portal Alerts">
+                <script>
+                <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.up);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.util);
+importPackage(Packages.java.io);
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating PortalCallbackGroup[" + e.getStringValue("name") + "]");
+
+    var shkf = new ShorthandKeyFinder(es);
+
+    // check to see if API Manager is installed
+    if (null == shkf.getEntity("/[PortalConfiguration]")) {
+        Trace.always("API Manager not installed. Terminating migration step.");
+        return;
+    }
+
+    // check to see if the root policy container for application credential alerts exists
+    if (null != shkf.getEntity("/[CircuitContainer]name=Sample Policies/[CircuitContainer]name=API Management Alerts/[CircuitContainer]name=Application Credentials")) {
+        return;
+    }
+
+    var migrateDir = ImportUpgrader.getVDistMigrateDir();
+    if (migrateDir != null) {
+        var filename = migrateDir.getPath() + "/PortalCallbackGroup/resources/1.xml";
+        try {
+            Trace.info("Importing file " + filename);
+            inStream = new FileInputStream(filename);
+            es.importData(inStream);        
+        } catch(err) {
+            Trace.error("Failed to import file " + filename);
+            Trace.error("Exception : " + err);
+        }
+    }
+}
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

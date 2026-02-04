@@ -1,0 +1,483 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="78">
+	<exportRoots>
+		<key type='ClientRegistrySettings'>
+			<id field='name' value='Client Registry Settings'/>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="AttributeAuthnFilter" version="2"/>
+		<type name="Category" version="4"/>
+		<type name="CategoryGroup" version="0"/>
+		<type name="CircuitContainer" version="1"/>
+		<type name="ClientRegistrySettings" version="1"/>
+		<type name="Cookie" version="2"/>
+		<type name="Entity" version="0"/>
+		<type name="Filter" version="5"/>
+		<type name="FilterCircuit" version="4"/>
+		<type name="LoadableModule" version="2"/>
+		<type name="LookupAttribute" version="0"/>
+		<type name="NamedLoadableModule" version="0"/>
+		<type name="NamedTopLevelGroup" version="0"/>
+		<type name="PolicyCategory" version="1"/>
+		<type name="PolicyCategoryGroup" version="1"/>
+		<type name="RootChild" version="0"/>
+		<type name="SetAttributeFilter" version="0"/>
+		<type name="VordelAttributeExtractFilter" version="5"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Category">
+        <constant name="_version" type="integer" value="4"/>
+        <field isKey="true" name="name" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Category" name="PolicyCategory">
+        <constant name="_version" type="integer" value="1"/>
+        <!-- If "hide" is true, the GWT app will not show policies in this category
+             by default. Config switch may be set to show them. -->
+        <field default="0" name="hide" type="boolean"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="LookupAttribute">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field cardinality="1" default="" isKey="true" name="namespace" type="string"/>		
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Cookie">
+        <constant name="_version" type="integer" value="2"/>
+          <field cardinality="1" default="Set-Cookie" name="headerType" type="string"/>
+          <field cardinality="1" default="" isKey="true" name="cookieName" type="string"/>
+          <field cardinality="1" default="" name="cookieValue" type="string"/>
+          <field cardinality="1" default="" name="cookieDomain" type="string"/>
+          <field cardinality="1" default="" name="cookiePath" type="string"/>
+          <field cardinality="1" default="" name="cookieMaxAge" type="string"/>
+          <field cardinality="1" default="" name="cookieExpires" type="string"/>
+          <field cardinality="1" default="false" name="cookieSecure" type="boolean"/>
+          <field cardinality="1" default="false" name="cookieHttpOnly" type="boolean"/>
+          <field cardinality="1" default="Cookie Details" name="name" type="string"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="Filter">
+        <constant name="_version" type="integer" value="5"/>
+        <field cardinality="?" name="successNode" type="@Filter"/>
+        <field cardinality="?" name="failureNode" type="@Filter"/>
+        <field isKey="true" name="name" type="string"/>
+        <field cardinality="1" default="2" name="logMask" type="integer"/>
+        <field cardinality="1" default="Filter aborted due to exception" name="logFatal" type="string"/>
+        <field cardinality="1" default="Filter failed" name="logFailure" type="string"/>
+        <field cardinality="1" default="Filter passed" name="logSuccess" type="string"/>
+        <field cardinality="1" name="category" type="@Category">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+      <field cardinality="1" default="0" name="abortProcessingOnLogError" type="boolean"/>
+      <field cardinality="1" default="SERVICE" name="logMaskType" type="string"/>
+      <field cardinality="*" name="classloader" type="^ClassLoader"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="VordelAttributeExtractFilter">
+        <constant name="_version" type="integer" value="5"/>
+        <constant name="class" type="string" value="com.vordel.circuit.attribute.VordelAttributeExtractFilter"/>
+    <componentType cardinality="*" name="LookupAttribute"/>
+    <field cardinality="?" default="${authentication.subject.id}" name="userIdentityAttribName" type="string"/>
+    <field cardinality="1" default="0" name="enablyLegacyAttrNaming" type="boolean"/>
+
+    <field cardinality="1" default="0" name="failOnEmptyAttributeSet" type="boolean"/>
+    
+    <field cardinality="?" default="user" name="messageAttrPrefix" type="string"/>
+        <!-- Override the category to give it a different default -->
+        <field cardinality="1" name="category" type="@Category">
+            <defaultRef>
+                <key type="CategoryGroup">
+                  <id field="name" value="Filter Categories"/>
+                  <key type="Category">
+                      <id field="name" value="attribute"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="SetAttributeFilter">
+        <constant name="_version" type="integer" value="0"/>
+  
+    <!-- Name of the Filter class that encapsulates this configuration entity -->
+    <constant name="class" type="string" value="com.vordel.circuit.attribute.SetAttributeFilter"/>
+    
+    <!-- List of the configuration parameters, their types, and their default values -->
+    <field cardinality="1" default="" name="messageAttribute" type="string"/>	
+    <field cardinality="1" default="" name="attributeValue" type="string"/>	
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Filter" name="AttributeAuthnFilter">
+        <constant name="_version" type="integer" value="2"/>
+		<constant name="class" type="string" value="com.vordel.circuit.authn.AttributeAuthnFilter"/>
+		<field cardinality="1" default="${authentication.subject.id}" name="username" type="string"/>
+ 		<field cardinality="1" default="${authentication.subject.password}" name="password" type="string"/>
+ 		<field cardinality="1" name="credentialFormat" type="string"/>
+		<field cardinality="1" name="repository" type="^AuthnRepositoryBase"/>
+	    <field cardinality="1" name="category" type="@Category">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="authentication"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="FilterCircuit">
+        <constant name="_version" type="integer" value="4"/>
+		<componentType cardinality="*" name="Filter"/>
+		<componentType cardinality="1" name="BoundCircuit"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="start" type="@Filter"/>
+		<field cardinality="?" name="fault" type="@Filter"/>
+		<field isKey="true" name="name" type="string"/>
+		<field cardinality="1" default="3" name="logMask" type="integer"/>
+
+		<field cardinality="?" name="description" type="string"/>		
+		<field cardinality="1" name="category" type="@PolicyCategory">
+            <defaultRef>
+                <key type="PolicyCategoryGroup">
+                  <id field="name" value="Policy Categories"/>
+                  <key type="PolicyCategory">
+                      <id field="name" value="miscellaneous"/>
+                  </key>
+                </key>
+            </defaultRef>
+        </field>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="RootChild" name="CircuitContainer">
+    <constant name="_version" type="integer" value="1"/>
+    <componentType cardinality="*" name="FilterCircuit"/>
+    <componentType cardinality="*" name="CircuitContainer"/>
+    <componentType cardinality="*" name="MVProperty"/>
+    <field isKey="true" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NamedLoadableModule">
+        <constant name="_version" type="integer" value="0"/>
+		<field cardinality="1" isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedLoadableModule" name="ClientRegistrySettings">
+      <constant name="_version" type="integer" value="1"/>
+      <constant name="class" type="string" value="com.vordel.common.apiserver.ClientRegistrySettings"/>
+      <constant name="loadorder" type="integer" value="149"/>
+      <componentType cardinality="1" name="Cookie"/>
+      <field cardinality="?" name="circuitPK" type="^FilterCircuit"/>
+      <field cardinality="1" default="${authentication.subject.id}" name="subject" type="string"/>
+      <field cardinality="1" default="${authentication.subject.role}" name="role" type="string"/>
+      <field cardinality="1" default="${user.email}" name="email" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="NamedTopLevelGroup">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="PolicyCategoryGroup">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType cardinality="*" name="PolicyCategory"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="NamedTopLevelGroup" name="CategoryGroup">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType cardinality="*" name="Category"/>
+    </entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ClientRegistrySettings">
+	<fval name="circuitPK"><value contentType="reference">
+<key type='CircuitContainer'><id field='name' value='OAuth 2.0'/><key type='CircuitContainer'><id field='name' value='Management Services'/><key type='FilterCircuit'><id field='name' value='Client Registry AuthN-AuthZ'/></key></key></key>	</value></fval>
+	<fval name="email"><value>${user.email}</value></fval>
+	<fval name="name"><value>Client Registry Settings</value></fval>
+	<fval name="role"><value>${authentication.subject.role}</value></fval>
+	<fval name="subject"><value>${authentication.subject.id}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="FilterCircuit">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+		</key>
+	</key>
+	<fval name="category"><value contentType="reference">
+		<key type='PolicyCategoryGroup'>
+			<id field='name' value='Policy Categories'/>
+			<key type='PolicyCategory'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="description"><value></value></fval>
+	<fval name="logMask"><value>3</value></fval>
+	<fval name="name"><value>Client Registry AuthN-AuthZ</value></fval>
+	<fval name="start"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='OAuth 2.0'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='Management Services'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Client Registry AuthN-AuthZ'/>
+					<key type='AttributeAuthnFilter'>
+						<id field='name' value='Client Registry Login Authn'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="AttributeAuthnFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='authentication'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="credentialFormat"><value>Username</value></fval>
+	<fval name="logFailure"><value>Failed to authenticate using username-password attributes.</value></fval>
+	<fval name="logFatal"><value>Error during authentication using username-password attributes. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Authenticated via username-password attributes sucessfully.</value></fval>
+	<fval name="name"><value>Client Registry Login Authn</value></fval>
+	<fval name="password"><value>${authentication.subject.password}</value></fval>
+	<fval name="repository"><value contentType="reference">
+<key type='AuthnRepositoryGroup'><id field='name' value='Authentication Repositories'/><key type='AuthnRepositoryLocalGroup'><id field='name' value='Local Repositories'/><key type='AuthnRepositoryLocal'><id field='name' value='Local User Store'/></key></key></key>	</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='OAuth 2.0'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='Management Services'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Client Registry AuthN-AuthZ'/>
+					<key type='VordelAttributeExtractFilter'>
+						<id field='name' value='Retrieve from user store'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="username"><value>${authentication.subject.id}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="VordelAttributeExtractFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='attribute'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="enablyLegacyAttrNaming"><value>0</value></fval>
+	<fval name="failOnEmptyAttributeSet"><value>0</value></fval>
+	<fval name="logFailure"><value>Failed to look up local user attributes</value></fval>
+	<fval name="logFatal"><value>Error occurred during when looking up of local user attributes. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Successfully looked up local user attributes for the user ${authentication.subject.id}</value></fval>
+	<fval name="messageAttrPrefix"><value>user</value></fval>
+	<fval name="name"><value>Retrieve from user store</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='OAuth 2.0'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='Management Services'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Client Registry AuthN-AuthZ'/>
+					<key type='SetAttributeFilter'>
+						<id field='name' value='Set User&apos;s Role'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="userIdentityAttribName"><value>${authentication.subject.id}</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="SetAttributeFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="attributeValue"><value>${user.role}</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logFailure"><value>Failed to set the attribute value</value></fval>
+	<fval name="logFatal"><value>Error while setting the attribute value. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Set the attribute value</value></fval>
+	<fval name="messageAttribute"><value>authentication.subject.role</value></fval>
+	<fval name="name"><value>Set User&apos;s Role</value></fval>
+	<fval name="successNode"><value contentType="reference">
+		<key type='CircuitContainer'>
+			<id field='name' value='OAuth 2.0'/>
+			<key type='CircuitContainer'>
+				<id field='name' value='Management Services'/>
+				<key type='FilterCircuit'>
+					<id field='name' value='Client Registry AuthN-AuthZ'/>
+					<key type='SetAttributeFilter'>
+						<id field='name' value='Set User&apos;s Email'/>
+					</key>
+				</key>
+			</key>
+		</key>
+	</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="SetAttributeFilter">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+			</key>
+		</key>
+	</key>
+	<fval name="abortProcessingOnLogError"><value>0</value></fval>
+	<fval name="attributeValue"><value>${user.email}</value></fval>
+	<fval name="category"><value contentType="reference">
+		<key type='CategoryGroup'>
+			<id field='name' value='Filter Categories'/>
+			<key type='Category'>
+				<id field='name' value='miscellaneous'/>
+			</key>
+		</key>
+	</value></fval>
+	<fval name="logFailure"><value>Failed to set the attribute value</value></fval>
+	<fval name="logFatal"><value>Error while setting the attribute value. Error: ${circuit.exception}</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="logMaskType"><value>SERVICE</value></fval>
+	<fval name="logSuccess"><value>Set the attribute value</value></fval>
+	<fval name="messageAttribute"><value>user.email</value></fval>
+	<fval name="name"><value>Set User&apos;s Email</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Category">
+	<key type='CategoryGroup'>
+		<id field='name' value='Filter Categories'/>
+	</key>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CategoryGroup">
+	<fval name="name"><value>Filter Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Category">
+	<key type='CategoryGroup'>
+		<id field='name' value='Filter Categories'/>
+	</key>
+	<fval name="name"><value>attribute</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="LookupAttribute">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+				<key type='VordelAttributeExtractFilter'>
+					<id field='name' value='Retrieve from user store'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>role</value></fval>
+	<fval name="namespace"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="LookupAttribute">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+		<key type='CircuitContainer'>
+			<id field='name' value='Management Services'/>
+			<key type='FilterCircuit'>
+				<id field='name' value='Client Registry AuthN-AuthZ'/>
+				<key type='VordelAttributeExtractFilter'>
+					<id field='name' value='Retrieve from user store'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>email</value></fval>
+	<fval name="namespace"><value></value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Category">
+	<key type='CategoryGroup'>
+		<id field='name' value='Filter Categories'/>
+	</key>
+	<fval name="name"><value>authentication</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategory">
+	<key type='PolicyCategoryGroup'>
+		<id field='name' value='Policy Categories'/>
+	</key>
+	<fval name="hide"><value>0</value></fval>
+	<fval name="name"><value>miscellaneous</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PolicyCategoryGroup">
+	<fval name="name"><value>Policy Categories</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<key type='CircuitContainer'>
+		<id field='name' value='OAuth 2.0'/>
+	</key>
+	<fval name="name"><value>Management Services</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="CircuitContainer">
+	<fval name="name"><value>OAuth 2.0</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Cookie">
+	<key type='ClientRegistrySettings'>
+		<id field='name' value='Client Registry Settings'/>
+	</key>
+	<fval name="cookieDomain"><value></value></fval>
+	<fval name="cookieExpires"><value>3600</value></fval>
+	<fval name="cookieHttpOnly"><value>1</value></fval>
+	<fval name="cookieMaxAge"><value>3600</value></fval>
+	<fval name="cookieName"><value>CLIENTREGISTRYCOOKIE</value></fval>
+	<fval name="cookiePath"><value>/</value></fval>
+	<fval name="cookieSecure"><value>1</value></fval>
+	<fval name="cookieValue"><value></value></fval>
+	<fval name="headerType"><value>Set-Cookie</value></fval>
+	<fval name="name"><value>Cookie Details</value></fval>
+</entity>
+</entityStoreData>

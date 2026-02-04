@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- test -->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <cut shk="/[FilterCircuit]/[EMSForwardFilter]**"/>
+      <cut shk="/[CircuitContainer]**/[FilterCircuit]/[EMSForwardFilter]**"/> 
+      
+      <removeEntityType entitytypes="EMSForwardFilter"/>
+    </upgradeEntityStore>
+  </target>
+</project>

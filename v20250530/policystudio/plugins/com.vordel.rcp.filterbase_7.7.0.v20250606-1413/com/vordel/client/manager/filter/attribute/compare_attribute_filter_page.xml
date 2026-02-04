@@ -1,0 +1,25 @@
+<ui>
+	<panel columns="2">
+		<NameAttribute />
+
+		<panel columns="4" span="2">
+			<label label="COMPARE_ATTRIBUTE_START_FRAGMENT_LABEL" />
+			<ComboAttribute field="matchingRule"
+				contentSource="com.vordel.client.manager.filter.attribute.CompareAttributeFilterPage.matchingRules"
+				includeBlank="false" readOnly="true" required="true" stretch="false"/>
+			<label label="COMPARE_ATTRIBUTE_END_FRAGMENT_LABEL" span="2"/>
+
+			<TablePage type="AttributeCompare"
+				dialogClass="com.vordel.client.manager.filter.attribute.CompareAttributeDialog"
+				columnProperties="attrName,matchType,expression" sortColumns="attrName,matchType,expression"
+				columnResources="COLUMN_ATTR_NAME,COLUMN_MATCH_TYPE,COLUMN_EXPRESSION"
+				columnWidths="200,200,200" deleteText="DELETE_ATTRIBUTE_COMPARE_CONFIRMATION"
+				dialog.setFlavor="compare_attribute_dialog.xml"
+				labelProvider="com.vordel.client.manager.filter.attribute.CompareAttributeTableProvider"
+				span="4" 
+				showColumns="false"/>
+
+			<ButtonAttribute field="negateOpOnNull" label="COMPARE_ATTRIBUTE_NEGATE_OP_ON_NULL_LABEL" span="4"/>
+		</panel>
+	</panel>
+</ui>

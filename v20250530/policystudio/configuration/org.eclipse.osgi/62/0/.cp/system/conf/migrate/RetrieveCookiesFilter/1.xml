@@ -1,0 +1,31 @@
+
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="RetrieveCookiesFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Adding field failOnNotFound to RetrieveCookies Filter");
+    
+    // Update the type to add the new fields
+    var newType = UpgradeUtils.addFieldType(es, type, "failOnNotFound", "boolean", "1", "0");
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.debug("Turning off 'failOnEmptyAttributeSet' flag.");    
+    e.setBooleanField("failOnNotFound", false);
+    es.updateEntity(e); 
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

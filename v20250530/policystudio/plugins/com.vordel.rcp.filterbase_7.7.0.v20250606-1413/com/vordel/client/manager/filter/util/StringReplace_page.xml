@@ -1,0 +1,42 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.util.StringReplaceFilterPageValidator" />
+  
+	<panel columns="2">
+    <NameAttribute />
+		
+		<group label="STRING_REPLACE_ATTRIB_GROUP_LABEL" span="2" fill="false">
+			<panel columns="2">
+				<MsgAttrAttribute field="sourceAttribute" label="STRING_REPLACE_SRC_ATTRIBUTE_LABEL" required="true"/>
+				<ButtonAttribute field="destAttributeOverride" label="STRING_REPLACE_OVERRIDE_DEST_ATTRIB" span="2"/>
+				<MsgAttrAttribute field="destAttribute" label="STRING_REPLACE_DEST_ATTRIBUTE_LABEL"/>
+			    <binding driver="STRING_REPLACE_OVERRIDE_DEST_ATTRIB" driven="STRING_REPLACE_DEST_ATTRIBUTE_LABEL" class="com.vordel.client.ui.declarative.Enabler" />
+			</panel>
+		</group>
+		
+		<group label="STRING_REPLACE_REPLACEMENT_GROUP_LABEL" span="2" fill="false">
+			<panel columns="2">
+				<TextAttribute field="replacementString" label="STRING_REPLACE_REPLACEMENT_STRING_LABEL"/>
+			</panel>
+		</group>
+
+		<group label="STRING_REPLACE_MATCH_GROUP_LABEL" span="2" fill="false">
+			<RadioGroupAttribute field="matchMode" columns="2">
+			    <choice value="STRAIGHT_REPLACE" label="STRING_REPLACE_STRAIGHT"/>
+			    <panel margin="0">
+					<TextAttribute field="straightMatchString"/>
+			    </panel>
+			    <choice value="REGEX_REPLACE" label="STRING_REPLACE_REGEX"/>
+			    <panel margin="0">
+					<TextAttribute field="regexMatchString"/>
+			    </panel>
+			</RadioGroupAttribute>
+
+			<group label="STRING_REPLACE_MATCH_BEHAVIOUR_GROUP_LABEL" span="2">
+				<RadioGroupAttribute field="matchBehaviour" columns="2">
+					<choice value="MATCH_FIRST" label="STRING_REPLACE_FIRST_MATCH" />
+					<choice value="MATCH_ALL" label="STRING_REPLACE_ALL_MATCHES" />
+				</RadioGroupAttribute>
+			</group>
+		</group>
+	</panel>
+</ui>

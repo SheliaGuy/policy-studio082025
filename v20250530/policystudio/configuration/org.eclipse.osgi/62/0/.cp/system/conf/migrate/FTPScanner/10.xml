@@ -1,0 +1,66 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  
+      <migrateEntities>
+        <targetEntity type="FTPScanner">
+          <script>
+            <![CDATA[
+
+importPackage(Packages.org.apache.commons.lang);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating from Version 9 to Version 10 of FTP Scanner");
+	
+    newType = UpgradeUtils.addFieldType(es, type, "onPolicySuccess", "string", "1", "FTP_DO_NOTHING");
+    newType = UpgradeUtils.addFieldType(es, newType, "onPolicySuccessMoveDir", "string", "?", null);
+    newType = UpgradeUtils.addFieldType(es, newType, "onPolicyFailure", "string", "1", "FTP_DO_NOTHING");
+    newType = UpgradeUtils.addFieldType(es, newType, "onPolicyFailureMoveDir", "string", "?", null);
+    UpgradeUtils.updateField(es, newType, "deleteWhenFinished", "boolean", "?", "");
+}
+
+function migrate(es, passphrase, entity) {
+    Trace.always("Migrating " + entity.getStringValue("name"))    
+    if(entity.getBooleanValue("deleteWhenFinished")){
+    	entity.setStringField("onPolicySuccess", "FTP_DELETE_FILE");
+        entity.setStringField("onPolicyFailure", "FTP_DELETE_FILE");
+    }else{
+	entity.setStringField("onPolicySuccess", "FTP_DO_NOTHING");
+        entity.setStringField("onPolicyFailure", "FTP_DO_NOTHING");
+    }
+
+    entity.removeField("deleteWhenFinished");
+    es.updateEntity(entity);
+}
+
+function postEntityMigration(es, type) {
+	UpgradeUtils.removeField(es, type, "deleteWhenFinished");
+}
+
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false" span="2">
+            <NameAttribute />
+	        <group columns="2" fill="false" span="2" label="HTTP_SESSION_SESSION_GROUP">
+            <panel indent="15" label="HTTP_SESSION_SESSION_GROUP" columns="2">
+               <TextAttribute field="cookie" label="HTTP_SESSION_COOKIE" required="true" />              
+            </panel>
+        </group>
+            
+        </panel>
+	</panel>
+</ui>

@@ -1,0 +1,101 @@
+<ui>
+
+   <validator
+       class="com.vordel.client.manager.filter.net.FTPUploadValidator" />
+
+	<panel columns="2">
+		<NameAttribute />
+		<group label="FTP_GENERAL_TAB_LABEL" span="2" columns="4" margin="0" fill="false">
+			<panel span="4" columns="4" margin="0,0,0,7" horizontalSpacing="12">
+				<TextAttribute label="FTP_UPLOAD_HOST_LABEL" field="host" />
+				<TextAttribute label="FTP_UPLOAD_PORT_LABEL" field="port" />
+			</panel>	
+			<panel span="4" columns="2" margin="0,0,0,7">
+				<TextAttribute label="FTP_UPLOAD_USERNAME_LABEL"
+					field="username" />
+				<PasswordAttribute label="FTP_UPLOAD_PASSWORD_LABEL"
+					field="password" />
+			</panel>
+		</group>
+		<group label="FTP_FILE_DETAILS_TAB_LABEL" span="2" columns="2"
+			fill="false" margin="0,0,0,7">
+			<TextAttribute label="FTP_UPLOAD_FILENAME_LABEL" field="filename" />
+			<TextAttribute label="FTP_UPLOAD_DIR_LABEL" field="directory" />
+			    <ButtonAttribute label="FTP_UPLOAD_USE_TMP_NAME_TILL_COMPLETE"
+                        span="2" field="useTmpName" />
+		</group>
+		<group label="FTP_UPLOAD_CONNECTION_TYPE_LABEL" span="2"
+			columns="2" fill="true" margin="0,0,0,7">
+			<ComboStackPanel field="connectionType" span="2">
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_FTP" value="FTP"
+					columns="2"  margin="0,0,0,7">
+					<ButtonAttribute label="FTP_UPLOAD_PASSIVE_LABEL"
+						span="2" field="passive" />
+					<label label="FTP_UPLOAD_FILE_TYPE_LABEL" />
+					<RadioGroupAttribute field="fileType" columns="2">
+						<choice value="ASCII" label="FTP_UPLOAD_FILE_TYPE_ASCII" />
+						<choice value="BINARY" label="FTP_UPLOAD_FILE_TYPE_BINARY" />
+					</RadioGroupAttribute>
+				</panel>
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_FTPS" value="FTPS"
+					span="2" columns="2">
+					<ButtonAttribute label="FTP_UPLOAD_PASSIVE_LABEL"
+						span="2" field="ftpsPassive" />
+					<label label="FTP_UPLOAD_FILE_TYPE_LABEL" />
+					<RadioGroupAttribute field="ftpsFileType"
+						columns="2">
+						<choice value="ASCII" label="FTP_UPLOAD_FILE_TYPE_ASCII" />
+						<choice value="BINARY" label="FTP_UPLOAD_FILE_TYPE_BINARY" />
+					</RadioGroupAttribute>
+                    <TextAttribute label="FTP_UPLOAD_SSL_PROTOCOL_LABEL"
+                        field="sslProtocol" />
+						
+                    <panel span="2" margin="0">
+						<RadioGroupAttribute field="isImplicit" columns="2" span="2">
+	                        <choice value="true" label="FTP_UPLOAD_SSL_IS_IMPLICIT" />
+	                        <choice value="false" label="FTP_UPLOAD_SSL_IS_EXPLICIT" />
+	                    </RadioGroupAttribute>
+	                </panel>
+
+                    <TextAttribute label="FTP_UPLOAD_FTPS_PBSZ_LABEL"
+                        field="execPbsz" />
+                    <TextAttribute label="FTP_UPLOAD_FTPS_PROT_LABEL"
+                        field="execProt" />
+
+					<tabFolder span="2">
+						<tab label="FTP_UPLOAD_SSL_TRUSTED_CERTS_TAB">
+							<panel>
+								<CertTreeAttribute label="FTP_UPLOAD_SSL_TRUSTED_CERTS_LABEL"
+									field="trustedCerts" required="false" tableHeight="100" />
+							</panel>
+						</tab>
+						<tab label="FTP_UPLOAD_SSL_CLIENT_CERTS_TAB">
+							<panel>
+								<CertTreeAttribute label="FTP_UPLOAD_SSL_CLIENT_CERTS_LABEL"
+									field="clientCert" required="false" multiSelect="false"
+									keysOnly="true" tableHeight="100" />
+							</panel>
+						</tab>
+					</tabFolder>
+				</panel>
+
+				<panel label="FTP_UPLOAD_CONNECTION_TYPE_SFTP" value="SFTP"
+					span="2" columns="2">
+					<ReferenceSelector field="sftpClientKeyPair"
+						selectableTypes="KeyPair" label="FTP_UPLOAD_SFTP_CLIENT_KEY_LABEL"
+						searches="KeyPairs" title="FTP_UPLOAD_SFTP_CLIENT_KEY_LABEL" required="false" />
+					<group label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_LABEL" fill="false" span="2" columns="2">
+            <RadioGroupAttribute field="hostFingerprintHashAlg" columns="2">
+              <choice value="MD5" label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_HASH_MD5_LABEL" />
+              <choice value="SHA256" label="FTP_UPLOAD_SFTP_HOST_FINGER_PRINT_HASH_SHA256_LABEL" />
+            </RadioGroupAttribute>
+            <TextAttribute field="hostFingerPrint" widthHint="300"/>
+          </group>
+				</panel>
+
+			</ComboStackPanel>
+		</group>
+	</panel>
+</ui>

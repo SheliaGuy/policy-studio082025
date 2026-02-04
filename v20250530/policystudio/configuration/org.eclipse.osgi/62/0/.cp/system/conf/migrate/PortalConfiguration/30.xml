@@ -1,0 +1,35 @@
+<!--
+    Upgrade APIPortal REST API Servlet Application
+-->
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+         <targetEntity instance="/[NetService]name=Service/[HTTP]name=API Portal/[StaticFile]uriprefix=\/lib\/jquery-1.7.1.js,httpMethod=GET">
+            <script>
+              <![CDATA[
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+}
+
+function migrate(es, passphrase, e) {
+    if (null != e) {
+	e.setStringField("uriprefix", "\/lib\/jquery-2.2.4-min.js");
+        e.setStringField("file", "$VDISTDIR/webapps/apiportal/lib/jquery-2.2.4-min.js");
+        es.updateEntity(e);
+    }
+}
+
+function postEntityMigration(es, type) {
+}
+              ]]>
+            </script>
+          </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

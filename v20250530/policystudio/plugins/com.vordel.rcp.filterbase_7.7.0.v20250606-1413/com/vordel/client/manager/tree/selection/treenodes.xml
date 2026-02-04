@@ -1,0 +1,1428 @@
+<treeNodes>
+
+<treeNode>
+    <type name="ROOT_CIRCUIT_CONTAINER"/>
+    <childTypes>
+        <type name="CircuitContainer"/>
+        <type name="FilterCircuit"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="CircuitContainer"/>
+    <childTypes>
+        <type name="CircuitContainer"/>
+        <type name="FilterCircuit"/>
+    </childTypes>
+</treeNode>
+
+
+<treeNode>
+    <type name="FilterCircuit"/>
+</treeNode>
+
+
+	<treeNode>
+		<type name="DbConnectionGroup" />
+		<childTypes>
+			<type name="DbConnection" />
+		</childTypes>
+
+		<actions>
+			<action id="add"
+				class="com.vordel.client.manager.filter.db.AddDbConnectionAction" />
+		</actions>
+
+	</treeNode>
+
+	<treeNode>
+		<type name="DbConnection" />
+		<actions>
+			<action id="edit"
+				class="com.vordel.client.manager.filter.db.EditDbConnectionAction" />
+			<action id="delete"
+				class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+		</actions>
+	</treeNode>
+
+<treeNode>
+    <type name="ConnectionSetGroup"/>
+    <childTypes>
+        <type name="ConnectionSetClearTrustGroup"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="ConnectionSetClearTrustGroup"/>
+    <childTypes>
+        <type name="ConnectionSet"/>
+    </childTypes>
+    <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.connectionSet.AddConnectionSetAction"/>
+    </actions>
+</treeNode>
+
+ <treeNode>
+    <type name="ConnectionSet"/>
+    <childTypes>
+        <type name="ConnectionSetMember"/>
+    </childTypes>
+    <actions>
+            <action id="add" class="com.vordel.client.rcp.navigator.actions.connectionSet.AddConnectionAction"/>
+        <action id="delete" class="com.vordel.client.rcp.navigator.actions.connectionSet.DeleteConnectionSetAction"/>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.connectionSet.EditConnectionSetAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ConnectionSetMember"/>
+    <actions>
+        <action id="delete" class="com.vordel.client.rcp.navigator.actions.connectionSet.DeleteConnectionAction"/>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.connectionSet.EditConnectionAction"/>
+    </actions>
+</treeNode>
+
+
+ <!--
+    URL Sets
+ -->
+<treeNode>
+    <type name="UrlSetGroup"/>
+    <childTypes>
+        <type name="UrlSetGetAccessGroup"/>
+		<type name="UrlSetOcspGroup"/>
+        <type name="UrlSetSamlPdpGroup"/>
+        <type name="UrlSetXkmsGroup"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="UrlSetGetAccessGroup"/>
+    <childTypes>
+        <type name="UrlSet"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.url.URLSetDialog"/>
+    </actions>
+</treeNode>
+
+ <treeNode>
+	<type name="UrlSetOcspGroup"/>
+    <childTypes>
+        <type name="UrlSet"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.url.URLSetDialog"/>
+	</actions>
+ </treeNode>
+
+
+<treeNode>
+    <type name="UrlSetSamlPdpGroup"/>
+    <childTypes>
+        <type name="UrlSet"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.url.URLSetDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="UrlSetXkmsGroup"/>
+    <childTypes>
+        <type name="UrlSet"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.url.URLSetDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="UrlSet"/>
+    <childTypes>
+        <type name="UrlSetMember"/>
+    </childTypes>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.url.URLSetDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="UrlSetMember"/>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.url.URLDialog"/>
+    </actions>
+</treeNode>
+
+
+        <treeNode>
+		<type name="GSSInitiators"/>
+		<childTypes>
+		    <type name="GSSInitiator"/>
+		</childTypes>
+
+		<actions>
+            <action id="add"
+                class="com.vordel.client.manager.filter.gss.GssInitiatorAddAction" />
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+		<type name="GSSInitiator"/>
+
+		<actions>
+            <action id="edit"
+                class="com.vordel.client.manager.filter.gss.GssInitiatorEditAction" />
+            <action id="delete"
+                class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+		<type name="GSSPrincipals"/>
+		<childTypes>
+		    <type name="GSSPrincipal"/>
+		</childTypes>
+		      <actions>
+            <action id="add"
+                class="com.vordel.client.manager.filter.gss.GssPrincipalAddAction" />
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+		<type name="GSSPrincipal"/>
+		      <actions>
+            <action id="edit"
+                class="com.vordel.client.manager.filter.gss.GssPrincipalEditAction" />
+            <action id="delete"
+                class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+        <type name="GSSAcceptors"/>
+        <childTypes>
+            <type name="GSSAcceptor"/>
+        </childTypes>
+              <actions>
+            <action id="add"
+                class="com.vordel.client.manager.filter.gss.GssAcceptorAddAction" />
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+        <type name="GSSAcceptor"/>
+              <actions>
+            <action id="edit"
+                class="com.vordel.client.manager.filter.gss.GssAcceptorEditAction" />
+            <action id="delete"
+                class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+
+        </actions>
+
+        </treeNode>
+
+        <treeNode>
+        <type name="GSSMechanismOidGroup"/>
+        <childTypes>
+            <type name="GSSMechanismOid"/>
+        </childTypes>
+        </treeNode>
+
+        <treeNode>
+			<type name="GSSMechanismOid"/>
+        </treeNode>
+
+	<treeNode>
+		<type name="CronExpressionGroup" />
+		<childTypes>
+			<type name="CronExpression" />
+		</childTypes>
+		<actions>
+			<action id="add"
+				class="com.vordel.client.manager.filter.scheduler.AddCronExpressionAction" />
+		</actions>
+	</treeNode>
+
+	<treeNode>
+		<type name="CronExpression" />
+		<actions>
+			<action id="edit"
+				class="com.vordel.client.manager.filter.scheduler.EditCronExpressionAction" />
+			<action id="delete"
+				class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+		</actions>
+	</treeNode>
+
+
+
+
+<treeNode>
+    <type name="SiteMinderConnectionSet"/>
+    <childTypes>
+        <type name="SiteMinderConnection"/>
+        <type name="TransactionMinderConnection"/>
+    </childTypes>
+    <actions>
+        <action id="add" type="SiteMinderConnection" viewClass="com.vordel.client.manager.filter.siteminder.SiteMinderAgentDialog"/>
+        <action id="add" type="TransactionMinderConnection" viewClass="com.vordel.client.manager.filter.siteminder.TransactionMinderAgentDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SiteMinderConnection"/>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.siteminder.SiteMinderAgentDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="TransactionMinderConnection"/>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.siteminder.TransactionMinderAgentDialog"/>
+    </actions>
+</treeNode>
+
+
+	<treeNode>
+		<type name="ProxyServerGroup" />
+		<childTypes>
+			<type name="ProxyServer" />
+		</childTypes>
+		    <actions>
+
+        <action id="add" viewClass="com.vordel.client.manager.filter.proxy.ProxyServerDialog"/>
+    </actions>
+
+	</treeNode>
+
+	<treeNode>
+		<type name="ProxyServer" />
+		        <action id="delete" viewClass="com.vordel.client.manager.filter.proxy.ProxyServerDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.proxy.ProxyServerDialog"/>
+
+	</treeNode>
+
+<treeNode>
+    <type name="CacheManager"/>
+        <childTypes>
+             <type name="DistributedCache"/>
+              <type name="Cache"/>
+        </childTypes>
+        <actions>
+            <action id="add local cache"  class="com.vordel.client.manager.filter.cache.LocalCacheAddAction"/>
+            <action id="add distributed cache" class="com.vordel.client.manager.filter.cache.DistributedCacheAddAction"/>
+        </actions>
+</treeNode>
+
+<treeNode>
+        <type name="DistributedCache"/>
+        <actions>
+            <action id="delete" class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+            <action id="edit" class="com.vordel.client.manager.filter.cache.DistributedCacheEditAction"/>
+        </actions>
+</treeNode>
+
+<treeNode>
+        <type name="Cache"/>
+        <actions>
+            <action id="delete" class="com.vordel.client.manager.actions.generic.DeleteEntityAction" />
+            <action id="edit" class="com.vordel.client.manager.filter.cache.LocalCacheEditAction"/>
+        </actions>
+</treeNode>
+
+
+<treeNode>
+    <type name="RadiusClients"/>
+    <childTypes>
+        <type name="RadiusClient"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="RadiusClient"/>
+    <actions>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.radius.RadiusClientDialog"/>
+    </actions>
+</treeNode>
+
+
+
+<!-- <treeNode>
+        <type name="ROOT_CONTAINER"/>
+        <childTypes>
+                <type name="NetService"/>
+        </childTypes>
+</treeNode>
+
+<treeNode>
+        <type name="NetService"/>
+        <childTypes>
+                <type name="HTTP"/>
+        </childTypes>
+</treeNode>
+
+<treeNode>
+        <type name="HTTP"/>
+        <childTypes>
+        </childTypes>
+</treeNode>
+ -->
+
+
+<!-- ICAP Servers -->
+<treeNode>
+    <type name="ICAPServerGroup"/>
+    <childTypes>
+        <type name="ICAPServer"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.icap.ICAPServerDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ICAPServer"/>
+    <actions>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.icap.ICAPServerDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.icap.ICAPServerDialog"/>
+    </actions>
+</treeNode>
+
+  <!-- Sentinel Servers -->
+  <treeNode>
+    <type name="SentinelServerGroup"/>
+    <childTypes>
+      <type name="SentinelServer"/>
+    </childTypes>
+    <actions>
+      <action id="add" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelServerDialog"/>
+    </actions>
+  </treeNode>
+
+  <treeNode>
+    <type name="SentinelServer"/>
+    <actions>
+      <action id="delete" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelServerDialog"/>
+      <action id="edit" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelServerDialog"/>
+    </actions>
+  </treeNode>
+
+  <!-- Sentinel Tracked Objects -->
+  <treeNode>
+    <type name="TrackedObjects"/>
+    <childTypes>
+      <type name="TrackedObject"/>
+    </childTypes>
+    <actions>
+      <action id="add" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelTrackedObjectDialog"/>
+    </actions>
+  </treeNode>
+
+  <treeNode>
+    <type name="TrackedObject"/>
+    <actions>
+      <action id="delete" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelTrackedObjectDialog"/>
+      <action id="edit" viewClass="com.vordel.client.manager.filter.axway.sentinel.SentinelTrackedObjectDialog"/>
+    </actions>
+  </treeNode>
+
+  <!-- AWS Client Configuration -->
+  <treeNode>
+    <type name="AWSSettings"/>
+    <childTypes>
+      <type name="AWSClientConfiguration"/>
+    </childTypes>
+    <actions>
+      <action id="add" viewClass="com.vordel.client.manager.filter.aws.AWSClientConfigurationDialog"/>
+    </actions>
+  </treeNode>
+
+  <treeNode>
+    <type name="AWSClientConfiguration"/>
+    <actions>
+      <action id="delete" viewClass="com.vordel.client.manager.filter.aws.AWSClientConfigurationDialog"/>
+      <action id="edit" viewClass="com.vordel.client.manager.filter.aws.AWSClientConfigurationDialog"/>
+    </actions>
+  </treeNode>
+
+<treeNode>
+    <type name="KeyPairs"/>
+    <childTypes>
+        <type name="KeyPair"/>
+    </childTypes>
+    <actions>
+            <action id="add"
+                class="com.vordel.client.manager.filter.cert.KeyPairAddAction" />
+                </actions>
+
+</treeNode>
+
+<treeNode>
+    <type name="KeyPair"/>
+            <actions>
+            <action id="edit"
+                class="com.vordel.client.manager.filter.cert.KeyPairEditAction" />
+            <action id="delete"
+                class="com.vordel.client.manager.filter.cert.KeyPairDeleteAction" />
+        </actions>
+
+</treeNode>
+
+<treeNode>
+    <type name="PGPKeyPairs"/>
+    <childTypes>
+        <type name="PGPKeyPair"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="PGPKeyPair"/>
+</treeNode>
+
+<treeNode>
+    <type name="APISecurityProfileGroup"/>
+    <childTypes>
+        <type name="APISecurityProfile"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="APISecurityProfile"/>
+</treeNode>
+
+<treeNode>
+    <type name="OcspConfigGroup"/>
+    <childTypes>
+        <type name="OcspConfig"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.cert.OCSPDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="OcspConfig"/>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.cert.OCSPDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="XkmsConfigGroup"/>
+    <childTypes>
+        <type name="XkmsConfig"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.cert.XKMSDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="XkmsConfig"/>
+    <actions>
+        <action id="delete"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.cert.XKMSDialog"/>
+    </actions>
+</treeNode>
+<treeNode>
+    <type name="LdapDirectoryGroup"/>
+    <childTypes>
+        <type name="LdapDirectory"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.ldap.LDAPDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="LdapDirectory"/>
+    <actions>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.ldap.LDAPDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.ldap.LDAPDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+	<type name="AuthProfilesGroup" />
+	<childTypes>
+		<type name="ApiKeyGroup" />
+		<type name="BasicAuthGroup" />
+		<type name="KerberosGroup" />
+		<type name="OAuthGroup" />
+	</childTypes>
+</treeNode>
+
+
+	<treeNode>
+		<type name="ApiKeyGroup" />
+		<childTypes>
+			<type name="ApiKeyProviderProfile" />
+		</childTypes>
+		<actions>
+			<action id="add"
+				class="com.vordel.client.rcp.navigator.actions.apikeys.APIKeyAddProviderAction" />
+		</actions>
+
+	</treeNode>
+
+	<treeNode>
+		<type name="ApiKeyProviderProfile" />
+		<childTypes>
+			<type name="ApiKeyProfile" />
+		</childTypes>
+		<actions>
+			<action id="add"
+				class="com.vordel.client.rcp.navigator.actions.apikeys.AddApiKeyAction" />
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.apikeys.APIKeyEditProviderAction" />
+			<action id="delete" />
+
+		</actions>
+	</treeNode>
+
+
+	<treeNode>
+		<type name="ApiKeyProfile" />
+		<actions>
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.apikeys.EditApiKeyAction" />
+			<action id="delete" />
+		</actions>
+	</treeNode>
+
+	<treeNode>
+		<type name="BasicAuthGroup" />
+		<childTypes>
+			<type name="BasicProfile" />
+		</childTypes>
+			<actions>
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.basicauthn.AddBasicAuthnAction" />
+		</actions>
+
+	</treeNode>
+
+	<treeNode>
+		<type name="BasicProfile" />
+					<actions>
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.basicauthn.EditBasicAuthnAction" />
+			<action id="delete" />
+			</actions>
+
+	</treeNode>
+
+	<treeNode>
+	<type name="KerberosGroup" />
+	<childTypes>
+		<type name="KerberosProfile" />
+	</childTypes>
+	<actions>
+		<action id="add"
+			class="com.vordel.client.rcp.navigator.actions.kerberos.AddKerberosAuthnAction" />
+	</actions>
+</treeNode>
+
+	<treeNode>
+		<type name="KerberosProfile" />
+		<actions>
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.kerberos.EditKerberosAuthnAction" />
+			<action id="delete" />
+		</actions>
+	</treeNode>
+
+
+	<treeNode>
+		<type name="SAMLGroup" />
+	</treeNode>
+
+	<treeNode>
+		<type name="OAuthGroup" />
+		<childTypes>
+			<type name="OAuthProviderProfile" />
+		</childTypes>
+
+		<actions>
+			<action id="add"
+				class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddProviderProfileAction" />
+		</actions>
+	</treeNode>
+
+	<treeNode>
+		<type name="OAuthProviderProfile" />
+		<childTypes>
+			<type name="OAuthAppProfile" />
+		</childTypes>
+		<actions>
+			<action id="add"
+				class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddProfileAction" />
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditProviderProfileAction" />
+			<action id="delete" />
+		</actions>
+	</treeNode>
+
+	<treeNode>
+		<type name="OAuthAppProfile" />
+		<actions>
+			<action id="edit"
+				class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditProfileAction" />
+			<action id="delete" />
+		</actions>
+
+	</treeNode>
+
+<treeNode>
+    <type name="WebServiceRepository"/>
+    <childTypes>
+        <type name="WebServiceGroup"/>
+    </childTypes>
+     <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceGroupAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="WebServiceGroup"/>
+    <childTypes>
+        <type name="WebServiceGroup"/>
+        <type name="WebService"/>
+    </childTypes>
+    <actions>
+        <action id="add" type="WebService" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceAction"/>
+        <action id="add" type="WebServiceGroup" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceGroupAction"/>
+        <action id="edit" type="WebServiceGroup" class="com.vordel.client.rcp.navigator.actions.services.EditWebServiceGroupAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="WebService"/>
+    <actions>
+        <action id="resync" class="com.vordel.client.rcp.navigator.actions.services.ResyncWebServiceAction"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="WebServiceRepository"><id field="name" value="Web Service Repository"/></key>
+    </forEntity>
+    <type name="WebServiceRepository"/>
+</seedNode>
+
+
+<treeNode>
+        <type name="UserStore"/>
+        <childTypes>
+                <type name="User"/>
+        </childTypes>
+</treeNode>
+<treeNode>
+        <type name="User"/>
+</treeNode>
+
+<treeNode>
+  <type name="JMSServiceGroup">
+    <childTypes>
+      <type name="JMSService"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.jms.JMSServiceDialog"/>
+    </actions>
+  </type>
+</treeNode>
+
+<treeNode>
+  <type name="JMSService">
+    <actions>
+      <action id="delete" viewClass="com.vordel.client.manager.filter.jms.JMSServiceDialog"/>
+      <action id="edit" viewClass="com.vordel.client.manager.filter.jms.JMSServiceDialog"/>
+    </actions>
+  </type>
+</treeNode>
+
+<treeNode>
+<type name="JSONSchemaGroup"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+    <actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddJSONSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddJSONSchemaAction"/>
+        <action id="paste"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="JSONSchema"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+        <actions>
+            <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteJSONSchemaAction"/>
+            <action id="copy"/>
+            <action id="paste"/>
+            <action id="export"/>
+        </actions>
+</treeNode>
+
+
+<treeNode>
+    <type name="JSONSchemaContainer"/>
+    <childTypes>
+        <type name="JSONSchemaContainer"/>
+        <type name="JSONSchema"/>
+    </childTypes>
+    <actions>
+        <action id="edit" class="com.vordel.client.manager.filter.schema.EditJSONSchemaContainerAction"/>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddJSONSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddJSONSchemaAction"/>
+        <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteJSONSchemaContainerAction"/>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="Schema"/>
+    <childTypes>
+    </childTypes>
+    <actions>
+        <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteSchemaAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SchemaCache"/>
+    <childTypes>
+        <type name="SchemaContainer"/>
+        <type name="Schema"/>
+    </childTypes>
+    <actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddSchemaAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SchemaContainer"/>
+    <childTypes>
+        <type name="SchemaContainer"/>
+        <type name="Schema"/>
+    </childTypes>
+    <actions>
+        <action id="addContainer" class="com.vordel.client.manager.filter.schema.AddSchemaContainerAction"/>
+        <action id="addSchema" class="com.vordel.client.manager.filter.schema.AddSchemaAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="StylesheetGroup"/>
+    <childTypes>
+        <type name="Stylesheet"/>
+	</childTypes>
+	<actions>
+        <action id="addStylesheet" class="com.vordel.client.manager.filter.conversion.AddXSLTAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="Stylesheet"/>
+    <actions>
+        <action id="removeStylesheet" class="com.vordel.client.manager.filter.conversion.RemoveXSLTAction"/>
+    </actions>
+</treeNode>
+
+
+<treeNode>
+    <type name="RendezvousDaemonGroup"/>
+    <childTypes>
+        <type name="RendezvousDaemon"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.tibco.TibcoDaemonDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="RendezvousDaemon"/>
+    <actions>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.tibco.TibcoDaemonDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.tibco.TibcoDaemonDialog"/>
+    </actions>
+</treeNode>
+
+<!--  SMTP -->
+<treeNode>
+    <type name="SMTPServerGroup"/>
+    <childTypes>
+        <type name="SMTPServer"/>
+    </childTypes>
+    <actions>
+        <action id="add" viewClass="com.vordel.client.manager.filter.smtp.SMTPServerDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SMTPServer"/>
+    <actions>
+        <action id="delete" viewClass="com.vordel.client.manager.filter.smtp.SMTPServerDialog"/>
+        <action id="edit" viewClass="com.vordel.client.manager.filter.smtp.SMTPServerDialog"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="OAuth2StoresGroup"/>
+    <childTypes>
+        <type name="AuthzCodeStoreGroup"/>
+        <type name="AccessTokenStoreGroup"/>
+        <type name="ClientAccessTokenStoreGroup"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="AuthzCodeStoreGroup" />
+    <childTypes>
+        <type name="AuthzCodePersist" />
+    </childTypes>
+    <actions>
+        <action id="add"
+            class="com.vordel.client.rcp.navigator.actions.oauth.OAuthzAddTokenAction" />
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="AuthzCodePersist"/>
+        <actions>
+            <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuthzEditTokenAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="AccessTokenStoreGroup" />
+    <childTypes>
+        <type name="AccessTokenPersist" />
+    </childTypes>
+    <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddTokenAction" />
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="AccessTokenPersist"/>
+    <actions>
+                <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditTokenAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ClientAccessTokenStoreGroup" />
+    <childTypes>
+        <type name="ClientAccessTokenPersist" />
+    </childTypes>
+    <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2AddClientTokenAction" />
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="ClientAccessTokenPersist"/>
+    <actions>
+                <action id="edit" class="com.vordel.client.rcp.navigator.actions.oauth.OAuth2EditClientTokenAction"/>
+        <action id="delete"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="SyslogServerGroup"/>
+    <childTypes>
+        <type name="SyslogServer"/>
+    </childTypes>
+</treeNode>
+
+<treeNode>
+    <type name="SyslogServer"/>
+</treeNode>
+
+<treeNode>
+    <type name="CORSGroup"/>
+    <childTypes>
+        <type name="CORS"/>
+    </childTypes>
+    <actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.AddCORSAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="CORS"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.EditCORSAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="HSTSProfileGroup"/>
+    <childTypes>
+        <type name="HSTSProfile"/>
+    </childTypes>
+    <actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.AddHSTSAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="HSTSProfile"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.EditHSTSAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+    <type name="WAFProfileGroup"/>
+    <childTypes>
+        <type name="WAFProfile"/>
+    </childTypes>
+    <actions>
+		<action id="add" class="com.vordel.client.rcp.navigator.actions.modsecurity.AddWAFProfileAction" />
+	</actions>
+</treeNode>
+
+<treeNode>
+    <type name="WAFProfile"/>
+    <actions>
+        <action id="edit" class="com.vordel.client.rcp.navigator.actions.modsecurity.EditWAFProfileAction"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <rootKey/>
+    </forEntity>
+    <type name="ROOT_CIRCUIT_CONTAINER"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="RadiusClients"><id field="name" value="RADIUS Client Settings"/></key>
+    </forEntity>
+    <type name="RadiusClients"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="CORSGroup"><id field="name" value="CORS Profiles"/></key>
+    </forEntity>
+    <type name="CORSGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="WAFProfileGroup"><id field="name" value="Threat Protection Profiles"/></key>
+    </forEntity>
+    <type name="WAFProfileGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="HSTSProfileGroup"><id field="name" value="HSTS Profiles"/></key>
+    </forEntity>
+    <type name="HSTSProfileGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="JMSServiceGroup"><id field="name" value="JMS Services"/></key>
+    </forEntity>
+    <type name="JMSServiceGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="UserStore"><id field="name" value="Default User Store"/></key>
+    </forEntity>
+    <type name="UserStore"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="SMTPServerGroup"><id field="name" value="SMTP Servers"/></key>
+    </forEntity>
+    <type name="SMTPServerGroup"/>
+</seedNode>
+<seedNode>
+	<forEntity>
+		<key type="StylesheetGroup"><id field="name" value="Stylesheet Group"/></key>
+	</forEntity>
+	<type name="StylesheetGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="APISecurityProfileGroup"><id field="name" value="REST API Security Profiles"/></key>
+    </forEntity>
+    <type name="APISecurityProfileGroup"/>
+</seedNode>
+
+<treeNode>
+    <type name="APISecurityProfile"/>
+</treeNode>
+<treeNode>
+    <type name="PGPKeyPairs"/>
+    <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.pgp.PGPKeyAddAction" />
+    </actions>
+</treeNode>
+<seedNode>
+     <forEntity>
+        <key type="OcspConfigGroup"><id field="name" value="OCSP Servers"/></key>
+    </forEntity>
+    <type name="OcspConfigGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="LdapDirectoryGroup"><id field="name" value="LDAP Directories"/></key>
+    </forEntity>
+    <type name="LdapDirectoryGroup"/>
+</seedNode>
+<seedNode>
+    <forEntity>
+        <key type="XkmsConfigGroup"><id field="name" value="XKMS Servers"/></key>
+    </forEntity>
+    <type name="XkmsConfigGroup"/>
+</seedNode>
+
+        <seedNode>
+        <forEntity>
+            <key type="ConnectionSetGroup">
+                <id field="name" value="Connection Sets" />
+            </key>
+        </forEntity>
+        <type name="ConnectionSetGroup" />
+    </seedNode>
+
+
+
+    <seedNode>
+        <forEntity>
+            <key type="GSSInitiators">
+                <id field="name" value="GSS Initiators" />
+            </key>
+        </forEntity>
+        <type name="GSSInitiators" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="GSSPrincipals">
+                <id field="name" value="GSS Principals" />
+            </key>
+        </forEntity>
+        <type name="GSSPrincipals" />
+    </seedNode>
+
+        <seedNode>
+        <forEntity>
+            <key type="GSSAcceptors">
+                <id field="name" value="GSS Acceptors" />
+            </key>
+        </forEntity>
+        <type name="GSSAcceptors" />
+    </seedNode>
+
+    <seedNode>
+        <forEntity>
+            <key type="CronExpressionGroup">
+                <id field="name" value="Cron Expression Library" />
+            </key>
+        </forEntity>
+        <type name="CronExpressionGroup" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="DbConnectionGroup">
+                <id field="name" value="Database Connections" />
+            </key>
+        </forEntity>
+        <type name="DbConnectionGroup" />
+    </seedNode>
+
+    <seedNode>
+        <forEntity>
+            <key type="WebServiceRepository">
+                <id field="name" value="Web Service Repository" />
+            </key>
+        </forEntity>
+        <type name="WebServiceRepository" />
+    </seedNode>
+    <seedNode>
+    <forEntity>
+        <key type="SchemaCache"><id field="name" value="Schema Cache"/></key>
+        </forEntity>
+        <type name="SchemaCache"/>
+</seedNode>
+
+
+      <seedNode>
+    <forEntity>
+        <key type="JSONSchemaGroup"><id field="name" value="JSON Schemas"/></key>
+    </forEntity>
+    <type name="JSONSchemaGroup"/>
+</seedNode>
+
+
+    <seedNode>
+        <forEntity>
+            <key type="EMSClientGroup">
+                <id field="name" value="TIBCO Enterprise Messaging Service connections" />
+            </key>
+        </forEntity>
+        <type name="EMSClientGroup" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="RendezvousDaemonGroup">
+                <id field="name" value="Rendezvous Daemon Connections" />
+            </key>
+        </forEntity>
+        <type name="RendezvousDaemonGroup" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="KeyPairs">
+                <id field="name" value="Key Pairs" />
+            </key>
+        </forEntity>
+        <type name="KeyPairs" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="PGPKeyPairs">
+                <id field="name" value="PGP Key Pairs" />
+            </key>
+        </forEntity>
+        <type name="PGPKeyPairs" />
+    </seedNode>
+        <seedNode>
+        <forEntity>
+            <key type="ICAPServerGroup">
+                <id field="name" value="ICAP Servers" />
+            </key>
+        </forEntity>
+        <type name="ICAPServerGroup" />
+    </seedNode>
+    <seedNode>
+	<forEntity>
+		<key type="SentinelServerGroup">
+			<id field="name" value="Sentinel Servers" />
+		</key>
+	</forEntity>
+	<type name="SentinelServerGroup" />
+</seedNode>`
+<seedNode>
+	<forEntity>
+		<key type="TrackedObjects">
+			<id field="name" value="Registered Tracking Object for Sentinel" />
+		</key>
+	</forEntity>
+	<type name="TrackedObjects" />
+</seedNode>
+  <seedNode>
+    <forEntity>
+      <key type="AWSSettings">
+        <id field="name" value="Amazon Web Services Settings" />
+      </key>
+    </forEntity>
+    <type name="AWSSettings" />
+  </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="SiteMinderConnectionSet">
+                <id field="name" value="SiteMinder Connections" />
+            </key>
+        </forEntity>
+        <type name="SiteMinderConnectionSet" />
+    </seedNode>
+    <seedNode>
+        <forEntity>
+            <key type="ProxyServerGroup">
+                <id field="name" value="Proxy Servers" />
+            </key>
+        </forEntity>
+        <type name="ProxyServerGroup" />
+    </seedNode>
+
+        <seedNode>
+        <forEntity>
+            <key type="CacheManager">
+                <id field="name" value="Cache Manager" />
+            </key>
+        </forEntity>
+        <type name="CacheManager" />
+    </seedNode>
+
+    <seedNode>
+    <forEntity>
+        <key type="UrlSetGroup"><id field="name" value="URL Sets"/></key>
+    </forEntity>
+    <type name="UrlSetGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="OAuth2StoresGroup"><id field="name" value="OAuth2 Stores"/></key>
+    </forEntity>
+    <type name="OAuth2StoresGroup"/>
+</seedNode>
+
+<seedNode>
+    <forEntity>
+        <key type="SyslogServerGroup"><id field="name" value="Syslog Servers"/></key>
+    </forEntity>
+    <type name="SyslogServerGroup"/>
+</seedNode>
+
+    <treeNode>
+        <type name="KPSRoot" />
+        <childTypes>
+            <type name="KPSPackage" />
+        </childTypes>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSPackage" />
+        <childTypes>
+            <type name="KPSTypeGroup" />
+            <type name="KPSStoreGroup" />
+            <type name="KPSDataSourceGroup" />
+        </childTypes>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSTypeGroup" />
+        <childTypes>
+            <type name="KPSType" />
+        </childTypes>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSType" />
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSDataSourceGroup" />
+        <childTypes>
+            <type name="KPSDataSource" />
+        </childTypes>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSCassandraDataSource" />
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSDatabaseDataSource" />
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSFileDataSource" />
+        <actions>
+            <action id="copy"/>
+        </actions>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSStoreGroup" />
+        <childTypes>
+            <type name="KPSReadWriteStore" />
+            <type name="KPSDatabaseReadStore" />
+            <type name="KPSCertStore" />
+        </childTypes>
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSReadWriteStore" />
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSDatabaseReadStore" />
+    </treeNode>
+
+    <treeNode>
+        <type name="KPSCertStore" />
+    </treeNode>
+
+    <seedNode>
+        <forEntity>
+            <key type="KPSRoot">
+                <id field="name" value="Key Property Stores" />
+            </key>
+        </forEntity>
+        <type name="KPSRoot" />
+    </seedNode>
+
+    <seedNode>
+    <forEntity>
+        <key type="AuthProfilesGroup"><id field="name" value="Auth Profiles"/></key>
+    </forEntity>
+    <type name="AuthProfilesGroup"/>
+</seedNode>
+
+   <treeNode>
+      <type name="TFXSLTMapping"/>
+   </treeNode>
+
+    <treeNode>
+      <type name="TFXSLTMappingGroup"/>
+      <childTypes>
+        <type name="TFXSLTMapping"/>
+     </childTypes>
+   </treeNode>
+
+    <seedNode>
+        <forEntity>
+            <key type="TFXSLTMappingGroup">
+                <id field="name" value="TFXSLT Mapping Group" />
+            </key>
+        </forEntity>
+        <type name="TFXSLTMappingGroup" />
+    </seedNode>
+
+    <seedNode>
+        <forEntity>
+            <key type="CassandraSettings">
+                <id field="name" value="Cassandra Settings" />
+            </key>
+        </forEntity>
+        <type name="CassandraSettings" />
+    </seedNode>
+
+   <treeNode>
+      <type name="CassandraSettings"/>
+   </treeNode>
+
+</treeNodes>

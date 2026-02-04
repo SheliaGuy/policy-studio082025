@@ -1,0 +1,53 @@
+<panel>
+  <tabFolder span="2">
+    <tab label="BOUND_CIRCUIT_GENERAL_TAB_TITLE">
+	  <panel>
+	    <group label="BOUND_CIRCUIT_ACT_FILTER_DETAILS_TITLE" columns="2" span="2" >
+	      <label label="BOUND_CIRCUIT_ACT_FILTER_DETAILS_DESC" span="2" />
+          <TextAttribute field="paletteDrawer" label="BOUND_CIRCUIT_ACT_FILTER_CATEGORY" 
+                         required="true" readOnly="false" />
+          <label label="BOUND_CIRCUIT_ACT_FILTER_ICON_LABEL" required="true" /> 
+          <TextAttribute field="paletteIcon" required="true" displayName="BOUND_CIRCUIT_ACT_FILTER_ICON_LABEL"/>              
+        </group>
+      </panel>
+	</tab>
+		
+	<tab label="BOUND_CIRCUIT_INPUT_TAB_TITLE">
+	  <panel>
+	    <group label="BOUND_CIRCUIT_ACT_IN_INTERFACE_TITLE" >
+	      <label label="BOUND_CIRCUIT_INPUT_TAB_DESC" />
+	      <TablePage id="INPUT_REQ_ATTRS_TABLE" 
+	    	  	     type="InputPropertyDefinition"
+	          	     columnProperties="name,type,description" 
+	          	     columnEditProperties="false,false,true"
+	          	     doubleClickEdit="false" 
+	          	     sortColumns="name,type,description"
+	          	     columnResources="ATTR_TABLE_COLUMN_NAME,ATTR_TABLE_COLUMN_TYPE,ATTR_TABLE_COLUMN_DESC" 
+	          	     columnWidths="200,200,300"
+	          	     />
+	      <label label="BOUND_CIRCUIT_EDITABLE_LABEL" />
+	    </group>
+	  </panel>
+	</tab>
+
+    <tab label="BOUND_CIRCUIT_OUTPUT_TAB_TITLE">
+	  <panel>
+	    <group label="BOUND_CIRCUIT_ACT_OUT_INTERFACE_TITLE">
+	      <label label="BOUND_CIRCUIT_OUTPUT_TAB_DESC" />
+	      <TablePage id="OUTPUT_REQ_ATTRS_TABLE" 
+	                 dialogClass="com.vordel.client.manager.filter.circuit.OutputInterfaceDialog"
+	    	  	     type="OutputPropertyDefinition"
+	          	     columnProperties="selector,type,name"
+	          	     columnEditProperties="false,false,false"
+	          	     sortColumns="selector,type,name"
+	          	     columnResources="OUTPUT_INTERFACE_EXPRESSION,OUTPUT_INTERFACE_TYPE,OUTPUT_INTERFACE_OUTPUT_ATTR" 
+	          	     columnWidths="200,200,300"
+	          	     deleteText="DELETE_ATTR_CONFIRMATION"
+                     dialog.setFlavor="output_interface_dialog.xml" />
+	          	     />
+	    </group>
+	  </panel>
+	</tab>
+		
+  </tabFolder>  
+</panel>

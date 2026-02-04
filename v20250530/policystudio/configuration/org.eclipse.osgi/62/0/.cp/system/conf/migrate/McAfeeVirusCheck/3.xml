@@ -1,0 +1,24 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="McAfeeVirusCheck">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function migrate(es, passphrase, e, destStore) {
+        Trace.always("@UPGRADE(@LABEL(McAfee Anti-Virus filter is retired.)@TYPE(MCAFEE_VIRUS_CHECK),@SEVERITY(CRITICAL),@DESC(McAfee Anti-Virus filter is retired and must be removed from the policy, ICAP filter can be used instead.)@ESPK(" + 
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");        
+    }
+                    
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

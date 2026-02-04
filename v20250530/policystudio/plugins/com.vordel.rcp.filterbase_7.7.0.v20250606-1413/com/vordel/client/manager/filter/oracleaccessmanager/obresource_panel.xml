@@ -1,0 +1,17 @@
+<ui>
+	<panel columns="2" span="2">
+		<group label="ORACLE_ACCESS_MANAGER_RESOURCE_GROUP_LABEL" span="2"
+			fill="false">
+			<panel columns="2">
+				<TextAttribute field="resType"
+					label="ORACLE_ACCESS_MANAGER_RESOURCE_TYPE_LABEL" required="true" />
+				<TextAttribute field="resName"
+					label="ORACLE_ACCESS_MANAGER_RESOURCE_NAME_LABEL" required="true" />
+				<TextAttribute field="operation"
+					label="ORACLE_ACCESS_MANAGER_OPERATION_LABEL" required="true" />
+				<ButtonAttribute field="includeQueryString"
+					label="ORACLE_ACCESS_MANAGER_INCLUDE_QUERY_STRING_LABEL" span="2" />
+			</panel>
+		</group>
+	</panel>
+</ui>

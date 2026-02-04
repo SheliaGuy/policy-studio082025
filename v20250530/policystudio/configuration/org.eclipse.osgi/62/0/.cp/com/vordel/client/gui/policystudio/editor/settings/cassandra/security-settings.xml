@@ -1,0 +1,54 @@
+<ui>
+	<validator
+		class="com.vordel.client.gui.policystudio.editor.settings.cassandra.SecuritySettingsValidator" />
+	<scrollpanel>
+		<panel fill="false">
+			<ButtonAttribute field="useSSL"
+				label="CASSANDRA_SETTINGS_USE_SSL_LABEL" trackChanges="true" />
+
+			<group label="CASSANDRA_SETTINGS_CERTIFICATES">
+				<panel margin="0,0,0,0" verticalSpacing="0" horizontalSpacing="0">
+					<CertTreeAttribute label="CASSANDRA_SETTINGS_TRUSTED_CERTS_LABEL"
+						displayName="CASSANDRA_SETTINGS_TRUSTED_CERTS_DISPLAY_NAME" field="sslTrustedCerts"
+						required="false" multiSelect="true" keysOnly="false" tableHeight="100"
+						trackChanges="true" />
+				</panel>
+				<panel margin="0,0,0,0" verticalSpacing="0" horizontalSpacing="0"
+					fill="false">
+					<certSelector label="CASSANDRA_SETTINGS_CLIENT_CERT_LABEL"
+						field="sslCertificate" view="privateKey"
+						buttonText="CASSANDRA_SETTINGS_CLIENT_CERT_BUTTON" trackChanges="true" />
+				</panel>
+			</group>
+
+			<group label="CASSANDRA_SETTINGS_ADVANCED_SSL">
+				<panel columns="3" margin="0,0,0,0">
+					<CipherSuiteAttribute label="CASSANDRA_SETTINGS_CIPHER_SUITE_LABEL"
+						field="sslCipherSuite" required="false"
+						defaultText="CASSANDRA_SETTINGS_CIPHER_SUITE_DEFAULT_TEXT"
+						trackChanges="true" />
+				</panel>
+
+				<group label="CASSANDRA_SETTINGS_SSL_PROTOCOL_OPTIONS">
+					<panel fill="false">
+						<label label="SSL_PROTOCOL_WARNING_LABEL" widthHint="200"></label>
+					</panel>
+					<BitMaskAttribute field="sslProtocolOptionsMask"
+						trackChanges="true">
+						<choice value="1" label="CASSANDRA_SETTINGS_DONT_USE_SSL_V3" />
+						<choice value="2" label="CASSANDRA_SETTINGS_DONT_USE_TLS_V1" />
+						<choice value="4" label="CASSANDRA_SETTINGS_DONT_USE_TLS_V11" />
+						<choice value="8" label="CASSANDRA_SETTINGS_DONT_USE_TLS_V12" />
+					</BitMaskAttribute>
+				</group>
+			</group>
+		</panel>
+	</scrollpanel>
+
+	<binding driver="CASSANDRA_SETTINGS_USE_SSL_LABEL"
+		driven="CASSANDRA_SETTINGS_CERTIFICATES,CASSANDRA_SETTINGS_ADVANCED_SSL,CASSANDRA_SETTINGS_SSL_PROTOCOL_OPTIONS"
+		class="com.vordel.client.ui.declarative.Enabler" />
+	<binding driver="CASSANDRA_SETTINGS_USE_SSL_LABEL"
+		drivenAttribute="sslTrustedCerts"
+		class="com.vordel.client.ui.declarative.AttributeRequiredEnabler" />
+</ui>

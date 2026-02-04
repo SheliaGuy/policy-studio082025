@@ -1,0 +1,34 @@
+<project default="default">
+   <target name="default">
+     <upgradeEntityStore>
+       <migrateEntities>
+         <targetEntity type="RevokeOAuthAccessTokenFilter">
+           <script>
+            <![CDATA[
+ importPackage(Packages.com.vordel.trace);
+  importPackage(Packages.com.vordel.upgrade.es);
+   importPackage(Packages.com.vordel.es);
+   
+   function preEntityMigration(es, type) {
+       Trace.always("Migrating RevokeOAuthAccessTokenFilter from version 0 to version 1");
+       Trace.always("Removing 'kpsAlias' (string field)");
+       UpgradeUtils.updateField(es, type, "kpsAlias", "string", "?", "ClientApplicationRegistry");
+   }
+                           
+   function migrate(es, passphrase, e, destStore) {        
+       Trace.info("About to remove field kpsAlias");
+       e.removeField("kpsAlias");
+       Trace.info("Field kpsAlias removed so updating entity");
+       es.updateEntity(e);
+       Trace.info("Entity updated");
+   }
+   function postEntityMigration(es, type) {
+       UpgradeUtils.removeField(es, type, "kpsAlias");
+   }
+               ]]>
+             </script>
+           </targetEntity>
+         </migrateEntities>
+       </upgradeEntityStore>
+     </target>
+   </project>

@@ -1,0 +1,34 @@
+<project default="default">
+  <!-- Adding name field -->
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="CassandraServer">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.debug("Migrating CassandraServer entities to version 2");
+    // Update the type to add the new fields
+    var newType = UpgradeUtils.addFieldType(es, type, "name", "string", "1", "");    
+}
+
+function migrate(es, passphrase, e) {
+    host = e.getStringValue("host")
+    port = e.getIntegerValue("port")
+    e.setStringField("name", host + ":" + Integer.toString(port));
+    es.updateEntity(e);
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

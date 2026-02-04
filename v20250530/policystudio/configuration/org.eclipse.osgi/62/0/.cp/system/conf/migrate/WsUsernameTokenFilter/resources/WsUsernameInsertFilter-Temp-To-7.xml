@@ -1,0 +1,47 @@
+<entityStoreData>
+	<entityType name="WsUsernameTokenFilter" extends="Filter">
+        <constant name="_version" type="integer" value="7"/>
+		<constant name="class" type="string" value="com.vordel.circuit.authn.WsUsernameTokenFilter"/>
+		<field name="actor" type="string" cardinality="1"/>
+		<field name="credentialFormat" type="string" cardinality="1" default="Username"/>		
+		<field name="driftTime" type="long" cardinality="1"/>  
+		<field name="validityPeriodSecs" type="long" cardinality="1"/>		
+		<field name="repository" type="^AuthnRepositoryBase" cardinality="?"/>	
+		<field name="respositoryAction" type="integer" cardinality="1" default="1"/>	
+		<field name="requiredPasswordType" type="integer" cardinality="1" default="1"/>
+		<field name="noPassword" type="boolean" cardinality="1" default="0"/>
+		<field name="nonceRequired" type="boolean" cardinality="1" default="0"/>
+		<field name="timestampRequired" type="boolean" cardinality="1" default="1"/>
+        <field name="category" type="@Category" cardinality="1">
+          <defaultRef>
+            <key type="CategoryGroup">
+              <id field="name" value="Filter Categories"/>
+              <key type="Category">
+                <id field="name" value="authentication"/>
+              </key>
+            </key>
+          </defaultRef>
+        </field>
+	</entityType>
+
+
+<!-- Internationalization for logging / audit trail -->
+  <entity xmlns="http://www.vordel.com/2005/06/24/entityStore" type="InternationalizationFilter">
+    <key type="Internationalization">
+      <id field="name" value="Internationalization Default"/>
+    </key>
+    <fval name="type">
+            <value>WsUsernameTokenFilter</value>
+        </fval>
+    <fval name="logFatal">
+            <value>Error occurred while authenticating using the WS Username token. Error: ${circuit.exception}</value>
+        </fval>
+    <fval name="logFailure">
+            <value>Failed to authenticate using the WS Username token</value>
+        </fval>
+    <fval name="logSuccess">
+            <value>Authenticated using the WS Username token</value>
+        </fval>
+  </entity>
+
+</entityStoreData>

@@ -1,0 +1,101 @@
+---
+type: FilterCircuit
+fields:
+  start: ./JSON Schema Validation
+  fault: ./Delegate to Fault Circuit
+  name: ValidateInput
+  description: ""
+children:
+- type: JSONSchemaValidationFilter
+  fields:
+    jsonSchemaRef: /Resources/JSON Schemas/API Manager Trial/U:\Public\Cloud\Trial\CloudTrialSchema.json
+    name: JSON Schema Validation
+  routing:
+    success: ../Set Attribute Filter
+    failure: ../SetAttribute.2 - stage.error
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: destination.attr
+    attributeValue: request.params.body
+    name: Set Attribute Filter
+  routing:
+    success: ../Parameterize JSON Request
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/Parameterize JSON Body
+    name: Parameterize JSON Request
+  routing:
+    success: ../Validate required fields
+    failure: ../SetAttribute - stage.error
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: JavaScriptFilter
+  fields:
+    engineName: jython
+    requiredProperties: []
+    generatedProperties: []
+    consumedProperties: []
+    name: Validate required fields
+    script: '{{file "ValidateInput-Files/Validate required fields.py"}}'
+  routing:
+    success: ../Validate Virtual Host
+  logging:
+    fatal: 'Error while attempt to run script filter. Error: ${circuit.exception}'
+    failure: Failed script filter
+    success: Passed script filter
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/ValidateVirtualHost
+    name: Validate Virtual Host
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create Trial. Failed to parse request
+    name: SetAttribute - stage.error
+  routing:
+    success: ../FalseFilter.1
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.1
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: SetAttributeFilter
+  fields:
+    messageAttribute: stage.error
+    attributeValue: Unable to create Trial. Invalid request schema
+    name: SetAttribute.2 - stage.error
+  routing:
+    success: ../FalseFilter.2
+  logging:
+    fatal: 'Error while setting the attribute value. Error: ${circuit.exception}'
+    failure: Failed to set the attribute value
+    success: Set the attribute value
+- type: FalseFilter
+  fields:
+    name: FalseFilter.2
+  logging:
+    fatal: 'False filter error. Error: ${circuit.exception}'
+    success: ""
+- type: CircuitDelegateFilter
+  fields:
+    circuitPK: /Policies/API Manager Trial/Utilities/Fault Circuit
+    name: Delegate to Fault Circuit
+  logging:
+    fatal: 'Error in calling policy shortcut circuit. Error: ${circuit.exception}'
+    failure: Failed in calling policy shortcut
+    success: Success in calling policy shortcut

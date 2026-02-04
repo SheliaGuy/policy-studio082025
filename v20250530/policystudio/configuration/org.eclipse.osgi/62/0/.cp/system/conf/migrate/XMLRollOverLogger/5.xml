@@ -1,0 +1,20 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="XMLRollOverLogger">
+            <script>
+                <![CDATA[
+                    function migrate(es, passphrase, e) {
+                        if (e.getStringValue("name").equals("Text Rollover File Logger")) {
+                            e.setStringField("name", "XML Rollover File Logger");
+                            es.updateEntity(e);
+                        }
+                    }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

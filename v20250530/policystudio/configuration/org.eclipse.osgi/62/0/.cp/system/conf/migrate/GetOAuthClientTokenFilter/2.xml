@@ -1,0 +1,44 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="GetOAuthClientTokenFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating GetOAuthClientTokenFilter from version 1 to version 2");
+    Trace.always("Removing 'useExplicitProfile' (string field");
+    
+    // Downgrade the cardinality so we can remove the field
+    UpgradeUtils.updateField(es, type, "useExplicitProfile", "boolean", "?", "true");
+}
+                        
+function migrate(es, passphrase, e, destStore) {        
+    Trace.always("Type:" + e.getType().getName());
+    Trace.always("Migrate GetOAuthClientTokenFilter");
+    if (e.getType().getFieldType("useExplicitProfile") != null) {
+        e.removeField("useExplicitProfile");
+        Trace.always("Field useExplicitProfile removed so updating entity");
+        es.updateEntity(e);
+    }
+    Trace.always("Entity updated");
+}
+
+function postEntityMigration(es, type) {
+	if(type.getFieldType("useExplicitProfile") != null){
+        UpgradeUtils.removeField(es, type, "useExplicitProfile");
+        Trace.always("Finished migration of entity GetOAuthClientTokenFilter");
+    }
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>
+

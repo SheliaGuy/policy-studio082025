@@ -1,0 +1,7 @@
+<panel columns="2">
+    <ComboAttribute field="name" label="ATTRIBUTE_NAME_LABEL" contentSource="com.vordel.circuit.httpclient.XACMLAttributeHelper.environmentAttributeIDs" required="true"/>
+    <!-- need to update the value to some sort of table -->
+    <FieldTable field="value" label="ATTRIBUTE_VALUE_LABEL" required="true"/>
+    <ComboAttribute field="type" label="ATTRIBUTE_TYPE_LABEL" contentSource="com.vordel.circuit.httpclient.XACMLAttributeHelper.dataTypes" required="true"/>
+    <TextAttribute field="issuer" label="ATTRIBUTE_ISSUER_LABEL" required="false"/>
+</panel>

@@ -1,0 +1,46 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="GetOAuthClientTokenFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating GetOAuthClientTokenFilter from version 0 to version 1");
+    Trace.always("Replacing 'profileLocation' (string field) with 'useExplicitProfile' (boolean field- default false)");
+    UpgradeUtils.updateField(es, type, "profile", "^OAuthAppProfile", "?", null);
+    // Update the type to add the new fields
+    var newType = UpgradeUtils.addFieldType(es, type, "useExplicitProfile", "boolean", "1", "false");
+    // Downgrade the cardinality so we can remove the field
+    UpgradeUtils.updateField(es, newType, "profileLocation", "string", "?", null);
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating GetOAuthClientTokenFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    
+    if (e.getStringValue("profileLocation").equals("EXPLICIT")) {
+    	Trace.always("Field 'useExplicitProfile' being set to true");
+    	e.setBooleanField("useExplicitProfile", true);
+    }
+    	
+    e.removeField("profileLocation");
+    es.updateEntity(e);
+
+    Trace.always("GetOAuthClientTokenFilter '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeField(es, type, "profileLocation");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

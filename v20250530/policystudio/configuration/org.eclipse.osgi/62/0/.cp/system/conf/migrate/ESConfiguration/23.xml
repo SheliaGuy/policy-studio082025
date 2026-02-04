@@ -1,0 +1,32 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <!-- Update Protect Mgmt Interface Policy with updated script filter-->
+                <targetEntity instance="/[CircuitContainer]name=Management Services/[FilterCircuit]name=Protect Management Interfaces/[JavaScriptFilter]name=Is the caller an Admin Node Manager and in the same domain as this Node Manager ?" migrator="com.vordel.upgrade.es.FieldMigrator">
+                    <property name="script" value="var javaPackages = new JavaImporter(com.vordel.circuit, com.vordel.api.topology.model, com.vordel.trace, com.vordel.nm, com.vordel.api.topology.emt.EmtTopology);
+with (javaPackages) {
+	function invoke(msg) {
+		var callerSSLCert = msg.get(MessageProperties.HTTP_REQ_CLIENTCERT);
+		if (!EmtTopology.isEmtEnabled()) {
+			// Check that the caller is an Admin Node Manager &#xD;
+			var callerTopologyCertificate = new TopologyCertificate(callerSSLCert);
+			if (!callerTopologyCertificate.isAdminNodeManager()) {
+				Trace.error(&quot;This Node Manager has been called by a component that is not an Admin Node Manager&quot;);
+				return false;
+			}
+		}
+		// Check that the caller Admin Node Manager is in the same Domain &#xD;
+		if (!NodeManager.getInstance().getTopologyCertificate().matchingDomain(callerSSLCert)) {
+			Trace.error(&quot;This Node Manager has been called by a component that is not in the same domain&quot;);
+			return false;
+		}
+		return true;
+	}
+}"/>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+
+    </target>
+</project>

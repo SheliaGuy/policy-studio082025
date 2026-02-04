@@ -1,0 +1,897 @@
+<entityStoreData xmlns="http://www.vordel.com/2005/06/24/entityStore">
+<metaInfo flags="78">
+	<exportRoots>
+		<key type='NetService'>
+			<id field='name' value='Service'/>
+			<key type='HTTP'>
+				<id field='name' value='Portal Listener'/>
+			</key>
+		</key>
+		<key type='NetService'>
+			<id field='name' value='Service'/>
+			<key type='HTTP'>
+				<id field='name' value='API Portal'/>
+			</key>
+		</key>
+	</exportRoots>
+	<typeVersions>
+		<type name="Entity" version="0"/>
+		<type name="HTTP" version="6"/>
+		<type name="InetInterface" version="14"/>
+		<type name="Interface" version="2"/>
+		<type name="JavaProcess" version="0"/>
+		<type name="LoadableModule" version="2"/>
+		<type name="NativeModule" version="0"/>
+		<type name="NetService" version="5"/>
+		<type name="PortalAPIBroker" version="0"/>
+		<type name="Process" version="0"/>
+		<type name="Property" version="0"/>
+		<type name="RootChild" version="0"/>
+		<type name="Servlet" version="0"/>
+		<type name="ServletApplication" version="1"/>
+		<type name="SocketProtocol" version="1"/>
+		<type name="StaticContent" version="3"/>
+		<type name="StaticFile" version="1"/>
+		<type name="URIHandler" version="6"/>
+		<type name="XMLFirewall" version="9"/>
+	</typeVersions>
+	<realizedTypes><![CDATA[
+<entityStoreData>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Servlet">
+        <constant name="_version" type="integer" value="0"/>
+    <componentType name="Property"/>
+    <field isKey="true" name="uri" type="string"/>
+    <field name="class" type="string"/>
+    <field default="Anonymous" name="name" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Property">
+        <constant name="_version" type="integer" value="0"/>
+		<field isKey="true" name="name" type="string"/>
+		<field name="value" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="RootChild"/>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="LoadableModule">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="loadorder" type="integer" value="1000000"/>
+        <field cardinality="?" name="classloader" type="^ClassLoader"/>
+
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="LoadableModule" name="NativeModule">
+        <constant name="_version" type="integer" value="0"/>
+                <constant name="class" type="string" value="com.vordel.dwe.NativeModule"/>
+        </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="NativeModule" name="SocketProtocol">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Interface"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="SocketProtocol" name="HTTP">
+        <constant name="_version" type="integer" value="6"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.HTTP"/>
+        <componentType name="URIHandler"/>
+        <componentType name="VirtualHost"/>
+        <field cardinality="1" default="" isKey="true" name="name" type="string"/> <!--  ES needs name -->
+        <field cardinality="?" default="-1" name="corsProfile" type="^CORS"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="NativeModule" name="Interface">
+        <constant name="_version" type="integer" value="2"/>
+        <constant name="class" type="string" value="com.vordel.dwe.Interface"/>
+        <componentType cardinality="*" name="InterfaceInvariant"/>    
+        <field default="INHERIT" name="tracelevel" type="string"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Interface" name="InetInterface">
+        <constant name="_version" type="integer" value="14"/>
+        <!-- Load these late, so we don't listen until we've started most 
+             things -->
+        <constant name="loadorder" type="integer" value="1500000"/>
+
+        <field isKey="true" name="name" type="string"/>
+        
+        <!-- Note: port is a "string", not "integer from 0 to 65535" -->
+        <field name="port" type="string"/>
+
+        <!-- Address: specific interface to listen on, or "*" for wildcard -->
+        <field default="*" name="address" type="string"/>
+
+        <!-- Enable / disable listening port -->
+        <field default="true" name="enabled" type="boolean"/>
+        
+        <!-- Enable / disable domain audit for a connection -->
+        <field cardinality="1" default="false" name="auditConn" type="boolean"/>
+
+        <!-- Socket backlog, see socket(2) (or (3)) -->
+        <field default="64" name="backlog" type="integer"/>
+
+        <!-- Timeout for an idle connection -->
+        <field default="60000" name="idletimeout" type="integer"/>
+
+        <!-- Timeout for a connection that is involved in a transaction -->
+        <field default="60000" name="activetimeout" type="integer"/>
+
+        <!-- ipv6, ipv4, or any -->
+        <field default="ipv4" name="protocol" type="string"/>
+
+        <!-- Max memory per-request on this interface -->
+        <field default="27262976" name="maxRequestMemory" type="string"/>
+
+        <!-- Allow listening on non-local address for transparent proxy support. -->
+        <field default="false" isKey="false" name="transparentProxy" type="boolean"/>
+        <field default="false" isKey="false" name="reuseAddress" type="boolean"/>
+
+        <field cardinality="1" default="SYSTEM" name="opsSettingsUsage" type="string"/>
+        <field cardinality="1" default="true" name="recordInboundTxns" type="boolean"/>
+        <field cardinality="1" default="true" name="recordOutboundTxns" type="boolean"/>
+        <field cardinality="1" default="true" name="recordCircuitPath" type="boolean"/>
+        <field cardinality="1" default="true" name="recordTrace" type="boolean"/>
+        <field cardinality="1" default="true" name="recordSent" type="boolean"/>
+        <field cardinality="1" default="true" name="recordReceived" type="boolean"/>
+
+        <field cardinality="1" default="true" name="exportCorrelationId" type="boolean"/>
+
+        <!--
+            The list of content-encodings that we will receive or send
+            We cannot distinguish between an empty list, and an absent property,
+            so we use the magic single value ".inherit" to mean "derive settings
+            from parent context
+        -->
+        <field cardinality="*" default=".inherit" name="inputEncodings" type="string"/>
+        <field cardinality="*" default=".inherit" name="outputEncodings" type="string"/>
+
+        <field cardinality="?" name="wafProfile" type="^WAFProfile"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="RootChild" name="Process">
+        <constant name="_version" type="integer" value="0"/> <!-- Common features to all processes created by Vordel software. -->
+		<field isKey="true" name="name" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Process" name="JavaProcess">
+        <constant name="_version" type="integer" value="0"/>
+    </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="JavaProcess" name="NetService">
+    <constant name="_version" type="integer" value="5"/>
+    <!-- Static type-field. -->
+    <constant name="executableImage" type="string" value="vshell"/>
+    <componentType name="LoadableModule"/>
+    <componentType name="ClassLoader"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="true" extends="Entity" name="URIHandler">
+        <constant name="_version" type="integer" value="6"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+		<field cardinality="1" default="" isKey="true" name="uriprefix" type="string"/>
+        <field cardinality="1" default="*" isKey="true" name="httpMethod" type="string"/>
+    	<field cardinality="1" default="LONGEST" name="pathMatching" type="string"/> <!-- EXACT, LONGEST -->
+        <field cardinality="?" default="-1" name="corsProfile" type="^CORS"/>
+    	<field cardinality="1" default="HTTP" name="corsUsage" type="string"/> <!-- HTTP, URIHANDLER -->
+        <field cardinality="1" default="true" name="trafficMonitoringEnabled" type="boolean"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="StaticContent">
+        <constant name="_version" type="integer" value="3"/>
+		<componentType cardinality="*" name="Property"/>
+		<field cardinality="1" name="fileSystemPath" type="string"/>
+		<field cardinality="1" default="0" name="generateIndex" type="boolean"/>
+		<field cardinality="1" default="index.html" name="indexfile" type="string"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="StaticFile">
+    <constant name="_version" type="integer" value="1"/>
+    <componentType cardinality="*" name="Property"/>
+    <field cardinality="1" name="file" type="string"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="ServletApplication">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Servlet"/>
+		<field default="300" name="sessiontimeoutSeconds" type="integer"/>
+	</entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="XMLFirewall">
+    <constant name="_version" type="integer" value="9"/>
+    <constant name="class" type="string" value="com.vordel.dwe.http.HTTPPlugin"/>
+    <constant name="loadorder" type="integer" value="2000000"/>
+    <componentType cardinality="*" name="CircuitReference"/>
+    <componentType cardinality="*" name="URIHandler"/>
+    <field default="1" name="evaluate" type="boolean"/>
+    <field cardinality="1" name="filterCircuit" type="^FilterCircuit"/>
+    <field cardinality="1" default="2" name="logMask" type="integer"/>
+    <field cardinality="1" default="0" name="payloadMask" type="integer"/>
+    <field cardinality="1" default="1" name="enabled" type="boolean"/>
+    <field cardinality="1" default="0" name="enableAccessLogging" type="boolean"/>
+  </entityType>
+<entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="XMLFirewall" name="PortalAPIBroker">
+    <constant name="_version" type="integer" value="0"/>
+    <constant name="class" type="string" value="com.vordel.apiportal.runtime.PortalBroker"/>
+  </entityType>
+</entityStoreData>
+	]]></realizedTypes>
+</metaInfo>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="HTTP">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+	</key>
+	<fval name="name"><value>Portal Listener</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="InetInterface">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='Portal Listener'/>
+		</key>
+	</key>
+	<fval name="activetimeout"><value>60000</value></fval>
+	<fval name="address"><value>*</value></fval>
+	<fval name="auditConn"><value>false</value></fval>
+	<fval name="backlog"><value>64</value></fval>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="exportCorrelationId"><value>1</value></fval>
+	<fval name="idletimeout"><value>60000</value></fval>
+	<fval name="inputEncodings"><value>.inherit</value></fval>
+	<fval name="maxRequestMemory"><value>27262976</value></fval>
+	<fval name="name"><value>Portal Traffic HTTP Interface</value></fval>
+	<fval name="opsSettingsUsage"><value>SYSTEM</value></fval>
+	<fval name="outputEncodings"><value>.inherit</value></fval>
+	<fval name="port"><value>${env.PORT.PORTAL.TRAFFIC}</value></fval>
+	<fval name="protocol"><value>any</value></fval>
+	<fval name="recordCircuitPath"><value>1</value></fval>
+	<fval name="recordInboundTxns"><value>1</value></fval>
+	<fval name="recordOutboundTxns"><value>1</value></fval>
+	<fval name="recordReceived"><value>1</value></fval>
+	<fval name="recordSent"><value>1</value></fval>
+	<fval name="recordTrace"><value>1</value></fval>
+	<fval name="reuseAddress"><value>false</value></fval>
+	<fval name="tracelevel"><value>INHERIT</value></fval>
+	<fval name="transparentProxy"><value>0</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="PortalAPIBroker">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='Portal Listener'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="enableAccessLogging"><value>0</value></fval>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="evaluate"><value>1</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="logMask"><value>2</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="payloadMask"><value>0</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="NetService">
+	<fval name="name"><value>Service</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="HTTP">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+	</key>
+	<fval name="name"><value>API Portal</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticContent">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="fileSystemPath"><value>$VORDEL_ROOT/src/webapps/emc/src/dojo/</value></fval>
+	<fval name="generateIndex"><value>0</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="indexfile"><value>index.html</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/dojo</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticContent">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="fileSystemPath"><value>$VORDEL_ROOT/src/webapps/emc/src/lib/</value></fval>
+	<fval name="generateIndex"><value>0</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="indexfile"><value>index.html</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/lib</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/validation-success</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/logout</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/validation-failed</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="InetInterface">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="activetimeout"><value>60000</value></fval>
+	<fval name="address"><value>*</value></fval>
+	<fval name="auditConn"><value>false</value></fval>
+	<fval name="backlog"><value>64</value></fval>
+	<fval name="enabled"><value>1</value></fval>
+	<fval name="exportCorrelationId"><value>1</value></fval>
+	<fval name="idletimeout"><value>60000</value></fval>
+	<fval name="inputEncodings"><value>.inherit</value></fval>
+	<fval name="maxRequestMemory"><value>27262976</value></fval>
+	<fval name="name"><value>API Portal Port</value></fval>
+	<fval name="opsSettingsUsage"><value>PORT</value></fval>
+	<fval name="outputEncodings">
+		<value>deflate</value>
+		<value>gzip</value>
+	</fval>
+	<fval name="port"><value>${env.PORT.APIPORTAL}</value></fval>
+	<fval name="protocol"><value>any</value></fval>
+	<fval name="recordCircuitPath"><value>0</value></fval>
+	<fval name="recordInboundTxns"><value>0</value></fval>
+	<fval name="recordOutboundTxns"><value>0</value></fval>
+	<fval name="recordReceived"><value>0</value></fval>
+	<fval name="recordSent"><value>0</value></fval>
+	<fval name="recordTrace"><value>0</value></fval>
+	<fval name="reuseAddress"><value>false</value></fval>
+	<fval name="tracelevel"><value>INHERIT</value></fval>
+	<fval name="transparentProxy"><value>0</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/registration-failed</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticContent">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="fileSystemPath"><value>$VORDEL_ROOT/docs/</value></fval>
+	<fval name="generateIndex"><value>0</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="indexfile"><value>index.html</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/docs</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/login-failed</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/reset-forgotten-pw-success</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/home</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/reset-forgotten-pw-failed</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticContent">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="fileSystemPath"><value>$VORDEL_ROOT/src/webapps/emc/src/</value></fval>
+	<fval name="generateIndex"><value>0</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="indexfile"><value>vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="ServletApplication">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="sessiontimeoutSeconds"><value>300</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/api/portal/</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Servlet">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+			</key>
+		</key>
+	</key>
+	<fval name="class"><value>com.vordel.apiportal.api.PortalServletContainer</value></fval>
+	<fval name="name"><value>API Portal v1.3</value></fval>
+	<fval name="uri"><value>v1.3</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.classnames</value></fval>
+	<fval name="value"><value>org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory,com.vordel.apiportal.api.inject.StoreAccessContextProvider,com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider,com.vordel.common.apiserver.filter.CacheControlBindingFeature,com.vordel.common.apiserver.filter.SecureHeadersBindingFeature,io.swagger.jaxrs.listing.SwaggerSerializers,com.vordel.apiportal.api.filter.RateLimitBindingFeature,com.vordel.apiportal.api.filter.UnauthenticatedRateLimitBindingFeature,com.vordel.apiportal.api.filter.MonitoringBindingFeature</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.packages</value></fval>
+	<fval name="value"><value>com.vordel.apiportal.api.portal.v1_3,com.vordel.apiportal.api.mappers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>5000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>200</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.3'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Servlet">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+			</key>
+		</key>
+	</key>
+	<fval name="class"><value>com.vordel.apiportal.api.PortalServletContainer</value></fval>
+	<fval name="name"><value>API Portal v1.4</value></fval>
+	<fval name="uri"><value>v1.4</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.classnames</value></fval>
+	<fval name="value"><value>org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory,com.vordel.apiportal.api.inject.StoreAccessContextProvider,com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider,com.vordel.common.apiserver.filter.CacheControlBindingFeature,com.vordel.common.apiserver.filter.SecureHeadersBindingFeature,com.vordel.apiportal.api.filter.RateLimitBindingFeature,com.vordel.apiportal.api.filter.UnauthenticatedRateLimitBindingFeature,com.vordel.apiportal.api.filter.MonitoringBindingFeature</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.packages</value></fval>
+	<fval name="value"><value>com.vordel.apiportal.api.portal.v1_4,com.vordel.apiportal.api.mappers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>5000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>200</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.4'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Servlet">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+			</key>
+		</key>
+	</key>
+	<fval name="class"><value>com.vordel.apiportal.api.PortalServletContainer</value></fval>
+	<fval name="name"><value>API Portal v1.2</value></fval>
+	<fval name="uri"><value>v1.2</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.classnames</value></fval>
+	<fval name="value"><value>org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory,com.vordel.apiportal.api.inject.StoreAccessContextProvider,com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider,com.vordel.common.apiserver.filter.CacheControlBindingFeature,com.vordel.common.apiserver.filter.SecureHeadersBindingFeature,io.swagger.jaxrs.listing.SwaggerSerializers,com.vordel.apiportal.api.filter.RateLimitBindingFeature,com.vordel.apiportal.api.filter.UnauthenticatedRateLimitBindingFeature,com.vordel.apiportal.api.filter.MonitoringBindingFeature</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>jersey.config.server.provider.packages</value></fval>
+	<fval name="value"><value>com.vordel.apiportal.api.portal.v1_2,com.vordel.apiportal.api.mappers</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>5000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>RateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitSize</value></fval>
+	<fval name="value"><value>200</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="Property">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+			<key type='ServletApplication'>
+				<id field='uriprefix' value='/api/portal/'/>
+				<id field='httpMethod' value='*'/>
+				<key type='Servlet'>
+					<id field='uri' value='v1.2'/>
+				</key>
+			</key>
+		</key>
+	</key>
+	<fval name="name"><value>UnauthenticatedRateLimitFilter.rateLimitOffset</value></fval>
+	<fval name="value"><value>60000</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/request-forgotten-pw-failed</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/password-reset</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/request-forgotten-pw-success</value></fval>
+</entity>
+<entity xmlns="http://www.vordel.com/2005/06/24/entityStore"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="StaticFile">
+	<key type='NetService'>
+		<id field='name' value='Service'/>
+		<key type='HTTP'>
+			<id field='name' value='API Portal'/>
+		</key>
+	</key>
+	<fval name="corsUsage"><value>HTTP</value></fval>
+	<fval name="file"><value>$VORDEL_ROOT/src/webapps/emc/src/vordel/apiportal/app-login/index.html</value></fval>
+	<fval name="httpMethod"><value>*</value></fval>
+	<fval name="pathMatching"><value>LONGEST</value></fval>
+	<fval name="trafficMonitoringEnabled"><value>true</value></fval>
+	<fval name="uriprefix"><value>/registration-success</value></fval>
+</entity>
+</entityStoreData>

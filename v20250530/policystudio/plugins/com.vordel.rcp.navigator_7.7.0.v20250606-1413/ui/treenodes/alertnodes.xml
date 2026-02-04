@@ -1,0 +1,18 @@
+<treeNodes>
+
+<treeNode>
+    <type name="AlertManager"/>
+    <actions>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="AlertManager"><id field="name" value="Default Alert Configuration"/></key>
+	</forEntity>
+	<type name="AlertManager"/>
+</seedNode>
+
+</treeNodes>

@@ -1,0 +1,169 @@
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <cut shk="/[NetService]**/[HTTP]**/[XMLFirewall]uriprefix=\/api\/oauth\/authorize\/txn\/"/>
+	  <migrateEntities>
+        <targetEntity type="OAuthAuthorizationRequestFlowFilter">
+          <script>
+          	<![CDATA[
+	importPackage(Packages.com.vordel.trace);
+	importPackage(Packages.com.vordel.upgrade.es);
+	importPackage(Packages.com.vordel.es);
+	importPackage(Packages.com.vordel.es.util);
+	importPackage(Packages.com.vordel.es.xes);
+
+	function preEntityMigration(es, type) {
+		Trace.always("Migrating from Version 0 to Version 1 of OAuthAuthorizationRequestFlowFilter");
+	}
+	                       
+	function migrate(es, passphrase, e, destStore) {      
+	Trace.always("Migrating OAuthAuthorizationRequestFlowFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+	var newFilterRef = createNewFilter(es, e);
+        updateCircuitRefs(es, e, newFilterRef);  
+	deleteOldFilter(es, e);
+   }
+   
+   function deleteOldFilter(es, e) {
+      Trace.always("Deleting OAuthAuthorizationRequestFlowFilter filter. ID: " +e.getPK() + " Name: " + e.getStringValue("name"));
+      e.setReferenceField("authzCodeCache", EntityStore.ES_NULL_PK);
+      e.setReferenceField("scopeCircuitPK", EntityStore.ES_NULL_PK);
+      e.setReferenceField("tokenStore", EntityStore.ES_NULL_PK);
+      
+      e.setReferenceField("failureNode", EntityStore.ES_NULL_PK);
+      e.setReferenceField("successNode", EntityStore.ES_NULL_PK);
+
+      deleteProps(es, e, es.getTypeForName("Property"));  
+      deleteProps(es, e, es.getTypeForName("AdditionalCodeInfo"));  
+      es.updateEntity(e);
+      es.deleteEntity(e.getPK());
+   }
+
+	
+  function createNewFilter(es, e) {
+
+    Trace.always("Create OAuthAuthorizationRequestFilter filter to replace  "+e.getStringValue("name"));
+    
+    var newFilter = new Entity(es.getTypeForName("OAuthAuthorizationRequestFilter"));   
+    newFilter.setStringField("name", "OAuth Authz Request");
+    
+    var result = es.addEntity(e.getParentPK(), newFilter);
+    newFilter = es.getEntity(result);
+    es.updateEntity(newFilter);
+    copyEntity(es, e, newFilter);
+
+    var parentEntity = es.getEntity(e.getParentPK());
+    if(parentEntity.getReferenceValue("start") != EntityStore.ES_NULL_PK && parentEntity.getReferenceValue("start").equals(e.getPK())){
+        parentEntity.setReferenceField("start", result);
+        es.updateEntity(parentEntity);
+    }
+     
+    return result;
+  }
+
+  function copyEntity(es, src, dest){
+    Trace.always("Copy txn Entity "+ src.getPK() + " to Entity " + dest.getPK());
+    dest.setReferenceField("tokenStore", src.getReferenceValue("tokenStore"));
+    dest.setStringField("scopesMustMatch", src.getStringValue("scopesMustMatch"));
+    dest.setStringField("accessTokenType", src.getStringValue("accessTokenType"));
+    dest.setIntegerField("accessTokenlength", src.getIntegerValue("accessTokenlength"));
+    dest.setLongField("accessTokenExpiresInSecs", src.getLongValue("accessTokenExpiresInSecs"));
+    dest.setStringField("refreshChoice", src.getStringValue("refreshChoice"));
+    dest.setIntegerField("refreshTokenlength", src.getIntegerValue("refreshTokenlength"));
+    dest.setLongField("refreshTokenExpiresInSecs", src.getLongValue("refreshTokenExpiresInSecs"));
+    dest.setBooleanField("recordOutboundTxns", src.getBooleanValue("recordOutboundTxns"));
+    dest.setStringField("scopeChoice", src.getStringValue("scopeChoice"));
+
+    dest.setReferenceField("scopeCircuitPK", src.getReferenceValue("scopeCircuitPK"));
+    dest.setStringField("scopesForToken", src.getStringValue("scopesForToken"));
+    dest.setIntegerField("authzCodeLength", src.getIntegerValue("authzCodeLength"));
+    dest.setLongField("authzCodeExpiresInSecs", src.getLongValue("authzCodeExpiresInSecs"));
+    dest.setReferenceField("authzCodeCache", src.getReferenceValue("authzCodeCache"));
+    dest.setStringField("accessCodeTemplateLocation", src.getStringValue("accessCodeTemplateLocation"));
+   
+    dest.setStringField("loginTemplateLocation", src.getStringValue("loginTemplateLocation"));
+    dest.setStringField("grantAccessTemplateLocation", src.getStringValue("grantAccessTemplateLocation"));
+    copyProps(es, src, dest, es.getTypeForName("Property"));  
+    copyProps(es, src, dest, es.getTypeForName("AdditionalCodeInfo"));  
+    es.updateEntity(dest);
+    Trace.always("update entity complete...");
+  }
+
+  function copyProps(es, src, dest, prpType){
+    var srcprops = es.listChildren(src.getPK(), prpType);
+    var dstprops = es.listChildren(dest.getPK(), prpType);
+    var prpIt = dstprops.iterator();
+    while(prpIt.hasNext()){
+      var prop = prpIt.next();
+      es.deleteEntity(prop);  
+    }
+    
+    prpIt = srcprops.iterator();
+    while(prpIt.hasNext()){
+      var prop = es.getEntity(prpIt.next());
+      var copyprop = EntityStoreDelegate.createDefaultedEntity(es, prpType);
+      copyprop.setStringField("name",prop.getStringValue("name"));
+        copyprop.setStringField("value", prop.getStringValue("value"));
+      es.addEntity(dest.getPK(), copyprop);
+    }
+    es.updateEntity(dest);
+  }
+
+  function deleteProps(es, e, prpType){
+    var dstprops = es.listChildren(e.getPK(), prpType);
+    var prpIt = dstprops.iterator();
+    while(prpIt.hasNext()){
+      var prop = prpIt.next();
+      es.deleteEntity(prop);  
+    }
+    
+    es.updateEntity(e);
+  }
+
+  function updateCircuitRefs(es, e, newFilterRef) {
+
+    var filters = es.listChildren(e.getParentPK(), es.getTypeForName("Filter"));
+    var it = filters.iterator();
+
+    while (it.hasNext()) {
+       
+      var filter = es.getEntity(it.next());
+      var modified = false;
+      var successRef = filter.getReferenceValue("successNode");
+      if (successRef.equals(e.getPK()) && !filter.equals(newFilterRef)) {
+          filter.setReferenceField("successNode", newFilterRef);
+          modified = true;
+      }
+
+      var failureRef = filter.getReferenceValue("failureNode");
+      if (failureRef.equals(e.getPK()) && !filter.equals(newFilterRef)) {
+        filter.setReferenceField("failureNode", newFilterRef);
+        modified = true;
+      }
+
+      if (modified) {
+        es.updateEntity(filter);
+      }
+    }
+    refs = es.findReferringEntities(e.getPK());
+      if (refs.size() > 0) {
+          ref = es.getEntity(refs.iterator().next());
+          if (ref.getType().getName().equals("MetaRef")) {
+              oldpk = e.getPK();
+              newpk = newFilterRef;
+              vals = ref.getField("refs").getValues();
+              for (i=0; i<vals.length; i++) {
+                  if (oldpk.equals(vals[i].getRef()))
+                      vals[i] = new Value(newpk);
+              }
+              ref.setField("refs", vals);
+              es.updateEntity(ref);
+          }
+      }
+  }
+   ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

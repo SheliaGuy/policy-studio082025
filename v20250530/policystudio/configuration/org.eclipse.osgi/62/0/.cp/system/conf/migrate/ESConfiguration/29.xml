@@ -1,0 +1,39 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity instance="/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalIdentityStore">
+                <script>
+                <![CDATA[
+                /*jslint white: true */
+                importPackage(Packages.java.util);
+                importPackage(Packages.java.lang);
+                importPackage(Packages.com.vordel.es);
+                importPackage(Packages.com.vordel.es.util);
+                importPackage(Packages.com.vordel.trace);
+
+                function migrate(es, passphrase, e) {
+                    var PASSWORDSETON_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Portal/[KPSTypeGroup]name=Types/[KPSType]name=PortalIdentityStore/[KPSTypeProperty]name=passwordSetOn";
+                    try {
+                        var shkf = new ShorthandKeyFinder(es);
+                        var passwordSetOn = shkf.getEntity(PASSWORDSETON_SHK);
+                        if(!passwordSetOn) {
+                            Trace.always("Adding 'passwordSetOn' property to PortalIdentityStore");
+                            passwordSetOn = EntityStoreDelegate.createDefaultedEntity(es, "KPSTypeProperty");
+                            passwordSetOn.setStringField("name", "passwordSetOn");
+                            passwordSetOn.setStringField("type", "java.lang.Long");
+                            passwordSetOn.setStringField("key", "");
+                            passwordSetOn.setStringField("value", "");
+                            es.addEntity(e.getPK(), passwordSetOn);
+                        }
+                    } catch(err) {
+                        Trace.always("Failed to update PortalIdentityStore with new KPSTypeProperty. " + err);
+                    }
+                }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

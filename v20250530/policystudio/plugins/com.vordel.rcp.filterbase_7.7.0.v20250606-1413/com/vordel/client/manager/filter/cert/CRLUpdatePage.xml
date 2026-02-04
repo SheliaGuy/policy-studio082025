@@ -1,0 +1,30 @@
+<ui>
+ <validator class="com.vordel.client.manager.filter.cert.CRLUpdatePageValidator" />  
+	<panel columns="4">
+
+		<panel columns="4" span="4" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<FileChooserText field="crlLocation" label="CRL_UPDATE_CRL_LOCATION" title="CRL_UPDATE_CRL_LOCATION" required="true" span="2" isUrl="true" />
+
+		<group span="4" columns="4" fill="false" label="CRL_UPDATE_SETTINGS">
+			<RadioGroupAttribute field="updateType" columns="4">
+				<choice value="0" label="CRL_UPDATE_DONOT_UPDATE_LABEL" span="4"/>
+				<choice value="1" label="CRL_UPDATE_CRL_UPDATE_NEXT_DATE_LABEL" span="4" />
+				
+				<choice value="2" label="CRL_UPDATE_EVERY_LABEL" span="2"/>
+				<panel margin="0" columns="4" indent="20">				
+					<NumberAttribute field="updateEveryDays" required="false"/>
+					<label label="CRL_UPDATE_DAYS_LABEL" />
+				</panel>
+				
+				<choice value="3" label="CRL_UPDATE_USE_CRON_EXPRESSION" span="2"/>
+				<panel margin="0" columns="4" indent="25">
+					<ReferenceSelector field="cronExpressionRef" title="CRL_UPDATE_SCHEDULES" selectableTypes="CronExpression" searches="CronExpressionGroup" required="false" span="2"/>
+				</panel>
+								
+			</RadioGroupAttribute>
+		</group>
+	</panel>
+</ui>

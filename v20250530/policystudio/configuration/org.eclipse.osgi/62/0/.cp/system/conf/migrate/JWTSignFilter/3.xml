@@ -1,0 +1,41 @@
+<project default="default">
+  <!-- Renaming 'jwtPayload' field to 'jwsMsgAttribute' -->
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="JWTSignFilter">
+            <script>
+                <![CDATA[
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.es.util);
+    importPackage(Packages.com.vordel.upgrade.es);
+    importPackage(Packages.com.vordel.es.xes);
+    importPackage(Packages.com.vordel.trace);
+    function preEntityMigration(es, type) {
+        Trace.always("Migrating JWTSignFilter from version 2 to version 3");
+
+        // Update the entity type to add jwsMsgAttribute
+        newType = UpgradeUtils.addFieldType(es, type, "jwsMsgAttribute", "string", "?", "${content.body}");
+        // Change cardinality of jwtPayload so it can be removed
+        UpgradeUtils.updateField(es, newType, "jwtPayload", "string", "?", "${payload}");
+    }
+
+    function migrate(es, passphrase, e) {
+        Trace.always("@UPGRADE(@LABEL(Consider reconfiguring 'JWT Sign Filter' payload type.)@TYPE(JWT_SIGN_FILTER),@SEVERITY(WARNING),@DESC(Consider changing payload type to JWT if payload is a valid JSON.)@ESPK(" +
+        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + "))");
+        Trace.info("Renaming field 'jwtPayload' field to 'jwsMsgAttribute'");
+        e.setStringField("jwsMsgAttribute", e.getStringValue("jwtPayload"));
+        e.removeField("jwtPayload");
+        es.updateEntity(e);
+    }
+    function postEntityMigration(es, type) {
+        UpgradeUtils.removeField(es, type, "jwtPayload");
+        Trace.info("Removing field 'jwtPayload'");
+    }
+         ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

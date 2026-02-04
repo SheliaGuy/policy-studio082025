@@ -1,0 +1,24 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="SamlInsertFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e) {
+
+  // Upgrade wraps the name of message attributes in ${ } to create a Selector. 
+  MakeSelectorised.makeSelectorised(es, e, "subjectConfirmationCertAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "symmetricKeyEncryptionCertAttribute");
+  MakeSelectorised.makeSelectorised(es, e, "symmetricKeyAttribute");
+
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

@@ -1,0 +1,85 @@
+<project default="default">
+  <target name="default">
+	  <upgradeEntityStore>
+	<esImport>
+		 <![CDATA[
+		 <entityStoreData>
+		    <entityType name="Cookie" extends="Entity" abstract="false">
+		      <constant name="_version" type="integer" value="1"/>
+		        <field name="headerType" type="string" cardinality="1" default="Set-Cookie"/>
+		        <field name="cookieName" type="string" cardinality="1" default="" isKey="true"/>
+		        <field name="cookieValue" type="string" cardinality="1" default=""/>
+		        <field name="cookieDomain" type="string" cardinality="1" default=""/>
+		        <field name="cookiePath" type="string" cardinality="1" default=""/>
+		        <field name="cookieMaxAge" type="string" cardinality="1" default=""/>
+		        <field name="cookieExpires" type="string" cardinality="1" default=""/>
+		        <field name="cookieSecure" type="boolean" cardinality="1" default="false"/>
+		        <field name="cookieHttpOnly" type="boolean" cardinality="1" default="false"/>
+		        <field name="name" type="string" cardinality="1" default="Cookie Details"/>
+		    </entityType>
+
+            <entityType name="OAuthAuthorizationRequestFilter" extends="OAuthBaseAuthorizationFilter">
+		      <constant name="_version" type="integer" value="4"/>
+		      <constant name="class" type="string" value="com.vordel.circuit.oauth.provider.authorize.OAuthAuthorizationRequestFilter"/>
+		        <componentType cardinality="1" name="Cookie"/>
+		        <!-- txnSessionExpiry and sessionExpiry are the fields to be removed -->
+		        <field name="txnSessionExpiry" type="long" cardinality="?" default="600000"/> <!-- ten minutes-->
+		        <field name="sessionExpiry" type="long" cardinality="?" default="600000"/> <!-- ten minutes-->
+		        <field name="authNWith" type="string" cardinality="1" default="INTERNAL_AUTHN_FLOW"/>
+			<!--  the circuit to authN with -->
+			<field name="circuitPK" type="@FilterCircuit" cardinality="?"/>
+			<field name="subjectAttr" type="string" cardinality="1" default="${authentication.subject.id}"/>
+			<field name="recordOutboundTxns" type="boolean" cardinality="1" default="true"/>
+	                <field name="loginTemplateLocation" type="string" cardinality="1" default="${environment.VDISTDIR}/samples/oauth/templates/login.html" />
+                        <!-- grant access to protected resources details -->
+			<field name="grantAccessTemplateLocation" type="string" cardinality="1" default="${environment.VDISTDIR}/samples/oauth/templates/requestAccess.html" />
+			<field name="resourceOwnerCookieName" type="string" cardinality="1" default="VIDUSR"/>
+		</entityType>
+		</entityStoreData>
+			 ]]>
+	</esImport> 
+		<migrateEntities>
+        <targetEntity type="OAuthAuthorizationRequestFilter">
+          <script>
+         	<![CDATA[
+	
+	importPackage(Packages.org.apache.commons.lang);
+	importPackage(Packages.com.vordel.trace);
+	importPackage(Packages.com.vordel.upgrade.es);
+	importPackage(Packages.com.vordel.es);
+	importPackage(Packages.com.vordel.es.xes);
+	importPackage(Packages.com.vordel.es.util);
+
+	function migrate(es, passphrase, e, destStore) {    
+	    Trace.always("Migrating OAuthAuthorizationRequestFilter from version 4 to version 5");
+	    Trace.always("Migrating OAuthAuthorizationRequestFilter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+	    var cookieEntity = EntityStoreDelegate.createDefaultedEntity(es, es.getTypeForName("Cookie"));
+	    cookieEntity.setStringField("cookieName", "VIDTXN");
+	    cookieEntity.setStringField("cookieMaxAge", "600");
+	    cookieEntity.setStringField("cookiePath", "/");
+	    cookieEntity.setBooleanField("cookieSecure", true);
+	    cookieEntity.setStringField("cookieHttpOnly", true);
+	    cookieEntity.setStringField("name", "Cookie Details");
+	    es.addEntity(e.getPK(), cookieEntity);
+            e.removeField("txnSessionExpiry");
+	    e.removeField("sessionExpiry");
+	    e.setStringField("resourceOwnerCookieName", "VIDUSR");
+	    es.updateEntity(e);
+	    var updatedEntity = es.getEntity(e.getPK());
+	    TraceEntity.trace(updatedEntity, Trace.TRACE_ALWAYS);
+	    Trace.always("OAuthAuthorizationRequestFilter entity updated");
+	}
+
+	function postEntityMigration(es, type) {
+	    var fieldsForRemoval = ["txnSessionExpiry", "sessionExpiry"];
+            UpgradeUtils.removeFields(es, type, fieldsForRemoval);
+    }
+   ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+	  
+    </upgradeEntityStore>
+  </target>
+</project>

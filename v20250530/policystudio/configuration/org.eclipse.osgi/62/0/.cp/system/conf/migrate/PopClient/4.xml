@@ -1,0 +1,44 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+          <![CDATA[
+<entityStoreData>
+	<entityType name="PopClient" extends="TransportModule">
+        <constant name="_version" type="integer" value="4"/>
+	    <constant name="class" type="string" value="com.vordel.dwe.pop.PopClient"/>
+	    <constant name="descriptorClass" type="string" value="com.vordel.client.manager.filter.pop.PopTransportDescriptor"/>
+            <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+            <field name="name" type="string" isKey="true" />            
+            <field name="popServer" type="string" />
+            <field name="popPort" type="integer" default="110"/>
+            <field name="username" type="string" />
+            <field name="password" type="encrypted"/>
+            <field name="pollRateMs" type="integer" default="30000"/>
+	        <field name="deleteMessage" type="boolean" default="1"/>
+            <field name="connectionType" type="string" cardinality="1" default="NONE"/>
+	        <field name="mailDebugOn" type="boolean" cardinality="1" default="0"/>
+        </entityType>
+</entityStoreData>
+         ]]>
+      </esImport>    
+      <migrateEntities>
+        <targetEntity type="PopClient">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+   
+function migrate(es, passphrase, e, destStore) {
+    var popServer = e.getStringValue("popServer");
+    var username = e.getStringValue("username");    
+    Trace.debug("Updating PopClient popServer=" + popServer);  
+    e.setStringField("name", popServer + ":" + username);
+    es.updateEntity(e);           
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

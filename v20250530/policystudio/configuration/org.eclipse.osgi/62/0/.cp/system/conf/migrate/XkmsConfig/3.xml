@@ -1,0 +1,11 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="XkmsConfig" migrator="com.vordel.upgrade.es.SoftenReferencesMigrator">
+          <property name="field.1" value="URLSet" />
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

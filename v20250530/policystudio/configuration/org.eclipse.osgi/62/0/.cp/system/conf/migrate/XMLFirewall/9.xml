@@ -1,0 +1,207 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <!-- Import the task-dependent types before upgrade -->
+        <![CDATA[
+<entityStoreData>
+  <entityType name="XMLFirewall" extends="URIHandler">
+    <constant name="_version" type="integer" value="9"/>
+    <constant name="class" type="string" value="com.vordel.dwe.http.HTTPPlugin"/>
+    <constant name="loadorder" type="integer" value="2000000"/>
+    <componentType name="CircuitReference" cardinality="*"/>
+    <componentType name="URIHandler" cardinality="*"/>
+    <field name="evaluate" type="boolean" default="1"/>
+    <field name="filterCircuit" type="^FilterCircuit" cardinality="1"/>
+    <field name="logMask" type="integer" cardinality="1" default="2"/>
+    <field name="payloadMask" type="integer" cardinality="1" default="0"/>
+    <field name="enabled" type="boolean" cardinality="1" default="1"/>
+    <field name="enableAccessLogging" type="boolean" cardinality="1" default="0"/>
+  </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="XMLFirewall">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+var httpResolverList = [];
+var httpEntities = null;
+
+// The purpose of this function is to get a list of all URIHandler's, sorted by uriprefix length,
+// per HTTP container.
+function preEntityMigration(es, type) {
+    // 1. get a list of all HTTP objects
+    var shk = new ShorthandKeyFinder(es);
+    httpEntities = shk.getEntities("/[NetService]/[HTTP]");
+
+    // 2. now, for each HTTP object, get all URIHandlers, and sort them by uriprefix length
+    var et = es.getTypeForName("URIHandler");
+
+    for (var i=0; i<httpEntities.size(); i++) {    
+        var keys = EntityStoreDelegate.getSortedChildEntities(es, httpEntities.get(i).getPK(), et);
+        var it = keys.iterator();
+        var resolverList = [];
+
+        while (it.hasNext())
+            resolverList.push(it.next());
+
+		    // sort the list by uri length
+		    resolverList.sort(function(a, b) {
+		        var uriA = a.getStringValue("uriprefix");
+		        var uriB = b.getStringValue("uriprefix");
+		        
+		        if (uriA.length > uriB.length) {
+		            return -1;
+		        } else if (uriA.length < uriB.length) {
+		            return 1;
+		        }
+		        
+		        return 0;        
+		    });
+		    
+        httpResolverList.push(resolverList);
+    }
+    
+    // 3. While we're here we can quickly update ServletApplication entities.
+    //    ServletApplications must now have a trailing uriprefix 
+		for (var i=0; i<httpResolverList.length; i++) {
+		    var r = httpResolverList[i];
+		    
+        for (var j=0; j<r.length; j++) {
+            var e = r[j];
+            if (e.getType().getName().equals("ServletApplication")) {
+                var uri = e.getStringValue("uriprefix");
+                if (!uri.endsWith("/")) {
+                    e.setStringField("uriprefix", uri + "/");
+                    es.updateEntity(e);
+                }
+            }
+		    }
+		}    
+}
+
+function migrate(es, passphrase, e) {
+    es.updateEntity(e);
+}
+
+function postEntityMigration(es, type) {
+    for (var i=0; i<httpResolverList.length; i++) {
+        var resolvers = httpResolverList[i];
+        
+        for (var j=0; j<resolvers.length; j++) {
+            var e = resolvers[j];
+            
+            // check to see if the uriprefix of this resolver is the suffix of any of its peers
+            var peers = getCandidatePeers(es, e, httpEntities.get(i));
+            if (peers.length > 0)
+                movePeers(es, e, peers);
+        }
+    }
+}
+
+function movePeers(es, e, peers) {
+    var uri = e.getStringValue("uriprefix");
+    Trace.debug("Found delegator - " + uri);    
+    
+    // Now we're going to move the peers under the specified entity
+    for (var i=0; i<peers.length; i++) {
+        var peer = peers[i];
+        
+        Trace.debug("Moving candidate peer - " + peer.getStringValue("uriprefix"));
+        
+        // cut the peer
+        var pruner = new TransactionalBranchPruner(es);
+        var branch = pruner.prune(peer.getPK());
+        
+        // now paste the branch under the specified entity
+        branch.graftTo(es, e.getPK(), new HashSet(), null);
+        
+        // once the peer has been moved we need to update the uriprefix
+        if (uri.length() > 1)
+            updatePeer(es, e, peer)
+    }
+}
+
+function updatePeer(es, e, peer) {
+    var uri = e.getStringValue("uriprefix");
+		var peerUri = peer.getStringValue("uriprefix");
+
+		// find the newly grafted child
+    var children = es.listChildren(e.getPK(), es.getTypeForName("URIHandler"));
+    var it = children.iterator();
+
+    while (it.hasNext()) {
+        var child = es.getEntity(it.next());
+        var childUri = child.getStringValue("uriprefix");
+        
+        if (childUri.equals(peerUri)) {
+				    // update the uriprefix of the child, removing the parent prefix uri
+				    child.setStringField("uriprefix", peerUri.substring(uri.length()));
+				    es.updateEntity(child);
+            break;
+        }
+    }
+}
+
+// Checks to see if the specified resolver entity is a candiate for children, and
+// returns a list of peers that can be added as children
+//
+// Crieteria is:
+//    1. Must be a firewall
+//    2. Must use a ProtocolDelegateFilter in its associated filter circuit
+//    3. Must have a uriprefix that is a suffix of the uriprefix of 1 or more of its peer
+function getCandidatePeers(es, e, httpEntity) {
+    var peers = [];
+    
+    // must be a firewall and a delegator
+    if (isFirewall(e) && isDelegator(es, e)) {
+        var resolverUri = e.getStringValue("uriprefix");
+	      var children = es.listChildren(httpEntity.getPK(), es.getTypeForName("URIHandler"));
+        var it = children.iterator();
+
+        while (it.hasNext()) {
+	          var child = es.getEntity(it.next());
+	          var uri = child.getStringValue("uriprefix");
+	        
+	          if (child.getType().getName().equals("WebServicePlugin") || uri.equals(resolverUri) || uri.equals("/healthcheck"))
+	              continue;
+	        
+	          if (uri.startsWith(resolverUri))
+	              peers.push(child);
+	      }
+	  }
+	  
+	  return peers;
+}
+
+// Checks to see if a resolver entity is an XMLFirewall
+function isFirewall(e) {
+    return e.getType().getName().equals("XMLFirewall") ? true : false;
+}
+
+// Checks to see if associated policy of the specified Entity contains
+// a ProtocolDelegateFilter 
+function isDelegator(es, e) {
+    var refEntity = EntityStoreDelegate.getEntity(es, e.getReferenceValue("filterCircuit"));
+    if (null != refEntity) {
+		var delegators = new ShorthandKeyFinder(es).getEntities(refEntity.getPK(), "[ProtocolDelegateFilter]");
+		return delegators.size() > 0 ? true : false;
+	}
+	return false; 
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>    

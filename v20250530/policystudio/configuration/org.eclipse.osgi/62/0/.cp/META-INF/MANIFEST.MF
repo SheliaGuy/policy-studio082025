@@ -1,0 +1,34 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 11
+Bundle-ManifestVersion: 2
+Bundle-Name: PolicyStudio
+Bundle-SymbolicName: com.vordel.rcp.policystudio; singleton:=true
+Bundle-Version: 7.7.0.v20250606-1413
+Bundle-Activator: com.vordel.client.gui.policystudio.Activator
+Bundle-Vendor: Axway
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Require-Bundle: com.vordel.rcp.common;visibility:=reexport,org.eclipse.u
+ i.navigator,org.eclipse.ui.navigator.resources,com.vordel.rcp.navigator
+ ;visibility:=reexport
+Bundle-ActivationPolicy: lazy
+Bundle-ClassPath: branding/,.
+Export-Package: com.vordel.client.gui.policystudio,com.vordel.client.gui
+ .policystudio.actions,com.vordel.client.gui.policystudio.editor,com.vor
+ del.client.gui.policystudio.editor.entity,com.vordel.client.gui.policys
+ tudio.editor.kps,com.vordel.client.gui.policystudio.editor.settings,com
+ .vordel.client.gui.policystudio.editor.settings.cassandra,com.vordel.cl
+ ient.gui.policystudio.filters,com.vordel.client.gui.policystudio.manage
+ r,com.vordel.client.gui.policystudio.nls,com.vordel.client.gui.policyst
+ udio.tasks,com.vordel.client.gui.policystudio.tree,com.vordel.client.gu
+ i.policystudio.util.ui,com.vordel.client.gui.policystudio.view,com.vord
+ el.client.gui.policystudio.wizards
+Import-Package: com.axway.gw.es.yaml,com.axway.gw.es.yaml.features,com.a
+ xway.gw.es.yaml.model,com.axway.gw.es.yaml.util,com.google.common.base,
+ com.vordel.client.manager,com.vordel.client.manager.filter.script,com.v
+ ordel.client.manager.softref,com.vordel.common,com.vordel.es,com.vordel
+ .es.store.util,com.vordel.store.util,com.vordel.trace,org.apache.common
+ s.io,org.apache.commons.io.filefilter,org.eclipse.core.commands,org.ecl
+ ipse.jface.wizard,org.eclipse.ui.handlers
+

@@ -1,0 +1,78 @@
+<treeNodes>
+
+<treeNode>
+	<type name="WebServiceRepository"/>
+	<childTypes>
+		<type name="WebServiceGroup"/>	
+	</childTypes>
+	 <actions>
+        <action id="add" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceGroupAction"/>        
+        <action id="paste"/>
+        <action id="other" class="com.vordel.client.rcp.navigator.actions.services.BrowseRegistryAction"/>        
+    </actions>
+</treeNode>
+
+<treeNode>
+	<type name="WebServiceGroup"/>
+	<childTypes>
+		<type name="WebServiceGroup"/>
+		<type name="WebService"/>
+	</childTypes>
+	<actions>
+	    <action id="add" type="WebService" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceAction"/>        
+        <action id="add" type="WebServiceGroup" class="com.vordel.client.rcp.navigator.actions.services.AddWebServiceGroupAction"/>
+        <action id="edit" type="WebServiceGroup" class="com.vordel.client.rcp.navigator.actions.services.EditWebServiceGroupAction"/> 
+        <action id="delete"/>
+        <action id="paste"/>
+    </actions>
+</treeNode>
+
+<treeNode class="com.vordel.client.manager.rr.tree.ws.WSTreeItem">
+	<type name="WebService"/>
+	<actions>
+        <action id="export"/>
+        <group id="wspolicy">
+          <action id="addRecipient" class="com.vordel.client.rcp.navigator.actions.services.AddRecipientPolicyAction"/>
+          <action id="editRecipient" class="com.vordel.client.rcp.navigator.actions.services.EditRecipientPolicyAction"/>
+          <action id="removeRecipient" class="com.vordel.client.rcp.navigator.actions.services.RemoveRecipientPolicyAction"/>
+          <action id="genInitiator" class="com.vordel.client.rcp.navigator.actions.services.GenerateInitiatorPolicyAction"/>
+        </group>
+ 	    <action id="edit" class="com.vordel.client.rcp.navigator.actions.services.EditWebServiceAction"/>
+        <action id="delete" class="com.vordel.client.rcp.navigator.actions.services.DeleteWebServiceAction"/>
+        <action id="resync" class="com.vordel.client.rcp.navigator.actions.services.ResyncWebServiceAction"/>
+        <action id="selectops" class="com.vordel.client.rcp.navigator.actions.services.SelectWSOperationsAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+	<type name="WSDL"/>
+	<childTypes>
+	</childTypes>
+	<actions>
+        <action id="publishWSDL" class="com.vordel.client.rcp.common.uddi.PublishWSDLAction"/>
+        <action id="findWSDL" class="com.vordel.client.rcp.common.uddi.FindWSDLAction"/>
+    </actions>
+</treeNode>
+
+<treeNode>
+	<type name="Schema"/>
+	<childTypes>
+	</childTypes>
+	<actions>
+        <action id="delete" class="com.vordel.client.manager.filter.schema.DeleteSchemaAction"/>
+        <action id="copy"/>
+        <action id="paste"/>
+        <action id="export"/>
+    </actions>
+</treeNode>
+
+
+<!--  seed nodes -->
+<seedNode>
+    <forEntity>
+        <key type="WebServiceRepository"><id field="name" value="Web Service Repository"/></key>
+	</forEntity>
+	<type name="WebServiceRepository"/>
+</seedNode>
+
+</treeNodes>

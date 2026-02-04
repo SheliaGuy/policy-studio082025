@@ -1,0 +1,13 @@
+---
+type: FilterCircuit
+fields:
+  start: ./Call internal service
+  name: Delegator
+children:
+- type: ProtocolDelegateFilter
+  fields:
+    name: Call internal service
+  logging:
+    fatal: 'Error in calling protocol. Error: ${circuit.exception}'
+    failure: Failed in calling protocol
+    success: Success in calling protocol

@@ -1,0 +1,55 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="ValidateOAuth2AccessTokenFilter">
+          <script>
+            <![CDATA[
+    importPackage(Packages.java.lang);
+
+    importPackage(Packages.com.vordel.es);
+    importPackage(Packages.com.vordel.trace);
+    importPackage(Packages.com.vordel.upgrade.es);
+
+    var FIELDS_TO_REMOVE = ["circuitPK", "recordOutboundTxns", "scopesRequired", "validateScopesWith"];
+
+    function preEntityMigration(es, type, destStore) {
+        Trace.always("Migrating ValidateOAuth2AccessTokenFilter from version 8 to version 9");
+        if (type.getFieldType(FIELDS_TO_REMOVE[1]) != null) {
+            type = UpgradeUtils.updateField(es, type, FIELDS_TO_REMOVE[1], "boolean", "?", "true");
+        }
+        if (type.getFieldType(FIELDS_TO_REMOVE[3]) != null) {
+            UpgradeUtils.updateField(es, type, FIELDS_TO_REMOVE[3], "string", "?", "List");
+        }
+    }
+
+    function migrate(es, passphrase, e, destStore) {
+        for (var index in FIELDS_TO_REMOVE) {
+            var field = FIELDS_TO_REMOVE[index];
+            // contains key returns false for null reference field value at index 0
+            // always check field type is present, it may not exist in older versions
+            if ((index == 0 && e.getType().getFieldType(field) != null) || e.containsKey(field)) {
+                var name = e.getStringValue("name");
+                Trace.info(java.lang.String.format("About to remove field '%s' for entity '%s'", field, name));
+                e.removeField(field);
+                es.updateEntity(e);
+                Trace.info(java.lang.String.format("Entity '%s' updated", name));
+            }
+        }
+    }
+
+    function postEntityMigration(es, type) {
+        for (var index in FIELDS_TO_REMOVE) {
+            var field = FIELDS_TO_REMOVE[index];
+            if (type.getFieldType(field) != null) {
+                UpgradeUtils.removeField(es, type, field);
+            }
+        }
+    }
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

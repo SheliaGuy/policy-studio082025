@@ -1,0 +1,132 @@
+<ui>
+  <validator class="com.vordel.client.manager.filter.ws.WSEngineValidator" />
+
+  <panel columns="2">
+    <NameAttribute />
+    <ReferenceSelector field="webService" selectableTypes="WebService" label="WS_CONTEXT" title="CHOOSE_WS" searches="WebServiceRepository,WebServiceGroup" required="true"/>
+    <tabFolder span="2">
+      
+      <tab label="ROUTING_TAB">
+        <scrollpanel>
+          <group label="ROUTING_METHOD">
+            <RadioGroupAttribute field="routingMode">
+              <choice value="direct" label="ROUTING_CHOICE_DIRECT"/>
+              <panel margin="0">
+                <group label="LOCATE_URL">
+                  <RadioGroupAttribute field="findURL">
+                    <choice value="fromWSDL" label="DIR_USE_WSDL"/>
+                    <choice value="specified" label="DIR_SPECIFY"/>
+                    <panel columns="2">
+                      <TextAttribute field="specifiedURL" label="SPECIFIED_URL" clearValueWhenDisabled="false"/>
+                    </panel>
+                  </RadioGroupAttribute>
+                </group>
+                <group label="CONNECTION_DETAILS">
+                  <page class="com.vordel.client.manager.filter.net.ConnectionPage" resource="connection_page_anonymous.xml" setTableHeight="95" entity="[ConnectionFilter]name=Connection Details"/>
+                </group>
+              </panel>
+              <choice value="delegate" label="ROUTING_CHOICE_DELEGATE"/>
+              <panel columns="2" margin="0">
+                <ReferenceSelector field="routingCircuit" selectableTypes="FilterCircuit" label="ROUTING_CIRCUIT" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer" title="CHOOSE_RC"/>            
+              </panel>
+            </RadioGroupAttribute>
+          </group>
+        </scrollpanel>
+      </tab>
+      
+      <tab label="VALIDATION_TAB">
+        <panel>
+          <group label="VALIDATION_METHOD"  fill="false">
+            <RadioGroupAttribute field="validationMethod">
+              <choice label="VAL_USE_SCHEMA" value="wsdlSchema"/>
+              <choice label="VAL_DELEGATE" value="delegate"/>
+              <panel>
+                <group label="VALIDATION_DELEGATE">
+                  <panel columns="2">
+                    <ReferenceSelector field="validationCircuit" label="VAL_CIRCUIT" title="CHOOSE_VC" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>
+                  </panel>
+                  <panel>
+                    <ButtonAttribute field="validateBeforeReqFE" label="VAL_BEFORE_REQUEST_FROM_CLIENT" />
+                  </panel>
+                </group>
+              </panel>
+            </RadioGroupAttribute>
+          </group>
+        </panel>
+      </tab>
+      
+      <tab label="INTERCEPT_TAB">
+        <scrollpanel margin="2">
+          <tabFolder>
+            <tab label="FROM_FRONT_END">
+              <panel>
+                <page class="com.vordel.client.manager.filter.ws.OperationCircuitChainPage" 
+                  entity="[OperationCircuitChain]name=Request From Front End"
+                  label="OP_REQFE" setHandlesSOAPAction="true"/>
+              </panel>
+            </tab>
+            <tab label="FRONT_TO_BACK_INTERMEDIARY">
+              <panel margin="5">              
+                <group label="REQ_HOOK_GRP">
+                  <ReferenceSelector field="reqChainIntermediary" label="REQ_INTERMEDIARY" title="CHOOSE_REQ_INTERMEDIARY" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>            
+                </group>
+              </panel>
+            </tab>       
+            <tab label="TO_BACK_END">
+              <panel>
+                <page class="com.vordel.client.manager.filter.ws.OperationCircuitChainPage" 
+                  entity="[OperationCircuitChain]name=Request To Back End"
+                  label="OP_REQBE"/>
+              </panel>
+            </tab>             
+            <tab label="FROM_BACK_END">
+              <panel>
+                <page class="com.vordel.client.manager.filter.ws.OperationCircuitChainPage" 
+                  entity="[OperationCircuitChain]name=Response From Back End"
+                  label="OP_RSPBE"/>
+              </panel>
+            </tab>             
+            <tab label="BACK_TO_FRONT_INTERMEDIARY">
+              <panel margin="5">
+                <group label="RSP_HOOK_GRP">
+                  <ReferenceSelector field="rspChainIntermediary" label="RSP_INTERMEDIARY" title="CHOOSE_RSP_INTERMEDIARY" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>            
+                </group>
+              </panel>
+            </tab>       
+            <tab label="TO_FRONT_END">
+              <panel> 
+                <page class="com.vordel.client.manager.filter.ws.OperationCircuitChainPage" 
+                  entity="[OperationCircuitChain]name=Response To Front End"
+                  label="OP_RSPFE"/>
+              </panel>
+            </tab>
+          </tabFolder>
+        </scrollpanel>
+      </tab>
+      
+      <tab label="WSDL_TAB">
+        <panel>
+          <group label="WSDL_GROUP" fill="false">
+            <ButtonAttribute field="advertiseWSDL" label="ADVERTISE_WSDL" span="2"/>
+            <group label="ADVANCED">
+              <ReferenceSelector field="beforeWSDLResponse" label="RSP_WSDL" title="CHOOSE_RSP_WSDL" selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"/>
+            </group>            
+          </group>
+        </panel>
+      </tab>
+      
+      <tab label="MONITORING_SETTINGS_TAB">
+        <panel>
+          <group label="SERVICE_MONITOR_PANEL" fill="false">
+            <BitMaskAttribute field="metricsMask">  
+              <choice value="1" label="SERVICE_MONITOR_WEBSERVICE_USAGE"/>
+            </BitMaskAttribute>
+            <TextAttribute field="clientAttributeName" label="SERVICE_MONITOR_CLIENT_ATTRIBUTE_NAME"/>
+            <ButtonAttribute field="compositeContext" label="SERVICE_MONITOR_COMPOSITE_CONTEXT"/>
+          </group>
+        </panel>
+      </tab>    
+    </tabFolder>
+  </panel>
+  <binding driver="WS_CONTEXT" class="com.vordel.client.manager.filter.ws.OperationSyncer" driven="OP_REQFE,OP_REQBE,OP_RSPBE,OP_RSPFE"/>
+</ui>

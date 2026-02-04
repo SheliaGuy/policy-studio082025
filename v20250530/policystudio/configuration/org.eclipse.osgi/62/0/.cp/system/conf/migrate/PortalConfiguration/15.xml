@@ -1,0 +1,10 @@
+<!--
+	excludeApiDeprecatedHeader
+	excludeApiRetireTimeHeader
+	oauth2Hostname
+	oauth2Port
+	oauth2LoginPath
+	oauth2TokenRequestPath
+	oauth2TokenPath
+-->
+<project />

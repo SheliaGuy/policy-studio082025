@@ -1,0 +1,8 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <importTypedoc typefile="${basedir}/resources/RemoveInstances.xml"/>
+      <convert stylesheet="${basedir}/resources/RemoveType.xsl"/>
+    </upgradeEntityStore> 
+  </target>
+</project>

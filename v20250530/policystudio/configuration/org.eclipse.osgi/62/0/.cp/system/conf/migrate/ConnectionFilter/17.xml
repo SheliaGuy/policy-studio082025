@@ -1,0 +1,81 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+<entityStoreData>
+    <entityType name="ConnectionFilter" extends="Filter">
+    <constant name="_version" type="integer" value="16"/>
+    <constant name="class" type="string" value="com.vordel.circuit.net.ConnectionFilter"/>
+    <componentType name="SaveToFileFilter" cardinality="1"/>
+    <field name="profile" type="^NamedAuthnProfile" cardinality="?"/>
+
+    <!-- SSL Specific -->
+    <field name="caCerts" type="^Certificate" cardinality="*"/>
+    <field name="sslUsers" type="^Certificate" cardinality="*"/>
+    <field name="useRootCerts" type="boolean" cardinality="1" default="true"/>
+    <field name="ciphers" type="string" default="FIPS:!SSLv3:!aNULL"/> <!-- See OpenSSL "ciphers" manpage -->
+    <!-- set of tokens for advanced SSL options: nosslv2, nosslv3, etc. -->
+    <field name="ssloptions" type="string" cardinality="*">
+        <defaultValue>nosslv2</defaultValue>
+        <defaultValue>nosslv3</defaultValue>
+        <defaultValue>notlsv1</defaultValue>
+        <defaultValue>notlsv1_1</defaultValue>
+    </field>
+
+    <field name="sendProxyMode" type="boolean" cardinality="?" default="0"/>	
+    <field name="forwardClientHostHeader" type="boolean" cardinality="?" default="0"/>
+
+    <field name="transparentProxy" type="boolean" cardinality="1" default="false"/>
+    <field name="sendReceivedContentHeaders" type="boolean" cardinality="1" default="false"/>
+    <field name="handleRedirects" type="boolean" cardinality="1" default="true"/>
+    <field name="performRetries" type="boolean" cardinality="1" default="false"/>
+    <field name="retryHTTPRanges" type="^HTTPStatusClass" cardinality="*"/>
+    <field name="retryCount" type="string" cardinality="1" default="5"/>
+    <field name="retryLatency" type="string" cardinality="1" default="500"/>
+    <field name="slaBreachAsFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="saveTransactionOnFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="runPolicyOnConnectionFailure" type="boolean" cardinality="1" default="false"/>
+    <field name="connectionFailurePolicy" type="^FilterCircuit" cardinality="?"/>
+    <field name="proxyServer" type="^ProxyServer" cardinality="?"/>
+    <field name="stickyness" type="integer" cardinality="?" default="0"/>
+    <field name="stickyCookieName" type="string" cardinality="?" default="unnamed"/>
+    <field name="stickyCookieExpiry" type="long" cardinality="?" default="600000"/>
+    <field name="stickyCookiePath" type="string" cardinality="?" default=""/>
+    <field name="stickyCookieDomain" type="string" cardinality="?" default=""/>
+  </entityType>
+</entityStoreData>
+        ]]>
+      </esImport>
+      <migrateEntities>
+        <targetEntity type="ConnectionFilter">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+
+function migrate(es, passphrase, e, destStore) {
+    var oldSslOptionsVals = [];
+    var oldDefaultSslCiphers = "DEFAULT";
+    Trace.always("Migrating Connect filter \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    var currentCiphers = e.getStringValue("ciphers");
+    if (currentCiphers == oldDefaultSslCiphers) {
+        // The new default is FIPS:!SSLv3:!aNULL, but this may change in the future
+        Trace.always("@UPGRADE(@LABEL(Default SSL Ciphers.)@TYPE(SSL_PORT_CIPHERS_CHECK),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL settings to have the recommended Advanced SSL Ciphers setting of 'FIPS:!SSLv3:!aNULL'.)@ESPK(" + 
+            PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");            
+    }
+    Trace.always("@UPGRADE(@LABEL(SSL/TLS protocols.)@TYPE(SSL_OPTIONS),@SEVERITY(WARNING),@DESC(Consider reconfiguring SSL/TLS protocols, it is recommended to turn off SSLv2 and SSLv3.)@ESPK(" +             
+        PortableESPK.toPortableKey(es, e.getPK()).toShorthandString()+ "))");
+    e.setField("ssloptions", oldSslOptionsVals); // reset to none for backward compatibility
+    es.updateEntity(e);
+    Trace.always("Connect filter '" + e.getStringValue("name") + "' updated.");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

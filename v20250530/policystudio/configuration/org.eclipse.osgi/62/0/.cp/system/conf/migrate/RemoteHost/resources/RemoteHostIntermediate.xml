@@ -1,0 +1,40 @@
+
+<entityStoreData>
+    <entityType name="LoadBalanceConfig" abstract="true" extends="Entity">
+        <constant name="_version" type="integer" value="0"/>
+        <field name='name' type='string' isKey='true'/>
+    </entityType>
+    <entityType name="RoundRobinLbCfg" extends="LoadBalanceConfig">
+        <constant name="_version" type="integer" value="0"/>
+    </entityType>
+    <entityType name="AddressRank" extends="Entity">
+        <constant name="_version" type="integer" value="3"/>
+        <field name="rank" type="integer" cardinality="1" isKey="true"/>
+        <field name="addresses" type="string" cardinality="*"/>
+    </entityType>
+
+    <entityType name="RemoteHost" extends="NativeModule">
+        <constant name="_version" type="integer" value="7"/>
+        <componentType name="Watchdog" cardinality="1"/>
+        <componentType name="LoadBalanceConfig" cardinality="?"/>
+        <componentType name="AddressRank" cardinality="*"/>
+        <constant name="loadorder" type="integer" value="500000"/> <!-- load a bit early -->
+        <field name="name" type="string" isKey="true"/>
+        <field name="port" type="string" isKey="true" cardinality="1" default="80"/>
+        <field name="forceHTTP10" type="boolean" cardinality="1" default="0"/>
+        <field name="maxConnections" type="integer" cardinality="1" default="128"/>
+        <field name="activetimeout" type="integer" cardinality="1" default="30000"/>
+        <field name="idletimeout" type="integer" cardinality="1" default="15000"/>
+        <field name="inputBufSize" type="integer" cardinality="1" default="8192"/>
+        <field name="outputBufSize" type="integer" cardinality="1" default="8192"/>
+        <field name="includeContentLengthRequest" type="boolean" cardinality="1" default="0"/>
+        <field name="includeContentLengthResponse" type="boolean" cardinality="1" default="0"/>
+        <field name="addressCacheTime" type="integer" cardinality="1" default="300000"/>
+        <field name="sessionCacheSize" type="integer" default="32"/>    
+        <field name="addresses" type="string" cardinality="*"/>
+        <field name="lbConfig" type="@LbConfig" cardinality="*"/>
+        <field name="lbType" type="string" cardinality="*"/>
+    </entityType>
+
+</entityStoreData>
+

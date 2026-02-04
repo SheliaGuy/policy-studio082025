@@ -1,0 +1,16 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+        <entityStoreData>
+          <!-- Remove entity instance of RealtimeMonitoringconfiguration -->
+          <cutBranchIfPresent>  
+            <key type='RealtimeMonitoring'><id field='name' value='Realtime Monitoring Configuration'/></key>
+          </cutBranchIfPresent>
+        </entityStoreData>
+        ]]>
+      </esImport>
+    </upgradeEntityStore>
+  </target>
+</project>

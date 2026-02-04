@@ -1,0 +1,34 @@
+<!--
+    Add hostname verification and disable for upgrade.
+-->
+<project default="default">
+    <target name="default">
+        <upgradeEntityStore>
+            <migrateEntities>
+                <targetEntity type="PGPEncryptFilter">
+                    <script>
+                        <![CDATA[
+                            importPackage(Packages.com.vordel.trace);
+                            importPackage(Packages.com.vordel.upgrade.es);
+                            importPackage(Packages.com.vordel.es);
+                            importPackage(Packages.com.vordel.es.xes);
+
+                            function migrate(es, passphrase, e, destStore) {
+                                Trace.always("Migrating PGPEncryptFilter from version 3 to version 4");
+                                if( e.getBooleanValue("withIntegrityCheck") ) {
+                    	              Trace.always("PGP encrypt Integrity Check is not supported anymore, setting to false");
+                                      try {
+                    	                 e.setBooleanField("withIntegrityCheck", false);
+                    	                 es.updateEntity(e);
+                    	               } catch(err) {
+                    	                 Trace.error("Error upgrading PGPEncryptFilter entity: " + err.message);
+                    	               }
+                    	          }
+                            }
+                        ]]>
+                    </script>
+                </targetEntity>
+            </migrateEntities>
+        </upgradeEntityStore>
+    </target>
+</project>

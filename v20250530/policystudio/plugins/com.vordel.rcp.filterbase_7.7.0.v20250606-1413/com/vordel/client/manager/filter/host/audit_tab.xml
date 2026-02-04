@@ -1,0 +1,24 @@
+<ui>
+   <group label="LOGGING_LEVEL_LABEL" coluns="2" fill="false">
+     <label span="2" label="FIREWALL_DIALOG_LOGGING_LEVEL_HELP_DESCRIPTION"/>
+     <BitMaskAttribute field="logMask" columns="3">
+       <choice value="1" label="LOG_LEVEL_FATAL"/>
+       <choice value="2" label="LOG_LEVEL_FAILURE"/>
+       <choice value="4" label="LOG_LEVEL_SUCCESS"/>
+     </BitMaskAttribute>
+   </group>
+   <group label="LOG_PAYLOAD_LABEL" coluns="2" fill="false">
+      <BitMaskAttribute field="payloadMask" columns="2">
+        <choice value="1" label="LOG_PAYLOAD_ON_REQUEST"/>
+        <choice value="2" label="LOG_PAYLOAD_ON_RESPONSE"/>
+        <choice value="4" label="LOG_PAYLOAD_ON_REMOTE_SEND"/>
+        <choice value="8" label="LOG_PAYLOAD_ON_REMOTE_RECEIVE"/>
+      </BitMaskAttribute>
+   </group>
+   <group label="LOG_INCLUDE_IN_APACHE_COMMONS_LOG_GROUP" coluns="2" fill="false">
+      <ButtonAttribute field="enableAccessLogging" label="LOG_INCLUDE_IN_APACHE_COMMONS_LOG" span="2" />
+   </group>
+   <group label="LOG_INCLUDE_IN_TRAFFIC_MONITORING_LOG_GROUP" coluns="2" fill="false">
+      <ButtonAttribute field="trafficMonitoringEnabled" label="LOG_INCLUDE_IN_TRAFFIC_MONITORING_LOG" span="2" />
+   </group>
+</ui>

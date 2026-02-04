@@ -1,0 +1,89 @@
+<ui>
+	<validator class="com.vordel.client.manager.filter.pgp.PGPEncryptSignFilterPageValidator" />
+	<panel columns="2">
+		<NameAttribute />
+		<panel span="2" fill="false" margin="0,0,0,7">
+		    <tabFolder span="2">
+  	  		<tab label="ENCRYPT_MESSAGE">
+  	  		   	<panel margin="0,0,0,7">
+  	  		   	    <ButtonAttribute field="encrypt" label="ENCRYPT_OPTION" span="2"/>
+  	  		   	    <panel label="ENC_KEY_PANEL" margin="0,0,0,7">
+	  	  		   	    
+	  	  		   	   	<group label="ENCRYPT_PUBLIC_DESCRIPTION_LABEL" fill="false">
+							<RadioGroupAttribute field="publicKeyLocation" span="2" columns="2">
+								<choice value="0" label="ENCRYPT_PUBLIC_KEY_STORE_LABEL" columns="2"/>
+								<panel margin="0,0,0,7">
+									<ReferenceSelector field="keyPair" type="PGPKeyPair" title="ENCRYPT_PUBLIC_KEY_STORE_LABEL"
+												selectableTypes="PGPKeyPair" searches="PGPKeyPairs" required="false" />
+								</panel>
+								<choice value="1" label="ENCRYPT_PUBLIC_KEY_ALIAS_ATTRIBUTE_LABEL" columns="2"/>
+								<panel margin="0,0,0,7">
+									<TextAttribute field="keyPairAliasAttribute" required="false" columns="2"/>   
+								</panel>
+								<choice value="2" label="ENCRYPT_PUBLIC_KEY_ATTRIBUTE_LABEL" columns="2"/>
+								<panel margin="0,0,0,7">
+									<TextAttribute field="publicKeyAttribute" required="false" columns="2"/>  
+								</panel>  
+							</RadioGroupAttribute>
+						</group>
+	
+					</panel>
+					<ButtonAttribute field="sign" label="SIGN_OPTION" span="2"/>
+					<panel label="SIGN_KEY_PANEL">
+						<group label="SIGN_PRIVATE_DESCRIPTION_LABEL" fill="false">
+						    <RadioGroupAttribute field="signKeyLocation" columns="2">
+								<choice value="0" label="SIGN_PRIVATE_KEY_STORE_LABEL"/>
+								<panel margin="0,0,0,7">
+									<ReferenceSelector field="signKeyPair" type="PGPKeyPair" title="SIGN_PRIVATE_KEY_STORE_LABEL"
+												selectableTypes="PGPKeyPair" searches="PGPKeyPairs" required="false" />        
+								</panel>              
+								<choice value="1" label="SIGN_PRIVATE_KEY_ALIAS_ATTRIBUTE_LABEL" />
+								<panel margin="0,0,0,7">
+									<TextAttribute field="signKeyPairAliasAttribute" required="false" />
+								</panel>
+								<choice value="2" label="SIGN_PRIVATE_KEY_ATTRIBUTE_LABEL" />
+								<panel margin="0,0,0,7">
+									<TextAttribute field="signKeyAttribute" required="false" />  
+								</panel>  
+							</RadioGroupAttribute>
+						</group>	
+					</panel>
+					<panel label="SIGN_METHOD_PANEL">
+						<group label="SIGN_METHOD_DESCRIPTION_LABEL" fill="false" span="2">
+							<RadioGroupAttribute field="signMethod" columns="3">
+								<choice value="0" label="SIGN_FULLSIGN_OUTPUT_LABEL" />
+								<choice value="1" label="SIGN_CLEAR_OUTPUT_LABEL"  />
+								<choice value="2" label="SIGN_DETACHED_OUTPUT_LABEL" />
+							</RadioGroupAttribute>
+						</group>
+					</panel>
+					<panel label="PASS_PANEL">
+					    <group label="ENCRYPT_PASS_DESCRIPTION" fill="false" span="2">
+						 <RadioGroupAttribute field="signMethodTwoPass" columns="3">
+							<choice value="0" label="PGP_OPTION_ENCRYPT_SIGN_ONEPASS"  />
+							<choice value="1" label="PGP_OPTION_ENCRYPT_SIGN_TWOPASS"  />
+						 </RadioGroupAttribute>
+						</group>
+					</panel>
+			    
+			    </panel>
+		    </tab>
+		    <tab label="ENCRYPT_ADVANCED">
+		        <panel columns="2" margin="0,0,0,7">
+		        <ButtonAttribute field="armor" label="ENCRYPT_ARMOR_OUTPUT_LABEL" span="2" />
+				<ComboAttribute field="symmetricKeyAlgo" label="SYM_KEY_TYPE"
+                        required="true" stretch="true"
+                        contentSource="com.vordel.client.manager.filter.pgp.EncryptSignFilterPage.symmetricKeyType" />
+                <ComboAttribute field="hashAlgo" label="HASH_TYPE"
+                        required="true" stretch="true"
+                        contentSource="com.vordel.client.manager.filter.pgp.EncryptSignFilterPage.hashType" />
+                <ComboAttribute field="zipAlgo" label="COMPRESSION_TYPE"
+                        required="true" stretch="true"
+                        contentSource="com.vordel.client.manager.filter.pgp.EncryptSignFilterPage.compressionType" />
+				</panel>
+		    </tab>
+		    </tabFolder>
+		</panel>
+	</panel>
+
+</ui>

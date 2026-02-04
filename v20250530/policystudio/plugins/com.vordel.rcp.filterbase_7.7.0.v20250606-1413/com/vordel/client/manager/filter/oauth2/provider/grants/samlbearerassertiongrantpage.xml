@@ -1,0 +1,47 @@
+<ui>
+	<panel columns="2">
+		<panel columns="2" fill="false">
+			<NameAttribute />
+		</panel>
+
+		<panel columns="2" span="2">
+			<tabFolder span="2">
+				<tab label="OAUTH_ASSERTION_VALIDATION">
+					<panel>
+						<group fill="false" label="SAML_GROUP_LABEL">
+						<panel columns="2" fill="false">
+							<TextAttribute field="requiredAudience" label="SAML_AUDIENCE_LABEL"
+								required="true" />
+									<SpinAttribute label="SAML_DRIFT_TIME_LABEL"
+										field="driftTime" required="true" />
+						</panel>
+
+						<panel columns="3" fill="false">
+							<ReferenceSelector field="circuitPK"
+								selectableTypes="FilterCircuit" searches="ROOT_CIRCUIT_CONTAINER,CircuitContainer"
+								label="SAML_BEARER_ASSERTION_GRANT_CIRCUIT_DIALOG_TITLE" title="SAML_BEARER_ASSERTION_GRANT_CIRCUIT_SELECT_CIRCUIT" required="true" />
+						</panel>
+						</group>
+					</panel>
+
+				</tab>
+
+				<tab label="OAUTH_ACCESS_TOKEN_GENERATION">
+					<panel>
+						<include resource="accesstokengenerationtemplate.xml" />
+						<include resource="refreshtokentemplate.xml" />
+						<include resource="accesstokenresponsetemplate.xml" />
+						<include resource="scopestemplate.xml" />
+					</panel>
+				</tab>
+
+				<tab label="OAUTH_MONITORING_SETTINGS">
+					<panel>
+						<include resource="oauthmonitoringtemplate.xml" />
+					</panel>
+				</tab>
+			</tabFolder>
+		</panel>
+
+	</panel>
+</ui>

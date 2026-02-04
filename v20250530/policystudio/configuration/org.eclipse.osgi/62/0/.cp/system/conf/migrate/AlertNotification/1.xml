@@ -1,0 +1,38 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <migrateEntities>
+        <targetEntity type="AlertNotification">
+          <script>
+            <![CDATA[
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+importPackage(com.vordel.upgrade.es);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating AlertNotification from version 0 to version 1");	
+	Trace.always("Changing cardinality of field enabled");
+	UpgradeUtils.updateField(es, type, "enabled", "boolean", "?", "false");
+}
+
+function migrate(es, passphrase, e, destStore) {
+    Trace.always("Migrating notification with ESPK " + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString());
+	e.removeField("enabled");
+	es.updateEntity(e);
+    Trace.always("Notification migrated");
+}
+
+function postEntityMigration(es, type) {
+	UpgradeUtils.removeField(es, type, "enabled");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

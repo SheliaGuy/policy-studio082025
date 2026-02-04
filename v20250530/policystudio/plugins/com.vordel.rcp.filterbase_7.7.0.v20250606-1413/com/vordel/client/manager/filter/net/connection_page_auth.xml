@@ -1,0 +1,25 @@
+<ui>
+<validator class="com.vordel.client.manager.filter.net.ConnectionPageAuthValidator" />
+    <panel>
+        <ButtonAttribute field="profileInUse" label="HTTP_AUTHN_PROVIDER_PROFILE" span="2" trackChanges="true"/>
+        <group label="HTTP_AUTHN_PROVIDER_PROFILE_GROUP" columns="2" fill="false">
+            <RadioGroupAttribute field="profileType" required="true" columns="2" span="2">
+                <choice value="reference" selected="true" label="HTTP_AUTHN_PROVIDER_PROFILE_REFERENCE" span="1"/>
+                <panel span="1" fill="true">
+                    <ReferenceSelector field="profile"
+                        selectableTypes="OAuthAppProfile,ApiKeyProfile,BasicProfile, KerberosProfile"
+                        searches="AuthProfilesGroup, OAuthGroup, OAuthProviderProfile, ApiKeyProviderProfile, ApiKeyGroup,ApiKeyProfile,BasicAuthGroup,BasicProfile, KerberosGroup, NamedAuthnProfile,KerberosProfile"
+                        title="SELECT_HTTP_AUTHN_PROVIDER_PROFILE" span="1"/>
+                </panel>
+
+                <choice value="selector" label="HTTP_AUTHN_PROVIDER_PROFILE_SELECTOR" span="1"/>
+                <panel span="1" fill="true">
+                     <TextAttribute field="profileSelector" required="false" span="1"/>
+                </panel>
+            </RadioGroupAttribute>
+        </group>
+        
+        // Binding for checkbox
+        <binding driver="HTTP_AUTHN_PROVIDER_PROFILE" driven="HTTP_AUTHN_PROVIDER_PROFILE_GROUP" class="com.vordel.client.manager.filter.net.CredentialBindingEnabler" />
+    </panel>
+</ui>

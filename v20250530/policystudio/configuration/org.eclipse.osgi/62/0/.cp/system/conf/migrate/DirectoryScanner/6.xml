@@ -1,0 +1,46 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>  	
+      <migrateEntities>
+        <targetEntity type="DirectoryScanner">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.xes);
+
+function preEntityMigration(es, type) {
+    Trace.always("Migrating Directory Scanner from version 5 to version 6");
+    Trace.always("Replacing 'Queue Files' (boolean field) with 'File Processing' options: Process files in parallel, Process files in sequence");
+    
+    // Update the type to add the new fields
+    var newType = UpgradeUtils.addFieldType(es, type, "processFiles", "string", "1", "PARALLEL");
+    // Downgrade the cardinality so we can remove the field
+    UpgradeUtils.updateField(es, newType, "queueFiles", "boolean", "?", null);
+}
+                        
+function migrate(es, passphrase, e, destStore) {      	
+    Trace.always("Migrating Directory Scanner \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+    
+    if (e.getBooleanValue("queueFiles")) {
+    	Trace.always("Field 'processFiles' being set to 'Process files in sequence'");
+    	e.setStringValue("processFiles", "SEQUENTIAL");
+    }
+    	
+    e.removeField("queueFiles");
+    es.updateEntity(e);
+
+    Trace.always("Directory Scanner '" + e.getStringValue("name") + "' updated.");
+}
+
+function postEntityMigration(es, type) {
+    UpgradeUtils.removeField(es, type, "queueFiles");
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

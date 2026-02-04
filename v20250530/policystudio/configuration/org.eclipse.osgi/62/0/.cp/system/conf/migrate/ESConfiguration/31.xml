@@ -1,0 +1,33 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <migrateEntities>
+            <targetEntity type="ESConfiguration">
+            <script>
+                <![CDATA[
+                    importPackage(Packages.com.vordel.es);
+                    importPackage(Packages.com.vordel.upgrade.es);
+                    importPackage(Packages.com.vordel.trace);
+                    importPackage(Packages.com.vordel.version);
+                    
+                    function preEntityMigration(es, type) {
+                        Trace.always("Adding field 'extendedVersion' to type " + type.getName());
+                        var newType = UpgradeUtils.addFieldType(es, type, "extendedVersion", "string", "?", null);
+                    }
+
+                    function migrate(es, passphrase, e) {
+                       try {
+                          Trace.info("Updating Version QNUM to match Service Pack Version");
+                          e.setStringField("extendedVersion", VordelVersion.VERSION_QNUM);
+                          es.updateEntity(e);
+                       } catch(err) {
+                         Trace.error("Failed to migrate ESConfiguration " + err);
+                       }
+                    }
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

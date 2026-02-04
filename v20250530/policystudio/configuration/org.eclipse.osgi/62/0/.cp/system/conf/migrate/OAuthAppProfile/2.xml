@@ -1,0 +1,74 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+      <esImport>
+        <![CDATA[
+          <entityStoreData>
+              <entityType name="OAuthAppProfile" extends="NamedAuthnProfile">
+              <constant name="_version" type="integer" value="1"/>
+              <componentType name="ScopeList" cardinality="?"/>
+              <componentType name="Property" cardinality="?"/>
+              <componentType name="AdditionalClaims" cardinality="?"/>
+              <field name="clientid" type="string" cardinality="1"/>
+              <field name="clientsecret" type="string" cardinality="?"/>
+              <field name="clientsecret" type="encrypted" cardinality="?"/>
+              <field name="oauthFlowType" type="string" cardinality="1" default="authorization_code"/>
+              <field name="locationOfClientDetails" type="string" cardinality="1" default="AuthorizationHeader"/>
+              <field name="clientIdHeaderName" type="string" cardinality="1" default="client_id"/>
+              <field name="clientSecretHeaderName" type="string" cardinality="1" default="client_secret"/>
+              <field name="jwtSigner" type="^Certificate" cardinality="?"/>
+              <field name="signatureAlg" type="string" cardinality="?" default="RS256"/>
+              <field name="jwtExpiresIn" type="long" cardinality="?" default="60"/>
+              <field name="redirectURL" type="string" cardinality="?"/>
+              <field name="resourceOwnerId" type="string" cardinality="?" default="${oauth.resource.owner.id}"/>
+              <field name="resourceOwnerPassword" type="string" cardinality="?" default="${oauth.resource.owner.password}"/>
+              <!-- Options for assertionType are CreateAssertion/UseAssertion -->
+              <field name="assertionType" type="string" cardinality="?" default="CreateAssertion"/>
+              <field name="externalAssertion" type="string" cardinality="?" default="${oauth.saml.assertion}"/>
+              <field name="samlSigner" type="^Certificate" cardinality="?"/>
+              <field name="samlResourceOwnerId" type="string" cardinality="?" default="${authentication.subject.id}"/>
+              <field name="lifeTime" type="long" cardinality="1" default="60"/>
+              <field name="driftTime" type="long" cardinality="1" default="0"/>
+         </entityType>
+    </entityStoreData>
+        ]]>
+      </esImport>
+
+      <migrateEntities>
+        <targetEntity type="OAuthAppProfile">
+          <script>
+            <![CDATA[
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.common.crypto);
+importPackage(Packages.com.vordel.common.base64);
+importPackage(Packages.java.util);
+
+function migrate(es, passphrase, e) {
+    Trace.always("Migrating OAuth App Profile \'@ESPK(" + PortableESPK.toPortableKey(es, e.getPK()).toShorthandString() + ",@NAME(" + e.getStringValue("name") + "))\'");
+
+    var pp = passphrase;
+    if (pp == null) {
+        pp = "";          	
+    }
+          	
+    var cipher = new PasswordCipher(pp);
+
+    if (e.getType().getFieldType("clientsecret") != null) {
+        var value = e.getStringValue("clientsecret");
+        var encrypted = cipher.encrypt(value.getBytes());
+        e.setEncryptedValue("clientsecret", encrypted);
+        es.updateEntity(e);
+    }
+    Trace.always("OAuthAppProfile updated.");
+}
+
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

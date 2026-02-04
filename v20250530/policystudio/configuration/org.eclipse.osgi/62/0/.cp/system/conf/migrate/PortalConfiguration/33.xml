@@ -1,0 +1,81 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <esImport>
+            <![CDATA[
+    <entityStoreData>
+        <entityType name="GenericFaultFilter" extends="Filter">
+            <constant name="_version" type="integer" value="3"/>
+            <constant name="class" type="string" value="com.vordel.circuit.faulthandlers.GenericFaultFilter"/>
+            <field name="showStack" type="boolean" cardinality="1" default="0"/>    
+            <field name="showPath" type="boolean" cardinality="1" default="0"/> 
+            <field name="showAttributes" type="boolean" cardinality="1" default="0"/>   
+            <field name="showDetailedReason" type="boolean" cardinality="1" default="0"/>   
+            <field name="faultString" type="string" cardinality="1" default="${circuit.failure.reason}"/>
+            <field name="httpResponseStatus" type="integer" cardinality="1" default="500"/>
+            <field name="styleResponse" type="boolean" cardinality="1" default="0"/>
+            <field name="userStylesheet" type="^Stylesheet" cardinality="?"/>
+            <field name="applyResponseRules" type="boolean" cardinality="1" default="0"/>
+            <field name="filterCircuit" type="^FilterCircuit"  cardinality="?"/>
+            <field name="responseHandling" type="string" cardinality="1" default=''/>
+            <field name="fault_body" type="string" cardinality="1" default='${content.body}'/>
+            <field name="fault_headers" type="string" cardinality="1" default='${http.headers}'/>
+        </entityType>
+    </entityStoreData>
+            ]]>
+            </esImport>
+        <migrateEntities>
+            <targetEntity type="PortalConfiguration">
+                <script>
+                <![CDATA[
+importPackage(Packages.com.vordel.trace);
+importPackage(Packages.com.vordel.upgrade.es);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.upgrade.es.up);
+importPackage(Packages.java.lang);
+importPackage(Packages.java.util);
+importPackage(Packages.java.io);
+
+function preEntityMigration(es, type) {
+    Trace.always("Adding field 'apiregFaultHandlerPolicies' to type " + type.getName());
+    var newType = UpgradeUtils.addFieldType(es, type, "apiregFaultHandlerPolicies", "^FilterCircuit", "*", null);
+}
+
+function migrate(es, passphrase, e) {
+    var shkf = new ShorthandKeyFinder(es);
+
+    // check to see if the default API Manager fault handler exists
+    if (null != shkf.getEntity("/[CircuitContainer]name=Generated Policies/[CircuitContainer]name=REST API's/[CircuitContainer]name=Templates/[FilterCircuit]name=Default Fault Handler")) {
+        return;
+    }
+
+    var migrateDir = ImportUpgrader.getVDistMigrateDir();
+    if (migrateDir != null) {
+        var filename = migrateDir.getPath() + "/PortalConfiguration/resources/33.xml";
+        try {
+            Trace.info("Importing file " + filename);
+            inStream = new FileInputStream(filename);
+            es.importData(inStream);        
+        } catch(err) {
+            Trace.error("Failed to import file " + filename);
+            Trace.error("Exception : " + err);
+        }
+
+        // now we need to update the PortalConfiguration type
+        var faultHandlerPolicy = shkf.getEntity("/[CircuitContainer]name=Generated Policies/[CircuitContainer]name=REST API's/[CircuitContainer]name=Templates/[FilterCircuit]name=Default Fault Handler");
+        if (faultHandlerPolicy != null) {
+            var pk = PortableESPK.toPortableKey(es, faultHandlerPolicy.getPK());
+            e.setReferenceField("apiregFaultHandlerPolicies", pk);
+            es.updateEntity(e);
+        }
+    }
+}
+                ]]>
+            </script>
+            </targetEntity>
+        </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

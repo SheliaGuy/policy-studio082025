@@ -1,0 +1,588 @@
+<project default="default">
+  <target name="default">
+    <upgradeEntityStore>
+        <cut shk="/[CircuitContainer]name=Management Services/[FilterCircuit]name=Protect Management Interfaces"/>
+        <cut shk="/[CircuitContainer]name=Management Services/[CircuitContainer]name=LDAP Sample Policies/[FilterCircuit]name=Protect Management Interfaces (LDAP)"/>
+
+        <esimport>
+        <![CDATA[
+<entityStoreData>
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" abstract="false" extends="Entity" name="Property">
+        <constant name="_version" type="integer" value="0"/>
+        <field isKey="true" name="name" type="string"/>
+        <field name="value" type="string"/>
+    </entityType>
+    <entityType name="URIHandler" extends="Entity" abstract="true">
+        <constant name="_version" type="integer" value="4"/>
+        <constant name="class" type="string" value="com.vordel.dwe.http.URIHandler"/>
+        <field name="uriprefix" type="string" cardinality="1" default="" isKey="true"/>
+        <field name="httpMethod" type="string" cardinality="1" default="*" isKey="true"/>
+        <field name="pathMatching" type="string" cardinality="1" default="LONGEST"/> <!-- EXACT, LONGEST -->
+        <field name="corsProfile" type="@CORS" cardinality="?" default="-1"/>
+        <field name="corsUsage" type="string" cardinality="1" default="HTTP" /> <!-- HTTP, URIHANDLER -->
+    </entityType>
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="URIHandler" name="ServletApplication">
+        <constant name="_version" type="integer" value="1"/>
+        <componentType name="Servlet"/>
+        <field default="300" name="sessiontimeoutSeconds" type="integer"/>
+    </entityType>
+    <entityType xmlns="http://www.vordel.com/2005/06/24/entityStore" extends="Entity" name="Servlet">
+        <constant name="_version" type="integer" value="0"/>
+        <componentType name="Property"/>
+        <field isKey="true" name="uri" type="string"/>
+        <field name="class" type="string"/>
+        <field default="Anonymous" name="name" type="string"/>
+    </entityType>
+    <entityType name="StaticContent" extends="URIHandler">
+        <constant name="_version" type="integer" value="1"/>
+        <field name="fileSystemPath" type="string" cardinality="1"/>
+        <field name="generateIndex" type="boolean" default="1" cardinality="1"/>
+        <field name="indexfile" type="string" cardinality="1" default="index.html"/>
+    </entityType>   
+</entityStoreData>
+        ]]>
+        </esimport>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[XMLFirewall]uriprefix=\/"/>
+        <cut shk="/[NetService]/[HTTP]/[URIHandler]**/[Servlet]/[Property]name=com.sun.jersey.api.json.POJOMappingFeature"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]uriprefix=\/xlib\/,httpMethod=*"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticContent]uriprefix=\/,httpMethod=*"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[StaticFile]uriprefix=\/home,httpMethod=*"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.0"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.1"/>
+        <cut shk="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\/api\/portal\/,httpMethod=*/[Servlet]uri=v1.2"/>
+        <migrateEntities>
+
+          <targetEntity instance="/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services"> 
+            <script>
+            <![CDATA[
+/*jslint white: true */
+importPackage(Packages.java.util);
+importPackage(Packages.java.lang);
+importPackage(Packages.com.vordel.es);
+importPackage(Packages.com.vordel.es.util);
+importPackage(Packages.com.vordel.es.xes);
+importPackage(Packages.com.vordel.trace);
+
+
+function utilAddEntityProperty (es, typePK, propType,  prop) {
+    var newProp = EntityStoreDelegate.createDefaultedEntity(es, propType); // "KPSTypeProperty"
+
+    newProp.setStringField("name", prop.name);
+    if (prop.type) newProp.setStringField("type", prop.type);
+    if (prop.value) newProp.setStringField("value", prop.value);
+    if (prop.key) newProp.setStringField("key", prop.key);
+
+    es.addEntity(typePK, newProp);
+}
+
+function migrate(es, passphrase, e) {
+
+    // RDAPI-3033 - kpsSchemaUpgrader may fix up KPS Stores that were originally created in a 7.2.2 system. It is not an error if the KPS Stores do not exist
+    var kpsSchemaUpgrader = new KPSSchemaUpgrader(es);
+    kpsSchemaUpgrader.updateKPS();
+    kpsSchemaUpgrader.createPortalExternalClientStoreIfMissing();
+
+    var oauthMigrator = new OAuthMigrator(es);
+    oauthMigrator.updateDefaultOAuthListener();
+    oauthMigrator.updateKPS();
+    oauthMigrator.checkAuthNIsConfiguredForOAuth();
+    oauthMigrator.checkResourceOwnerCookie();
+    oauthMigrator.checkForNonCanonOAuthInterface();
+    oauthMigrator.updateImageFilterRef();
+}
+
+// KPSSchemaUpgrader is used to fix defects listed in RDAPI-3033. 
+// If the system was originally 7.2.2 and Factory Defaults were applied, 
+// a) KPS table PortalExternalClientStore (and its associated type will not exist)
+// b) KPS table types PortalOAuth and PortalApiKeys will have a missing "table column" corsOrigins
+// Method upgradeTypeIfExists is used to fix the missing corsOrigins column
+// Method createPortalExternalClientStoreIfMissing is used to potentially create missing KPS table PortalExternalClientStore
+function KPSSchemaUpgrader(es) {
+
+    var schemaMigrator = {
+        es: es,
+        shkf: new ShorthandKeyFinder(es),
+
+        addEntityProperty : function (typePK, propType,  prop) {
+            utilAddEntityProperty (this.es, typePK, propType, prop);
+        },
+
+        updateKPS : function(){
+            var APISERVER_COLL_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server";
+            var apiserverCollectionEntity = this.shkf.getEntity(APISERVER_COLL_SHK);
+            if (apiserverCollectionEntity) {
+                this.upgradeTypeIfExists("/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSTypeGroup]name=Types/[KPSType]name=PortalOAuth");
+                this.upgradeTypeIfExists("/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSTypeGroup]name=Types/[KPSType]name=PortalApiKeys");
+            } else {
+                Trace.always("@UPGRADE(@LABEL(API Server KPS Collection)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(CRITICAL),@DESC(KPS tables required for OAuth Client Application Registry will be missing if this config has not been upgraded with the sysupgrade command line utility. When directly importing config through Policystudio you must add the tables by importing the config fragment in samples/oauth/authzserver/APIServerKPSDefinition.xml)@ESPK(/[KPSRoot]name=Key Property Stores))");
+            }
+
+        },
+
+        // Function upgradeTypeIfExists adds the type corsOrigins to the entity type specified by shorthandKeyForType. 
+        // It is not an error if the short hand key does not exist 
+        upgradeTypeIfExists : function (shorthandKeyForType) {
+
+            try {
+                var storeTypeEntity = this.shkf.getEntity(shorthandKeyForType);
+                if (storeTypeEntity) {
+                    this.addEntityProperty(storeTypeEntity.getPK(), "KPSTypeProperty", {name: 'corsOrigins', type: 'java.util.List', key: Value(""), value: 'java.lang.String'});
+                    Trace.always("KPSSchemaUpgrader - Added corsOrigins type to shorthandkey " + shorthandKeyForType);                
+                } else {
+                    Trace.always("KPSSchemaUpgrader - shorthandkey " + shorthandKeyForType + "does not exist. No changes were made");                
+                }
+            } catch(err) {
+                Trace.always("KPSSchemaUpgrader - Did not add corsOrigins type to shorthandkey " + shorthandKeyForType + "Error: " + err);
+            }
+        },
+
+        // if KPS table PortalExternalClientStore does not exist BUT the Entity 'API Server' and its child 'Stores' exists
+        // then the KPS table is missing because the system was upgraded from 7.2.2 (RDAPI-3033) so create the KPS Store PortalExternalClientStore
+        createPortalExternalClientStoreIfMissing : function() {
+            var PECS_TABLE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSStoreGroup]name=Stores/[KPSReadWriteStore]name=PortalExternalClientStore";
+            var STORES_GROUP_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSStoreGroup]name=Stores";
+            var APISERVER_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server";
+
+            var portalExternalClientStoreTable = this.shkf.getEntity(PECS_TABLE_SHK);
+            var apiServerEnt = this.shkf.getEntity(APISERVER_SHK);
+            var storesGroupEnt = this.shkf.getEntity(STORES_GROUP_SHK);          
+
+            if(apiServerEnt && storesGroupEnt && !portalExternalClientStoreTable) {
+                // KPS table PortalExternalClientStore does not exist BUT the Entity 'API Server' and its child 'Stores' exists 
+                try {
+                    // the PECS table is missing but the Stores Entity exists, so create the PECS table
+                    Trace.always("KPSSchemaUpgrader - About to create the missing table KPS PortalExternalClientStore");
+
+                    // create the KPSType PortalExternalClientStore
+                    var pecsTypePK = this.addPECSTableKPSType (apiServerEnt);
+
+                    // add the KPS Store table PortalExternalClientStore with associated type 
+                    this.addPECSTableToStoreWithType (storesGroupEnt, pecsTypePK);
+
+                } catch(err) {
+                    Trace.always("KPSSchemaUpgrader - Error adding KPS Table PortalExternalClientStore to Key Property Stores. Error : " + err);
+                    Trace.always("@UPGRADE(@LABEL(KPS Table PortalExternalClientStore missing)@TYPE(KPS_SCHEMA_UPDATE),@SEVERITY(CRITICAL),@DESC(KPS Table PortalExternalClientStore must be added to store API Server, this table can be imported from samples/oauth/authzserver/APIServerKPSDefinition.xml)@ESPK(/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server))");
+                }
+            } else {
+                Trace.always ("KPSSchemaUpgrader - No changes required for KPS table PortalExternalClientStore");
+            }
+        },
+
+        // add the KPS Store table PortalExternalClientStore with associated type pecsTypePK to storeGroupEntity
+        addPECSTableToStoreWithType : function (storeGroupEntity, pecsTypePK) {
+            try {
+                // create an entity pecStore of type KPSReadWriteStore
+                var pecStore = EntityStoreDelegate.createDefaultedEntity(es, "KPSReadWriteStore");
+
+                // setup properties of pecStore
+                pecStore.setField("aliases",[Value("PortalExternalClientStore")]);
+                pecStore.setField("autoGenerated",[Value("id")]);
+                pecStore.setReferenceField("dataSource", this.es.ES_NULL_PK);
+                pecStore.setStringField("description", "Maps an external client ID to an application");
+                pecStore.setField("indexes",[Value("applicationId"), Value("internalClientId")]);
+                pecStore.setStringField("key", "id");
+                pecStore.setStringField("name", "PortalExternalClientStore");
+                pecStore.setField("readKey",[Value("internalClientId")]);                
+                pecStore.setReferenceField("type", PortableESPK.toPortableKey(this.es, pecsTypePK));
+
+                // add the new Entity pecStore to storeGroupEntity
+                this.es.addEntity(storeGroupEntity.getPK(), pecStore); 
+
+            } catch(err) {
+                Trace.always("KPSSchemaUpgrader - Error adding KPS Store table PortalExternalClientStore" + err);
+                Trace.always("@UPGRADE(@LABEL(KPS Table PortalExternalClientStore Missing)@TYPE(KPS_SCHEMA_UPDATE),@SEVERITY(CRITICAL),@DESC(KPS Table PortalExternalClientStore must be added to store API Server, this table can be imported from samples/oauth/authzserver/APIServerKPSDefinition.xml)@ESPK(/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server))");
+            }
+        },   
+
+
+        // add the KPSType /[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server/[KPSTypeGroup]name=Types/[KPSType]name=PortalExternalClientStore 
+        addPECSTableKPSType : function (apiServerEnt) {
+            var kpsGroupType = this.es.getTypeForName("KPSTypeGroup");
+            var typeGroupEntity = this.es.listChildren(apiServerEnt.getPK(),kpsGroupType).toArray()[0];
+
+            // create an entity for the new type PortalExternalClientStore
+            var pecsType = EntityStoreDelegate.createDefaultedEntity(this.es, "KPSType");
+            pecsType.setStringField("name","PortalExternalClientStore");            
+            var pecsTypePK = this.es.addEntity(typeGroupEntity, pecsType);
+
+            // array defining properties associated with the type PortalExternalClientStore
+            var props = [
+                {name: 'applicationId', type: 'java.lang.String', key: Value(""), value: Value("")},
+                {name: 'clientId', type: 'java.lang.String', key: Value(""), value: Value("")},
+                {name: 'corsOrigins', type: 'java.util.List', key: Value(""),value: 'java.lang.String'},
+                {name: 'createdBy', type: 'java.lang.String', key: Value(""), value: Value("")},
+                {name: 'createdOn', type: 'java.lang.Long', key: Value(""), value: Value("")},
+                {name: 'enabled', type: 'java.lang.Boolean', key: Value(""), value: Value("")},
+                {name: 'id', type: 'java.lang.String', key: Value(""), value: Value("")},
+                {name: 'internalClientId', type: 'java.lang.String', key: Value(""), value: Value("")}
+            ];
+
+            // add properties to the new type PortalExternalClientStore
+            for (var i = 0; i < props.length; i++) {
+                try {
+                    this.addEntityProperty(pecsTypePK, "KPSTypeProperty", props[i]);
+                } catch(err) {
+                    // log a message but continue ..
+                    Trace.always("KPSSchemaUpgrader - Failed to add property to PortalExternalClientStore type. Continuing .. Error Information :" + err);
+                }
+            }
+
+            // return the new type PortalExternalClientStore
+            return pecsTypePK;
+        }
+    };
+
+    return schemaMigrator;
+}
+
+function OAuthMigrator(es) {
+    var migrator = {
+        es: es,
+        addEntityProperty : function (typePK, propType,  prop) {
+            utilAddEntityProperty (this.es, typePK, propType, prop);
+        },
+        shkf: new ShorthandKeyFinder(es),
+
+        updateDefaultOAuthListener : function () {
+            Trace.always("Adding rest interfaces and additional paths to OAuth Listener");
+
+            var listenerEnt = this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/");
+            if(listenerEnt) {
+                this.addStaticContentFromList(listenerEnt);
+                this.addServletAppAndServlets(listenerEnt);
+            } else {
+                Trace.always("Failed to locate OAuth 2.0 Services interface");
+            }
+        },
+
+        addStaticContentFromList : function (listenerEnt) {
+            Trace.always("Adding new static content paths to OAuth Listener");
+            try {
+                var indexfile;
+                if (this.isBasicOAuthInstall()) {
+                    indexfile = 'registry-login.html';
+                } else {
+                    indexfile = 'login.html';
+                }
+
+                var contentEntityList = [
+                    {type: 'StaticContent', uriprefix: '/', indexFile: indexfile, fileSystemPath: '$VDISTDIR/webapps/apiportal/'},
+                    {type: 'StaticContent', uriprefix: '/docs', indexFile: 'index.html', fileSystemPath: '$VDISTDIR/docs/' },
+                    {type: 'StaticContent', uriprefix: '/xlib', indexFile: 'index.html', fileSystemPath: '$VDISTDIR/samples/oauth/templates/'},
+                    {type: 'StaticFile', uriprefix: '/home', file: '$VDISTDIR/webapps/apiportal/index.html' }
+                ];
+                var listenerEntPK = listenerEnt.getPK(); 
+                var content;
+                for (var i = 0; i < contentEntityList.length; i++) {
+                    content = contentEntityList[i];
+                    this.addContent(listenerEntPK, content);
+                }
+                Trace.always("Static content added");
+            } catch(err) {
+                Trace.always("Static content failed error: "+err);
+            }
+        },
+
+        addServletAppAndServlets : function (listenerEnt) {
+                //OAuth Services Servlet App must be present
+                var servletAppEnt = this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/");
+
+                try {
+                    if(servletAppEnt ===  null) {
+                        //if api/portal servlet Application is not present it should be added as this may be config from < 7.2
+                        servletAppEnt = this.addServletApplication(listenerEnt); 
+                    }
+                    this.addServlets(servletAppEnt);
+                } catch(err) {
+                    Trace.always("Failed to add Servlets to OAuth Listner "+err);
+                }
+        },
+
+        addServletApplication : function (listenerEnt) {
+            //add servlet application
+            Trace.always("OAuth Listener does not have correct Servlet definition, adding it now");
+            var type = this.es.getTypeForName("ServletApplication");
+            var st = EntityStoreDelegate.createDefaultedEntity(this.es, type);
+            st.setStringField("uriprefix", "/api/portal/");
+            var servletAppEnt = this.es.addEntity(listenerEnt.getPK(), st);
+            this.es.updateEntity(listenerEnt);
+            Trace.always("Servlet Application added");
+            return this.es.getEntity(servletAppEnt);
+        },
+
+        addServlets : function (ent) {
+            var uris = ["v1.2", "v1.3"];
+            var props;
+            var servletClass;
+
+            var st;
+            var type = this.es.getTypeForName("Servlet");
+            var prpType = this.es.getTypeForName("Property");
+            var espk;
+            var uri;
+            for (var i = 0; i < uris.length; i++) {
+                uri = uris[i];
+                try {
+                    if (this.isBasicOAuthInstall()) {
+                        servletClass = 'org.glassfish.jersey.servlet.ServletContainer';
+                        props = [
+                            {name: 'jersey.config.server.provider.packages', value: 'com.vordel.common.apiserver.rest'},
+                            {name: 'jersey.config.server.provider.classnames', value: 'org.glassfish.jersey.media.multipart.MultiPartFeature;com.vordel.common.apiserver.filter.CsrfProtectionFilterFactory'}
+                            ];
+                    } else {
+                        servletClass = 'com.vordel.apiportal.api.PortalServletContainer';
+                        props = [
+                            {name: 'jersey.config.server.provider.packages', value: 'com.vordel.apiportal.api.portal.' + uri.replace('.', '_') + ',com.vordel.apiportal.api.mappers'},
+                            {name: 'jersey.config.server.provider.classnames', value: 'org.glassfish.jersey.media.multipart.MultiPartFeature,com.vordel.common.apiserver.filter.CsrfBindingFeature,com.vordel.apiportal.api.filter.LicenceCheckBindingFeature,com.vordel.apiportal.api.filter.AlertingFilterFactory, com.vordel.apiportal.api.inject.StoreAccessContextProvider'}
+                            ];
+                    }
+
+                    st = EntityStoreDelegate.createDefaultedEntity(this.es, type);
+                    st.setStringField("name", "API Server");
+                    st.setStringField("uri", uri);
+                    st.setStringField("class", servletClass);
+                    espk = this.es.addEntity(ent.getPK(), st);
+                    for (var j = 0; j < props.length; j++) {
+                        this.addEntityProperty(espk, prpType, props[j]);
+                    }
+                    this.es.updateEntity(ent);
+                    Trace.always("Added servlet to Servlet Application");
+                } catch(err) {
+                    Trace.always("Adding servlet " + uri + " failed " + err);
+                }
+            }
+        },
+
+        checkAuthNIsConfiguredForOAuth : function () {
+            
+            if (this.isWarningNeeded()) {
+                //The basic OAuth servlet is deployed, this servlet depends on Client App Registry Authentication settings, raise Warning
+                Trace.always("@UPGRADE(@LABEL(OAuth Client Application Registry:)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(CRITICAL),@DESC(Configure OAuth User Authentication in Client Application Registry under Security in Server Settings. A sample policy based on local user store can be imported from samples/oauth/authzserver/sampleUserAuthnPolicy.xml))");
+            }
+        },
+
+        isWarningNeeded : function () {
+            return this.isBasicOAuthInstall() && !this.isCARUserPolicyConfigured(); 
+        },
+        
+        isBasicOAuthInstall : function () {
+            try {
+                return !(this.es.getTypeForName("PortalConfiguration") && this.shkf.getEntity("/[PortalConfiguration]"));
+            } catch(err) {
+                return true;
+            }
+        },
+        
+        isCARUserPolicyConfigured : function () {
+            //check if CAR AuthN details are properly configured 
+            //catch edge case of config >= 7.4.0 that contains badly configured Client Registry Settings
+            var clientRegistrySettings = this.shkf.getEntity('/[ClientRegistrySettings]name=Client Registry Settings');
+            return (clientRegistrySettings != null) && (clientRegistrySettings.getReferenceValue("circuitPK") != EntityStore.ES_NULL_PK);
+        },
+        
+        checkResourceOwnerCookie : function () {
+            var shString = '/[CircuitContainer]name=OAuth 2.0/[CircuitContainer]name=Authorization Service/[FilterCircuit]name=Login/[FormAuthnFilter]name=Login via HTML Form'; 
+            var oauthUserLoginForm = this.shkf.getEntity(shString);
+            if(oauthUserLoginForm && (!oauthUserLoginForm.containsKey("cookie") || oauthUserLoginForm.getStringValue("cookie") == "VIDUSR")) {
+                Trace.always("@UPGRADE(@LABEL(OAuth resource owner login)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(WARNING),@DESC(Using VIDUSR as the cookie name to identify Resource Owners can cause conflicts when testing on localhost, it is recommended to change this cookie name)@ESPK("+shString+"))");
+            }
+            
+        },
+
+        checkForNonCanonOAuthInterface : function () {
+            if(this.isBasicOAuthInstall()) {
+                var uris = ["v1.0","v1.1","v1.2","v1.3"];
+                var oldFormatServletSHK = "/[NetService]name=Service/[HTTP]**/[ServletApplication]uriprefix=\\/api\\/portal\\//[Servlet]uri=";
+                var canonServletSHK = "/[NetService]**/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\//[Servlet]uri=";
+                var servletAppEnt = this.shkf.getEntity("/[NetService]name=Service/[HTTP]name=OAuth 2.0 Services/[ServletApplication]uriprefix=\\/api\\/portal\\/");
+                var servletSHK = canonServletSHK.replace("name=OAuth 2.0 Services","**");
+                for (var i = 0; i < uris.length; i++) {
+                    var oldFormatEnts = this.shkf.getEntities(oldFormatServletSHK + uris[i]);
+                    var canonEnts = this.shkf.getEntities(canonServletSHK + uris[i]);
+                    var otherEnts = this.shkf.getEntities(servletSHK + uris[i]);
+                    if(oldFormatEnts.size() > 0 || (otherEnts.size() > canonEnts.size())) {
+                    Trace.always("@UPGRADE(@LABEL(OAuth Services Interface)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(WARNING),@DESC(There are multiple interfaces implementing the OAuth Client App Registry servlets. These servlets cannot be automatically migrated, please make sure the servlet definitions match the definitions found in samples/oauth/authserver/config.xml)@ESPK(/[NetService]name=Service))");
+                       return true; 
+                    }
+                }
+            }
+        },
+
+        updateKPS : function () {
+            var OAUTH_COLL_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth";
+            var oauthCollectionEntity = this.shkf.getEntity(OAUTH_COLL_SHK);
+            if (oauthCollectionEntity) {
+                this.addAuthorizationsTable(oauthCollectionEntity);
+                this.updateAccessTokenStore();
+                this.updateRefreshTokenStore();
+                this.checkForMissingTables();
+            } else {
+                Trace.always("@UPGRADE(@LABEL(OAuth KPS Definitions are missing)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(CRITICAL),@DESC(KPS tables required for OAuth Tokens and Authorization will be missing if this config has not been upgraded with the sysupgrade command line utility. When directly importing config through Policystudio you must add the tables by importing the config fragment in samples/oauth/authzserver/OAuthTokenKPSDefinition.xml)@ESPK(/[KPSRoot]name=Key Property Stores))");
+            }
+        },
+
+        addAuthorizationsTable : function (oauthCollection) {
+            Trace.always("Creating KPS Authorizations table in OAUth KPS Collection");
+            var AUTHZ_TABLE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth/[KPSStoreGroup]name=Store Group/[KPSReadWriteStore]name=Authorizations";
+            var oauthAuthzTable = this.shkf.getEntity(AUTHZ_TABLE_SHK);
+            if(!oauthAuthzTable) {
+                try {
+                    var kpsGroupStore = this.es.getTypeForName("KPSStoreGroup");
+                    var storeGroupEntity = this.es.listChildren(oauthCollection.getPK(),kpsGroupStore).toArray()[0];
+                    var authzTypePK = this.addAuthzTableKPSType(oauthCollection);
+                    
+                    this.addToStoreWithType(storeGroupEntity, authzTypePK);
+                    Trace.info("Added Authorizations table to OAuth KPS Collection");
+                } catch(err) {
+                    Trace.always("Error adding KPS Authorizations table to OAuth Collection " + err);
+                    Trace.always("@UPGRADE(@LABEL(OAuth Authorizations Table Missing)@TYPE(OAUTH_BEHAVIOURAL),@SEVERITY(CRITICAL),@DESC(A KPS Table must be added to store OAuth Authorizations, this table can be imported from samples/oauth/authzserver/OAuthTokenKPSDefinition.xml))");
+                }
+            }
+        },
+
+        addAuthzTableKPSType : function (oauthCollection) {
+            var kpsGroupType = this.es.getTypeForName("KPSTypeGroup");
+            var typeGroupEntity = this.es.listChildren(oauthCollection.getPK(),kpsGroupType).toArray()[0];
+            var authzType = EntityStoreDelegate.createDefaultedEntity(this.es, "KPSType");
+            authzType.setStringField("name","Authorizations");
+            var authzTypePK = this.es.addEntity(typeGroupEntity, authzType);
+            var props = [
+                {name: 'applicationID', type: 'java.lang.String'},
+                {name: 'created', type: 'java.lang.Long'},
+                {name: 'id', type: 'java.lang.String'},
+                {name: 'scopes', type: 'java.util.List', value: 'java.lang.String'},
+                {name: 'subject', type: 'java.lang.String'}
+            ];
+            for (var i = 0; i < props.length; i++) {
+                try {
+                    this.addEntityProperty(authzTypePK, "KPSTypeProperty", props[i]);
+                } catch(err) {
+                    Trace.always("Failed to add property to Authorisations table");
+                }
+            }
+
+            return authzTypePK;
+        },
+        
+        addToStoreWithType : function (storeGroupEntity, authzTypePK) {
+            var authzStore = EntityStoreDelegate.createDefaultedEntity(es, "KPSReadWriteStore");
+            authzStore.setStringField("key", "id");
+            authzStore.setStringField("name", "Authorizations");
+            authzStore.setReferenceField("dataSource", this.es.ES_NULL_PK);
+            authzStore.setReferenceField("type", PortableESPK.toPortableKey(this.es, authzTypePK));
+            authzStore.setField("aliases",[Value("Authorizations")]);
+            authzStore.setField("readKey",[Value(" ")]);
+            authzStore.setStringField("description", "OAuth Authorizations");
+            authzStore.setField("indexes",[Value("applicationID"), Value("subject")]);
+            this.es.addEntity(storeGroupEntity, authzStore); 
+        },
+
+        updateAccessTokenStore : function () {
+            var ACCESSTOKEN_TYPE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth/[KPSTypeGroup]name=Type Group/[KPSType]name=AccessTokens";
+            var ACCESSTOKEN_STORE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth/[KPSStoreGroup]name=Store Group/[KPSReadWriteStore]name=AccessTokens";
+            try {
+                var storeTypeEntity = this.shkf.getEntity(ACCESSTOKEN_TYPE_SHK);
+                this.addEntityProperty(storeTypeEntity.getPK(), "KPSTypeProperty", {name: "applicationId", type: "java.lang.String"});
+            } catch(err) {
+                Trace.always("Failed to update Access Token table with new applicationID property");
+            }
+                
+            var storeEntity = this.shkf.getEntity(ACCESSTOKEN_STORE_SHK);
+            Trace.info("Add index for applicationId");
+            if (storeEntity) {
+                var indexes = storeEntity.getStringValues("indexes");
+                var newIndexes = [];
+                var ind;
+                for (var i=0; i < indexes.length; i++) {
+                    ind = indexes[i];
+                    if (ind == "applicationId") {
+                        Trace.info("index found, do not add");
+                        return;
+                    } else {
+                        newIndexes.push( new Value(ind));
+                    }
+                }
+                newIndexes.push(new Value("applicationId"));
+                storeEntity.setField("indexes", newIndexes);
+                this.es.updateEntity(storeEntity);
+            }
+        },
+
+        updateRefreshTokenStore : function () {
+            var REFRESHTOKEN_TYPE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth/[KPSTypeGroup]name=Type Group/[KPSType]name=RefreshTokens";
+            try {
+                var storeTypeEntityPK = this.shkf.getEntity(REFRESHTOKEN_TYPE_SHK).getPK();
+                this.addEntityProperty(storeTypeEntityPK, "KPSTypeProperty", {name: "clientId", type: "java.lang.String"});
+                this.addEntityProperty(storeTypeEntityPK, "KPSTypeProperty", {name: "applicationId", type: "java.lang.String"});
+            } catch(err) {
+                Trace.info("Failed to update Refresh Token table with new property " + err);
+            }
+        },
+
+        addContent: function (listenerEntPK, content) {
+            try {
+                var type = this.es.getTypeForName(content.type);
+                var st = EntityStoreDelegate.createDefaultedEntity(this.es, type);
+                st.setStringField("uriprefix", content.uriprefix);
+                if(content.indexFile) st.setStringField("indexfile", content.indexFile);
+                if(content.fileSystemPath) st.setStringField("fileSystemPath", content.fileSystemPath);
+                if(content.file) st.setStringField("file", content.file);
+
+                var contentEnt = this.es.addEntity(listenerEntPK, st);
+            } catch(err) {
+                Trace.info(err);
+            }
+        },
+        
+        updateImageFilterRef: function(){
+            var IMG_FILTER_SHK = "/[CircuitContainer]name=OAuth 2.0/[CircuitContainer]name=Authorization Service/[FilterCircuit]name=Client Application Logo/[ConnectToURLFilter]name=Connect to URL";
+            var uris = ["v1.0", "v1.1", "v1.2"];
+            try{
+                var filterEntity = this.shkf.getEntity(IMG_FILTER_SHK);
+                if(filterEntity){
+                    var url = filterEntity.getStringValue("url");
+                    var update = false; 
+                    for (var i = 0; i < uris.length; i++) {
+                        if(url.indexOf(uris[i]) > -1){
+                            url = url.replace(uris[i], "v1.3");
+                            update = true;
+                        }
+                    }
+                    if(update){
+                        filterEntity.setStringField("url", url);
+                        this.es.updateEntity(filterEntity);
+                        Trace.always("Upgraded image ref to " + url);
+                    }
+                }
+            }catch(err){
+                Trace.info("Failed to update Image Filter API reference " + err);
+            }
+        },
+
+        checkForMissingTables: function(){
+            var BASE_SHK = "/[KPSRoot]name=Key Property Stores/[KPSPackage]name=OAuth/[KPSStoreGroup]name=Store Group/[KPSReadWriteStore]name=";
+            var tables = ["AccessTokens", "AuthZCodes", "Authorizations", "ClientAccessTokens", "ClientRefreshTokens", "RefreshTokens"];
+            var missing = [];
+            for (var i = 0; i < tables.length; i++) {
+                Trace.always("Check for table "+tables[i]);
+                var tableEnt = this.shkf.getEntity(BASE_SHK+tables[i]);
+                if(!tableEnt){
+                    missing.push(tables[i]);
+                }
+            }
+            if(missing.length > 0){
+                Trace.always("@UPGRADE(@LABEL(KPS Tables are missing)@TYPE(KPS_SCHEMA_UPDATE),@SEVERITY(CRITICAL),@DESC(KPS Tables [" +missing.toString() +"] will be missing from the OAuth Collection if this config has not been upgraded with the sysupgrade command line utility. When directly importing config through Policystudio you must add the tables by importing the config fragment in samples/oauth/authzserver/OAuthTokenKPSDefinition.xml)@ESPK(/[KPSRoot]name=Key Property Stores/[KPSPackage]name=API Server))");
+            }
+        }
+
+    };
+    
+    return migrator;
+}
+            ]]>
+          </script>
+        </targetEntity>
+      </migrateEntities>
+    </upgradeEntityStore>
+  </target>
+</project>

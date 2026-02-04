@@ -1,0 +1,33 @@
+<ui>
+  <scrollpanel>
+    <panel>
+			<group label="LOG_PAGE_LOG_LEVEL_LABEL"  fill="false">
+				<RadioGroupAttribute field="logMaskType" columns="1">
+					<choice value="SERVICE" label="LOG_PAGE_LOG_LEVEL_TYPE_USE_SERVICE" />
+					<choice value="FILTER" label="LOG_PAGE_LOG_LEVEL_TYPE_USE_FILTER" />
+					<panel indent="15" margin="0">
+						<BitMaskAttribute field="logMask" columns="3">
+							<choice value="1" label="LOG_PAGE_LOG_LEVEL_FATAL"/>
+							<choice value="2" label="LOG_PAGE_LOG_LEVEL_FAILURE"/>
+							<choice value="4" label="LOG_PAGE_LOG_LEVEL_SUCCESS"/>
+						</BitMaskAttribute>
+					</panel>
+				</RadioGroupAttribute>
+			</group>
+			
+			<group label="LOG_PAGE_LOG_MESSAGES" columns="2">
+			 <TextAttribute field="logFatal" label="LOG_PAGE_LOG_LEVEL_FATAL_LABEL" widthHint="300" heightHint="40" multiline="true" vscroll="true" />
+		   <TextAttribute field="logFailure" label="LOG_PAGE_LOG_LEVEL_FAILURE_LABEL" widthHint="300" heightHint="40" multiline="true" vscroll="true" />
+		   <TextAttribute field="logSuccess" label="LOG_PAGE_LOG_LEVEL_SUCCESS_LABEL" widthHint="300" heightHint="40" multiline="true" vscroll="true" />
+			</group>
+			
+			<group label="LOG_PAGE_ABORT_SECTION_LABEL">
+		    <ButtonAttribute field="abortProcessingOnLogError" label="LOG_PAGE_ABORT_PROCESSING_LABEL" span="2"/>
+			</group>
+			
+			<group label="LOG_PAGE_CATEGORY_LABEL" columns="2">
+		    <CategoryAttribute label="LOG_CATEGORY_LABEL" />
+		  </group>
+		</panel>
+  </scrollpanel>
+</ui>
